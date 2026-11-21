@@ -87,4 +87,27 @@ theorem traceToUnit_eq_sum_select :
   change (∑ a : A, ρ a a) = (∑ b : A, submatrix ℂ (fun _ : Unit => b)) ρ i j
   simp [submatrix]
 
+/-- Basis measurement deletes precisely the off-diagonal entries. -/
+@[simp]
+theorem measureBasis_apply (ρ : Matrix A A ℂ) (i j : A) :
+    measureBasis ρ i j = if i = j then ρ i i else 0 := by
+  by_cases h : i = j
+  · subst j
+    simp [measureBasis, submatrix]
+  · simp [measureBasis, submatrix, h, show ∀ b, ¬ (i = b ∧ j = b) from
+      fun _ hb => h (hb.1.trans hb.2.symm)]
+
+/-- Repeating an unread projective measurement changes nothing. -/
+theorem measureBasis_comp_self :
+    (measureBasis : MatrixMap A A ℂ).comp measureBasis = measureBasis := by
+  ext ρ i j
+  simp only [LinearMap.comp_apply, measureBasis_apply]
+  split_ifs <;> rfl
+
+/-- Measurement followed by discarding equals direct discarding. -/
+theorem traceToUnit_comp_measureBasis :
+    (traceToUnit : MatrixMap A Unit ℂ).comp measureBasis = traceToUnit := by
+  ext ρ i j
+  simp [Matrix.trace]
+
 end MatrixMap

@@ -18,9 +18,30 @@ For every foundational addition:
 
 | Search route | Result | Local destination / consumer |
 | --- | --- | --- |
-| Mathlib → LinearAlgebra → Matrix; LinearAlgebra → UnitaryGroup; Data → Fintype | Reuse genuine finite-index matrices, matrix operations, trace, basis entries, finite products and unitary groups. No missing general theorem required by this increment. | Existing imports; ForMathlib/ stays available without placeholder Lean declarations. |
+| Mathlib → LinearAlgebra → Matrix; LinearAlgebra → UnitaryGroup; Data → Fintype | Reuse genuine finite-index matrices, matrix operations, trace, basis entries, finite products and unitary groups. Reuse the existing operations; relational entry-support is handled in the additional search below. | Existing imports; additions stay below their matching Mathlib paths. |
 | Physlib → QuantumInfo → Channels → MatrixMap.lean; Unbundled.lean; CPTP.lean | Reuse MatrixMap, submatrix selection, conjugation and tensor/composition. CPTPMap already offers normalized channels, but assertion semantics requires unnormalized postselected branches. Missing convenient linear basis preparation, trace-to-unit, basis measurement, their cancellation identities, and conjugation composition are added at the matrix-map level. | ForPhyslib/QuantumInfo/Channels/MatrixMap.lean; consumed by primitive gate semantics. |
 | CSLib → Foundations → Syntax → Context.lean | Reuse HasHContext for heterogeneous single-hole contexts. It is an interface for syntactic holes, not a linear-resource typing context. No missing general CS lemma required by this increment. | LeanQWIRE/Context.lean supplies the domain-specific instance and semantic congruence theorem. ForCSLib/ remains available. |
 
-New declarations in ForPhyslib use the MatrixMap namespace. No staged module imports LeanQWIRE.
+New declarations use the intended upstream namespaces (`Matrix`, `MatrixMap`, and `Qubit`). No staged module imports LeanQWIRE.
 Circuit-specific wire shapes, gates, syntax, ancilla contracts and examples remain in LeanQWIRE/.
+
+## Completion pass
+
+| Recursive search | Existing content reused / missing task | Placement and consumers |
+| --- | --- | --- |
+| Mathlib → Data → Matrix → Basic/Basis/Diagonal; LinearAlgebra → Matrix → IsDiag/Block | Matrix units, pointwise arithmetic and diagonal predicates exist. A general binary relation of allowed entries, with weakening/addition/scaling/submatrix and unit/product/adjoint lemmas, was not found in these modules. This has no quantum-specific dependency. | `ForMathlib/Data/Matrix/Support.lean`, namespace `Matrix`; consumed by mixed classical/quantum support soundness. |
+| Physlib → QuantumInfo → Channels → Unbundled/CPTP/MatrixMap | Reuse CP closure, Choi positivity, conjugation, tensor composition, trace preservation and `CPTPMap`. Add preparation/discard/measurement CP+TP, branch-sum TP, and the theorem that a positive map with zero output trace on every PSD matrix is zero. | `ForPhyslib/QuantumInfo/Channels/Soundness.lean`; consumed by global circuit soundness and validity/probability characterizations. |
+| Physlib → QuantumInfo → Channels → MatrixMap, plus Mathlib relation-support extension | Existing Kronecker evaluation expands arbitrary correlated inputs in matrix units. Add support-preservation closure, especially the tensor theorem without a product-state input restriction. | `ForPhyslib/QuantumInfo/Channels/Classical.lean`, namespace `MatrixMap`; consumed by `LeanQWIRE/Classical.lean`. |
+| Physlib → QuantumInfo → Channels → MatrixMap/Unbundled | Reuse matrix-map Kronecker/submatrix operations. Add entry formulas for tensor preparation/discard and exact discard-vs-assert and oracle semantics under a prepared-subspace permutation specification. | `ForPhyslib/QuantumInfo/Channels/SourcePreservation.lean`; consumed by generic workspace allocation/cleanup and Boolean/arithmetic compilers. |
+| Physlib → QuantumInfo → States → Pure → Qubit.lean | Reuse Pauli/H/S/T/CNOT unitaries and quantum control. No arbitrary-angle `diag(1,exp(iθ))` phase family was found; add its unitary value, entries, angle addition and zero-angle laws, plus Boolean control transport and its product/inverse laws. Boolean-basis quantum-control transport shares the same module. | `ForPhyslib/QuantumInfo/States/Pure/Qubit.lean`, namespace `Qubit`; consumed by phases, coherent controls and QFT. |
+| Mathlib → Data → List/Fin; CSLib → Foundations → Syntax → Context | Reuse list permutations, nodup, bounded indices and heterogeneous contexts. Named qubit resource typing, alpha-renaming, fresh allocation and host-binder elimination are domain-specific here. No new general CS abstraction was needed. | `LeanQWIRE/Frontend/` and `Context.lean`; `ForCSLib/` retains its staging README. |
+
+The staging dependency direction is checked: no staged module imports `LeanQWIRE`; `ForMathlib`
+imports only Mathlib. Code is promoted into a staging area only when an actual consuming proof
+needs the missing foundation.
+
+The amplitude-semantics pass additionally searched Physlib → QuantumInfo → Channels →
+`MatrixMap.lean`/`Unbundled.lean`. It reused conjugation composition/tensor laws and added an
+explicit rectangular selection matrix, its conjugation/submatrix identity, and its adjoint and
+basis-effect identities in `ForPhyslib/QuantumInfo/Channels/Amplitude.lean`. These support the
+single-amplitude preparation/assertion fragment in `LeanQWIRE/Amplitude.lean`.

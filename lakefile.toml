@@ -18,6 +18,9 @@ git = "https://github.com/leanprover/cslib.git"
 rev = "22b39634cb3dc80d829683ad1f65c5680b722309"
 
 [[lean_lib]]
+name = "ForMathlib"
+
+[[lean_lib]]
 name = "ForPhyslib"
 
 [[lean_lib]]

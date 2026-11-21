@@ -19,6 +19,7 @@ namespace LeanQWIRE
 /-- A typed circuit core with explicit tensor structure and classical dynamic lifting. -/
 inductive Circuit : Wire → Wire → Type where
   | id (w : Wire) : Circuit w w
+  | relabel {a b : Wire} (e : WireIso a b) : Circuit a b
   | gate {a b : Wire} (g : Gate a b) : Circuit a b
   | seq {a b c : Wire} (first : Circuit a b) (second : Circuit b c) : Circuit a c
   | par {a b c d : Wire} (left : Circuit a b) (right : Circuit c d) :
@@ -29,6 +30,7 @@ inductive Circuit : Wire → Wire → Type where
 noncomputable def Circuit.denote (mode : Mode) : {a b : Wire} → Circuit a b →
     MatrixMap a.Basis b.Basis ℂ
   | _, _, .id _ => LinearMap.id
+  | _, _, .relabel e => MatrixMap.submatrix ℂ e.basis.symm
   | _, _, .gate g => g.denote mode
   | _, _, .seq c d => (d.denote mode).comp (c.denote mode)
   | _, _, .par c d => (c.denote mode).kron (d.denote mode)
@@ -47,6 +49,7 @@ noncomputable def Circuit.semanticSetoid (mode : Mode) (a b : Wire) : Setoid (Ci
 /-- A syntactic certificate that no ancilla assertions occur. -/
 def Circuit.AssertionFree : {a b : Wire} → Circuit a b → Prop
   | _, _, .id _ => True
+  | _, _, .relabel _ => True
   | _, _, .gate g => g.AssertionFree
   | _, _, .seq c d => c.AssertionFree ∧ d.AssertionFree
   | _, _, .par c d => c.AssertionFree ∧ d.AssertionFree

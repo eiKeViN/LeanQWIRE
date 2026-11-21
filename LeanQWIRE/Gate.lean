@@ -5,8 +5,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LeanQWIRE.Types
+public import LeanQWIRE.ControlledUnitary
 public import ForPhyslib.QuantumInfo.Channels.MatrixMap
 public import Mathlib.LinearAlgebra.UnitaryGroup
+public import ForPhyslib.QuantumInfo.States.Pure.Qubit
 
 /-! # Primitive gates and safe/assertion semantics -/
 
@@ -23,6 +25,10 @@ inductive Mode where
 /-- Typed primitive gates. A bit and a qubit have equal basis dimension but different syntax. -/
 inductive Gate : Wire → Wire → Type where
   | unitary {w : Wire} (quantum : w.IsQuantum) (U : Matrix.unitaryGroup w.Basis ℂ) : Gate w w
+  | permute {w : Wire} (quantum : w.IsQuantum) (e : Equiv.Perm w.Basis) : Gate w w
+  | bitControl {w : Wire} (quantum : w.IsQuantum) (U : Matrix.unitaryGroup w.Basis ℂ) :
+      Gate (.tensor .bit w) (.tensor .bit w)
+  | controlledUnitary {w : Wire} (gate : ControlledUnitary w) : Gate w w
   | init (value : Bool) : Gate .unit .qubit
   | new (value : Bool) : Gate .unit .bit
   | notBit : Gate .bit .bit
@@ -39,6 +45,9 @@ def Gate.AssertionFree : {a b : Wire} → Gate a b → Prop
 noncomputable def Gate.denote (mode : Mode) : {a b : Wire} → Gate a b →
     MatrixMap a.Basis b.Basis ℂ
   | _, _, .unitary _ U => MatrixMap.conj U.val
+  | _, _, .permute _ e => MatrixMap.submatrix ℂ e.symm
+  | _, _, .bitControl _ U => MatrixMap.conj (Qubit.booleanControllize U).val
+  | _, _, .controlledUnitary u => MatrixMap.conj u.matrix.val
   | _, _, .init b => MatrixMap.prepareBasis b
   | _, _, .new b => MatrixMap.prepareBasis b
   | _, _, .notBit => MatrixMap.submatrix ℂ Bool.not

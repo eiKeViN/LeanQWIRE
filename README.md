@@ -18,25 +18,36 @@ The inQWIRE projects provide a source of problems, specifications, and implement
 
 These directions are a reference inventory. Priorities and internal architecture will develop through experiments.
 
-## Status
+## QWIRE and ReQWIRE
 
-The first QWIRE/ReQWIRE implementation increment is checked:
+The implementation connects typed circuit construction, matrix semantics, reversible synthesis,
+and concrete examples through checked Lean theorems.
 
-- Finite wire shapes, typed primitive gates, sequential/tensor circuits, and dynamic lifting.
-- Safe and asserted matrix-map semantics using Physlib's QuantumInfo.
-- Ancilla validity, assertion-free validity, and compositional validity.
-- Matching initialization/cleanup and arbitrary-unitary compute–uncompute cleanup.
-- Typed circuit contexts implementing CSLib's `HasHContext`, with semantic substitution.
-- Semantic regressions for incorrect assertions and weighted dynamic branching, plus transitive
-  axiom checks for seven headline results.
+| Component | Main modules |
+| --- | --- |
+| Named linear resources, patterns, fresh allocation, box/unbox and alpha-renaming | `Frontend/` |
+| First-order positional lowering and semantic preservation | `Frontend/DeBruijn.lean` |
+| Safe/asserted density semantics, CP/TP and classical-wire soundness | `Circuit.lean`, `Soundness.lean`, `Classical.lean` |
+| Arbitrary coherent controls, dagger, rectangular amplitude semantics and channel bridge | `ControlledUnitary.lean`, `Unitary.lean`, `Amplitude.lean` |
+| Ancilla validity, success probabilities, register preparation and verified cleanup | `Ancilla.lean`, `Prepare.lean`, `Symmetric.lean` |
+| Recursive Boolean compute–uncompute compilation to local NOT/CNOT/Toffoli gates | `Oracle/Compiler.lean`, `Physical.lean`, `Ancilla.lean` |
+| Arbitrary-width reversible ripple addition with clean carry workspace | `Oracle/Arithmetic.lean`, `ArithmeticPhysical.lean` |
+| Named OpenQASM syntax, static/dynamic compilation, recursive controls and output layouts | `QASM/` |
+| Coin/Bell preparation, Deutsch, arbitrary-size GHZ, teleportation and other examples | `Examples/` |
 
-Build with the pinned Lean 4.36.0 toolchain:
+Import the public interface with `import LeanQWIRE`. Build with the pinned Lean 4.36.0 toolchain:
 
 ```sh
 lake exe cache get
 lake build
 ```
 
-See [sources and coverage](docs/Sources.md) for the correspondence to QWIRE/ReQWIRE and the remaining
-implementation scope, and [validation](docs/Validation.md) for the checked results. This increment
-provides a typed block core; full HOAS/pattern frontends and oracle compilation remain to be added.
+The default build checks the implementation, executable semantic regressions, and transitive axiom
+dependencies of all imported project declarations. The axiom whitelist is `propext`,
+`Classical.choice`, and `Quot.sound`.
+
+See [source correspondence](docs/Sources.md), [validation](docs/Validation.md), and the
+[independent parity review](docs/ParityReview.md) for the exact implemented contracts and evidence.
+A concrete counterexample to an admitted source-symmetry claim and the corrected condition are
+recorded in [SourceSymmetry.md](docs/SourceSymmetry.md). Correspondence and export boundaries are
+collected at the ends of those documents.

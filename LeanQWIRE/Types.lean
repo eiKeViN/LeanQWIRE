@@ -52,4 +52,33 @@ def Wire.IsQuantum : Wire → Prop
   | .qubit => True
   | .tensor a b => a.IsQuantum ∧ b.IsQuantum
 
+/-- Structural wiring preserves the kind of every wire, not merely the total dimension. -/
+inductive WireIso : Wire → Wire → Type where
+  | id (w : Wire) : WireIso w w
+  | symm {a b} (e : WireIso a b) : WireIso b a
+  | trans {a b c} (e : WireIso a b) (f : WireIso b c) : WireIso a c
+  | tensor {a b c d} (e : WireIso a b) (f : WireIso c d) :
+      WireIso (.tensor a c) (.tensor b d)
+  | swap (a b : Wire) : WireIso (.tensor a b) (.tensor b a)
+  | assoc (a b c : Wire) : WireIso (.tensor (.tensor a b) c) (.tensor a (.tensor b c))
+  | unitLeft (a : Wire) : WireIso (.tensor .unit a) a
+  | unitRight (a : Wire) : WireIso (.tensor a .unit) a
+
+/-- The finite basis equivalence induced by structural wiring. -/
+def WireIso.basis : {a b : Wire} → WireIso a b → (a.Basis ≃ b.Basis)
+  | _, _, .id _ => Equiv.refl _
+  | _, _, .symm e => e.basis.symm
+  | _, _, .trans e f => e.basis.trans f.basis
+  | _, _, .tensor e f => Equiv.prodCongr e.basis f.basis
+  | _, _, .swap _ _ => Equiv.prodComm _ _
+  | _, _, .assoc _ _ _ => Equiv.prodAssoc _ _ _
+  | _, _, .unitLeft _ =>
+    { toFun := Prod.snd, invFun := fun x => ((), x)
+      left_inv := by rintro ⟨⟨⟩, x⟩; rfl
+      right_inv := fun _ => rfl }
+  | _, _, .unitRight _ =>
+    { toFun := Prod.fst, invFun := fun x => (x, ())
+      left_inv := by rintro ⟨x, ⟨⟩⟩; rfl
+      right_inv := fun _ => rfl }
+
 end LeanQWIRE

@@ -5,20 +5,32 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 import LeanQWIRETests.Semantics
+import LeanQWIRETests.SourceSymmetry
+import LeanQWIRE.Frontend.Regression
+import LeanQWIRETests.OracleArithmetic
+import LeanQWIRETests.BooleanOracle
+import LeanQWIRETests.CoherentControl
+import LeanQWIRETests.CoherentOracle
+import LeanQWIRETests.Amplitude
+import LeanQWIRETests.DeutschJozsaShare
 import Lean.Util.CollectAxioms
 
-/-! # Check the transitive axiom dependencies of the headline results -/
+/-! # Check transitive axiom dependencies of all imported project declarations -/
 
 open Lean Elab Command in
 run_cmd do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  for n in #[``LeanQWIRE.Circuit.validAncilla_of_assertionFree,
-      ``LeanQWIRE.init_assert_valid, ``LeanQWIRE.unitary_inverse,
-      ``LeanQWIRE.compute_uncompute_cleanup,
-      ``LeanQWIRE.CircuitContext.denote_fill_congr,
-      ``LeanQWIRETests.wrong_cleanup_invalid, ``LeanQWIRETests.lift_weighted] do
-    let axioms ← Lean.collectAxioms n
-    for ax in axioms do
-      unless allowed.contains ax do
-        throwError "Unexpected axiom {ax} in {n}"
-    logInfo m!"{n}: {axioms}"
+  let roots := #[`LeanQWIRE, `LeanQWIRETests, `ForMathlib, `ForPhyslib, `ForCSLib]
+  let env ← getEnv
+  let mut checked : Nat := 0
+  for (n, _) in env.constants.toList do
+    if let some idx := env.getModuleIdxFor? n then
+      let moduleName := env.header.moduleNames[idx.toNat]!
+      if roots.any (·.isPrefixOf moduleName) then
+        let axioms ← Lean.collectAxioms n
+        for ax in axioms do
+          unless allowed.contains ax do
+            throwError "Unexpected axiom {ax} in {n} ({moduleName})"
+        checked := checked + 1
+  if checked = 0 then throwError "Project axiom audit found no declarations"
+  logInfo m!"Checked {checked} project declarations: only propext, Classical.choice, Quot.sound"

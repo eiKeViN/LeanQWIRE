@@ -26,6 +26,7 @@ theorem Circuit.validAncilla_of_assertionFree {a b : Wire} (c : Circuit a b)
   unfold ValidAncilla
   induction c with
   | id => rfl
+  | relabel => rfl
   | gate g => exact g.denote_eq_of_assertionFree h
   | seq c d ihc ihd =>
     simp only [AssertionFree] at h
