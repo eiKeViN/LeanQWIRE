@@ -2,7 +2,9 @@
 
 ## Scope and approach
 
-Reimplement QWIRE and ReQWIRE in Lean, with explicit source correspondence and checked proofs.
+Develop Lean counterparts to the inQWIRE ecosystem, with explicit source correspondence and
+checked proofs. Current implementation areas are QWIRE/ReQWIRE, an SQIR indexed-circuit fragment,
+and a VOQC cancellation pass.
 Use the circuit work to develop reusable foundations and experience for larger, integrated quantum
 computing formalizations.
 
@@ -17,8 +19,9 @@ computing formalizations.
 Keep the root README as the repository overview. Each implementation directory has its own
 README with its component inventory, usage, and implementation-specific evidence links.
 
-Keep QWIRE-specific syntax, contracts, and applications in `QWIRE/`. Stage missing,
-project-independent foundational content according to its intended upstream:
+Keep implementation-specific syntax, contracts, and applications in their matching directories
+(`QWIRE/`, `SQIR/`, `VOQC/`), with regressions in the corresponding `*Tests/` directories.
+Stage missing project-independent foundational content according to its intended upstream:
 
 | Staging area | Content | Mirrored path example |
 | --- | --- | --- |
@@ -49,7 +52,7 @@ record before extending them or introducing another foundational module.
 
 ## Dependencies
 
-- Upstream staging modules must not import `QWIRE`.
+- Upstream staging modules must not import implementation modules (`QWIRE`, `SQIR`, `VOQC`).
 - `ForMathlib` must not import Physlib or CSLib.
 - `ForPhyslib` and `ForCSLib` should depend only on their intended upstream prerequisites and
   appropriate `ForMathlib` additions.

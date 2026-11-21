@@ -45,3 +45,13 @@ The amplitude-semantics pass additionally searched Physlib → QuantumInfo → C
 explicit rectangular selection matrix, its conjugation/submatrix identity, and its adjoint and
 basis-effect identities in `ForPhyslib/QuantumInfo/Channels/Amplitude.lean`. These support the
 single-amplitude preparation/assertion fragment in `QWIRE/Amplitude.lean`.
+
+## Indexed circuits and cancellation
+
+| Recursive search | Reuse or gap | Destination and consuming task |
+| --- | --- | --- |
+| Mathlib → LinearAlgebra → UnitaryGroup; LinearAlgebra → Matrix → Kronecker; Logic → Equiv → Prod; Logic → Function → Basic | Reuse `kronecker_mem_unitary`, `submatrix_equiv_mem_unitary`, `mul_kronecker_mul`, `Equiv.funSplitAt`, and `Function.update_comm`. No arbitrary-coordinate finite-product local-unitary embedding and disjoint-coordinate commutation API was found. | `ForMathlib/LinearAlgebra/Matrix/LocalUnitary.lean`: `Matrix.unitaryAt`, homomorphism/inverse laws, local update action and commutation, plus basis-permutation unitaries. Consumed by `SQIR/Semantics.lean` and therefore VOQC's concrete commutation proof. |
+| Physlib → QuantumInfo → States → Pure → Qubit; Channels → MatrixMap / Unbundled | Reuse existing H/X/Z matrices and their square laws; reuse `MatrixMap.conj` and the shared `conj_comp` bridge. Register-level embedding is general finite complex linear algebra, so its new content belongs with Mathlib rather than a circuit implementation. | No new Physlib definitions are needed for these work packages. |
+
+The new Mathlib staging module imports only Mathlib. Its coordinate type and local alphabet are
+arbitrary finite types, rather than circuit-specific wire syntax or only Boolean qubits.

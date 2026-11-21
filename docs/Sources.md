@@ -5,9 +5,10 @@
 - QWIRE/ReQWIRE: [inQWIRE/QWIRE at 6cb3e5acdf3cc7351ac839c2339f5124a160cc31](https://github.com/inQWIRE/QWIRE/tree/6cb3e5acdf3cc7351ac839c2339f5124a160cc31).
 - Language: [QWIRE Practice](https://arxiv.org/abs/1803.00699).
 - Ancilla assertions and reversible computation: [ReQWIRE](https://arxiv.org/abs/1901.10118).
+- SQIR/VOQC: [inQWIRE/SQIR at 134fb942265091baa3e3972f78f72da41827351f](https://github.com/inQWIRE/SQIR/tree/134fb942265091baa3e3972f78f72da41827351f).
 - Lean and dependencies: pinned in `lean-toolchain`, `lakefile.toml`, and `lake-manifest.json`.
 
-## Source correspondence
+## QWIRE / ReQWIRE source correspondence
 
 | Original responsibility | Lean implementation | Checked contract |
 | --- | --- | --- |
@@ -72,3 +73,32 @@ pinned historical prototype omits controlled phases in its first two `rotations`
 to that prototype or the discrete Fourier matrix is claimed. Deutsch–Jozsa supplies the typed
 parameterized network and resource contracts; no decision theorem follows for an arbitrary supplied
 oracle without its promise and semantic specification.
+
+## SQIR and VOQC work packages
+
+| Pinned source responsibility | Lean implementation | Checked contract |
+| --- | --- | --- |
+| `SQIR/SQIR.v`: indexed unitary syntax and operand well-formedness | `SQIR/Syntax`, `Frontend` | H/X/Z/CNOT on a fixed-width register; executable bounds and distinctness checks; gate-list acceptance exactly when well-formed; lossless checking/export round trip. |
+| `SQIR/UnitarySem.v`: unitary denotation | `SQIR/Register`, `Semantics` | Genuine full-register complex unitary matrices, CNOT basis action, sequential execution order, adjoint and exact matrix semantics. |
+| `VOQC/UnitaryListRepresentation.v`, `VOQC/GateCancellation.v` | `VOQC/Cancellation`, `GateCancellation` | Executable search for equal involutive gates across arbitrarily many disjoint-support gates; cascading cancellation; exact matrix preservation; output is a source sublist and therefore has no more gates. |
+| Matrix padding for finite registers | `ForMathlib/LinearAlgebra/Matrix/LocalUnitary` | Arbitrary finite local alphabet and coordinate set; local-unitary embedding through register splitting, multiplication/inverse laws, disjoint-coordinate commutation, and basis-permutation matrices. |
+
+Registers are functions `Fin n → Bool`. A matrix row is an output basis assignment and a column
+is an input assignment; list order is execution order, so a later gate multiplies on the left.
+The operand labels do not by themselves select an integer bit-endianness convention.
+The independent numerical checker uses coordinate zero as the least significant bit explicitly.
+
+These are bounded first work packages, with independent [SQIR](../SQIR/README.md) and
+[VOQC](../VOQC/README.md) READMEs. The chosen SQIR gate alphabet is H/X/Z/CNOT; arbitrary source
+`U_R` rotations, phase gates, measurement/branching, extraction, and algorithm libraries are not
+implemented here. The Lean internal operands are `Fin n`, with a distinctness proof for CNOT;
+raw invalid inputs are rejected rather than assigned the source's zero-matrix padding semantics.
+An empty Lean gate list is identity even at width zero, whereas the source's unitary `SKIP` is
+`ID 0` and is not well-typed at width zero.
+
+VOQC implements the disjoint-support cancellation subset. The source's shared-control/target
+CNOT commuting rules, rotation combination, NOT propagation, and complete optimization pipeline
+remain outside this package. The preservation theorem is exact unitary matrix equality and
+retains global phase. A sublist theorem preserves per-instruction predicates such as allowed
+operand pairs; it is not a depth, routing, or hardware-performance theorem. No cross-assistant
+equivalence theorem or complete SQIR/VOQC source parity is claimed.

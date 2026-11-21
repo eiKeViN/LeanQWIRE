@@ -79,3 +79,22 @@ substantive connections, rather than correctness of a separately specified evalu
 - Final whole-project build and transitive axiom-audit results belong to `Validation.md`.
   Targeted builds during development do not substitute for that final check. The historical Coq
   project was inspected as source; its proof gaps are not imported as Lean axioms.
+
+## SQIR / VOQC work-package review
+
+The added work packages were reviewed against the selected responsibilities in
+[`inQWIRE/SQIR@134fb942265091baa3e3972f78f72da41827351f`](https://github.com/inQWIRE/SQIR/tree/134fb942265091baa3e3972f78f72da41827351f).
+
+| Connection inspected | Evidence |
+| --- | --- |
+| A local gate acts at the selected register coordinate | `Matrix.unitaryAt` splits that coordinate from the rest, tensors with identity, and transports back. Its entry formula and update-sum action expose the actual matrix, with a generic finite alphabet. |
+| CNOT forwards basis vectors with the intended control and target | `Register.cnot` updates only the target; `Matrix.unitaryPerm` selects the inverse row. Independent three-position tests check the explicit expected basis assignment and matrix entry for a nonadjacent CNOT. |
+| Matrix semantics retains coherence, gate signs and execution order | Tests transport an imaginary off-diagonal matrix unit, check Hadamard's negative normalized entry, and distinguish X-then-Z from Z-then-X by amplitudes -1 and +1. |
+| Generic optimizer assumptions are discharged for actual gates | `cancel_matrix` instantiates `optimize_product` with `Gate.matrix`, proved primitive involutions, and `Gate.matrix_commute`. The public theorem leaves no commutation or semantic-preservation assumption for callers. |
+| Optimizer output is executable and respects interference barriers | Kernel reduction checks separated/interleaved/cascading cancellations, overlapping blockers, reversed CNOT operands, and a twelve-gate network reducing to identity. A raw input is checked before any cancellation, so malformed pairs cannot disappear before validation. |
+| Global audit includes every new implementation and regression package | `ProjectTests/Axioms.lean` imports all three test aggregates and checks implementation, test and staging module prefixes. Current results are in `Validation.md`. |
+
+No semantic correctness issue remained in this review. The result is a checked H/X/Z/CNOT
+fixed-register fragment and a conservative disjoint-support cancellation pass, with precise
+coverage boundaries in the implementation READMEs and `Sources.md`. This review does not expand
+those boundaries to complete SQIR/VOQC parity or a Coq-to-Lean equivalence theorem.

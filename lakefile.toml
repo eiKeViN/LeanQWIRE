@@ -1,6 +1,6 @@
 name = "leanqwire"
 version = "0.1.0"
-defaultTargets = ["QWIRE", "QWIRETests"]
+defaultTargets = ["QWIRE", "QWIRETests", "SQIR", "SQIRTests", "VOQC", "VOQCTests", "ProjectTests"]
 
 [[require]]
 name = "mathlib"
@@ -28,3 +28,18 @@ name = "QWIRE"
 
 [[lean_lib]]
 name = "QWIRETests"
+
+[[lean_lib]]
+name = "SQIR"
+
+[[lean_lib]]
+name = "SQIRTests"
+
+[[lean_lib]]
+name = "VOQC"
+
+[[lean_lib]]
+name = "VOQCTests"
+
+[[lean_lib]]
+name = "ProjectTests"
