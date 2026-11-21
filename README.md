@@ -4,14 +4,6 @@ An experimental Lean 4 project developing counterparts to the semantics, verific
 
 The initial focus is quantum circuits. The longer-term purpose is to build experience and reusable foundations for larger, integrated formalizations across quantum computing.
 
-## Working principles
-
-- Work in one repository, with module boundaries guided by concrete verification tasks and actual dependencies.
-- Reuse Mathlib, Physlib (including QuantumInfo), and CSLib, recording the dependencies used.
-- Establish explicit semantic contracts and connect alternative representations through proved correspondence theorems.
-- Develop mathematical interfaces and proof automation alongside applications that exercise them.
-- Record upstream sources and revisions, intended coverage, and the precise statements established in Lean.
-
 ## Reference directions
 
 The inQWIRE projects provide a source of problems, specifications, and implementation experience:
@@ -44,16 +36,6 @@ Build with the pinned Lean 4.36.0 toolchain:
 lake exe cache get
 lake build
 ```
-
-## Upstream staging
-
-`ForMathlib/`, `ForPhyslib/`, and `ForCSLib/` hold missing foundational content at paths mirroring
-the intended upstream library. Search candidate directories recursively before choosing a file;
-reuse existing declarations whenever possible. See [AGENTS.md](AGENTS.md) and the
-[placement record](docs/UpstreamPlacement.md).
-
-The current additions are in `ForPhyslib/QuantumInfo/Channels/MatrixMap.lean`. The other staging
-areas remain available without speculative Lean declarations.
 
 See [sources and coverage](docs/Sources.md) for the correspondence to QWIRE/ReQWIRE and the remaining
 implementation scope, and [validation](docs/Validation.md) for the checked results. This increment

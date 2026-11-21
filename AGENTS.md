@@ -1,17 +1,74 @@
 # LeanQWIRE development
 
+## Scope and approach
+
 Reimplement QWIRE and ReQWIRE in Lean, with explicit source correspondence and checked proofs.
+Use the circuit work to develop reusable foundations and experience for larger, integrated quantum
+computing formalizations.
 
-## Reuse and upstream placement
+- Work in one repository. Let concrete verification tasks and actual dependencies guide module boundaries.
+- Reuse Mathlib, Physlib (including QuantumInfo), and CSLib before adding new infrastructure.
+- Establish explicit semantic contracts and connect alternative representations through proved correspondence theorems.
+- Develop mathematical interfaces and proof automation alongside applications that exercise them.
+- Record upstream sources and revisions, intended coverage, and the precise statements established in Lean.
 
-1. Search Mathlib, Physlib (including QuantumInfo), and CSLib before adding foundational definitions or lemmas.
-2. Put project-independent missing mathematics in ForMathlib/, physics or quantum information in ForPhyslib/, and general computer-science infrastructure in ForCSLib/.
-3. Mirror the intended upstream module path after the staging prefix. Examples: ForMathlib/LinearAlgebra/Matrix/... for Mathlib/LinearAlgebra/Matrix/...; ForPhyslib/QuantumInfo/Channels/... for QuantumInfo/Channels/...; ForCSLib/Foundations/Syntax/... for Cslib/Foundations/Syntax/....
-4. Select paths recursively: inspect candidate top-level directories, descend through the relevant children, then inspect the closest existing files. Extend a matching file path when possible; create a new child/file at the first genuinely missing level. Record the searched paths and reason in docs/UpstreamPlacement.md.
-5. Use upstream namespaces for staged declarations. Keep QWIRE-specific syntax, contracts and applications in LeanQWIRE/.
-6. Keep dependencies directed: upstream staging modules must not import LeanQWIRE. ForMathlib must not import Physlib or CSLib. ForPhyslib and ForCSLib should depend only on their intended upstream prerequisites and appropriate ForMathlib additions.
-7. Add content only when needed by an actual task; empty staging areas may contain a README until a genuine gap is found.
+## Code placement
 
-## Verification
+Keep QWIRE-specific syntax, contracts, and applications in `LeanQWIRE/`. Stage missing,
+project-independent foundational content according to its intended upstream:
 
-Use documented definitions and proofs in upstream style. Do not introduce sorry, proof holes or new axioms. Build all project targets and run semantic regression checks before claiming success. Check the axiom dependencies of headline results. Document supported syntax, semantic contracts and remaining coverage explicitly. Keep dependency versions pinned together.
+| Staging area | Content | Mirrored path example |
+| --- | --- | --- |
+| `ForMathlib/` | General mathematics | `ForMathlib/LinearAlgebra/Matrix/...` → `Mathlib/LinearAlgebra/Matrix/...` |
+| `ForPhyslib/` | Physics and quantum information | `ForPhyslib/QuantumInfo/Channels/...` → `QuantumInfo/Channels/...` |
+| `ForCSLib/` | General computer-science infrastructure | `ForCSLib/Foundations/Syntax/...` → `Cslib/Foundations/Syntax/...` |
+
+Use upstream namespaces for staged declarations; the staging prefix is a local file location.
+Add content only when needed by an actual task. Empty staging areas may retain a README until a
+genuine gap is found.
+
+## Recursive upstream search
+
+For each proposed foundational addition:
+
+1. Search the pinned upstream libraries for an existing definition, theorem, or suitable abstraction.
+2. Select the intended upstream by subject, then inspect its relevant top-level directories.
+3. Descend recursively through the appropriate child directories, inspecting candidate module
+   documentation and declarations.
+4. Reuse an existing declaration when possible. Otherwise mirror the closest appropriate existing
+   file path. When the directory search reaches a genuinely missing level, create the smallest
+   suitable new directory/file there.
+5. Record the searched paths, missing functionality, selected destination, and consuming task in
+   `docs/UpstreamPlacement.md`.
+
+The initial extensions are in `ForPhyslib/QuantumInfo/Channels/MatrixMap.lean`; consult the placement
+record before extending them or introducing another foundational module.
+
+## Dependencies
+
+- Upstream staging modules must not import `LeanQWIRE`.
+- `ForMathlib` must not import Physlib or CSLib.
+- `ForPhyslib` and `ForCSLib` should depend only on their intended upstream prerequisites and
+  appropriate `ForMathlib` additions.
+- Keep Lean and all dependency revisions pinned to a compatible set in `lean-toolchain`,
+  `lakefile.toml`, and `lake-manifest.json`.
+
+## Verification and records
+
+Use documented definitions and proofs in upstream style. Do not introduce `sorry`, proof holes,
+or new axioms.
+
+Before claiming success, build all project targets and run the semantic regression and headline
+axiom checks included in the default build:
+
+```sh
+lake exe cache get
+lake build
+```
+
+Use the cache command when setting up or refreshing dependencies. Document supported syntax,
+semantic contracts, and remaining coverage explicitly.
+
+- `docs/Sources.md`: upstream source correspondence, semantic conventions, and coverage.
+- `docs/UpstreamPlacement.md`: concrete reuse searches and placement decisions.
+- `docs/Validation.md`: checks performed and results established.
