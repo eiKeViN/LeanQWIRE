@@ -14,7 +14,10 @@ computing formalizations.
 
 ## Code placement
 
-Keep QWIRE-specific syntax, contracts, and applications in `LeanQWIRE/`. Stage missing,
+Keep the root README as the repository overview. Each implementation directory has its own
+README with its component inventory, usage, and implementation-specific evidence links.
+
+Keep QWIRE-specific syntax, contracts, and applications in `QWIRE/`. Stage missing,
 project-independent foundational content according to its intended upstream:
 
 | Staging area | Content | Mirrored path example |
@@ -46,7 +49,7 @@ record before extending them or introducing another foundational module.
 
 ## Dependencies
 
-- Upstream staging modules must not import `LeanQWIRE`.
+- Upstream staging modules must not import `QWIRE`.
 - `ForMathlib` must not import Physlib or CSLib.
 - `ForPhyslib` and `ForCSLib` should depend only on their intended upstream prerequisites and
   appropriate `ForMathlib` additions.

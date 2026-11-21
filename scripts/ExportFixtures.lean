@@ -1,10 +1,10 @@
-import LeanQWIRE.QASM.Dynamic
-import LeanQWIRE.QASM.Reversible
-import LeanQWIRE.Oracle.ArithmeticExport
+import QWIRE.QASM.Dynamic
+import QWIRE.QASM.Reversible
+import QWIRE.Oracle.ArithmeticExport
 
 /-! Export actual compiler outputs for the optional independent OpenQASM validation script. -/
 
-open LeanQWIRE LeanQWIRE.Oracle LeanQWIRE.QASM
+open QWIRE QWIRE.Oracle QWIRE.QASM
 
 def sample : BoolExpr 2 := .xor (.and (.var 0) (.not (.var 1))) (.var 0)
 

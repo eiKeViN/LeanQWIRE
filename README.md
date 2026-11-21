@@ -18,36 +18,24 @@ The inQWIRE projects provide a source of problems, specifications, and implement
 
 These directions are a reference inventory. Priorities and internal architecture will develop through experiments.
 
-## QWIRE and ReQWIRE
+## Implementations
 
-The implementation connects typed circuit construction, matrix semantics, reversible synthesis,
-and concrete examples through checked Lean theorems.
+| Implementation | Scope | Tests |
+| --- | --- | --- |
+| [QWIRE / ReQWIRE](QWIRE/README.md) | Typed circuit construction, matrix semantics, reversible synthesis, and examples | [QWIRETests](QWIRETests/README.md) |
 
-| Component | Main modules |
-| --- | --- |
-| Named linear resources, patterns, fresh allocation, box/unbox and alpha-renaming | `Frontend/` |
-| First-order positional lowering and semantic preservation | `Frontend/DeBruijn.lean` |
-| Safe/asserted density semantics, CP/TP and classical-wire soundness | `Circuit.lean`, `Soundness.lean`, `Classical.lean` |
-| Arbitrary coherent controls, dagger, rectangular amplitude semantics and channel bridge | `ControlledUnitary.lean`, `Unitary.lean`, `Amplitude.lean` |
-| Ancilla validity, success probabilities, register preparation and verified cleanup | `Ancilla.lean`, `Prepare.lean`, `Symmetric.lean` |
-| Recursive Boolean compute–uncompute compilation to local NOT/CNOT/Toffoli gates | `Oracle/Compiler.lean`, `Physical.lean`, `Ancilla.lean` |
-| Arbitrary-width reversible ripple addition with clean carry workspace | `Oracle/Arithmetic.lean`, `ArithmeticPhysical.lean` |
-| Named OpenQASM syntax, static/dynamic compilation, recursive controls and output layouts | `QASM/` |
-| Coin/Bell preparation, Deutsch, arbitrary-size GHZ, teleportation and other examples | `Examples/` |
+Each implementation has its own README with its component inventory, usage, and verification
+evidence. Future implementations follow the same structure; this README remains the repository
+overview.
 
-Import the public interface with `import LeanQWIRE`. Build with the pinned Lean 4.36.0 toolchain:
+## Build
+
+Use the pinned Lean 4.36.0 toolchain and run these commands from the repository root:
 
 ```sh
 lake exe cache get
 lake build
 ```
 
-The default build checks the implementation, executable semantic regressions, and transitive axiom
-dependencies of all imported project declarations. The axiom whitelist is `propext`,
-`Classical.choice`, and `Quot.sound`.
-
-See [source correspondence](docs/Sources.md), [validation](docs/Validation.md), and the
-[independent parity review](docs/ParityReview.md) for the exact implemented contracts and evidence.
-A concrete counterexample to an admitted source-symmetry claim and the corrected condition are
-recorded in [SourceSymmetry.md](docs/SourceSymmetry.md). Correspondence and export boundaries are
-collected at the ends of those documents.
+The default build checks the implementation, semantic regressions, and project axiom dependencies.
+See [development guidance](AGENTS.md) for code placement and contribution requirements.

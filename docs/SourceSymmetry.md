@@ -17,13 +17,13 @@ and arbitrary-matrix denotations, rather than assuming a Boolean execution model
 
 | Lean result | Established fact |
 | --- | --- |
-| `LeanQWIRETests.SourceSymmetry.middle_preserves_source` | The middle X leaves the source unchanged. |
-| `LeanQWIRETests.SourceSymmetry.unrestricted_conjugation_changes_source` | The conjugated permutation does not preserve the source. |
-| `LeanQWIRETests.SourceSymmetry.badCleanup_safe` | Safe interpretation has a tested output entry equal to one. |
-| `LeanQWIRETests.SourceSymmetry.badCleanup_asserted` | Asserted interpretation has that entry equal to zero. |
-| `LeanQWIRETests.SourceSymmetry.badCleanup_invalid` | The cleanup is invalid. |
+| `QWIRETests.SourceSymmetry.middle_preserves_source` | The middle X leaves the source unchanged. |
+| `QWIRETests.SourceSymmetry.unrestricted_conjugation_changes_source` | The conjugated permutation does not preserve the source. |
+| `QWIRETests.SourceSymmetry.badCleanup_safe` | Safe interpretation has a tested output entry equal to one. |
+| `QWIRETests.SourceSymmetry.badCleanup_asserted` | Asserted interpretation has that entry equal to zero. |
+| `QWIRETests.SourceSymmetry.badCleanup_invalid` | The cleanup is invalid. |
 
-`LeanQWIRE/Symmetric.lean` uses `SourceAction e a`: the source component of `e(s,t)` is `a(s)`
+`QWIRE/Symmetric.lean` uses `SourceAction e a`: the source component of `e(s,t)` is `a(s)`
 for a source permutation `a`, independently of the target. Conjugation by `e` and its inverse
 then preserves a source-preserving middle operation. Identity, target operations, composition,
 and reversal have checked certificates.

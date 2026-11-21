@@ -8,9 +8,9 @@ Checked on 2026-11-21 with Lean 4.36.0 and the pinned dependency manifest.
 lake build
 ```
 
-The default targets are `LeanQWIRE` and `LeanQWIRETests`. The public aggregate imports the
+The default targets are `QWIRE` and `QWIRETests`. The public aggregate imports the
 implementation; the test aggregate imports all regression modules and the global axiom audit.
-`LeanQWIRETests/Axioms.lean` selects declarations by their defining project module, including
+`QWIRETests/Axioms.lean` selects declarations by their defining project module, including
 upstream staging modules and generated/private declarations, and checks their transitive axiom
 dependencies. It rejects every axiom outside `propext`, `Classical.choice`, and `Quot.sound`.
 
@@ -19,6 +19,12 @@ cached upstream dependencies). The audit checked **4456 project declarations**; 
 axiom dependency was within the three-item whitelist. The default import graph covers all 66
 implementation, regression and staging modules (8963 Lean lines). Source scans and the kernel
 audit found no proof holes or new axioms. `git diff --check` also passed.
+
+After renaming the implementation and test modules to `QWIRE` and `QWIRETests`, the full build
+passed again (7881 jobs), including the same 4456-declaration axiom audit. All 61 renamed Lean
+files were checked against their predecessors: only module and namespace references changed.
+README relative links resolved, and the renamed export script generated all seven QASM fixtures.
+The external Qiskit checks below were not repeated for this rename.
 
 ## Semantic checks
 

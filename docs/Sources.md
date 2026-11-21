@@ -25,7 +25,7 @@
 | `QASM.v`, `QASMPrinter.v`, `QASMExamples.v` | `QASM/Syntax`, `Expression`, `Export`, `Validation`, `Reversible`, `Unitary`, `Dynamic` | Full surface syntax and checked rendering; named static and recursive-control emission; closed dynamic allocation/measurement/lifting compilation with guarded outputs; raw-core reconstruction and static layout/operand proofs. |
 | `Monad.v`, `Monoid.v`, matrix/tensor support | Mathlib, Physlib and CSLib | Existing algebraic and quantum interfaces reused; additions recorded in `UpstreamPlacement.md`. |
 
-Module names in this table are relative to `LeanQWIRE/`. Tests exercise actual frontends, emitted
+Module names in this table are relative to `QWIRE/`. Tests exercise actual frontends, emitted
 instructions and circuit networks, as well as negative ancilla claims. `Validation.md` records the
 final build and axiom audit; `ParityReview.md` records the independent coverage review.
 

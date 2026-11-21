@@ -1,6 +1,6 @@
 name = "leanqwire"
 version = "0.1.0"
-defaultTargets = ["LeanQWIRE", "LeanQWIRETests"]
+defaultTargets = ["QWIRE", "QWIRETests"]
 
 [[require]]
 name = "mathlib"
@@ -24,7 +24,7 @@ name = "ForMathlib"
 name = "ForPhyslib"
 
 [[lean_lib]]
-name = "LeanQWIRE"
+name = "QWIRE"
 
 [[lean_lib]]
-name = "LeanQWIRETests"
+name = "QWIRETests"

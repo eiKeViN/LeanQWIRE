@@ -39,7 +39,7 @@ substantive connections, rather than correctness of a separately specified evalu
 4. **The source-symmetry claim needs a control restriction.** The admitted source fact
    `Symmetric.v:symmetric_gate_noop_source` allows a target to control a source update around
    an intervening target change. A feedback CNOT, target X, and feedback CNOT changes the source.
-   `LeanQWIRETests.SourceSymmetry.unrestricted_conjugation_changes_source` checks the finite
+   `QWIRETests.SourceSymmetry.unrestricted_conjugation_changes_source` checks the finite
    counterexample, and `badCleanup_invalid` checks its actual safe/asserted circuit denotations.
    The replacement `SourceAction` restriction requires the conjugating source action to be
    independent of targets; its source-preservation and cleanup results are proved.
