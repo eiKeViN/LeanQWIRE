@@ -24,7 +24,7 @@ These directions are a reference inventory. Priorities and internal architecture
 | --- | --- | --- |
 | [QWIRE / ReQWIRE](QWIRE/README.md) | Typed circuit construction, matrix semantics, reversible synthesis, and examples | [QWIRETests](QWIRETests/README.md) |
 | [SQIR](SQIR/README.md) | Unitary and measured programs, density/pure-branch semantics, native gate decompositions and checked extraction IR | [SQIRTests](SQIRTests/README.md) |
-| [VOQC](VOQC/README.md) | Complete GateCancellation rule families, deterministic propagation, phase fusion, exact semantics and connectivity preservation | [VOQCTests](VOQCTests/README.md) |
+| [VOQC](VOQC/README.md) | Verified rational/real gate optimization, Boolean compilation, measured-program passes, layout, routing and validation | [VOQCTests](VOQCTests/README.md) |
 
 Each implementation has its own README with its component inventory, usage, and verification
 evidence. Future implementations follow the same structure; this README remains the repository
@@ -42,5 +42,5 @@ lake build
 The default build checks all implementations, semantic regressions, and project axiom dependencies.
 The [whole-project audit](ProjectTests/README.md) includes every implementation and test package.
 See the [SQIR core ledger](docs/SQIRCoreCompletion.md) and
-[unitary/cancellation checklist](docs/CapabilityCompletion.md) for source responsibilities and boundaries.
+[VOQC completion ledger](docs/VOQCCompletion.md) for source responsibilities and boundaries.
 See [development guidance](AGENTS.md) for code placement and contribution requirements.

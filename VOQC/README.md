@@ -1,9 +1,25 @@
-# VOQC gate cancellation
+# VOQC optimization, compilation and mapping
 
-Executable, verified single- and two-qubit cancellation for the [SQIR](../SQIR/README.md)
-fixed-register language. The complete named propagation families of the pinned upstream
-`GateCancellation.v` are implemented, including rational phase combination and the overlapping
-CNOT identities. Matching retains the source's first-reference gap guards.
+Lean counterparts to the 23 Coq modules in the pinned upstream `VOQC/` directory. The library
+includes rational and general real-angle gate optimization, Boolean compilation, measured-program
+simplification, checked layouts, routing and independent mapping validation.
+
+| Area | Main modules and contracts |
+| --- | --- |
+| Gate bases and conversion | `GateSet`, `FullGateSet`, `IBMGateSet`, `RzQGateSet`, `RotationBasis`: all 21 Full names, actual native lowering and operand-map laws, total IBM conversion and explicit exact rational domain. |
+| Circuit optimizers | `NotPropagation`, `HadamardReduction`, `FullCancellation`, `RotationMerging`: complete source families, gapped matching, actual output lists, exact matrix or witnessed phase contracts and appropriate graph preservation. |
+| General one-qubit gates | `ChangeRotationBasis`, `Optimize1qGates`, `Simplify1qGates`: all-real Euler synthesis into actual U3 parameters, nonlocal fresh-gap merging and every source simplification branch. |
+| Boolean compilation | `BooleanCompilation`: source expressions, eager clean workspace, actual X/CX/native CCX network and exact compute/uncompute matrix/channel contracts. |
+| Measured programs | `NonUnitaryListRepresentation`, `PropagateClassical`, `RemoveZRotationBeforeMeasure`: true-first branches, canonical blocks, guarded classical knowledge and exact arbitrary-matrix channels. |
+| Layout and graph | `LayoutIO`, `GraphChecking`, `GraphShapes`, `GraphPreferences`, `GreedyMapping`: executable bijections, raw checks, complete shortest-path search, four standard topologies and actual greedy placement. |
+| Mapping | `MappingTotality`, `FullMappingAdapter`, `MappingValidation`: path-to-SWAP/layout tracking, directed decompositions and cleanup, connected-graph success, independent validator and actual native output. |
+| Public workflows | `Main`: source Nam/light/IBM/LCR composition, counters, raw checks, widening/tensor bridge, optimization/routing with final layout frames and a sound arbitrary-real fallback. |
+
+See the [23-file source ledger](../docs/VOQCCompletion.md) for precise correspondence, review
+findings and representation boundaries. Import `VOQC`; run `lake build VOQC VOQCTests`.
+The default build also runs the whole-project transitive axiom audit.
+
+## Rational cancellation entry points
 
 Import `VOQC` and call `VOQC.cancelGates` on a `SQIR.Circuit n`, or
 `VOQC.cancelGatesRaw n` on an external natural-indexed `SQIR.RawCircuit`. The latter checks the
@@ -23,7 +39,7 @@ Phases use `diag(1, exp(iπa))` for rational `a`. Parameters normalize to `[0,2)
 combine by addition modulo two, and zero phases disappear. Z is converted to phase coefficient
 one in the complete pass. T followed by T becomes S; it is never treated as an involution.
 
-## Source responsibility checklist
+## GateCancellation responsibility checklist
 
 Reference: [inQWIRE/SQIR at 134fb942265091baa3e3972f78f72da41827351f](https://github.com/inQWIRE/SQIR/tree/134fb942265091baa3e3972f78f72da41827351f),
 [GateCancellation.v](https://github.com/inQWIRE/SQIR/blob/134fb942265091baa3e3972f78f72da41827351f/VOQC/GateCancellation.v)
@@ -58,11 +74,27 @@ Run `lake build VOQC VOQCTests` from the repository root. The default build incl
 
 ## Coverage boundaries
 
-The checklist concerns the named rules, cancellation, typing and directed-connectivity
-responsibilities of `GateCancellation.v`. Other VOQC modules, including RotationMerging,
-HadamardReduction, NotPropagation, placement/routing and extraction, remain separate work.
-The Lean traversal is tail-first and includes final unary cleanup; output order and performance
-need not match the Coq implementation. Rational normalization uses a proved canonical remainder.
-Full-pass outputs are not generally sublists because phase parameters combine and instructions
-commute. The sublist theorem applies to the separate inverse-cancellation baseline only.
-No machine-checked Coq-to-Lean equivalence or runtime-performance parity is claimed.
+The cancellation checklist above records the earlier GateCancellation increment. All remaining
+source module responsibilities are now covered by the [completion ledger](../docs/VOQCCompletion.md).
+NOT/Hadamard and general one-qubit optimization retain an explicit global scalar and prove equal
+channels; they do not claim exact matrix equality. Phase equivalence cannot be substituted inside
+a later coherent quantum control.
+
+The upstream total exact real-to-rational conversion postulate is mathematically false;
+`ExactRationalAngles` proves its impossibility. `Full.toRzQ` and strict Nam wrappers expose the
+proved `Full.RationalDomain` with `Option`. `Main.optimizeAvailable` and
+`Main.optimizeAndMapAvailable` retain a sound total IBM fallback for arbitrary real angles.
+Exact-real synthesis is mathematical and may be noncomputable; no floating-point extractor or
+runtime-performance parity is claimed.
+
+Layouts map logical to physical positions. Routing preserves the equation
+`output * initialLayout = finalLayout * input`, with a scalar witness when combined with phase
+optimizers. The final layout is part of the returned result. Generic generated routing succeeds
+on connected graphs; custom callbacks must pass the stronger checked simple-path contract.
+The graph search is verified but has exponential worst-case complexity. Greedy preference tie
+order and exact emitted traversal output may differ from the source.
+
+Malformed external operands, layout lists and paths are rejected before transformations. A
+separate source-style path checker permits repeated non-target vertices; generated routes are
+simple. Source helper names, machine-checked Coq/Lean equivalence, OCaml packaging, benchmarks
+and hardware cost bounds are outside the completion claim.

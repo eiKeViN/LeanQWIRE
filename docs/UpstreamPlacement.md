@@ -84,3 +84,17 @@ The extraction IR contains named gates and bounded operands, with an independent
 matrix specification. It does not use a generic arbitrary-matrix constructor to discharge
 native synthesis obligations. Actual control emission and operand mapping are connected by
 syntactic naturality proofs.
+
+## VOQC completion
+
+| Recursive reuse search | Reused facilities / missing contract | Staging and consumers |
+| --- | --- | --- |
+| Physlib → QuantumInfo → Operators → Unitary; States → Pure → Qubit / BlochSphere; Mathlib → complex argument, inverse trigonometry and unitary groups | No U3 Euler synthesis was found. Reuse complex polar reconstruction, `cos_arccos`/`sin_arccos`, unitary column/row norms and orthogonality. The deterministic algorithm handles its singular diagonal case and emits actual real U3 parameters with an exact scalar. | `ForPhyslib/QuantumInfo/States/Pure/EulerAngles.lean`, namespace `Qubit`; consumed by YZY conversion and the general one-qubit optimizer. |
+| Existing staged Qubit phase/H/globalPhase/rotationY and Mathlib exponential arithmetic | Missing exact source phase/H realization of arbitrary U3, including its global scalar. Reuse the existing gate factors and prove the literal native realization. | `ForPhyslib/QuantumInfo/States/Pure/RotationBasis.lean`; consumed by Full→real-phase→exact-rational conversion. |
+| Mathlib → trigonometric double-angle and square-sum identities; existing Qubit U3/phase definitions | Missing scalar-correct U3→U1/U2 refinements for the source cosine/sine simplification guards. Reuse `cos_two_mul`, `sin_two_mul` and `sin_sq_add_cos_sq`, retaining the half-angle scalar. | `ForPhyslib/QuantumInfo/States/Pure/RotationSimplification.lean`; consumed by `VOQC/Simplify1qGates.lean`. |
+| Mathlib → Combinatorics → SimpleGraph → Connectivity / Walk / Paths / Product | Reuse graph reachability, shortest-walk facts, finite equivalences and the path-graph box product. Hardware edge direction, bounded operand paths, layout frames, source greedy preferences and gate-dependent routing remain VOQC-specific. | No new staging module; graph and routing APIs stay in `VOQC/`. |
+
+Affine parity extraction, source Boolean syntax/workspace allocation, gate bases, nested command
+lists and optimizer certificates concern the concrete program language and remain in VOQC.
+The existing QWIRE physical Boolean compiler and exact fifteen-instruction Toffoli are reused.
+No staged module imports a project implementation; all Mathlib staging remains Mathlib-only.

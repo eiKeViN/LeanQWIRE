@@ -1,4 +1,26 @@
 module
 
+public import VOQCTests.BooleanCompilation
 public import VOQCTests.Cancellation
+public import VOQCTests.ChangeRotationBasis
+public import VOQCTests.ConnectivityGraph
 public import VOQCTests.FullCancellation
+public import VOQCTests.GateSets
+public import VOQCTests.GreedyLayout
+public import VOQCTests.HadamardReduction
+public import VOQCTests.Layouts
+public import VOQCTests.Main
+public import VOQCTests.MainEmbedding
+public import VOQCTests.MainPipelineTotality
+public import VOQCTests.MainStatistics
+public import VOQCTests.MappingDecompositionTotality
+public import VOQCTests.MappingRouting
+public import VOQCTests.MappingTotality
+public import VOQCTests.NonUnitary
+public import VOQCTests.NotPropagation
+public import VOQCTests.Optimize1qGates
+public import VOQCTests.PropagateClassical
+public import VOQCTests.RemoveZRotationBeforeMeasure
+public import VOQCTests.RotationMerging
+public import VOQCTests.Simplify1qGates
+public import VOQCTests.UnitaryListRepresentation

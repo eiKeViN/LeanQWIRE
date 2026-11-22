@@ -145,3 +145,24 @@ These fixes close the material capability gaps found in the eight-file scope. In
 natural-index padding, source traversal fuel, helper lemma names, OCaml extraction packaging
 and cross-assistant equivalence remain subject to the explicit representation boundaries in
 the ledger. Final whole-project build and axiom-audit evidence is recorded in `Validation.md`.
+
+## Remaining VOQC completion review (2026-11-22)
+
+Independent reviews inspected all [23 pinned Coq source files](VOQCCompletion.md) against actual
+Lean transforms, intended operators and their public contracts. Ready capabilities were checked
+through targeted builds before the default whole-project build.
+
+| Review responsibility | Result |
+| --- | --- |
+| Executed optimizer rules and phase handling | Actual finite X frames, all Hadamard families and dnpm, affine-parity/cone merging, generic U3 merging/simplification and Nam/light/LCR composition (LCR iteration counts ≥ 2) are present. Exact equality versus a witnessed scalar is preserved; no coherent-control phase congruence is assumed. |
+| Native synthesis and Boolean compilation | Full/IBM/RzQ conversions and eager Boolean compilation reach actual instruction lists. Euler synthesis emits real U3 parameters, including singular cases. H-free phase factorization supplies a specification independent of the merge traversal. |
+| Measured optimization | Known-bit assumptions are explicit selected-channel equations. Only the whole-program measurement pass obtains them unconditionally. True-first branches, equal/disagreeing branch knowledge and spectator coherences are retained; phase removal respects every intervening reference blocker. |
+| Mapping and validation | Actual path SWAPs, cleanup and directed decompositions preserve explicit input/output layout frames. The validator independently removes SWAPs and compares through disjoint reorderings. Raw malformed inputs fail before transformation. |
+| Missing totality interfaces found during review | Conditional mapping soundness and examples were insufficient for the connected-graph claim. New decomposition/routing/Main totality modules prove actual success on connected graphs, including all four standard topologies and arbitrary-real fallback workflows. |
+| Missing cross-width interface found during review | Generic actual native operand-map/tensor laws, lossless widening and cast success now connect smaller Full inputs to actual larger physical outputs with identity spectators and layout frames. |
+| Invalid source conversion assumption | The source itself warns that its universal exact real-to-rational postulate is mathematically invalid. The Lean implementation proves impossibility and replaces it with an explicit accepted domain and a sound total all-real IBM fallback. No such axiom is trusted. |
+
+No remaining material semantic defect or capability gap was found within the documented scope
+after these fixes. Source callback/tie-order adaptations, exact-real noncomputability and external
+packaging boundaries are centralized in the ledger. The final seven-target build and transitive
+axiom audit passed; counts and independent actual-output checks belong to `Validation.md`.

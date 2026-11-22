@@ -15,7 +15,17 @@ selects declarations by their defining project module, including
 upstream staging modules and generated/private declarations, and checks their transitive axiom
 dependencies. It rejects every axiom outside `propext`, `Classical.choice`, and `Quot.sound`.
 
-Current SQIR core result: **`lake build` passed cleanly for all seven default targets**
+Current VOQC completion result: **`lake build` passed cleanly for all seven default targets**
+(**8330 build jobs** including cached dependencies). The whole-project audit checked
+**10709 project declarations**, including every new optimization, gate-conversion, measured-program,
+graph/layout, routing, totality, embedding and workflow declaration and regression. Every transitive
+axiom dependency was within `propext`, `Classical.choice` and `Quot.sound`. The public/default
+import graph covers **259 project modules**, with no orphan or missing import.
+Source scans found no proof holes, new axioms or `native_decide`. Staging dependency directions,
+relative documentation links and `git diff --check` also passed. The independent complete VOQC
+checks below were rerun from the final exporter source.
+
+Previous SQIR core result: **`lake build` passed cleanly for all seven default targets**
 (**8076 build jobs** including cached dependencies). The whole-project audit checked
 **7064 project declarations**, including all new general-program, projector, real-phase,
 native-decomposition and extraction APIs and regressions. Every transitive axiom dependency
@@ -77,6 +87,12 @@ The external Qiskit checks below were not repeated for this rename.
 | Real phase and structured operations | Arbitrary-real phase equivalence and channel equality, exact phase propagation, preserved actual native support under nested dagger, and exact control/inverse/repetition compatibility. A negative regression shows why coherent control does not preserve global-phase equivalence. |
 | Optimized named decompositions | Exact arbitrary-register semantics for all thirteen source families; scalar-sensitive CH and square-root-X, explicit negative/imaginary RC3X phases, nonadjacent coordinates and correlated spectators. |
 | Extraction IR | All fourteen source constructors, separate elementary intended matrices, checked arity/bounds/distinctness, native lowering, genuine inverse, two decomposition stages, operand maps, parallel repetition and proved sufficient default control fuel. |
+| Complete unitary optimization | Finite pending-X frames; all Hadamard families and dnpm; adaptive affine-parity rotation merging across H blockers; independent H-free polynomial factorization; actual source Nam/light sequences and LCR output for every iteration count ≥ 2. |
+| General one-qubit compilation | All 21 Full names and actual native gate words, exact IBM bridges, deterministic polar Euler/YZY with singular cases, source simplification branches and explicit nonprincipal-angle global phases. |
+| Exact-domain repair | A formal impossibility theorem refutes total exact real→rational-angle conversion. Tests reject an irrational multiple of π in strict mode and prove its acceptance by the sound all-real fallback workflow. |
+| Measured optimization | Actual canonicalization, first-measurement blockers and phase removal; all five classical-propagation source examples, known/disagreeing branches, reset continuation, H/target-CNOT knowledge loss and imaginary spectator coherence. |
+| Graph, placement and mapping | Layout raw-check round trips and non-involutive permutations; sound/complete shortest search; four connected topologies; actual greedy allocations; support-scanned cleanup; 3/7-gate SWAP, 1/5-gate CNOT choices and independent frame-aware validation. |
+| Mapping totality and register extension | Actual connected-graph existence/isSome for routing, decomposition and the all-real workflow; strict workflow domain iff; exact smaller→larger tensor embedding and physical routing with initial/final frames and directed-edge constraints. |
 
 ## Independent OpenQASM checks
 
@@ -143,7 +159,48 @@ the actual source words, including 31/18/55/105 for C3X/RC3X/C3SQRTX/C4X. RC3X's
 phase is evaluated on the input bits, before its target permutation. No global-phase alignment
 is used.
 
+## Independent complete VOQC checks
+
+```sh
+lake env lean --run scripts/ExportVOQCFixtures.lean /tmp/voqc.json
+python scripts/check_voqc.py /tmp/voqc.json
+```
+
+The exporter runs seven actual rational passes: cancellation, NOT propagation, Hadamard
+reduction, dnpm, rotation merging, Nam light and the full Nam sequence. The corpus contains
+7051 exhaustive short two-qubit inputs, 26 source-family/guard/boundary fixtures and 128 mixed
+four-qubit 48-gate programs. It also exports actual LCR decompositions, evolving routing layouts,
+intermediate SWAP words and directed decompositions. A meta exporter reflects four actual
+`Full.mappingToNative` U3/CNOT words, without a second hand-written compiled sequence.
+
+All **50435 actual optimized circuits** passed. The complete combined corpus checked
+**221791 basis columns and 50969 normalized complex coherent inputs**, including **50 LCR
+repetitions from 10 successful decompositions** at iteration counts 2/3/4/7/16, six explicit
+LCR failures, **480 framed mapping words**, and four actual U3/CNOT outputs. **104 mapping
+cases use non-involutive initial layouts**, checking the forward logical-to-physical direction
+rather than relying on a swap's inverse coinciding with itself. Four hardware shapes and
+unidirectional edges are included. All 35 malformed-input pass calls rejected their inputs;
+disconnected, bad-endpoint and repeated-path routing failures are also checked.
+
+The independent interpreter uses only Python's standard library. Exact passes and mapping
+frames are compared directly. Phase-equivalent passes infer **one unit scalar for the entire
+operator**, use it for every basis column, and reuse it for the coherent-input comparison.
+An I-versus-Z negative self-check prevents accepting a different scalar for each column.
+The maximum observed absolute amplitude error was **4.11e-15**, below tolerance **1e-12**.
+Directed CNOT constraints and proved count bounds are checked where appropriate; dnpm's
+intentional direction reversal and NOT/Nam gate-count growth are treated explicitly.
+
+These finite external checks supplement the universal Lean theorems. They do not numerically
+evaluate the noncomputable general Euler synthesis; that interface is covered by its all-real
+kernel proofs, singular-case/trig regressions and exact emitted-parameter contracts.
+
 ## Evidence boundaries
+
+The complete VOQC workflows additionally have explicit connected-graph success contracts and
+cross-width tensor/padding bridges. Their Full constraints refer to the CNOT edges actually
+emitted by native lowering. The false upstream exact real-to-rational postulate is refuted and
+replaced with the proved accepted domain and all-real IBM fallback documented in the
+[VOQC ledger](VOQCCompletion.md).
 
 The Lean results certify their stated source syntax, denotations, lowering passes and contracts.
 They do not establish cross-assistant equivalence to Coq. The QASM parser/numerical checks are

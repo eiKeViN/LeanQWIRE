@@ -74,7 +74,7 @@ to that prototype or the discrete Fourier matrix is claimed. Deutsch–Jozsa sup
 parameterized network and resource contracts; no decision theorem follows for an arbitrary supplied
 oracle without its promise and semantic specification.
 
-## SQIR core and VOQC GateCancellation
+## SQIR and VOQC core modules
 
 | Pinned source responsibility | Lean implementation | Checked contract |
 | --- | --- | --- |
@@ -122,8 +122,24 @@ Extraction control uses explicit `Option` failure when supplied fuel is exhauste
 wrapper computes sufficient fuel and is proved successful for every checked body with a valid
 fresh control. It lowers actual gates, with no arbitrary-matrix synthesis constructor.
 
-Other VOQC passes (including phase-polynomial RotationMerging, HadamardReduction and NotPropagation),
-placement/routing, external OCaml extraction packaging and the repository's `examples/` algorithm
-libraries remain separate work packages. These capability correspondences do not assert file-by-file lemma
+The subsequent [VOQC completion ledger](VOQCCompletion.md) covers all 23 Coq source files in
+`VOQC/`, including the remaining unitary/measured optimizers, gate bases, Boolean compilation,
+list/LCR utilities, layout/graph/greedy modules, mapping/validation and Main workflows. The public
+and regression aggregates include their actual implementations and whole-register proof contracts.
+
+The source's `FullGateSet.v:583–585` assumes every real angle can be represented exactly as a
+rational multiple of π. `VOQC/ExactRationalAngles` formally refutes this assumption using
+`sqrt(2)*pi`. The Lean conversion exposes `Full.RationalDomain` and explicit `Option` failure;
+all-real IBM optimization remains available, with a proved total fallback in the combined
+workflow. No unchecked rounding or additional axiom replaces the source postulate.
+
+Routing returns and verifies its final logical-to-physical frame. Generated routes are proved
+to exist on connected graphs and preserve directed hardware constraints after actual native
+decomposition. Widening is connected to tensoring with spectator identity. Custom callback
+acceptance, exhaustive-search cost, greedy tie order and noncomputable real synthesis are
+centralized in the VOQC ledger.
+
+External OCaml extraction packaging and the repository's `examples/` algorithm libraries
+remain outside these core completion scopes. These capability correspondences do not assert file-by-file lemma
 parity, identical optimizer traversal output, machine-checked Coq/Lean equivalence, or hardware
 cost/performance bounds.
