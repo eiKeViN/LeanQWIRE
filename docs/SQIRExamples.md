@@ -40,6 +40,11 @@ actual nested measurement program; details belong to [Validation.md](Validation.
 
 ## Shor stack
 
+The first [mathematical interface increment](ShorMathematics.md) is implemented: register/order,
+orbit Fourier eigenstates, general QPE probability, quantitative totient estimates, nearest grids,
+executable continued fractions, classical recovery and actual Born/PMF consumers.
+The table below still records the full algorithm responsibilities, not a blanket completion claim.
+
 | Package | Source | Required contract |
 | --- | --- | --- |
 | Reversible modular arithmetic | `shor/RCIR.v`, `ModMult.v` | Typed/fresh reversible IR, inverse/control, actual SQIR lowering, add/compare/modular arithmetic/multiplication and scratch cleanup. |
@@ -63,8 +68,9 @@ retain global phase. The three-qubit codes cover identity and a single matching 
 the nine-qubit code additionally covers arbitrary single-qubit unitary errors. Neither is a
 fault-tolerant syndrome-extraction implementation. Simon does not include classical hidden-string
 postprocessing; Wiesner does not claim general unforgeability. General-eigenphase approximation
-bounds belong to the separate Shor `QPEGeneral.v` scope. The separate Shor stack and external extraction packaging above remain open.
+bounds belong to the separate Shor `QPEGeneral.v` scope; the mathematics ledger records its
+proved `1/4` counterpart. General arithmetic circuits and external extraction packaging remain open.
 
 Validation commands and results are recorded in [Validation.md](Validation.md).
-The next independent mathematical engineering scope is the Shor stack, whose continued-fraction
-and number-theoretic parts can proceed independently of its reversible modular arithmetic.
+Shor's separate ledger distinguishes proved mathematical/circuit-consumer contracts from
+remaining general arithmetic, concrete full-algorithm and execution/resource responsibilities.

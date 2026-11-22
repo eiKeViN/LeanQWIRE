@@ -152,5 +152,19 @@ These proofs use actual SQIR instructions, exact amplitudes and explicit oracle 
 The three-qubit source helpers are expressed through basis-syndrome laws and exact H/Z
 change-of-basis operators, rather than replicating every tensor-notation lemma by name.
 Both complete workflows restore arbitrary logical matrices after tracing four ancillas.
-The separate Shor example stack, general phase-estimation probability bounds under its directory,
-and external extraction packaging remain open.
+The separate Shor stack has mathematical implementations described below; its general
+reversible arithmetic construction and external extraction packaging remain open.
+
+## Shor mathematical interfaces
+
+The first Shor mathematical increment is detailed in [ShorMathematics.md](ShorMathematics.md).
+It connects existing Mathlib/Physlib representations to source-shaped modular order, explicit
+register/ancilla encodings, orbit Fourier eigenstates, actual arbitrary-phase QPE probabilities,
+efficient finite continued fractions, checked gcd extraction and probability composition.
+The source's `2m+2` candidate budget and equality of earliest/minimum validated selection are
+proved. Actual native-circuit Born sampling and classical postprocessing have a per-good-base
+lower bound `1/[4(log2 N+1)]` from a visible modular implementation contract. The QPE point
+constant is the proved `1/4`, rather than the source's sharper `4/pi^2`; the totient bound is
+stronger than the source fourth-power estimate. The ledger records exact favorable-base
+counting coverage. Actual general reversible arithmetic construction, concrete full algorithm
+correctness, external entropy equivalence and emitted resource counts remain separate.
