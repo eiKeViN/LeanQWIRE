@@ -98,3 +98,25 @@ Affine parity extraction, source Boolean syntax/workspace allocation, gate bases
 lists and optimizer certificates concern the concrete program language and remain in VOQC.
 The existing QWIRE physical Boolean compiler and exact fifteen-instruction Toffoli are reused.
 No staged module imports a project implementation; all Mathlib staging remains Mathlib-only.
+
+## Single-qubit error expansion and local linear insertion (2026-11-22)
+
+Consumer: the arbitrary-unitary error contract of the nine-qubit SQIR Shor-code case study.
+
+- Searched `QuantumInfo/States/Pure/` recursively, especially `Qubit.lean` and `BlochSphere.lean`,
+  and `QuantumInfo/Operators/Unitary.lean`. The Pauli gates and their algebra exist, but the
+  exact I/X/Z/XZ coefficient expansion and its unitary coefficient-norm theorem are missing.
+  Also inspected `Physlib/Relativity/PauliMatrices/Basic.lean`: its Pauli family has a different
+  representation; reusing `Qubit.X/Z` keeps the existing quantum-information conventions.
+- Added `ForPhyslib/QuantumInfo/States/Pure/PauliExpansion.lean` in namespace `Qubit`.
+  It expands every complex 2×2 matrix and proves the squared coefficient norm equals half
+  the Frobenius norm, hence one for every unitary. XZ retains its explicit phase relative to Y.
+- Searched Mathlib `LinearAlgebra/Matrix/`, particularly `Kronecker.lean`, and `Data/Matrix/`
+  for coordinate insertion and `Equiv.funSplitAt`; no corresponding general local linear map
+  was found. Existing staged `LocalUnitary.lean` handles only bundled unitary inputs.
+- Added `ForMathlib/LinearAlgebra/Matrix/LocalOperator.lean`, namespace `Matrix`, as a linear
+  map defined from existing Kronecker/submatrix operations. Its value on a unitary is exactly
+  the earlier `unitaryAt`; it preserves identity and multiplication. This allows linear
+  operator decompositions to be transported to a physical register coordinate.
+
+These modules import no implementation-specific syntax or examples.

@@ -140,6 +140,17 @@ acceptance, exhaustive-search cost, greedy tie order and noncomputable real synt
 centralized in the VOQC ledger.
 
 External OCaml extraction packaging and the repository's `examples/` algorithm libraries
-remain outside these core completion scopes. These capability correspondences do not assert file-by-file lemma
+remain outside these core completion scopes; the example increment is tracked separately below. These capability correspondences do not assert file-by-file lemma
 parity, identical optimizer traversal output, machine-checked Coq/Lean equivalence, or hardware
 cost/performance bounds.
+
+## SQIR algorithm and QEC examples
+
+The [example ledger](SQIRExamples.md) records completed non-Shor mathematical examples: GHZ,
+Deutsch/DJ/BV, communication protocols, Simon, Wiesner, QFT/QPE, padded Grover and three-/nine-qubit codes.
+These proofs use actual SQIR instructions, exact amplitudes and explicit oracle promises.
+The three-qubit source helpers are expressed through basis-syndrome laws and exact H/Z
+change-of-basis operators, rather than replicating every tensor-notation lemma by name.
+Both complete workflows restore arbitrary logical matrices after tracing four ancillas.
+The separate Shor example stack, general phase-estimation probability bounds under its directory,
+and external extraction packaging remain open.

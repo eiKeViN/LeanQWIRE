@@ -4,8 +4,8 @@
 
 Develop Lean counterparts to the inQWIRE ecosystem, with explicit source correspondence and
 checked proofs. Current implementation areas are QWIRE/ReQWIRE, SQIR unitary/measured programs and extraction gates,
-and the VOQC optimization, compilation, layout and routing modules. Capability boundaries and source responsibilities are
-recorded in `docs/CapabilityCompletion.md`, `docs/SQIRCoreCompletion.md`, `docs/VOQCCompletion.md` and each implementation README.
+the VOQC optimization, compilation, layout and routing modules, and SQIR algorithm/QEC examples. Capability boundaries and source responsibilities are
+recorded in `docs/CapabilityCompletion.md`, `docs/SQIRCoreCompletion.md`, `docs/VOQCCompletion.md`, `docs/SQIRExamples.md` and each implementation README.
 Use the circuit work to develop reusable foundations and experience for larger, integrated quantum
 computing formalizations.
 

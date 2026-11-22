@@ -166,3 +166,45 @@ No remaining material semantic defect or capability gap was found within the doc
 after these fixes. Source callback/tie-order adaptations, exact-real noncomputability and external
 packaging boundaries are centralized in the ledger. The final seven-target build and transitive
 axiom audit passed; counts and independent actual-output checks belong to `Validation.md`.
+
+## SQIR algorithm and QEC example increment (2026-11-22)
+
+The [example ledger](SQIRExamples.md) fixes this increment to GHZ, Deutsch,
+Bernstein–Vazirani and the three-qubit bit/phase-flip codes. Independent review followed
+actual instruction definitions through their matrix semantics and emitted native lists.
+
+| Responsibility | Review outcome |
+| --- | --- |
+| GHZ | Actual adjacent-CNOT source cascade; arbitrary prefix and ambient width, zero spectators, exact state and linear gate count. |
+| Deutsch | Complete reversible-oracle action, four concrete oracle words, exact signed amplitudes and probability-one answer. |
+| Bernstein–Vazirani | Complete basis phase-oracle contract, actual tensor-H layers and concrete Z-word oracle; arbitrary-width exact hidden-string state, including width zero. |
+| Three-qubit recovery | Literal five-wire source syndrome circuit; exact fifteen-gate Toffoli decompositions; supported errors, arbitrary complex amplitudes and explicit syndrome order. |
+| Phase-flip recovery | Actual H/Z instructions reduce to the matching bit-flip workflow as an exact complete-register matrix equality. |
+| Density and lowering | Both codes reach actual native instruction correctness and restore every logical matrix after tracing all four ancillas. |
+| Error boundary | An actual double-bit-flip regression proves the resulting logical X. |
+
+No material defect remained within these first-increment contracts. Source syndrome-vector
+helpers can be recovered by linear extension from the syndrome-basis API; explicit source
+`|+>`/`|->` intermediate formulas are represented through the physical basis-change operator.
+Neither helper-name parity nor cross-assistant equivalence is claimed. Final build, axiom
+audit and independent numerical results are recorded in [Validation.md](Validation.md).
+
+## Remaining non-Shor SQIR examples (2026-11-22)
+
+Independent source-responsibility review covered all remaining rows in [SQIRExamples.md](SQIRExamples.md).
+
+| Reviewed connection | Outcome |
+| --- | --- |
+| Deutsch–Jozsa | Actual standard/inductive oracle contracts, counted truth table, target-placement transport and nonpromise biased example; complete probability formula. |
+| Teleportation and superdense coding | Source instruction order, physical measured/reset programs, density/ND correspondence and all branch weights; complete arbitrary-matrix density contract. |
+| Nine-qubit code | Actual encoder and decoder with decomposed CCX; arbitrary same-block phase words, one X per block, arbitrary local matrix Pauli expansion, proved unitary syndrome normalization, actual logical measurement trace and partial trace. |
+| QFT and QPE | Exact physical controlled-phase Fourier kernel, actual reversal operands and inverse; synthesized controlled powers, eigenvector promise and arbitrary-phase semantics, finite-binary success and source's weak variable-power equivalence. |
+| Grover | Actual I-2uu† reflection and (-1)^i global sign; normalized good/bad subspaces, canonical angle; padded Boolean-oracle preparation/kickback, clean scratch and the unpostselected ancillary marginal. |
+| Simon and Wiesner | Full source sampling/mismatch distributions under explicit promises; concrete Simon CNOT instances and actual measured Wiesner program. |
+
+Review rejected a provisional QFT reversal using chosen transposition endpoints. Replacing it
+with a deterministic coordinate-elimination SWAP generator made actual native operands evaluable;
+width-three/four literal-list regressions and full numerical Fourier checks now verify it.
+The source Grover negative-reflection convention is preserved exactly, rather than silently
+discarding its iteration-dependent global sign. No material source-scope gap remained after
+these fixes. Shor, its general-phase probability bounds and external extraction remain separate.

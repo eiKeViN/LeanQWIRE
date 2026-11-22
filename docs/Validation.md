@@ -212,3 +212,80 @@ Lean oracle wrappers separately prove initialization and cleanup.
 Historical source discrepancies and exact coverage boundaries are collected at the ends of
 `Sources.md`, `ParityReview.md` and `SourceSymmetry.md`. In particular, the QFT Fourier-matrix
 correspondence and a promise-based Deutsch–Jozsa decision theorem are not claimed.
+
+## SQIR algorithm and QEC increment (2026-11-22)
+
+The first [example increment](SQIRExamples.md) passed all seven default targets with
+`lake build` (8354 jobs). The transitive audit checked **10928 project declarations**
+and admitted only `propext`, `Classical.choice`, and `Quot.sound`. All **271** project
+implementation/regression/staging modules are reachable from the default aggregates.
+The new case-study and regression modules contain **1124 Lean lines**. Targeted builds
+and the final whole-project build produced no warnings in this increment.
+
+Independent source-responsibility review checked the actual GHZ cascade, both oracle contracts,
+full interference proofs, literal coherent recovery sequence and decomposed Toffolis, exact
+phase-code matrix correspondence, emitted native instructions, and arbitrary-matrix partial
+trace. It found no remaining material gap in the first-increment contracts. Source intermediate
+helpers are not copied lemma by lemma: syndrome-basis equations and exact physical basis-change
+operators replace some source tensor-vector formulations.
+
+```sh
+lake env lean scripts/ExportExampleFixtures.lean
+python -B scripts/check_examples.py /tmp/leanqwire-example-fixtures.json
+```
+
+The exporter reflects actual emitted U3/CNOT lists and exact rational affine expressions
+`a*pi+b` for angles. It does not maintain a second hand-written copy of the gate words.
+The standard-library Python checker independently simulates these instructions against
+separate intended state specifications. **58 native fixtures and 226 amplitude comparisons**
+passed at tolerance `1e-12`; the largest error was **1.49e-15**. Coverage includes:
+
+- GHZ widths zero through seven, and prefix preparations with untouched zero spectators.
+- All four Deutsch oracle words, including their different global signs.
+- Every BV secret of widths zero through four, and three width-five secrets.
+- Both three-qubit codes, all four supported errors, and five logical amplitude pairs, including
+  imaginary and unnormalized inputs.
+- Every basis column and a dense coherent input comparing the complete bit/phase workflows.
+- An actual double-bit-flip circuit producing the expected logical X instead of false recovery.
+
+These finite numerical checks supplement the arbitrary-width/arbitrary-amplitude Lean theorems.
+`git diff --check`, source proof-hole/axiom scans and relative documentation links also passed.
+Larger algorithm/QEC/Shor packages and external extraction packaging remain open in the ledger.
+
+## Remaining non-Shor SQIR examples (2026-11-22)
+
+All seven default targets passed `lake build` (**8428 jobs**) without warnings.
+The transitive axiom audit checked **11643 environment declarations**, permitting only
+`propext`, `Classical.choice`, and `Quot.sound`. Import-graph analysis found **308 project
+modules**, all reachable from the default aggregates and none orphaned. The increment adds
+**37 production/regression/staging modules and 4715 Lean lines** (excluding validation scripts).
+These are environment and source counts, not counts of independent mathematical theorems.
+
+```sh
+lake env lean scripts/ExportRemainingFixtures.lean
+python -B scripts/check_remaining_examples.py /tmp/leanqwire-remaining-fixtures.json
+```
+
+The exporter reflects actual native gate lists, real angles as exact rational expressions,
+and the actual nested measured teleportation `Program`. A separate standard-library simulator
+checks state amplitudes, density sums and physical marginals. **679 fixtures and 991 comparisons**
+passed at tolerance `1e-11`, with maximum error **5.53e-15**:
+
+- 585 Wiesner encoding/reading combinations, all strings/bases through width three.
+- Four superdense messages and two concrete Simon oracles.
+- All Fourier matrix columns through width five, both before/after reversal and the actual inverse.
+- The actual teleportation measured/reset syntax on four complex logical inputs, all four branch
+  vectors and the sum of their unnormalized outer products.
+- 27 single X/Z/XZ errors across every physical position of the nine-qubit code, plus nine
+  non-Pauli U3 errors; exact full logical/syndrome amplitudes, including imaginary coherences.
+- Eight actual DJ constant/balanced/AND circuits, including nonpromise truth tables.
+- Ten actual Grover phase-oracle circuits and four padded Boolean-oracle circuits at several
+  iteration counts, retaining the complete global sign and kickback target amplitudes.
+- Fourteen QPE circuits covering every dyadic phase through estimator width three, on both
+  target eigenstates.
+
+Independent review checked source scopes and actual semantic connections; the details and
+QFT reversal correction are in [ParityReview.md](ParityReview.md). Proof-hole/axiom scans,
+`git diff --check`, relative document links and complete module reachability also passed.
+The first-increment 58 fixtures/226 comparisons remain recorded above, giving 737 fixtures
+and 1217 comparisons across the two example increments.

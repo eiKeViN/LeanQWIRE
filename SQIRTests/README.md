@@ -1,6 +1,6 @@
 # SQIR tests
 
-Tests for the [fixed-register core](../SQIR/README.md).
+Tests for the [fixed-register implementation](../SQIR/README.md).
 
 | Module | Responsibility |
 | --- | --- |
@@ -23,5 +23,18 @@ Tests for the [fixed-register core](../SQIR/README.md).
 | `ExtractionGateSet.lean` | All fourteen names, native counts, arity/bounds/alias rejection, genuine inverse phase, decomposition stages and control-fuel success/failure. |
 | `ExtractionParallelTensor.lean` | All five unary names, independent tensor powers, physical H, zero-width identity, product amplitudes and accumulated complex phases. |
 
+Algorithm/QEC regressions cover the literal adjacent GHZ cascade and spectator zeros; all four
+Deutsch oracle words and their exact global signs; arbitrary-width BV with concrete noncontiguous
+secret bits and width-zero cases; actual three-qubit correction words, syndrome order, imaginary
+logical coherence and complete logical density recovery. A negative double-flip example proves
+the supported error model cannot be silently widened. See [the example ledger](../docs/SQIRExamples.md).
+
 Run `lake build SQIRTests` from the repository root. The default project build also runs these
 regressions and audits the transitive axiom dependencies of imported project declarations.
+
+The remaining non-Shor examples are checked by `DeutschJozsa`, `Superdense`, `Teleport`,
+`Simon`, `Wiesner`, `NineQubitCode`, `NineQubitUnitary`, `QFT`, `QPE`, `Grover` and
+`GroverPadded`. Coverage includes concrete nonpromise DJ inputs, physical teleportation
+branches, actual hidden-period CNOT oracles, all generalized code error families, arbitrary
+unitary syndrome normalization, executable SWAP operand lists, finite-binary QPE and the
+source Grover reflection sign. The example ledger centralizes source correspondence.
