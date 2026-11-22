@@ -23,8 +23,8 @@ These directions are a reference inventory. Priorities and internal architecture
 | Implementation | Scope | Tests |
 | --- | --- | --- |
 | [QWIRE / ReQWIRE](QWIRE/README.md) | Typed circuit construction, matrix semantics, reversible synthesis, and examples | [QWIRETests](QWIRETests/README.md) |
-| [SQIR](SQIR/README.md) | Fixed-register H/X/Z/CNOT circuits, checked natural-number operands, and exact unitary semantics | [SQIRTests](SQIRTests/README.md) |
-| [VOQC](VOQC/README.md) | Executable cancellation across disjoint gates, exact matrix preservation, and nonincreasing gate count | [VOQCTests](VOQCTests/README.md) |
+| [SQIR](SQIR/README.md) | Rational phase gates and general real-angle unitary programs, checked operands, circuit operations and native lowering | [SQIRTests](SQIRTests/README.md) |
+| [VOQC](VOQC/README.md) | Complete GateCancellation rule families, deterministic propagation, phase fusion, exact semantics and connectivity preservation | [VOQCTests](VOQCTests/README.md) |
 
 Each implementation has its own README with its component inventory, usage, and verification
 evidence. Future implementations follow the same structure; this README remains the repository
@@ -41,4 +41,6 @@ lake build
 
 The default build checks all implementations, semantic regressions, and project axiom dependencies.
 The [whole-project audit](ProjectTests/README.md) includes every implementation and test package.
+See the [capability-completion scope](docs/CapabilityCompletion.md) for source responsibilities
+and the distinction between the completed unitary/cancellation modules and the remaining projects.
 See [development guidance](AGENTS.md) for code placement and contribution requirements.

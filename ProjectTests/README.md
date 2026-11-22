@@ -1,6 +1,6 @@
 # Whole-project checks
 
-`Axioms.lean` imports the regression suites for every implementation and audits the transitive
+`Axioms.lean` imports every public implementation aggregate and its regression suite, and audits the transitive
 axiom dependencies of all imported implementation, regression and staging declarations.
 Only `propext`, `Classical.choice`, and `Quot.sound` are allowed.
 

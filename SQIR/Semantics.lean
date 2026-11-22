@@ -7,7 +7,7 @@ module
 public import SQIR.Register
 public import ForMathlib.LinearAlgebra.Matrix.LocalUnitary
 public import ForPhyslib.QuantumInfo.Channels.MatrixMap
-public import QuantumInfo.States.Pure.Qubit
+public import ForPhyslib.QuantumInfo.States.Pure.RationalPhase
 
 /-! # Exact matrix and density semantics of the fixed-register fragment
 
@@ -38,20 +38,87 @@ noncomputable def Gate.matrix {n} : Gate n → Matrix.unitaryGroup (Register n) 
   | .h q => Matrix.unitaryAt q (qubitUnitary Qubit.H)
   | .x q => Matrix.unitaryAt q (qubitUnitary Qubit.X)
   | .z q => Matrix.unitaryAt q (qubitUnitary Qubit.Z)
+  | .phase a q => Matrix.unitaryAt q (qubitUnitary (Qubit.phaseQ a))
   | .cx c t hct => Matrix.unitaryPerm (Register.cnot c t hct)
 
-/-- Every primitive in this initial gate set is an exact involution. -/
-theorem Gate.matrix_mul_self {n} (g : Gate n) : g.matrix * g.matrix = 1 := by
-  cases g with
-  | h q => simp only [matrix, ← Matrix.unitaryAt_mul, ← qubitUnitary_mul,
-      Qubit.H_sq, qubitUnitary_one, Matrix.unitaryAt_one]
-  | x q => simp only [matrix, ← Matrix.unitaryAt_mul, ← qubitUnitary_mul,
-      Qubit.X_sq, qubitUnitary_one, Matrix.unitaryAt_one]
-  | z q => simp only [matrix, ← Matrix.unitaryAt_mul, ← qubitUnitary_mul,
-      Qubit.Z_sq, qubitUnitary_one, Matrix.unitaryAt_one]
-  | cx c t hct => simp only [matrix, ← Matrix.unitaryPerm_mul,
-      Register.cnot_self, Matrix.unitaryPerm_one]
+/-- Boolean-basis transport preserves adjoints. -/
+@[simp] theorem qubitUnitary_inv (U : Matrix.unitaryGroup (Fin 2) ℂ) :
+    qubitUnitary U⁻¹ = (qubitUnitary U)⁻¹ := by
+  apply eq_inv_iff_mul_eq_one.mpr
+  rw [← qubitUnitary_mul, inv_mul_cancel, qubitUnitary_one]
 
+/-- Every primitive adjoint denotes the group inverse, including non-involutory phases. -/
+@[simp] theorem Gate.matrix_dagger {n} (g : Gate n) : g.dagger.matrix = g.matrix⁻¹ := by
+  cases g with
+  | h q =>
+    have hH : Qubit.H⁻¹ = Qubit.H := inv_eq_of_mul_eq_one_left Qubit.H_sq
+    simp only [dagger, matrix, ← Matrix.unitaryAt_inv, ← qubitUnitary_inv, hH]
+  | x q =>
+    have hX : Qubit.X⁻¹ = Qubit.X := inv_eq_of_mul_eq_one_left Qubit.X_sq
+    simp only [dagger, matrix, ← Matrix.unitaryAt_inv, ← qubitUnitary_inv, hX]
+  | z q =>
+    have hZ : Qubit.Z⁻¹ = Qubit.Z := inv_eq_of_mul_eq_one_left Qubit.Z_sq
+    simp only [dagger, matrix, ← Matrix.unitaryAt_inv, ← qubitUnitary_inv, hZ]
+  | phase a q =>
+    simp only [dagger, matrix, Qubit.phaseQ_neg, qubitUnitary_inv, Matrix.unitaryAt_inv]
+  | cx c t hct =>
+    have he : (Register.cnot c t hct)⁻¹ = Register.cnot c t hct :=
+      inv_eq_of_mul_eq_one_left (Register.cnot_self c t hct)
+    simp only [dagger, matrix, ← Matrix.unitaryPerm_inv, he]
+
+/-- The old involution law remains available when the gate is syntactically self-adjoint. -/
+theorem Gate.matrix_mul_self {n} (g : Gate n) (h : g.dagger = g) :
+    g.matrix * g.matrix = 1 := by
+  have hi : g.matrix⁻¹ = g.matrix := by rw [← matrix_dagger, h]
+  simpa only [hi] using inv_mul_cancel g.matrix
+
+/-- Consecutive phases combine by exact rational addition. -/
+theorem Gate.matrix_phase_add {n} (a b : ℚ) (q : Fin n) :
+    (Gate.phase (a + b) q).matrix = (Gate.phase a q).matrix * (Gate.phase b q).matrix := by
+  simp only [matrix, Qubit.phaseQ_add, qubitUnitary_mul, Matrix.unitaryAt_mul]
+
+@[simp] theorem Gate.matrix_phase_zero {n} (q : Fin n) :
+    (Gate.phase 0 q).matrix = 1 := by
+  simp [matrix]
+
+/-- The π phase is the existing Pauli Z, with no scalar phase quotient. -/
+@[simp] theorem Gate.matrix_phase_one {n} (q : Fin n) :
+    (Gate.phase 1 q).matrix = (Gate.z q).matrix := by
+  simp only [matrix, Qubit.phaseQ_one_eq_Z]
+
+/-- The named S and T gates retain Physlib's standard matrix conventions. -/
+theorem Gate.matrix_S {n} (q : Fin n) :
+    (Gate.S q).matrix = Matrix.unitaryAt q (qubitUnitary Qubit.S) := by
+  simp only [matrix, Qubit.phaseQ_half_eq_S]
+
+theorem Gate.matrix_T {n} (q : Fin n) :
+    (Gate.T q).matrix = Matrix.unitaryAt q (qubitUnitary Qubit.T) := by
+  simp only [matrix, Qubit.phaseQ_quarter_eq_T]
+
+theorem Gate.matrix_Sdg {n} (q : Fin n) :
+    (Gate.Sdg q).matrix = (Gate.S q).matrix⁻¹ := by
+  simpa only [dagger_S] using matrix_dagger (Gate.S q)
+
+theorem Gate.matrix_Tdg {n} (q : Fin n) :
+    (Gate.Tdg q).matrix = (Gate.T q).matrix⁻¹ := by
+  simpa only [dagger_T] using matrix_dagger (Gate.T q)
+
+theorem Gate.matrix_S_sq {n} (q : Fin n) :
+    (Gate.S q).matrix * (Gate.S q).matrix = (Gate.z q).matrix := by
+  change (Gate.phase (1/2) q).matrix * (Gate.phase (1/2) q).matrix = _
+  rw [← matrix_phase_add]
+  norm_num
+
+theorem Gate.matrix_T_sq {n} (q : Fin n) :
+    (Gate.T q).matrix * (Gate.T q).matrix = (Gate.S q).matrix := by
+  change (Gate.phase (1/4) q).matrix * (Gate.phase (1/4) q).matrix = _
+  rw [← matrix_phase_add]
+  norm_num [S]
+
+/-- Reduction modulo two preserves the full complex amplitude operator. -/
+theorem Gate.matrix_phase_normalize {n} (a : ℚ) (q : Fin n) :
+    (Gate.phase (Qubit.normalizePhase a) q).matrix = (Gate.phase a q).matrix := by
+  simp only [matrix, Qubit.phaseQ_normalize]
 
 private theorem local_cnot_commute {n} (q c t : Fin n) (hct : c ≠ t)
     (hqc : q ≠ c) (hqt : q ≠ t) (U : Matrix.unitaryGroup Bool ℂ) :
@@ -71,18 +138,30 @@ theorem Gate.matrix_commute {n} (g h : Gate n) (hd : Disjoint g.support h.suppor
   · exact Matrix.unitaryAt_commute (hn (by simp [support]) (by simp [support])) _ _
   · exact Matrix.unitaryAt_commute (hn (by simp [support]) (by simp [support])) _ _
   · exact Matrix.unitaryAt_commute (hn (by simp [support]) (by simp [support])) _ _
-  · exact local_cnot_commute _ _ _ _ (hn (by simp [support]) (by simp [support]))
-        (hn (by simp [support]) (by simp [support])) _
-  · exact Matrix.unitaryAt_commute (hn (by simp [support]) (by simp [support])) _ _
-  · exact Matrix.unitaryAt_commute (hn (by simp [support]) (by simp [support])) _ _
   · exact Matrix.unitaryAt_commute (hn (by simp [support]) (by simp [support])) _ _
   · exact local_cnot_commute _ _ _ _ (hn (by simp [support]) (by simp [support]))
         (hn (by simp [support]) (by simp [support])) _
   · exact Matrix.unitaryAt_commute (hn (by simp [support]) (by simp [support])) _ _
   · exact Matrix.unitaryAt_commute (hn (by simp [support]) (by simp [support])) _ _
   · exact Matrix.unitaryAt_commute (hn (by simp [support]) (by simp [support])) _ _
+  · exact Matrix.unitaryAt_commute (hn (by simp [support]) (by simp [support])) _ _
   · exact local_cnot_commute _ _ _ _ (hn (by simp [support]) (by simp [support]))
         (hn (by simp [support]) (by simp [support])) _
+  · exact Matrix.unitaryAt_commute (hn (by simp [support]) (by simp [support])) _ _
+  · exact Matrix.unitaryAt_commute (hn (by simp [support]) (by simp [support])) _ _
+  · exact Matrix.unitaryAt_commute (hn (by simp [support]) (by simp [support])) _ _
+  · exact Matrix.unitaryAt_commute (hn (by simp [support]) (by simp [support])) _ _
+  · exact local_cnot_commute _ _ _ _ (hn (by simp [support]) (by simp [support]))
+        (hn (by simp [support]) (by simp [support])) _
+  · exact Matrix.unitaryAt_commute (hn (by simp [support]) (by simp [support])) _ _
+  · exact Matrix.unitaryAt_commute (hn (by simp [support]) (by simp [support])) _ _
+  · exact Matrix.unitaryAt_commute (hn (by simp [support]) (by simp [support])) _ _
+  · exact Matrix.unitaryAt_commute (hn (by simp [support]) (by simp [support])) _ _
+  · exact local_cnot_commute _ _ _ _ (hn (by simp [support]) (by simp [support]))
+        (hn (by simp [support]) (by simp [support])) _
+  · exact (local_cnot_commute _ _ _ _
+        (Ne.symm (hn (by simp [support]) (by simp [support])))
+        (Ne.symm (hn (by simp [support]) (by simp [support]))) _).symm
   · exact (local_cnot_commute _ _ _ _
         (Ne.symm (hn (by simp [support]) (by simp [support])))
         (Ne.symm (hn (by simp [support]) (by simp [support]))) _).symm
@@ -117,21 +196,12 @@ theorem Circuit.matrix_append {n} (cs ds : Circuit n) :
   | nil => simp
   | cons g gs ih => simp only [List.cons_append, matrix_cons, ih, mul_assoc]
 
-/-- Syntactic reversal, since every primitive is self-adjoint. -/
-def Circuit.dagger {n} (c : Circuit n) : Circuit n := c.reverse
-
-@[simp] theorem Circuit.dagger_dagger {n} (c : Circuit n) : c.dagger.dagger = c := by
-  exact List.reverse_reverse c
-
 theorem Circuit.matrix_dagger {n} (c : Circuit n) : c.dagger.matrix = c.matrix⁻¹ := by
   induction c with
-  | nil => simp [dagger]
+  | nil => simp
   | cons g gs ih =>
-    have hg : g.matrix⁻¹ = g.matrix := inv_eq_of_mul_eq_one_left g.matrix_mul_self
-    simp only [dagger, List.reverse_cons, matrix_append, matrix_cons, matrix_nil, one_mul,
-      mul_inv_rev, hg]
-    rw [← ih]
-    rfl
+    simp only [dagger_cons, matrix_append, matrix_cons, matrix_nil, one_mul,
+      Gate.matrix_dagger, ih, mul_inv_rev]
 
 /-- Computing and uncomputing cancels as an exact amplitude operator. -/
 theorem Circuit.dagger_left_inverse {n} (c : Circuit n) :

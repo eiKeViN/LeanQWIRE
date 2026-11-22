@@ -74,31 +74,41 @@ to that prototype or the discrete Fourier matrix is claimed. Deutsch–Jozsa sup
 parameterized network and resource contracts; no decision theorem follows for an arbitrary supplied
 oracle without its promise and semantic specification.
 
-## SQIR and VOQC work packages
+## SQIR unitary modules and VOQC GateCancellation
 
 | Pinned source responsibility | Lean implementation | Checked contract |
 | --- | --- | --- |
-| `SQIR/SQIR.v`: indexed unitary syntax and operand well-formedness | `SQIR/Syntax`, `Frontend` | H/X/Z/CNOT on a fixed-width register; executable bounds and distinctness checks; gate-list acceptance exactly when well-formed; lossless checking/export round trip. |
-| `SQIR/UnitarySem.v`: unitary denotation | `SQIR/Register`, `Semantics` | Genuine full-register complex unitary matrices, CNOT basis action, sequential execution order, adjoint and exact matrix semantics. |
-| `VOQC/UnitaryListRepresentation.v`, `VOQC/GateCancellation.v` | `VOQC/Cancellation`, `GateCancellation` | Executable search for equal involutive gates across arbitrarily many disjoint-support gates; cascading cancellation; exact matrix preservation; output is a source sublist and therefore has no more gates. |
-| Matrix padding for finite registers | `ForMathlib/LinearAlgebra/Matrix/LocalUnitary` | Arbitrary finite local alphabet and coordinate set; local-unitary embedding through register splitting, multiplication/inverse laws, disjoint-coordinate commutation, and basis-permutation matrices. |
+| `SQIR/SQIR.v`: unitary syntax, U_R and standard gates, operand well-formedness | `SQIR/Syntax`, `Frontend`, `UnitaryProgram`, `NativeSyntax`, `ProgramGates` | Executable rational named gates and general real-angle U3/CNOT programs; bounded operands; checked raw input and lossless export. |
+| `SQIR/UnitarySem.v`: exact semantics and phase-insensitive congruence | `SQIR/Semantics`, `PhaseEquivalence` | Full complex unitary matrices; exact inverses, CP/TP density channels; an explicit unit-modulus phase witness implies equal channels without asserting exact matrix equality. |
+| `SQIR/UnitaryOps.v`: control, inverse, mapping, extension, parallel and repetition | `SQIR/Relabel`, `NativeEmbedding`, `UnitaryProgram`, `NativeCU`, `NativeCnotControl`, `NativeToffoli`, `NativeLowering`, `NativeControlAt`, `ProgramControlAt` | Actual operand remapping; arbitrary real-angle U3; native six-gate CU and fifteen-gate Toffoli; whole-program lowering to U3/CNOT lists; fresh leading and existing same-width coherent control; exact matrix/channel correspondence. |
+| `SQIR/Equivalences.v`: identities consumed by gate cancellation | `SQIR/Equivalences`, `HadamardDuality`, `PhaseEquivalence` | Disjoint and overlapping-control CNOT identities, target-X commutation, phase through H/CNOT/H and CNOT/phase/CNOT, and scalar-correct X/phase conjugation. |
+| `VOQC/UnitaryListRepresentation.v`, `VOQC/GateCancellation.v` | `VOQC/Matching`, `SourceMoves`, `SourceMatching`, `SourceMoveSemantics`, `Rewrite`, `PhaseCancellation`, `FullCancellation`, `Frontend` | All nine named source propagation families and their gap guards; deterministic unary/binary cancellation and phase fusion; exact matrix/channel preservation, nonincreasing gate count, and directed CNOT connectivity preservation for typed and raw workflows. |
+| Finite-register foundations | `ForMathlib/LinearAlgebra/Matrix/LocalUnitary`, `LocalUnitaryRelabel`, `UnitaryTransport`; `ForPhyslib/QuantumInfo/States/Pure/RationalPhase`, `Rotations`, `ControlledRotations` | Generic finite-product embeddings, diagonal/permutation commutation, coordinate transport and tensor laws; exact rational phases, real U3 and native controlled-U3 matrix identities. |
 
 Registers are functions `Fin n → Bool`. A matrix row is an output basis assignment and a column
 is an input assignment; list order is execution order, so a later gate multiplies on the left.
-The operand labels do not by themselves select an integer bit-endianness convention.
-The independent numerical checker uses coordinate zero as the least significant bit explicitly.
+Integer bit endianness is not implicit. The independent numerical checker explicitly uses
+coordinate zero as its least significant bit.
 
-These are bounded first work packages, with independent [SQIR](../SQIR/README.md) and
-[VOQC](../VOQC/README.md) READMEs. The chosen SQIR gate alphabet is H/X/Z/CNOT; arbitrary source
-`U_R` rotations, phase gates, measurement/branching, extraction, and algorithm libraries are not
-implemented here. The Lean internal operands are `Fin n`, with a distinctness proof for CNOT;
-raw invalid inputs are rejected rather than assigned the source's zero-matrix padding semantics.
-An empty Lean gate list is identity even at width zero, whereas the source's unitary `SKIP` is
-`ID 0` and is not well-typed at width zero.
+The [completion checklist](CapabilityCompletion.md) covers the formerly partial unitary and
+GateCancellation responsibilities. The [SQIR](../SQIR/README.md) and [VOQC](../VOQC/README.md)
+READMEs identify concrete APIs. General real-angle lowering is an exact mathematical Lean
+function and uses noncomputable real arithmetic; executable rational-angle checking and
+optimization remain separate from floating-point extraction.
 
-VOQC implements the disjoint-support cancellation subset. The source's shared-control/target
-CNOT commuting rules, rotation combination, NOT propagation, and complete optimization pipeline
-remain outside this package. The preservation theorem is exact unitary matrix equality and
-retains global phase. A sublist theorem preserves per-instruction predicates such as allowed
-operand pairs; it is not a depth, routing, or hardware-performance theorem. No cross-assistant
-equivalence theorem or complete SQIR/VOQC source parity is claimed.
+Internal operands use `Fin n` and CNOT separation proofs. Raw invalid inputs are rejected before
+simplification rather than assigned the source's zero-matrix padding semantics. An empty list is
+identity at width zero; the source unitary `SKIP = ID 0` is not well typed there. No unproved
+identification with source integer-index bit conventions is assumed.
+
+The full cancellation pass can construct phases and move instructions, so it preserves exact
+matrices, gate count bounds and allowed CNOT edges rather than an output-sublist contract. The
+separate `VOQC.cancel` inverse baseline retains its sublist theorem. Exact matrix preservation
+retains global phase; `Circuit.PhaseEquivalent` records its scalar explicitly and is not used to
+weaken the optimizer contract.
+
+Measurement/reset/general programs, other VOQC passes (including phase-polynomial RotationMerging,
+HadamardReduction and NotPropagation), placement/routing, extraction and algorithm libraries
+remain separate work packages. These capability correspondences do not assert file-by-file lemma
+parity, identical optimizer traversal output, machine-checked Coq/Lean equivalence, or hardware
+cost/performance bounds.

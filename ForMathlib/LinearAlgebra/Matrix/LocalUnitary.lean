@@ -152,4 +152,65 @@ theorem unitaryAt_permutation_commute (q : ι) (U : unitaryGroup A ℂ)
   ext a b
   simpa only [UnitaryGroup.mul_val, mul_one, ← Matrix.mul_assoc] using hm 1 a b
 
+/-- A local diagonal matrix remains diagonal on the entire product register. -/
+theorem unitaryAt_diagonal (q : ι) (U : unitaryGroup A ℂ) (d : A → ℂ)
+    (hdiag : U.val = diagonal d) :
+    (unitaryAt q U).val = diagonal (fun a : ι → A => d (a q)) := by
+  ext a b
+  rw [unitaryAt_apply, hdiag]
+  by_cases hab : a = b
+  · subst b
+    simp
+  · by_cases hq : a q = b q
+    · have hr : (fun j : {j : ι // j ≠ q} => a j) ≠
+          (fun j : {j : ι // j ≠ q} => b j) := by
+        intro heq
+        apply hab
+        funext j
+        by_cases hj : j = q
+        · simpa [hj] using hq
+        · exact congrFun heq ⟨j, hj⟩
+      simp [hab, hq, hr]
+    · simp [hab, hq]
+
+/-- Diagonal local gates commute with any permutation preserving their coordinate.
+Unlike arbitrary local gates, no update-independence hypothesis is needed. -/
+theorem unitaryAt_diagonal_permutation_commute (q : ι) (U : unitaryGroup A ℂ)
+    (d : A → ℂ) (hdiag : U.val = diagonal d) (e : Equiv.Perm (ι → A))
+    (hcoord : ∀ a, e a q = a q) :
+    Commute (unitaryAt q U) (unitaryPerm e) := by
+  apply Subtype.ext
+  change (unitaryAt q U).val * (unitaryPerm e).val =
+    (unitaryPerm e).val * (unitaryAt q U).val
+  rw [unitaryAt_diagonal q U d hdiag]
+  ext a b
+  rw [diagonal_mul, mul_diagonal]
+  simp only [unitaryPerm_apply]
+  by_cases heq : e.symm a = b
+  · have hq : a q = b q := by
+      simpa [← heq] using hcoord (e.symm a)
+    simp [heq, hq]
+  · simp [heq]
+
+/-- Moving a diagonal through a basis permutation transports its diagonal entries. -/
+theorem unitaryPerm_mul_diagonal (e : Equiv.Perm A) (d : A → ℂ) :
+    (unitaryPerm e).val * diagonal d =
+      diagonal (fun a => d (e.symm a)) * (unitaryPerm e).val := by
+  ext a b
+  rw [unitaryPerm_mul_apply, diagonal_mul]
+  simp only [unitaryPerm_apply, diagonal_apply]
+  by_cases h : e.symm a = b
+  · simp [h]
+  · simp [h]
+
+/-- Conjugating a diagonal by a permutation reindexes its diagonal function. -/
+theorem unitaryPerm_conj_diagonal (e : Equiv.Perm A) (d : A → ℂ) :
+    (unitaryPerm e).val * diagonal d * (unitaryPerm e⁻¹).val =
+      diagonal (fun a => d (e.symm a)) := by
+  have hi : (unitaryPerm e).val * (unitaryPerm e⁻¹).val = 1 := by
+    change (unitaryPerm e * unitaryPerm e⁻¹).val = 1
+    rw [← unitaryPerm_mul, mul_inv_cancel, unitaryPerm_one]
+    rfl
+  rw [unitaryPerm_mul_diagonal, Matrix.mul_assoc, hi, Matrix.mul_one]
+
 end Matrix

@@ -80,9 +80,9 @@ substantive connections, rather than correctness of a separately specified evalu
   Targeted builds during development do not substitute for that final check. The historical Coq
   project was inspected as source; its proof gaps are not imported as Lean axioms.
 
-## SQIR / VOQC work-package review
+## Initial SQIR / VOQC work-package review (2026-11-21)
 
-The added work packages were reviewed against the selected responsibilities in
+The initial work packages at LeanQWIRE commit `414bf114` were reviewed against the selected responsibilities in
 [`inQWIRE/SQIR@134fb942265091baa3e3972f78f72da41827351f`](https://github.com/inQWIRE/SQIR/tree/134fb942265091baa3e3972f78f72da41827351f).
 
 | Connection inspected | Evidence |
@@ -94,7 +94,30 @@ The added work packages were reviewed against the selected responsibilities in
 | Optimizer output is executable and respects interference barriers | Kernel reduction checks separated/interleaved/cascading cancellations, overlapping blockers, reversed CNOT operands, and a twelve-gate network reducing to identity. A raw input is checked before any cancellation, so malformed pairs cannot disappear before validation. |
 | Global audit includes every new implementation and regression package | `ProjectTests/Axioms.lean` imports all three test aggregates and checks implementation, test and staging module prefixes. Current results are in `Validation.md`. |
 
-No semantic correctness issue remained in this review. The result is a checked H/X/Z/CNOT
+No semantic correctness issue remained in that review. Its result was a checked H/X/Z/CNOT
 fixed-register fragment and a conservative disjoint-support cancellation pass, with precise
 coverage boundaries in the implementation READMEs and `Sources.md`. This review does not expand
 those boundaries to complete SQIR/VOQC parity or a Coq-to-Lean equivalence theorem.
+
+## Unitary and GateCancellation completion review (2026-11-22)
+
+The current [completion checklist](CapabilityCompletion.md) was reviewed against actual code,
+source responsibility and the final public/default import graph.
+
+| Connection inspected | Current evidence |
+| --- | --- |
+| Non-involutory phases have genuine adjoints | Rational phase addition, periodic normalization and inverse; T²=S rather than identity; X–S–X retains its explicit global phase. The old blanket involution assumption is absent from the full pass. |
+| Full real U3 convention and controlled phase are retained | U3 entries and inverse match source angles. The six native CU factors include the leading control-phase correction, with exact matrix equality for all real parameters. |
+| Controlled programs are connected to actual native instructions | `NativeGate` has only U3 and CNOT leaves. `UnitaryProgram.lower_correct` proves exact whole-program lowering, including parallel coordinate injections, permutations and nested controls. A concrete nested fixture verifies 21 emitted gates and their operand sequence. |
+| Existing same-width fresh control is supplied | `NativeCircuit.controlAt` and `UnitaryProgram.controlAt` use an explicit existing `Fin n` coordinate absent from the native body. Actual CU/Toffoli emission is proved to be identity on false-control rows and the body operator on true-control rows. A nonleading control/spectator fixture checks 27 emitted gates. |
+| Native Toffoli preserves phase and spectators | The exact fifteen instructions realize the full basis permutation on arbitrary registers. Independent tests use nonadjacent reordered controls and imaginary off-diagonal coherence. |
+| Every GateCancellation family reaches the runnable pass | Nine literal and nine gapped optimizer-output tests, plus guard/feedback blockers, exercise the default deterministic pass. `SourceMove.correct` discharges all nine exact interleaved equations; no unproved commutation assumption remains at its public API. |
+| Transformation-specific invariants are stated correctly | Full phase fusion preserves exact matrices/channels, gate-count bounds and directed CNOT constraints. Only the separate inverse-cancellation baseline claims output-sublist preservation. |
+| Every source and regression module is audited | Both public and test aggregates are imported explicitly by `ProjectTests/Axioms.lean`; static import-graph checking reports no orphan project module. Final counts and independent amplitude checks are in `Validation.md`. |
+
+Review found no remaining mathematical capability gap in this completion scope. The final
+whole-project build and axiom audit passed. Exact real-angle synthesis remains a mathematical
+noncomputable function; floating-point extraction, measurement/general programs, other optimizer
+passes, hardware mapping and algorithm libraries remain separately identified work packages.
+The correspondence is capability-level and does not claim identical source traversal output,
+every helper lemma by name, or machine-checked equivalence to Coq.

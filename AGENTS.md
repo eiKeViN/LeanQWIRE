@@ -3,8 +3,9 @@
 ## Scope and approach
 
 Develop Lean counterparts to the inQWIRE ecosystem, with explicit source correspondence and
-checked proofs. Current implementation areas are QWIRE/ReQWIRE, an SQIR indexed-circuit fragment,
-and a VOQC cancellation pass.
+checked proofs. Current implementation areas are QWIRE/ReQWIRE, SQIR indexed unitary programs,
+and the VOQC GateCancellation family. Capability boundaries and source responsibilities are
+recorded in `docs/CapabilityCompletion.md` and each implementation README.
 Use the circuit work to develop reusable foundations and experience for larger, integrated quantum
 computing formalizations.
 

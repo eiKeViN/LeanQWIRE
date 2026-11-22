@@ -13,6 +13,13 @@ public import Mathlib.Algebra.Group.Commute.Basic
 @[expose] public section
 namespace SQIR
 
+/-- Forward wire renaming sends the old position `q` to the new position `e q`. -/
+def Register.relabel {n : Nat} (e : Equiv.Perm (Fin n)) : Equiv.Perm (Register n) where
+  toFun x q := x (e.symm q)
+  invFun x q := x (e q)
+  left_inv x := by funext q; simp
+  right_inv x := by funext q; simp
+
 /-- CNOT toggles the target from the control and leaves all other register positions intact. -/
 def Register.cnot {n} (c t : Fin n) (hct : c ≠ t) : Equiv.Perm (Register n) where
   toFun x := Function.update x t (x t ^^ x c)

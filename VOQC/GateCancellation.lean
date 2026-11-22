@@ -4,13 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import VOQC.Cancellation
+public import VOQC.InverseCancellation
 public import SQIR.Semantics
 
-/-! # Exact cancellation for indexed SQIR gates
+/-! # Conservative inverse cancellation for indexed SQIR gates
 
-H, X, Z and CNOT are involutions. An equal pair can therefore be deleted across an intervening
-sequence whose gate supports are disjoint from that pair. Support checking and optimization are
+A gate and its true syntactic adjoint can be deleted across an intervening sequence whose
+gate supports are disjoint from that pair. Rational phases are never assumed self-inverse. Support checking and optimization are
 executable; the soundness proof uses the actual complex unitary denotation of each indexed gate.
 -/
 
@@ -22,24 +22,24 @@ namespace VOQC
 def disjoint {n : Nat} (g h : SQIR.Gate n) : Bool :=
   decide (Disjoint g.support h.support)
 
-/-- Optimize one fixed register without changing its width or constructing new gates. -/
+/-- Cancel inverse pairs without changing register width or constructing new gates. -/
 def cancel {n : Nat} (c : SQIR.Circuit n) : SQIR.Circuit n :=
-  Cancellation.optimize disjoint c
+  InverseCancellation.optimize SQIR.Gate.dagger disjoint c
 
 /-- Optimization only deletes instructions, preserving their order and operand metadata. -/
 theorem cancel_sublist {n : Nat} (c : SQIR.Circuit n) : (cancel c).Sublist c :=
-  Cancellation.optimize_sublist disjoint c
+  InverseCancellation.optimize_sublist SQIR.Gate.dagger disjoint c
 
 /-- Gate count is never increased. -/
 theorem cancel_length_le {n : Nat} (c : SQIR.Circuit n) : (cancel c).length ≤ c.length :=
-  Cancellation.optimize_length_le disjoint c
+  InverseCancellation.optimize_length_le SQIR.Gate.dagger disjoint c
 
 private theorem product_eq_matrix {n : Nat} (c : SQIR.Circuit n) :
-    Cancellation.product SQIR.Gate.matrix c = SQIR.Circuit.matrix c := by
+    InverseCancellation.product SQIR.Gate.matrix c = SQIR.Circuit.matrix c := by
   induction c with
   | nil => rfl
   | cons g tail ih =>
-    change Cancellation.product SQIR.Gate.matrix tail * g.matrix =
+    change InverseCancellation.product SQIR.Gate.matrix tail * g.matrix =
       SQIR.Circuit.matrix tail * g.matrix
     rw [ih]
 
@@ -47,7 +47,8 @@ private theorem product_eq_matrix {n : Nat} (c : SQIR.Circuit n) :
 theorem cancel_matrix {n : Nat} (c : SQIR.Circuit n) :
     SQIR.Circuit.matrix (cancel c) = SQIR.Circuit.matrix c := by
   rw [← product_eq_matrix, ← product_eq_matrix]
-  exact Cancellation.optimize_product SQIR.Gate.matrix SQIR.Gate.matrix_mul_self
+  exact InverseCancellation.optimize_product SQIR.Gate.matrix SQIR.Gate.dagger
+    (fun g => by rw [SQIR.Gate.matrix_dagger]; exact inv_mul_cancel _)
     disjoint (fun g h hd => SQIR.Gate.matrix_commute g h (of_decide_eq_true hd)) c
 
 /-- The complete density channel is preserved on arbitrary, possibly correlated input matrices. -/

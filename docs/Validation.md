@@ -1,6 +1,6 @@
 # Validation
 
-Checked on 2026-11-21 with Lean 4.36.0 and the pinned dependency manifest.
+Checked on 2026-11-22 with Lean 4.36.0 and the pinned dependency manifest.
 
 ## Primary checks
 
@@ -15,7 +15,16 @@ selects declarations by their defining project module, including
 upstream staging modules and generated/private declarations, and checks their transitive axiom
 dependencies. It rejects every axiom outside `propext`, `Classical.choice`, and `Quot.sound`.
 
-Current result after adding SQIR and VOQC: **`lake build` passed cleanly for all seven targets**
+Current completion result: **`lake build` passed cleanly for all seven default targets**
+(**7998 build jobs** including cached dependencies). The audit checked **5850 project declarations**
+across QWIRE, the completed SQIR unitary modules, VOQC GateCancellation, their regressions and
+shared staging modules. Every transitive axiom dependency was within the three-item whitelist.
+The audit now explicitly imports every public implementation aggregate as well as every test
+aggregate, so API modules without dedicated test imports are also covered. Static import-graph
+checking found no orphan implementation, regression or staging module. Source scans, relative
+README links and `git diff --check` passed.
+
+Previous result after the first SQIR and VOQC work packages: **`lake build` passed cleanly for all seven targets**
 (7920 build jobs including cached dependencies). The whole-project audit checked **4783 project
 declarations** across QWIRE, SQIR, VOQC, their regressions and the shared staging modules. Every
 transitive axiom dependency was within the three-item whitelist. Source scans found no proof
@@ -23,7 +32,7 @@ holes or new axioms; `git diff --check` and relative README links also passed.
 
 The original QWIRE baseline passed cleanly for its two targets (7881 build jobs including
 cached upstream dependencies). The audit checked **4456 project declarations**; every transitive
-axiom dependency was within the three-item whitelist. The default import graph covers all 66
+axiom dependency was within the three-item whitelist. That baseline import graph covered all 66
 implementation, regression and staging modules (8963 Lean lines). Source scans and the kernel
 audit found no proof holes or new axioms. `git diff --check` also passed.
 
@@ -47,8 +56,12 @@ The external Qiskit checks below were not repeated for this rename.
 | Circuit equations | Composition/tensor/routing algebra; X/measurement and preparation equations; unitary-before-discard; HZH, phase-insensitive HSH and Hadamard-conjugated CNOT. |
 | QASM | Exact syntax strings and rejected malformed syntax; output permutations; static operand bounds/distinctness; real Boolean/ripple gate sequences; dynamic branch histories/output layouts; nested quantum/classical controls; parameter domain certificates. |
 | Source-symmetry correction | Concrete feedback-CNOT counterexample to the unrestricted source-noop claim; actual invalid cleanup; checked replacement control restriction. |
-| SQIR indexed core | Bounds and alias rejection; all valid programs round-trip exactly; nonadjacent CNOT basis/amplitude action; preservation of imaginary off-diagonal entries; Hadamard normalization/sign and XZ versus ZX execution order/global phase; exact gate involutions, disjoint commutation, dagger and CP/TP channel contracts. |
-| VOQC cancellation | Nonadjacent unary and CNOT cancellation; cascading and interleaved pairs; overlap barriers and reversed CNOT operands; malformed inputs rejected before optimization; twelve actual gates reduce to identity. General theorems preserve exact matrix/channel semantics and return a source sublist. |
+| SQIR indexed core | Bounds and alias rejection; all valid programs round-trip exactly; nonadjacent CNOT basis/amplitude action; preservation of imaginary off-diagonal entries; Hadamard normalization/sign and XZ versus ZX execution order/global phase; exact phase laws, disjoint commutation, genuine dagger and CP/TP channel contracts. |
+| VOQC cancellation | Nonadjacent unary and CNOT cancellation; cascading and interleaved pairs; overlap barriers and reversed CNOT operands; malformed inputs rejected before optimization; twelve actual gates reduce to identity. The inverse baseline retains a sublist theorem; the complete pass proves exact matrix/channel, gate-count and directed-connectivity contracts. |
+| Rational phases | Canonical `[0,2)` normalization for negative/periodic coefficients; T²=S and not identity; exact S amplitudes and off-diagonal phases; X–S–X has the channel of S† but a different exact matrix. |
+| General unitary programs | Arbitrary real U3 parameters and inverse; actual operand relabeling; parallel/register-extension embeddings; complete structural-to-native lowering; nested sequence/parallel/permutation/control emits an independently specified 21-gate list. |
+| Native control | Six-instruction exact CU with its essential control phase; fifteen-instruction Toffoli on arbitrary positions and spectators; existing nonleading fresh control emits 27 gates for a mixed body at unchanged width; exact enabled/disabled row contracts. |
+| Complete GateCancellation | Nine literal and nine gapped default-optimizer regressions, all nine matcher families, feedback and first-reference guard blockers, final-gap handling, canonical Z, true inverse cancellation and malformed zero phases rejected before simplification. |
 
 ## Independent OpenQASM checks
 
@@ -75,18 +88,24 @@ lake env lean --run scripts/ExportSQIRFixtures.lean /tmp/sqir-voqc-fixtures.json
 python scripts/check_sqir.py /tmp/sqir-voqc-fixtures.json
 ```
 
-The exporter checks external operands and runs the actual Lean optimizer. The independent
-checker uses only Python's standard library, applying H/X/Z/CNOT directly to complex amplitude
-vectors. It does not call the Lean evaluator or reuse its matrices. Coordinate zero is the least
-significant bit of the numerical basis index in this check.
+The exporter checks external operands and runs the actual full `VOQC.cancelGates` pass.
+The independent checker uses only Python's standard library, applying H/X/Z, rational phase
+shifts and CNOT directly to complex amplitude vectors. It does not call the Lean evaluator or
+reuse its matrices. Coordinate zero is the least significant bit of the numerical basis index.
 
-All 4681 two-qubit circuits of length at most four were enumerated, plus four fixtures exercising
-zero width, nested cancellation, separated multiwire CNOTs, and a twelve-gate combined network.
-All **4685 circuits** passed: **18759 basis columns** and **4685 normalized complex coherent
-inputs**, with direct amplitude comparison at tolerance `1e-12` retaining global phase.
-**1771 circuits** had fewer gates after optimization. Outputs were also checked to be input
-subsequences. These finite external tests supplement the arbitrary-width Lean theorems; they
-are not a numerical proof of the complete semantics or equivalence to the Coq implementation.
+The checked set comprises all 4681 old-alphabet two-qubit circuits of length at most four,
+11155 short circuits including negative/zero/periodic rational phases, four baseline boundary
+fixtures, eleven literal/gapped source-rule and blocker fixtures, and 128 forty-eight-gate
+four-qubit mixed programs. All **15979 circuits** passed: **65515 basis columns** and
+**15979 normalized complex coherent inputs**, with direct amplitude comparison at tolerance
+`1e-12` retaining global phase. **10141 circuits** had fewer gates after optimization. Outputs
+also retained valid operands and introduced no new directed CNOT edge. Phase fusion is not
+checked as a source subsequence, since it constructs new parameters and can move instructions.
+
+These finite external tests supplement the arbitrary-width Lean theorems; they are not numerical
+proofs of complete semantics or Coq/Lean equivalence. The previous inverse-only baseline separately
+passed 4685 circuits, 18759 basis columns and 4685 coherent inputs, with 1771 reductions and the
+stronger deletion-only sublist property.
 
 ## Evidence boundaries
 

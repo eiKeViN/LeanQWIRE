@@ -25,10 +25,23 @@ def Circuit.erase {n : Nat} (c : Circuit n) : RawCircuit := c.map Gate.erase
 @[simp] theorem Gate.check_erase {n : Nat} (g : Gate n) :
     g.erase.check n = some g := by
   cases g with
-  | h q | x q | z q => simp [Gate.erase, RawGate.check, q.isLt]
+  | h q | x q | z q | phase _ q => simp [Gate.erase, RawGate.check, q.isLt]
   | cx c t distinct =>
     have hct : c.val ≠ t.val := fun h => distinct (Fin.ext h)
     simp [Gate.erase, RawGate.check, c.isLt, t.isLt, hct]
+
+/-- Raw input has a syntactic adjoint without requiring any parameter approximation. -/
+def RawCircuit.dagger (c : RawCircuit) : RawCircuit := c.reverse.map RawGate.dagger
+
+@[simp] theorem Circuit.erase_dagger {n : Nat} (c : Circuit n) :
+    c.dagger.erase = c.erase.dagger := by
+  simp [Circuit.erase, Circuit.dagger, RawCircuit.dagger, List.map_reverse, List.map_map,
+    Function.comp_def]
+
+/-- Checking commutes with taking the exact primitive adjoint. -/
+theorem RawGate.check_dagger (n : Nat) (g : RawGate) :
+    g.dagger.check n = (g.check n).map Gate.dagger := by
+  cases g <;> simp only [RawGate.check, RawGate.dagger] <;> split_ifs <;> rfl
 
 def RawCircuit.WellFormed (n : Nat) (c : RawCircuit) : Prop :=
   ∀ g ∈ c, g.WellFormed n

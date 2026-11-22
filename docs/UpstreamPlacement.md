@@ -55,3 +55,19 @@ single-amplitude preparation/assertion fragment in `QWIRE/Amplitude.lean`.
 
 The new Mathlib staging module imports only Mathlib. Its coordinate type and local alphabet are
 arbitrary finite types, rather than circuit-specific wire syntax or only Boolean qubits.
+
+## Unitary and GateCancellation completion
+
+| Recursive search and reused facilities | Gap and placement | Consumers |
+| --- | --- | --- |
+| Mathlib → LinearAlgebra → UnitaryGroup / Matrix → Kronecker; Physlib → QuantumInfo → ForMathlib → HermitianMat → Unitary | Mathlib supplies unbundled Kronecker unitarity and multiplication laws; Physlib already has a bundled tensor operation downstream. `ForMathlib/LinearAlgebra/Matrix/UnitaryTransport.lean` packages reindex/tensor group laws using only Mathlib, avoiding a forbidden Physlib dependency in the Mathlib staging layer. The same underlying Kronecker convention is retained. | Real-angle program tensor semantics, coherent control blocks, register/pair embeddings and native lowering. |
+| Existing staged LocalUnitary; Mathlib → Logic → Equiv → Prod and Function → update | Add local diagonal embedding, coordinate-preserving diagonal/permutation commutation, permutation diagonal conjugation, and coordinate-transport naturality in `LocalUnitary.lean` and `LocalUnitaryRelabel.lean`. Coordinate and alphabet types remain arbitrary finite types. | SQIR relabeling, diagonal-phase/CNOT identities, arbitrary-register propagation equations. |
+| Physlib → QuantumInfo → States → Pure → Qubit; prior staged `Qubit.phase`; Mathlib → Analysis → SpecialFunctions → Trigonometric; Data → Rat → Floor / Algebra → Order → Floor | Reuse standard X/H/Z/S/T matrices, `phase` and `phase_add`, exponential/trigonometric identities and rational floor. `ForPhyslib/QuantumInfo/States/Pure/RationalPhase.lean` adds the missing exact rational-phase API, canonical remainder and named-gate correspondences. | Executable rational named circuits and phase normalization/fusion in GateCancellation. |
+| Physlib → QuantumInfo → States → Pure → Qubit; Mathlib real trigonometric identities and unitary-group operations | Add source U3 with explicit exact matrix entries, inverse and native CU identities in `Rotations.lean` and `ControlledRotations.lean`. The source's control-phase correction is retained. | General real-angle SQIR programs and six-native-gate coherent-control synthesis. |
+
+Circuit-specific Boolean register splitting, ordered-pair insertion, native U3/CNOT instruction
+syntax, fresh-wire control and native program lowering remain in `SQIR/`. The phase-equivalence
+relation is over circuit denotations and likewise remains in SQIR. Physlib's `Ket.PhaseEquiv`
+was inspected: it relates normalized states, not the unitary circuit operators needed here.
+
+No staged module imports SQIR, VOQC or QWIRE; all Mathlib staging imports remain Mathlib-only.
