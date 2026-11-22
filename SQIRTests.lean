@@ -32,3 +32,14 @@ public import SQIRTests.BernsteinVazirani
 public import SQIRTests.ThreeQubitCode
 public import SQIRTests.ThreeQubitPhaseFlip
 public import SQIRTests.ThreeQubitChannel
+public import SQIRTests.DeutschJozsa
+public import SQIRTests.Superdense
+public import SQIRTests.Teleport
+public import SQIRTests.Wiesner
+public import SQIRTests.Simon
+public import SQIRTests.NineQubitCode
+public import SQIRTests.NineQubitUnitary
+public import SQIRTests.QFT
+public import SQIRTests.QPE
+public import SQIRTests.Grover
+public import SQIRTests.GroverPadded

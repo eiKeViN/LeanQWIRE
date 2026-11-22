@@ -31,3 +31,10 @@ the supported error model cannot be silently widened. See [the example ledger](.
 
 Run `lake build SQIRTests` from the repository root. The default project build also runs these
 regressions and audits the transitive axiom dependencies of imported project declarations.
+
+The remaining non-Shor examples are checked by `DeutschJozsa`, `Superdense`, `Teleport`,
+`Simon`, `Wiesner`, `NineQubitCode`, `NineQubitUnitary`, `QFT`, `QPE`, `Grover` and
+`GroverPadded`. Coverage includes concrete nonpromise DJ inputs, physical teleportation
+branches, actual hidden-period CNOT oracles, all generalized code error families, arbitrary
+unitary syndrome normalization, executable SWAP operand lists, finite-binary QPE and the
+source Grover reflection sign. The example ledger centralizes source correspondence.

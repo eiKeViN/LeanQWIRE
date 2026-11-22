@@ -251,3 +251,41 @@ passed at tolerance `1e-12`; the largest error was **1.49e-15**. Coverage includ
 These finite numerical checks supplement the arbitrary-width/arbitrary-amplitude Lean theorems.
 `git diff --check`, source proof-hole/axiom scans and relative documentation links also passed.
 Larger algorithm/QEC/Shor packages and external extraction packaging remain open in the ledger.
+
+## Remaining non-Shor SQIR examples (2026-11-22)
+
+All seven default targets passed `lake build` (**8428 jobs**) without warnings.
+The transitive axiom audit checked **11643 environment declarations**, permitting only
+`propext`, `Classical.choice`, and `Quot.sound`. Import-graph analysis found **308 project
+modules**, all reachable from the default aggregates and none orphaned. The increment adds
+**37 production/regression/staging modules and 4715 Lean lines** (excluding validation scripts).
+These are environment and source counts, not counts of independent mathematical theorems.
+
+```sh
+lake env lean scripts/ExportRemainingFixtures.lean
+python -B scripts/check_remaining_examples.py /tmp/leanqwire-remaining-fixtures.json
+```
+
+The exporter reflects actual native gate lists, real angles as exact rational expressions,
+and the actual nested measured teleportation `Program`. A separate standard-library simulator
+checks state amplitudes, density sums and physical marginals. **679 fixtures and 991 comparisons**
+passed at tolerance `1e-11`, with maximum error **5.53e-15**:
+
+- 585 Wiesner encoding/reading combinations, all strings/bases through width three.
+- Four superdense messages and two concrete Simon oracles.
+- All Fourier matrix columns through width five, both before/after reversal and the actual inverse.
+- The actual teleportation measured/reset syntax on four complex logical inputs, all four branch
+  vectors and the sum of their unnormalized outer products.
+- 27 single X/Z/XZ errors across every physical position of the nine-qubit code, plus nine
+  non-Pauli U3 errors; exact full logical/syndrome amplitudes, including imaginary coherences.
+- Eight actual DJ constant/balanced/AND circuits, including nonpromise truth tables.
+- Ten actual Grover phase-oracle circuits and four padded Boolean-oracle circuits at several
+  iteration counts, retaining the complete global sign and kickback target amplitudes.
+- Fourteen QPE circuits covering every dyadic phase through estimator width three, on both
+  target eigenstates.
+
+Independent review checked source scopes and actual semantic connections; the details and
+QFT reversal correction are in [ParityReview.md](ParityReview.md). Proof-hole/axiom scans,
+`git diff --check`, relative document links and complete module reachability also passed.
+The first-increment 58 fixtures/226 comparisons remain recorded above, giving 737 fixtures
+and 1217 comparisons across the two example increments.

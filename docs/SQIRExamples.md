@@ -18,20 +18,25 @@ The code uses the existing `Circuit`, `UnitaryProgram`, native lowering, coordin
 and matrix-map semantics. This increment adds implementation-specific case studies without
 introducing a parallel circuit semantics or new foundational staging modules.
 
-## Remaining mathematical work packages
+## Non-Shor mathematical examples
 
-These rows are a roadmap, not completion claims. Existing QWIRE examples can inform reuse,
-but do not discharge SQIR-specific circuit and semantic obligations.
+The second increment completes the remaining non-Shor mathematical case-study responsibilities.
+Definitions and proofs use actual SQIR gate/measurement programs, not separately assumed ideal circuits.
 
-| Package | Source | Required contract |
+| Source | Lean implementation | Established contract |
 | --- | --- | --- |
-| Deutsch–Jozsa | `examples/Utilities.v`, `DeutschJozsa.v` | Oracle promise and counting; zero-output probability `(1 - 2k/2^n)^2`; constant/balanced decision; explicitly account for the source inductive oracle representation. |
-| Communication protocols | `examples/Superdense.v`, `Teleport.v` | Classical decoding of superdense messages; actual teleportation under unitary, density and nondeterministic semantics, including measurement branches. |
-| Nine-qubit Shor code | `error-correction/NineQubitCode.v` | Actual encoding/recovery/decoding, structural multi-error families and arbitrary single-qubit unitary errors; logical state and Born-probability preservation. Discrete Pauli enumeration alone is insufficient. |
-| QFT and exact QPE | `examples/QPE.v` | Actual QFT and reversal, Fourier semantics, controlled powers, exact finite-bit eigenphase recovery and variable-power circuit equivalence. |
-| Grover | `examples/Grover.v` | Actual diffusion circuit and two-dimensional good/bad evolution; success probability `sin^2((2i+1)theta)`, retaining padded oracle contracts and nonempty good/bad assumptions. |
-| Simon | `examples/Simon.v` | Injective uniform distribution; hidden-string output distribution supported on `s dot x = 0`. The source does not prove classical postprocessing recovers the hidden string. |
-| Wiesner | `examples/Wiesner.v` | Tensor encoding/decoding; correct probability one for matching bases and `2^(-d)` for `d` mismatches. No general unforgeability claim. |
+| `examples/Utilities.v`, `DeutschJozsa.v` | `DeutschJozsa`, `DeutschJozsaPlacement`, `DeutschJozsaInductive` | Complete Boolean-oracle promise, exact zero-output probability `(1-2k/2^n)^2`, constant/balanced decisions; source leading/trailing target placement and inductive truth-table/count/block certificates connected by proved semantic bridges. |
+| `examples/Superdense.v`, `Teleport.v` | `Superdense`, `Teleport` | Actual superdense Bell/X/Z/decoding circuits; teleportation coherent circuit, measured/reset program, arbitrary complex density matrices, four equiprobable unnormalized branches and exact nondeterministic outputs. |
+| `error-correction/NineQubitCode.v` | `NineQubitBlock`, `NineQubitPhaseWords`, `NineQubitCode`, `NineQubitLocalErrors`, `NineQubitUnitary`, `NineQubitUnitaryChannel` | Actual block/tensor encoder and decomposed-Toffoli decoder, arbitrary same-block Z words and at most one X per block; arbitrary local 2x2 complex errors, unitary syndrome normalization, Born weights and mixed logical-state recovery after genuine ancilla partial trace. |
+| `examples/QPE.v` | `QFT`, `QFTReversal`, `QPEState`, `QPEPowers`, `QPE` | Actual H/controlled-phase cascade, deterministic SWAP output reversal, exact conventional Fourier matrix and inverse; synthesized controlled powers, exact finite-binary eigenphase recovery and variable-power eigenvector equivalence. |
+| `examples/Grover.v` | `Grover`, `GroverAngle`, `GroverRotation`, `GroverSearch`, `GroverPadded` | Actual recursively controlled reflection, normalized good/bad subspaces, exact alternating-sign iteration and `sin^2((2i+1)theta)` success; full padded Boolean oracle with physical kickback target, clean workspace and ancillary marginal. |
+| `examples/Simon.v` | `Simon` | Exact joint amplitudes and collision-sum marginal; injective uniform distribution and hidden-period distribution supported on zero binary inner product, with probability `1/2^(n-1)`. |
+| `examples/Wiesner.v` | `Wiesner`, `WiesnerMeasured` | Actual tensor X/H encoding and basis decoding; arbitrary-width exact amplitudes, matching-basis recovery and mismatch probability `2^(-d)`, including the measured program. |
+
+Names in the implementation column are relative to `SQIR/Examples/`. The default aggregates
+include all production and regression modules. Source helper lemmas are reused or reorganized
+rather than copied by name. Independent checks exercise actual emitted U3/CNOT lists and the
+actual nested measurement program; details belong to [Validation.md](Validation.md).
 
 ## Shor stack
 
@@ -55,10 +60,11 @@ The first increment proves Lean circuit contracts against fixed source responsib
 machine-checked Coq/Lean equivalence or file-by-file helper-lemma parity. Basis coordinate zero
 is explicitly the least significant bit in external numerical fixtures. Exact state equations
 retain global phase. The three-qubit codes cover identity and a single matching X or Z error;
-they do not correct arbitrary single-qubit errors or constitute a fault-tolerant syndrome-extraction
-implementation. Larger algorithm, nine-qubit-code and Shor packages above remain open.
+the nine-qubit code additionally covers arbitrary single-qubit unitary errors. Neither is a
+fault-tolerant syndrome-extraction implementation. Simon does not include classical hidden-string
+postprocessing; Wiesner does not claim general unforgeability. General-eigenphase approximation
+bounds belong to the separate Shor `QPEGeneral.v` scope. The separate Shor stack and external extraction packaging above remain open.
 
-The default build checks all six production and six regression modules in this increment.
 Validation commands and results are recorded in [Validation.md](Validation.md).
-Suggested next increment: Deutsch–Jozsa and SQIR communication protocols; then nine-qubit
-QEC and QFT/QPE, with Shor number theory and continued fractions independently parallelizable.
+The next independent mathematical engineering scope is the Shor stack, whose continued-fraction
+and number-theoretic parts can proceed independently of its reversible modular arithmetic.

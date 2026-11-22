@@ -146,10 +146,11 @@ cost/performance bounds.
 
 ## SQIR algorithm and QEC examples
 
-The [example ledger](SQIRExamples.md) separates completed GHZ, Deutsch,
-Bernstein–Vazirani and three-qubit bit/phase-flip responsibilities from remaining examples.
+The [example ledger](SQIRExamples.md) records completed non-Shor mathematical examples: GHZ,
+Deutsch/DJ/BV, communication protocols, Simon, Wiesner, QFT/QPE, padded Grover and three-/nine-qubit codes.
 These proofs use actual SQIR instructions, exact amplitudes and explicit oracle promises.
 The three-qubit source helpers are expressed through basis-syndrome laws and exact H/Z
 change-of-basis operators, rather than replicating every tensor-notation lemma by name.
 Both complete workflows restore arbitrary logical matrices after tracing four ancillas.
-The remaining `examples/` algorithm libraries and external extraction packaging are still open.
+The separate Shor example stack, general phase-estimation probability bounds under its directory,
+and external extraction packaging remain open.
