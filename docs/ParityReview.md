@@ -166,3 +166,25 @@ No remaining material semantic defect or capability gap was found within the doc
 after these fixes. Source callback/tie-order adaptations, exact-real noncomputability and external
 packaging boundaries are centralized in the ledger. The final seven-target build and transitive
 axiom audit passed; counts and independent actual-output checks belong to `Validation.md`.
+
+## SQIR algorithm and QEC example increment (2026-11-22)
+
+The [example ledger](SQIRExamples.md) fixes this increment to GHZ, Deutsch,
+Bernstein–Vazirani and the three-qubit bit/phase-flip codes. Independent review followed
+actual instruction definitions through their matrix semantics and emitted native lists.
+
+| Responsibility | Review outcome |
+| --- | --- |
+| GHZ | Actual adjacent-CNOT source cascade; arbitrary prefix and ambient width, zero spectators, exact state and linear gate count. |
+| Deutsch | Complete reversible-oracle action, four concrete oracle words, exact signed amplitudes and probability-one answer. |
+| Bernstein–Vazirani | Complete basis phase-oracle contract, actual tensor-H layers and concrete Z-word oracle; arbitrary-width exact hidden-string state, including width zero. |
+| Three-qubit recovery | Literal five-wire source syndrome circuit; exact fifteen-gate Toffoli decompositions; supported errors, arbitrary complex amplitudes and explicit syndrome order. |
+| Phase-flip recovery | Actual H/Z instructions reduce to the matching bit-flip workflow as an exact complete-register matrix equality. |
+| Density and lowering | Both codes reach actual native instruction correctness and restore every logical matrix after tracing all four ancillas. |
+| Error boundary | An actual double-bit-flip regression proves the resulting logical X. |
+
+No material defect remained within these first-increment contracts. Source syndrome-vector
+helpers can be recovered by linear extension from the syndrome-basis API; explicit source
+`|+>`/`|->` intermediate formulas are represented through the physical basis-change operator.
+Neither helper-name parity nor cross-assistant equivalence is claimed. Final build, axiom
+audit and independent numerical results are recorded in [Validation.md](Validation.md).

@@ -212,3 +212,42 @@ Lean oracle wrappers separately prove initialization and cleanup.
 Historical source discrepancies and exact coverage boundaries are collected at the ends of
 `Sources.md`, `ParityReview.md` and `SourceSymmetry.md`. In particular, the QFT Fourier-matrix
 correspondence and a promise-based Deutsch–Jozsa decision theorem are not claimed.
+
+## SQIR algorithm and QEC increment (2026-11-22)
+
+The first [example increment](SQIRExamples.md) passed all seven default targets with
+`lake build` (8354 jobs). The transitive audit checked **10928 project declarations**
+and admitted only `propext`, `Classical.choice`, and `Quot.sound`. All **271** project
+implementation/regression/staging modules are reachable from the default aggregates.
+The new case-study and regression modules contain **1124 Lean lines**. Targeted builds
+and the final whole-project build produced no warnings in this increment.
+
+Independent source-responsibility review checked the actual GHZ cascade, both oracle contracts,
+full interference proofs, literal coherent recovery sequence and decomposed Toffolis, exact
+phase-code matrix correspondence, emitted native instructions, and arbitrary-matrix partial
+trace. It found no remaining material gap in the first-increment contracts. Source intermediate
+helpers are not copied lemma by lemma: syndrome-basis equations and exact physical basis-change
+operators replace some source tensor-vector formulations.
+
+```sh
+lake env lean scripts/ExportExampleFixtures.lean
+python -B scripts/check_examples.py /tmp/leanqwire-example-fixtures.json
+```
+
+The exporter reflects actual emitted U3/CNOT lists and exact rational affine expressions
+`a*pi+b` for angles. It does not maintain a second hand-written copy of the gate words.
+The standard-library Python checker independently simulates these instructions against
+separate intended state specifications. **58 native fixtures and 226 amplitude comparisons**
+passed at tolerance `1e-12`; the largest error was **1.49e-15**. Coverage includes:
+
+- GHZ widths zero through seven, and prefix preparations with untouched zero spectators.
+- All four Deutsch oracle words, including their different global signs.
+- Every BV secret of widths zero through four, and three width-five secrets.
+- Both three-qubit codes, all four supported errors, and five logical amplitude pairs, including
+  imaginary and unnormalized inputs.
+- Every basis column and a dense coherent input comparing the complete bit/phase workflows.
+- An actual double-bit-flip circuit producing the expected logical X instead of false recovery.
+
+These finite numerical checks supplement the arbitrary-width/arbitrary-amplitude Lean theorems.
+`git diff --check`, source proof-hole/axiom scans and relative documentation links also passed.
+Larger algorithm/QEC/Shor packages and external extraction packaging remain open in the ledger.

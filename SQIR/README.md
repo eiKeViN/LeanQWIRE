@@ -21,6 +21,7 @@ nondeterministic pure-state semantics are linked by an exact branch-sum theorem.
 | Measurement and general programs | `Measurement.lean`, `Program.lean`, `DensitySemantics.lean` | Full-register projectors; true-first unnormalized branches; CP/TP program channels; exact reset/set and bounded-loop semantics, retaining spectator coherence. |
 | Nondeterministic branches | `NondeterministicSemantics.lean` | Nonzero projected-vector guards, relational equivalence, complete finite path enumeration and exact density sum with duplicate-path multiplicities. |
 | Native named decompositions | `GateDecompositions.lean`, `RotationXDecompositions.lean`, `MultiControlledDecompositions.lean`, `MultiControlledRotations.lean`, `FourControlledDecomposition.lean` | Optimized CH/CU1/CU2/CU3/CCU1/CSWAP/CCZ, C3X/RC3X, RTX/CRTX, C3SQRTX/C4X; actual gate words with exact phases. |
+| Algorithm and QEC case studies | `Examples/` | Arbitrary-prefix GHZ; Deutsch and arbitrary-width Bernstein–Vazirani with explicit oracle contracts; five-wire bit/phase-flip recovery with exact syndrome, native instructions and logical density-matrix restoration. |
 | Extraction gate set | `ExtractionGateSet.lean` | Fourteen arity-indexed named gates; lossless operand checking; inverse, control, maps, parallel repetition and both native decomposition stages, with verified mathematical semantics. |
 
 Import `SQIR`. Run `lake build SQIR SQIRTests` from the repository root. The default build also
@@ -60,11 +61,12 @@ including off-diagonal coherences and correlated spectators.
 
 ## Coverage and representation boundaries
 
-The scope is the eight files of the pinned upstream `SQIR/` directory, recorded in the
+The core covers the eight files of the pinned upstream `SQIR/` directory, recorded in the
 [SQIR core ledger](../docs/SQIRCoreCompletion.md). The earlier unitary/GateCancellation checklist
-is in [CapabilityCompletion.md](../docs/CapabilityCompletion.md). The upstream repository's
-`examples/` directory, unrelated VOQC passes, hardware mapping and external OCaml packaging
-remain separate.
+is in [CapabilityCompletion.md](../docs/CapabilityCompletion.md). The first [algorithm/QEC increment](../docs/SQIRExamples.md) adds GHZ, Deutsch,
+Bernstein–Vazirani and three-qubit bit/phase-flip codes. Larger algorithms, nine-qubit codes
+and Shor remain open in that ledger. VOQC passes and hardware mapping have their own
+[completion scope](../docs/VOQCCompletion.md); external OCaml packaging remains separate.
 
 Internal positions are `Fin n`; CNOT operands carry a separation proof. Invalid named external
 inputs are rejected before simplification, rather than assigned the source's zero-matrix

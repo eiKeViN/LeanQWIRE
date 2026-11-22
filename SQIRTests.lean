@@ -25,3 +25,10 @@ public import SQIRTests.MultiControlledRotations
 public import SQIRTests.FourControlledDecomposition
 public import SQIRTests.ExtractionGateSet
 public import SQIRTests.ExtractionParallelTensor
+
+public import SQIRTests.GHZ
+public import SQIRTests.Deutsch
+public import SQIRTests.BernsteinVazirani
+public import SQIRTests.ThreeQubitCode
+public import SQIRTests.ThreeQubitPhaseFlip
+public import SQIRTests.ThreeQubitChannel
