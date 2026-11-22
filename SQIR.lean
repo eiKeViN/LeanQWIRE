@@ -12,3 +12,17 @@ public import SQIR.PhaseEquivalence
 public import SQIR.ProgramGates
 public import SQIR.NativeControlAt
 public import SQIR.ProgramControlAt
+public import SQIR.Measurement
+public import SQIR.Program
+public import SQIR.DensitySemantics
+public import SQIR.NondeterministicSemantics
+public import SQIR.CoreEquivalences
+public import SQIR.ProgramOperations
+public import SQIR.ProgramPhaseEquivalence
+public import SQIR.GateDecompositions
+public import SQIR.RotationXDecompositions
+public import SQIR.MultiControlledDecompositions
+public import SQIR.MultiControlledRotations
+public import SQIR.FourControlledDecomposition
+public import SQIR.ExtractionGateSet
+public import SQIR.ExtractionParallelTensor

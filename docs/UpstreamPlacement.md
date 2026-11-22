@@ -71,3 +71,16 @@ relation is over circuit denotations and likewise remains in SQIR. Physlib's `Ke
 was inspected: it relates normalized states, not the unitary circuit operators needed here.
 
 No staged module imports SQIR, VOQC or QWIRE; all Mathlib staging imports remain Mathlib-only.
+
+## Measured programs and the remaining SQIR core
+
+| Reuse route | Reused content and placement decision |
+| --- | --- |
+| Physlib → QuantumInfo → Channels → `MatrixMap` / `Unbundled`; States → Mixed → `MState` | Reuse conjugation CP, sum/composition CP, positivity and normalized mixed states. Coordinate projectors, reset and true-first branch syntax belong in `SQIR/Measurement` and `DensitySemantics`; they depend on SQIR's chosen register language. No parallel generic channel library is introduced. |
+| Mathlib → Analysis → InnerProductSpace → `PiL2`; LinearAlgebra → Matrix → Hermitian / PosDef | Reuse the finite-dimensional Euclidean norm, its zero characterization, positive outer products and matrix traces. The inductive program evaluation and multiplicity-preserving branch enumeration are syntax-specific and remain in `SQIR/NondeterministicSemantics`. |
+| Existing staged finite-register embeddings, real U3/phase and native-control facts | Reuse these to prove optimized named decompositions and real-angle projector/phase equations. Native instruction support, structured-program operations and the arity-indexed extraction frontend remain SQIR-specific. The new core increment requires no additional staging module. |
+
+The extraction IR contains named gates and bounded operands, with an independent elementary
+matrix specification. It does not use a generic arbitrary-matrix constructor to discharge
+native synthesis obligations. Actual control emission and operand mapping are connected by
+syntactic naturality proofs.

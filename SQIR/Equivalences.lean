@@ -19,7 +19,8 @@ namespace SQIR
 
 set_option backward.isDefEq.respectTransparency false
 
-private theorem x_mul_apply {n : Nat} (q : Fin n)
+/-- Left multiplication by local X flips precisely its selected input row. -/
+theorem x_mul_apply {n : Nat} (q : Fin n)
     (M : Matrix (Register n) (Register n) ℂ) (a b : Register n) :
     ((Matrix.unitaryAt q (qubitUnitary Qubit.X)).val * M) a b =
       M (Function.update a q (!(a q))) b := by

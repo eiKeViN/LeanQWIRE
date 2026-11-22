@@ -15,7 +15,17 @@ selects declarations by their defining project module, including
 upstream staging modules and generated/private declarations, and checks their transitive axiom
 dependencies. It rejects every axiom outside `propext`, `Classical.choice`, and `Quot.sound`.
 
-Current completion result: **`lake build` passed cleanly for all seven default targets**
+Current SQIR core result: **`lake build` passed cleanly for all seven default targets**
+(**8076 build jobs** including cached dependencies). The whole-project audit checked
+**7064 project declarations**, including all new general-program, projector, real-phase,
+native-decomposition and extraction APIs and regressions. Every transitive axiom dependency
+was within the three-item whitelist. Static import-graph checking covered **163 project modules**
+with no orphan or missing module. Staging dependency directions, source scans for proof holes,
+new axioms and `native_decide`, relative documentation links and `git diff --check` passed.
+The native-decomposition exporter was rerun against the final sources; all independent checks
+below passed again.
+
+Previous unitary/GateCancellation result: **`lake build` passed cleanly for all seven default targets**
 (**7998 build jobs** including cached dependencies). The audit checked **5850 project declarations**
 across QWIRE, the completed SQIR unitary modules, VOQC GateCancellation, their regressions and
 shared staging modules. Every transitive axiom dependency was within the three-item whitelist.
@@ -62,6 +72,11 @@ The external Qiskit checks below were not repeated for this rename.
 | General unitary programs | Arbitrary real U3 parameters and inverse; actual operand relabeling; parallel/register-extension embeddings; complete structural-to-native lowering; nested sequence/parallel/permutation/control emits an independently specified 21-gate list. |
 | Native control | Six-instruction exact CU with its essential control phase; fifteen-instruction Toffoli on arbitrary positions and spectators; existing nonleading fresh control emits 27 gates for a mixed body at unchanged width; exact enabled/disabled row contracts. |
 | Complete GateCancellation | Nine literal and nine gapped default-optimizer regressions, all nine matcher families, feedback and first-reference guard blockers, final-gap handling, canonical Z, true inverse cancellation and malformed zero phases rejected before simplification. |
+| General measured programs | True-first unequal branch weights, unread Bell measurement with two half-weight branches, zero and unitary bridges, exact reset/set, arbitrary-matrix spectator coherence, finite repeat and while with the source skip cutoff. |
+| Reachable pure branches | Nonzero projection equivalent to nonzero Euclidean norm, impossible branches, unnormalized complex amplitudes, zero-input skip/unitary versus measurement behavior; duplicate reset outputs count twice in the exact density sum. |
+| Real phase and structured operations | Arbitrary-real phase equivalence and channel equality, exact phase propagation, preserved actual native support under nested dagger, and exact control/inverse/repetition compatibility. A negative regression shows why coherent control does not preserve global-phase equivalence. |
+| Optimized named decompositions | Exact arbitrary-register semantics for all thirteen source families; scalar-sensitive CH and square-root-X, explicit negative/imaginary RC3X phases, nonadjacent coordinates and correlated spectators. |
+| Extraction IR | All fourteen source constructors, separate elementary intended matrices, checked arity/bounds/distinctness, native lowering, genuine inverse, two decomposition stages, operand maps, parallel repetition and proved sufficient default control fuel. |
 
 ## Independent OpenQASM checks
 
@@ -106,6 +121,27 @@ These finite external tests supplement the arbitrary-width Lean theorems; they a
 proofs of complete semantics or Coq/Lean equivalence. The previous inverse-only baseline separately
 passed 4685 circuits, 18759 basis columns and 4685 coherent inputs, with 1771 reductions and the
 stronger deletion-only sublist property.
+
+## Independent native-decomposition checks
+
+```sh
+lake env lean scripts/ExportDecompositionFixtures.lean
+python scripts/check_decompositions.py /tmp/leanqwire-decomposition-fixtures.json
+```
+
+The exporter reflects the actual Lean `NativeCircuit` definitions into U3/CNOT instructions.
+Real angle expressions are exported as exact rational affine expressions `a*pi+b`; the checker
+evaluates U3 independently using Python's standard library. There is no second hand-written
+copy of the emitted gate words. Set `LEANQWIRE_DECOMP_OUTPUT` to select another output path.
+
+All **26 actual native words across 13 decomposition families** passed: CH, CU1/CU2/CU3,
+CCU1, CSWAP, CCZ, C3X, RC3X, RTX/CRTX, C3SQRTX and C4X. The checker compared **734 basis
+columns and 26 normalized complex coherent inputs**, with absolute complex-amplitude tolerance
+`1e-12` and maximum observed error `2.73e-15`. Every family has a minimal-width and a
+nonadjacent/spectator fixture; the largest uses seven qubits. Gate counts are checked against
+the actual source words, including 31/18/55/105 for C3X/RC3X/C3SQRTX/C4X. RC3X's expected
+phase is evaluated on the input bits, before its target permutation. No global-phase alignment
+is used.
 
 ## Evidence boundaries
 

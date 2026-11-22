@@ -1,0 +1,65 @@
+# SQIR core completion
+
+The reference is the eight files in
+[`inQWIRE/SQIR/SQIR@134fb942265091baa3e3972f78f72da41827351f`](https://github.com/inQWIRE/SQIR/tree/134fb942265091baa3e3972f78f72da41827351f/SQIR).
+The scope is that directory's mathematical capabilities. The repository's `examples/`,
+other VOQC optimization passes, placement/routing and external OCaml packaging are separate.
+
+## Source responsibility ledger
+
+| Pinned source | Lean counterparts | Contract |
+| --- | --- | --- |
+| `SQIR.v` | `Syntax`, `Frontend`, `UnitaryProgram`, `ProgramGates`, `Program`, `ExtractionSyntax` | Real U3/CNOT and named gates; intrinsically bounded operands; checked raw applications with arity, bounds and distinctness; general skip/sequence/unitary/measurement programs; reset, set, finite repetition and bounded while. |
+| `UnitarySem.v` | `Semantics`, `UnitaryProgram`, `PhaseEquivalence`, `ProgramPhaseEquivalence`, `ProgramGates` | Exact full-register unitary matrices, composition/inverse/tensor equations, named-gate denotations, exact equivalence and scalar phase equivalence for arbitrary real-angle programs, and their density-channel connection. |
+| `UnitaryOps.v` | `NativeCU`, `NativeToffoli`, `NativeLowering`, `NativeControlAt`, `ProgramControlAt`, `ProgramOperations`, `Relabel`, `NativeEmbedding`, `Measurement`, `CoreEquivalences` | Actual native inverse/control emission; fresh existing control positions; exact native support through structured dagger; control/inverse/repetition compatibility; projectors and classical subspaces; exact enabled/disabled control blocks; operand maps, register extension and parallel composition. |
+| `Equivalences.v` | `Equivalences`, `HadamardDuality`, `PhaseEquivalence`, `CoreEquivalences` | Gate cancellation/propagation equations, H/Z, X on CNOT control/target, shared-control/target CNOT, SWAP symmetry/routing, and real-phase/projector/CNOT equations. Exact matrix equality and equality up to phase stay distinct. |
+| `DensitySem.v` | `Measurement`, `Program`, `DensitySemantics` | True-first unnormalized measurement branches; completely positive, trace-preserving program denotation on every complex matrix; zero and unitary bridges; semantic equivalence/congruence; exact two-Kraus reset/set, repetition and bounded-loop unrolling. |
+| `NDSem.v` | `NondeterministicSemantics` | Inductive reachable unnormalized vectors, nonzero projected-branch guard equivalent to nonzero Euclidean norm; relational equivalence/congruence and measure/reset absorption. Finite outcome enumeration retains duplicate paths and its density sum equals density semantics. |
+| `GateDecompositions.v` | `GateDecompositions`, `RotationXDecompositions`, `MultiControlledDecompositions`, `MultiControlledRotations`, `FourControlledDecomposition` | Literal native CH, CU1/CU2/CU3, CCU1, CSWAP, CCZ, C3X, relative-phase RC3X, RTX/CRTX, C3SQRTX and C4X networks; exact arbitrary-register semantic contracts and essential relative phases. |
+| `ExtractionGateSet.v` | `ExtractionSyntax`, `ExtractionGateSet`, `ExtractionParallelTensor` | All fourteen arity-indexed gate constructors; checked applications; inverse, operand maps, tensor-parallel repetition, controlled synthesis, named decompositions and both reductions to native U3/CNOT; exact semantic correspondence and explicit control-fuel behavior. |
+
+Module names are relative to `SQIR/`. Public APIs and regressions are imported by `SQIR.lean`
+and `SQIRTests.lean`; the default build includes the whole-project transitive axiom audit.
+See [Validation.md](Validation.md) for the final checks and independent numerical evidence.
+
+## Semantic acceptance
+
+Measurement is the full-register coordinate projector. It removes only coherence crossing the
+selected outcome, retains spectator coherence, and sums unnormalized branch weights. Reset
+uses measurement and a conditional X, rather than replacing the entire state with a basis
+state. Branch probabilities are nonnegative, bounded by the input trace, and sum to one for
+normalized mixed states.
+
+Nondeterministic semantics uses the source's possible-branch rule. Skip and unitary commands
+still evaluate zero vectors; a measurement has no possible branch on zero input. The density
+bridge sums a list of paths with multiplicities. A set of reachable vectors would lose weights
+when two different paths produce the same vector.
+
+Named decompositions produce native one-qubit U3/CNOT instructions. Their correctness is a
+statement about those actual instruction lists on arbitrary registers, with spectator coordinates
+and scalar phases retained. In particular, RC3X's relative phase is exposed explicitly; it is
+not treated as an exact C3X gate merely because their basis permutations agree.
+
+## Representation boundaries
+
+- Intrinsic `Fin n` operands and separation proofs replace source natural-index padding and
+  extrinsic well-typing. Raw input checks reject bad arity, out-of-range or duplicate operands.
+  They do not assign invalid programs a zero matrix.
+- Empty unitary lists are identity at width zero. The source's unitary `SKIP = ID 0` has no
+  well-typing derivation at that width. General-program skip is identity in either presentation.
+- Basis indices are labeled Boolean assignments. No implicit equivalence to the Coq source's
+  natural-number bit order is assumed.
+- All-real native synthesis is an exact mathematical function using `ℝ` and may be
+  noncomputable. It does not provide a floating-point executable or an OCaml extraction build.
+- Extraction control traverses the checked tree with a proved sufficient depth bound and
+  flattens controlled native leaves. It preserves exact semantics; its traversal fuel and
+  output gate counts are not claimed identical to the historical named-IR control routine.
+- The source's bounded while has a skip cutoff at zero iterations. This is a finite unrolling,
+  not a semantics of unbounded loops or divergence.
+- Source correspondence is at the level of mathematical capabilities. It does not assert
+  identical syntax, matching every helper lemma or tactic by name, or machine-checked
+  cross-assistant equivalence. Algorithm and error-correction examples remain outside this scope.
+
+Global phase equivalence is compositional for sequential contexts and implies channel equality.
+It is not a congruence for coherent control: a formerly global scalar becomes a relative phase
+between the disabled and enabled control blocks. A regression proves this distinction.

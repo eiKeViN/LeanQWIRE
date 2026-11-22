@@ -87,6 +87,14 @@ private theorem middle_mul_apply {n : Nat} (a b t : Fin n)
     Function.update_idem, ← mul_assoc, phaseScalar_add, phaseScalar_zero]
   norm_num [phaseScalar_one]
 
+/-- The thirteen native gates between Toffoli's Hadamards form controlled-controlled Z. -/
+theorem toffoliMiddle_mul_apply {n : Nat} (a b t : Fin n)
+    (hab : a ≠ b) (hat : a ≠ t) (hbt : b ≠ t)
+    (M : Matrix (Register n) (Register n) ℂ) (x y : Register n) :
+    ((toffoliMiddle a b t hab hat hbt).matrix.val * M) x y =
+      (if x a && x b && x t then (-1 : ℂ) else 1) * M x y :=
+  middle_mul_apply a b t hab hat hbt M x y
+
 private theorem hmiddleh_mul_apply {n : Nat} (a b t : Fin n)
     (hab : a ≠ b) (hat : a ≠ t) (hbt : b ≠ t)
     (M : Matrix (Register n) (Register n) ℂ) (x y : Register n) :

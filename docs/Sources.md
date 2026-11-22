@@ -74,14 +74,18 @@ to that prototype or the discrete Fourier matrix is claimed. Deutsch–Jozsa sup
 parameterized network and resource contracts; no decision theorem follows for an arbitrary supplied
 oracle without its promise and semantic specification.
 
-## SQIR unitary modules and VOQC GateCancellation
+## SQIR core and VOQC GateCancellation
 
 | Pinned source responsibility | Lean implementation | Checked contract |
 | --- | --- | --- |
 | `SQIR/SQIR.v`: unitary syntax, U_R and standard gates, operand well-formedness | `SQIR/Syntax`, `Frontend`, `UnitaryProgram`, `NativeSyntax`, `ProgramGates` | Executable rational named gates and general real-angle U3/CNOT programs; bounded operands; checked raw input and lossless export. |
-| `SQIR/UnitarySem.v`: exact semantics and phase-insensitive congruence | `SQIR/Semantics`, `PhaseEquivalence` | Full complex unitary matrices; exact inverses, CP/TP density channels; an explicit unit-modulus phase witness implies equal channels without asserting exact matrix equality. |
-| `SQIR/UnitaryOps.v`: control, inverse, mapping, extension, parallel and repetition | `SQIR/Relabel`, `NativeEmbedding`, `UnitaryProgram`, `NativeCU`, `NativeCnotControl`, `NativeToffoli`, `NativeLowering`, `NativeControlAt`, `ProgramControlAt` | Actual operand remapping; arbitrary real-angle U3; native six-gate CU and fifteen-gate Toffoli; whole-program lowering to U3/CNOT lists; fresh leading and existing same-width coherent control; exact matrix/channel correspondence. |
-| `SQIR/Equivalences.v`: identities consumed by gate cancellation | `SQIR/Equivalences`, `HadamardDuality`, `PhaseEquivalence` | Disjoint and overlapping-control CNOT identities, target-X commutation, phase through H/CNOT/H and CNOT/phase/CNOT, and scalar-correct X/phase conjugation. |
+| `SQIR/UnitarySem.v`: exact semantics and phase-insensitive congruence | `SQIR/Semantics`, `PhaseEquivalence`, `ProgramPhaseEquivalence` | Full complex unitary matrices; exact inverses, CP/TP density channels; an explicit unit-modulus phase witness implies equal channels without asserting exact matrix equality. |
+| `SQIR/UnitaryOps.v`: control, inverse, mapping, extension, parallel and repetition | `SQIR/Relabel`, `NativeEmbedding`, `UnitaryProgram`, `NativeCU`, `NativeCnotControl`, `NativeToffoli`, `NativeLowering`, `NativeControlAt`, `ProgramControlAt`, `ProgramOperations` | Actual operand remapping; arbitrary real-angle U3; native six-gate CU and fifteen-gate Toffoli; whole-program lowering to U3/CNOT lists; fresh leading and existing same-width coherent control; exact matrix/channel correspondence. |
+| `SQIR/Equivalences.v`: gate, structural and projector identities | `SQIR/Equivalences`, `HadamardDuality`, `PhaseEquivalence`, `CoreEquivalences` | Disjoint and overlapping-control CNOT identities, X control/target correction, phase propagation, scalar-correct phase conjugation, SWAP routing/symmetry and projector equations. |
+| `SQIR/SQIR.v`, `DensitySem.v`: measured programs | `SQIR/Program`, `Measurement`, `DensitySemantics` | True-first measurement branches; skip, sequence, unitary embedding, reset/set and finite loops; exact arbitrary-matrix denotation, CP/TP, semantic congruence and reset two-Kraus formulas. |
+| `SQIR/NDSem.v`: pure reachable branches | `SQIR/NondeterministicSemantics` | Nonzero projection/norm guard, unnormalized vectors, relational equivalence, complete path enumeration and its exact density bridge retaining multiplicity. |
+| `SQIR/GateDecompositions.v`: controlled and higher controlled gates | `SQIR/GateDecompositions`, `RotationXSyntax`, `RotationXDecompositions`, `MultiControlledSyntax`, `MultiControlledDecompositions`, `MultiControlledRotations`, `FourControlledDecomposition` | Actual source optimized gate words, exact real-angle controlled U1/U2/U3 and CH, CCU1/CSWAP/CCZ, three/four-control X and controlled square-root-X; explicit RC3X relative phase. |
+| `SQIR/ExtractionGateSet.v`: named gate language and transforms | `SQIR/ExtractionSyntax`, `ExtractionSemantics`, `ExtractionLowering`, `ExtractionControl`, `ExtractionFrontend`, `ExtractionNaturality`, `ExtractionFreshness`, `ExtractionMap`, `ExtractionParallelTensor` | All fourteen arity-indexed constructors, checked natural operands, round trips; inverse, mapping, repetition, native decomposition stages and fuel-controlled coherent synthesis with a proved sufficient computed bound. |
 | `VOQC/UnitaryListRepresentation.v`, `VOQC/GateCancellation.v` | `VOQC/Matching`, `SourceMoves`, `SourceMatching`, `SourceMoveSemantics`, `Rewrite`, `PhaseCancellation`, `FullCancellation`, `Frontend` | All nine named source propagation families and their gap guards; deterministic unary/binary cancellation and phase fusion; exact matrix/channel preservation, nonincreasing gate count, and directed CNOT connectivity preservation for typed and raw workflows. |
 | Finite-register foundations | `ForMathlib/LinearAlgebra/Matrix/LocalUnitary`, `LocalUnitaryRelabel`, `UnitaryTransport`; `ForPhyslib/QuantumInfo/States/Pure/RationalPhase`, `Rotations`, `ControlledRotations` | Generic finite-product embeddings, diagonal/permutation commutation, coordinate transport and tensor laws; exact rational phases, real U3 and native controlled-U3 matrix identities. |
 
@@ -90,8 +94,9 @@ is an input assignment; list order is execution order, so a later gate multiplie
 Integer bit endianness is not implicit. The independent numerical checker explicitly uses
 coordinate zero as its least significant bit.
 
-The [completion checklist](CapabilityCompletion.md) covers the formerly partial unitary and
-GateCancellation responsibilities. The [SQIR](../SQIR/README.md) and [VOQC](../VOQC/README.md)
+The [SQIR core ledger](SQIRCoreCompletion.md) covers all eight files of the pinned `SQIR/`
+directory. The earlier [completion checklist](CapabilityCompletion.md) covers the formerly
+partial unitary and GateCancellation responsibilities. The [SQIR](../SQIR/README.md) and [VOQC](../VOQC/README.md)
 READMEs identify concrete APIs. General real-angle lowering is an exact mathematical Lean
 function and uses noncomputable real arithmetic; executable rational-angle checking and
 optimization remain separate from floating-point extraction.
@@ -107,8 +112,18 @@ separate `VOQC.cancel` inverse baseline retains its sublist theorem. Exact matri
 retains global phase; `Circuit.PhaseEquivalent` records its scalar explicitly and is not used to
 weaken the optimizer contract.
 
-Measurement/reset/general programs, other VOQC passes (including phase-polynomial RotationMerging,
-HadamardReduction and NotPropagation), placement/routing, extraction and algorithm libraries
-remain separate work packages. These capability correspondences do not assert file-by-file lemma
+The general-program measurement constructor puts the true branch first, as in the source.
+Branches are never renormalized. Density semantics sums both paths; nondeterministic semantics
+retains exactly the nonzero projected branches. Finite path lists preserve duplicate outputs,
+which is essential for their proved density-sum correspondence. The bounded-while cutoff is
+skip at zero fuel and is not an unbounded-divergence semantics.
+
+Extraction control uses explicit `Option` failure when supplied fuel is exhausted; its default
+wrapper computes sufficient fuel and is proved successful for every checked body with a valid
+fresh control. It lowers actual gates, with no arbitrary-matrix synthesis constructor.
+
+Other VOQC passes (including phase-polynomial RotationMerging, HadamardReduction and NotPropagation),
+placement/routing, external OCaml extraction packaging and the repository's `examples/` algorithm
+libraries remain separate work packages. These capability correspondences do not assert file-by-file lemma
 parity, identical optimizer traversal output, machine-checked Coq/Lean equivalence, or hardware
 cost/performance bounds.

@@ -11,3 +11,17 @@ public import SQIRTests.PhaseEquivalence
 public import SQIRTests.NativeLowering
 public import SQIRTests.NativeControlAt
 public import SQIRTests.ProgramControlAt
+public import SQIRTests.Measurement
+public import SQIRTests.Program
+public import SQIRTests.DensitySemantics
+public import SQIRTests.NondeterministicSemantics
+public import SQIRTests.CoreEquivalences
+public import SQIRTests.ProgramOperations
+public import SQIRTests.ProgramPhaseEquivalence
+public import SQIRTests.GateDecompositions
+public import SQIRTests.RotationXDecompositions
+public import SQIRTests.MultiControlled
+public import SQIRTests.MultiControlledRotations
+public import SQIRTests.FourControlledDecomposition
+public import SQIRTests.ExtractionGateSet
+public import SQIRTests.ExtractionParallelTensor

@@ -1,10 +1,11 @@
 # Completion scope for the existing SQIR and VOQC modules
 
-This increment completes the capabilities previously marked partial, against
+This initial completion increment covers the capabilities previously marked partial, against
 [`inQWIRE/SQIR@134fb942265091baa3e3972f78f72da41827351f`](https://github.com/inQWIRE/SQIR/tree/134fb942265091baa3e3972f78f72da41827351f).
 The scope is the unitary gate language, unitary circuit operations and the GateCancellation
-family. Measurement and general programs, unrelated optimization passes, hardware mapping,
-extraction tooling and algorithm case studies remain separate work packages.
+family. The subsequent [SQIR core completion](SQIRCoreCompletion.md) extends this to measurement,
+general programs, gate decompositions and the extraction gate set. Unrelated optimization passes,
+hardware mapping and algorithm case studies remain separate work packages.
 
 ## Unitary language and operations
 

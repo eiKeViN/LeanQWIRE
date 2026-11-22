@@ -121,3 +121,27 @@ noncomputable function; floating-point extraction, measurement/general programs,
 passes, hardware mapping and algorithm libraries remain separately identified work packages.
 The correspondence is capability-level and does not claim identical source traversal output,
 every helper lemma by name, or machine-checked equivalence to Coq.
+
+## Remaining SQIR core completion review (2026-11-22)
+
+The [eight-file ledger](SQIRCoreCompletion.md) limits this review to the pinned upstream
+`SQIR/` directory. Its source definitions were inspected alongside the actual Lean syntax,
+operators, emitted instructions and imported tests.
+
+| Connection inspected | Evidence and outcome |
+| --- | --- |
+| General commands use the source measurement convention | `Program.measure q t f` selects `t` for true and `f` for false, with unnormalized full-register projector branches. The bounded-loop zero cutoff is skip. Unequal branch-weight and coherent-spectator tests exercise the convention. |
+| Density and pure-branch semantics describe the same paths | The inductive nonzero-projection guard is equivalent to the source nonzero Euclidean-norm guard. `Program.outcomes` enumerates paths with duplicates; its exact density sum equals `Program.denote`. A reset fixture yields the same vector twice and density weight two. |
+| All-real phase equivalence is available beyond rational gates | Review initially found this interface missing. `ProgramPhaseEquivalence` now provides unit-scalar witnesses, equivalence, sequence/context laws and the arbitrary-matrix channel bridge, plus real Rz equations. Coherent control is correctly excluded from phase congruence, with a counterexample regression. |
+| Freshness survives the actual structured adjoint | Review initially found the high-level composition interface missing. `ProgramOperations` now proves equality of native operand support through nested dagger and exact same-width control/inverse/repetition laws. Tests include parallel, renaming and an inner coherent control. |
+| Optimized higher gates retain their phases | C3X and C4X have exact complete-register permutation contracts. RC3X has its explicit input-relative phase, including negative and imaginary branches; it is not identified with C3X. C3SQRTX realizes the source phase-sensitive square root, with the native 31/18/55/105 instruction counts retained. |
+| Extraction names have independent intended quantum actions | `ExtractionSemantics.intendedAppMatrix` uses elementary local operators, controlled operators, diagonals and basis permutations for all fourteen names. Its theorem connects actual native expansion to that separate specification, including the whole checked composition tree. |
+| Native control fuel cannot silently drop behavior | Zero or insufficient explicit fuel returns failure. The default checked wrapper computes sufficient depth and is proved successful with a valid fresh control, with exact enabled/disabled amplitude blocks. Raw checks precede all transforms. |
+| Actual parallel repetition equals a tensor power | Review initially found only a typing/literal-list theorem. `ExtractionParallelTensor` now proves the actual generated list equals an independent transported tensor product, with an entry-product formula and physical H specialization for every register width. |
+| External symbolic operand maps reach the proved semantics | `ExtractionMap` preserves source gate names and real parameters, commutes with lossless checking and realizes exactly the native instructionwise operand map. Raw permutation denotation is proved to be matrix transport, rather than only a well-typing claim. |
+| External checking exercises actual native definitions | The independent checker reflects actual Lean instruction lists and compares complete complex amplitudes against independent elementary gate specifications. It covers all thirteen decomposition families, spectators and reordered positions. |
+
+These fixes close the material capability gaps found in the eight-file scope. Internal
+natural-index padding, source traversal fuel, helper lemma names, OCaml extraction packaging
+and cross-assistant equivalence remain subject to the explicit representation boundaries in
+the ledger. Final whole-project build and axiom-audit evidence is recorded in `Validation.md`.
