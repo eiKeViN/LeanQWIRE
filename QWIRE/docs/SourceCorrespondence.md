@@ -4,21 +4,23 @@
 
 | Original responsibility | Lean implementation | Checked contract |
 | --- | --- | --- |
-| `Contexts.v`, wire types and primitives | `Contexts/Types`, `Contexts/ControlledUnitary`, `Contexts/Gate`, `Contexts/Gates/Basic`, `Contexts/Gates/Control`, `Contexts/Gates/ClassicalLogic` | Bit/qubit distinction; structural wire isomorphisms; standard gates, phases, recursively nested quantum/classical controls, nondestructive measurement and destructive Boolean channels. |
+| `Contexts.v`, wire types and primitives | `Contexts/*` | Bit/qubit distinction; structural wire isomorphisms; standard gates, phases, recursively nested quantum/classical controls, nondestructive measurement and destructive Boolean channels. |
 | `HOASCircuits.v`, `HOASLib.v`, `TypeChecking.v` | `Frontend/Pattern`, `Frontend/Program`, `Frontend/Fresh`, `Frontend/Renaming` | Exact named resource patterns; uniqueness; executable routing and typed numeric selection; fresh allocation; host continuations; box/unbox and composition. |
 | `DBCircuits.v` | `Frontend/DeBruijn` | First-order positional representation, host-binder elimination, exact core-lowering equality and semantic preservation in both modes. |
-| `Denotation.v`, `SemanticLib.v` | `Denotation/Circuit`, `Denotation/Soundness`, `Denotation/Classical` | Linear unnormalized density semantics; complete positivity; safe trace preservation; preservation of classical-wire block diagonality, including correlated tensor inputs. |
-| `Composition.v`, `Equations.v`, repetition in `HOASLib.v` | `Composition/Context`, `Equations/Basic`, `Composition/Combinators`, `Equations/Gates` | CSlib heterogeneous contexts; substitution congruence; generic repetition and tensor-pattern lifting; sequential, tensor, structural, gate and measurement equations. |
-| `UnitarySemantics.v` | `UnitarySemantics/Unitary`, `UnitarySemantics/Amplitude` | Syntactic dagger and both inverse laws for arbitrary unitaries; rectangular amplitude matrices for the preparation/assertion fragment; asserted density semantics equals matrix conjugation. |
-| `Ancilla.v` | `Ancilla/Basic`, `Ancilla/Prepare`, `Ancilla/Characterizations` | Safe/asserted equality; equivalence with asserted trace preservation and probability-one cleanup; probability bounds; register allocation and cleanup. |
+| `Denotation.v`, `SemanticLib.v` | `Denotation/*` | Linear unnormalized density semantics; complete positivity; safe trace preservation; preservation of classical-wire block diagonality, including correlated tensor inputs. |
+| `Composition.v`, `Equations.v`, repetition in `HOASLib.v` | `Composition/*`, `Equations/*` | CSlib heterogeneous contexts; substitution congruence; generic repetition and tensor-pattern lifting; sequential, tensor, structural, gate and measurement equations. |
+| `UnitarySemantics.v` | `UnitarySemantics/*` | Syntactic dagger and both inverse laws for arbitrary unitaries; rectangular amplitude matrices for the preparation/assertion fragment; asserted density semantics equals matrix conjugation. |
+| `Ancilla.v` | `Ancilla/*` | Safe/asserted equality; equivalence with asserted trace preservation and probability-one cleanup; probability bounds; register allocation and cleanup. |
 | `Symmetric.v` | `Symmetric` | Corrected source-action certificates and source-preserving conjugation/cleanup laws. The executable elementary reversible IR has its own home in `Oracle/Reversible`. |
 | `Oracles.v` | `Oracle/Boolean`, `Oracle/Compiler`, `Oracle/Network`, `Oracle/Primitives`, `Oracle/Reversible`, `Oracle/Physical`, `Oracle/Ancilla` | Recursive compute–uncompute Boolean compilation; source and arbitrary target correctness; all scratch restored; local NOT/CNOT/Toffoli realization; coherent matrix-map contract. |
-| `Arithmetic.v` | `Oracle/Arithmetic/Basic`, `Oracle/Arithmetic/Physical`, `Oracle/Arithmetic/Export` | Half/full adders; arbitrary-width ripple arithmetic; modular sum and carry; linear gate-count network; arbitrary target registers; carry cleanup. |
-| `HOASExamples.v`, `HOASProofs.v`, `Deutsch.v`, `GHZ.v` | `Examples/HOASExamples/{Basic,RepeatedCoin}`, `Examples/GHZ/{Basic,Share}` and the single-file examples under `Examples/` | Coin/Bell and repeated lifting; arbitrary-size GHZ and coherent share; Deutsch, typed Deutsch–Jozsa network, teleportation, superdense coding and QFT network. |
-| `QASM.v`, `QASMPrinter.v`, `QASMExamples.v` | `QASM/Syntax`, `QASM/Expression`, `QASM/Export`, `QASM/Validation`, `QASM/Reversible`, `QASM/Unitary`, `QASM/Dynamic` | Full surface syntax and checked rendering; named static and recursive-control emission; closed dynamic allocation/measurement/lifting compilation with guarded outputs; raw-core reconstruction and static layout/operand proofs. |
+| `Arithmetic.v` | `Oracle/Arithmetic/*` | Half/full adders; arbitrary-width ripple arithmetic; modular sum and carry; linear gate-count network; arbitrary target registers; carry cleanup. |
+| `HOASExamples.v`, `HOASProofs.v`, `Deutsch.v`, `GHZ.v` | `Examples/*` | Coin/Bell and repeated lifting; arbitrary-size GHZ and coherent share; Deutsch, typed Deutsch–Jozsa network, teleportation, superdense coding and QFT network. |
+| `QASM.v`, `QASMPrinter.v`, `QASMExamples.v` | `QASM/*` | Full surface syntax and checked rendering; named static and recursive-control emission; closed dynamic allocation/measurement/lifting compilation with guarded outputs; raw-core reconstruction and static layout/operand proofs. |
 | `Monad.v`, `Monoid.v`, matrix/tensor support | Mathlib, Physlib and CSlib | Existing algebraic and quantum interfaces reused; additions recorded in [Mathlib](../../ForMathlib/docs/UpstreamPlacement.md) and [Physlib](../../ForPhyslib/docs/UpstreamPlacement.md) placement records. |
 
-Implementation paths in this table are relative to `QWIRE/`; directory prefixes distinguish
+Implementation paths in this table are relative to `QWIRE/`; `X/*` denotes all Lean implementation
+files under `X/`, including subdirectories, rather than documentation or the sibling `X.lean` facade.
+Partial-directory correspondences retain explicit filenames. Directory prefixes distinguish
 similar basenames. Group entries such as `QWIRE.Contexts` and `QWIRE.Denotation` re-export their
 implementation leaves. The [ownership record](ModuleOwnership.md) explains shared homes,
 source-name exceptions and the retained `QWIRE.Soundness` facade. Public declaration namespaces

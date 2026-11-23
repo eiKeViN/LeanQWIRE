@@ -12,7 +12,7 @@ the upstream examples contain 27 Coq files; the Shor stack accounts for 12 of th
 | `ghz/GHZ.v` | `GHZ` | Actual adjacent-CNOT GHZ circuit, arbitrary prefix width within a larger zero-initialized register, exact complex state and actual native lowering. |
 | `examples/Deutsch.v` | `Deutsch` | Explicit Boolean-oracle action; constant/balanced output with its exact global sign; four concrete executable Boolean oracles and native lowering. |
 | `examples/BernsteinVazirani.v` | `BernsteinVazirani` | Arbitrary-width hidden-string phase-oracle contract, actual Hadamard/oracle/Hadamard circuit and exact hidden-string output; concrete gate-level realization. |
-| `error-correction/Common.v`, `ThreeQubitCode.v` | `ThreeQubitCode/Basic`, `ThreeQubitCode/PhaseFlip`, `ThreeQubitCode/Channel` | Literal five-wire coherent syndrome extraction/correction, actual decomposed Toffoli instructions, exact bit/phase-flip recovery for arbitrary complex logical amplitudes; complete logical matrix recovery after tracing ancillas. |
+| `error-correction/Common.v`, `ThreeQubitCode.v` | `ThreeQubitCode/*` | Literal five-wire coherent syndrome extraction/correction, actual decomposed Toffoli instructions, exact bit/phase-flip recovery for arbitrary complex logical amplitudes; complete logical matrix recovery after tracing ancillas. |
 
 The code uses the existing `Circuit`, `UnitaryProgram`, native lowering, coordinate gates,
 and matrix-map semantics. These cases are implementation-specific and do not require
@@ -24,16 +24,18 @@ These case-study contracts use actual SQIR gate/measurement programs, not separa
 
 | Source | Lean implementation | Established contract |
 | --- | --- | --- |
-| `examples/Utilities.v`, `DeutschJozsa.v` | `DeutschJozsa/Basic`, `DeutschJozsa/Placement`, `DeutschJozsa/Inductive` | Complete Boolean-oracle promise, exact zero-output probability `(1-2k/2^n)^2`, constant/balanced decisions; source leading/trailing target placement and inductive truth-table/count/block certificates connected by proved semantic bridges. |
+| `examples/Utilities.v`, `DeutschJozsa.v` | `DeutschJozsa/*` | Complete Boolean-oracle promise, exact zero-output probability `(1-2k/2^n)^2`, constant/balanced decisions; source leading/trailing target placement and inductive truth-table/count/block certificates connected by proved semantic bridges. |
 | `examples/Superdense.v` | `Superdense` | Actual Bell/X/Z/decoding circuit and exact communication of both classical message bits. |
 | `examples/Teleport.v` | `Teleport` | Coherent teleportation circuit, measured/reset program, arbitrary complex density matrices, four equiprobable unnormalized branches and exact nondeterministic outputs. |
-| `error-correction/NineQubitCode.v` | `NineQubitCode/Block`, `NineQubitCode/PhaseWords`, `NineQubitCode/Basic`, `NineQubitCode/LocalErrors`, `NineQubitCode/Unitary`, `NineQubitCode/UnitaryChannel` | Actual block/tensor encoder and decomposed-Toffoli decoder, arbitrary same-block Z words and at most one X per block; arbitrary local 2x2 complex errors, unitary syndrome normalization, Born weights and mixed logical-state recovery after genuine ancilla partial trace. |
-| `examples/QPE.v` | `QPE/QFT`, `QPE/Reversal`, `QPE/State`, `QPE/Powers`, `QPE/Basic` | Actual H/controlled-phase cascade, deterministic SWAP output reversal, exact conventional Fourier matrix and inverse; synthesized controlled powers, exact finite-binary eigenphase recovery and variable-power eigenvector equivalence. |
-| `examples/Grover.v` | `Grover/Basic`, `Grover/Angle`, `Grover/Rotation`, `Grover/Search`, `Grover/Padded` | Actual recursively controlled reflection, normalized good/bad subspaces, exact alternating-sign iteration and `sin^2((2i+1)theta)` success; full padded Boolean oracle with physical kickback target, clean workspace and ancillary marginal. |
+| `error-correction/NineQubitCode.v` | `NineQubitCode/*` | Actual block/tensor encoder and decomposed-Toffoli decoder, arbitrary same-block Z words and at most one X per block; arbitrary local 2x2 complex errors, unitary syndrome normalization, Born weights and mixed logical-state recovery after genuine ancilla partial trace. |
+| `examples/QPE.v` | `QPE/*` | Actual H/controlled-phase cascade, deterministic SWAP output reversal, exact conventional Fourier matrix and inverse; synthesized controlled powers, exact finite-binary eigenphase recovery and variable-power eigenvector equivalence. |
+| `examples/Grover.v` | `Grover/*` | Actual recursively controlled reflection, normalized good/bad subspaces, exact alternating-sign iteration and `sin^2((2i+1)theta)` success; full padded Boolean oracle with physical kickback target, clean workspace and ancillary marginal. |
 | `examples/Simon.v` | `Simon` | Exact joint amplitudes and collision-sum marginal; injective uniform distribution and hidden-period distribution supported on zero binary inner product, with probability `1/2^(n-1)`. |
-| `examples/Wiesner.v` | `Wiesner/Basic`, `Wiesner/Measured` | Actual tensor X/H encoding and basis decoding; arbitrary-width exact amplitudes, matching-basis recovery and mismatch probability `2^(-d)`, including the measured program. |
+| `examples/Wiesner.v` | `Wiesner/*` | Actual tensor X/H encoding and basis decoding; arbitrary-width exact amplitudes, matching-basis recovery and mismatch probability `2^(-d)`, including the measured program. |
 
-Names in the implementation column are relative to `SQIR/Examples/`. The default aggregates
+Names in the implementation column are relative to `SQIR/Examples/`; `X/*` denotes all Lean
+implementation files under `X/`, including subdirectories, rather than documentation or the sibling
+`X.lean` facade. Partial-directory correspondences retain explicit filenames. The default aggregates
 include all production and regression modules. Source helper lemmas are reused or reorganized
 rather than copied by name. Independent checks exercise actual emitted U3/CNOT lists and the
 actual nested measurement program; details belong to [Validation.md](../../docs/Validation.md).

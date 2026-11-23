@@ -7,7 +7,9 @@ following the [mathematics stage](Mathematics.md).
 
 ## Module layout and imports
 
-Implementation paths below are relative to `SQIR/Shor/`. Multi-file source responsibilities
+Implementation paths below are relative to `SQIR/Shor/`; `X/*` denotes all Lean implementation
+files under `X/`, including subdirectories, rather than documentation or the sibling `X.lean` facade.
+Partial-directory correspondences retain explicit filenames. Multi-file source responsibilities
 have one directory and a same-name public import facade: `RCIR`, `QPEGeneral`, `ContFrac`,
 `Reduction`, `ExtrShor` and `Main`. The source `Shor.v` group uses the descriptive name
 `OrderFinding` to avoid `Shor/Shor/`; the established `Arithmetic/` directory remains the
@@ -73,12 +75,12 @@ period one, where successful order recovery need not yield a proper factor.
 | Modular accumulation | `Arithmetic/ModularSum`: n data-bit-controlled additions of classically prepared residues `(C*2^i)%N`, with all preparation reversed. This replaces the source's mutable doubling/history construction and preserves its multiplication responsibility. |
 | In-place clean modular multiplication | `Arithmetic/ModularMultiply`, `Arithmetic/MultiplyCleanup`, `Arithmetic/SwapWords`: compute the product into an accumulator, physically swap the n data bits, then run the inverse-constant computation backwards. `Arithmetic/ModularInverse` reuses Mathlib's extended-Euclidean `ZMod.inv`; no order/factor search supplies the inverse. |
 | Register conventions | `Registers` and `Arithmetic/Endian`, `Arithmetic/ModularLayout`, `Arithmetic/ModularWires`: only the data operand labels are reversed between LE arithmetic and the public BE interface. No physical endian SWAP network is emitted; scratch labels remain fixed. |
-| `QPEGeneral.v` | `QPEGeneral/Grid`, `QPEGeneral/Approximation`, `QPEGeneral/Sampling`: exact nearest samples, actual non-dyadic inverse-QFT bounds and Born/PMF marginals; these reuse the shared `Probability` interface. |
-| `ContFrac.v` | `ContFrac/Basic`, `ContFrac/ClassicalRecovery`, `ContFrac/RegisterRecovery`: bounded executable convergents and validation, exact-order recovery and the measured-register/factor consumer bridge. |
+| `QPEGeneral.v` | `QPEGeneral/*`: exact nearest samples, actual non-dyadic inverse-QFT bounds and Born/PMF marginals; these reuse the shared `Probability` interface. |
+| `ContFrac.v` | `ContFrac/*`: bounded executable convergents and validation, exact-order recovery and the measured-register/factor consumer bridge. |
 | `NumTheory.v`, `EulerTotient.v` | General order, gcd, CRT, density and counting foundations are reused/staged under Mathlib. Application-specific checked factor extraction is in `Reduction/Postprocess`; see the mathematical ledger for the canonical APIs. |
-| `Reduction.v` | `Reduction/Postprocess`, `Reduction/GoodBases`, `Reduction/LocalOrders`, `Reduction/Counting`: checked gcd factors, constructive favorable bases and actual half-of-bases counting, including nonsquarefree moduli. |
-| `Shor.v` | `OrderFinding/OrbitStates`, `OrderFinding/Abstract`, `OrderFinding/OrbitPowers`, `OrderFinding/PhaseRecoveryProbability`, `OrderFinding/ModularPowers`, `OrderFinding/Initialization`, `OrderFinding/ConstructedCircuit`, `OrderFinding/OrderRecovery`: orbit spectra and sampling meet classically computed power constants, actual preparation/QPE and arithmetic. Exact-order probability applies to all coprime bases, independently of factorability. |
-| `ExtrShor.v` / executable extraction | `ExtrShor/SymbolicNative`, `ExtrShor/SymbolicQPE`, `ExtrShor/ExecutablePlan`, `ExtrShor/QASM`: a computable rational-times-pi U3/CNOT list, with exact realization equal to the constructed circuit, equality of its complete Born/grid laws and a checked typed assembly adapter. No real-number reflection is used in code generation. |
+| `Reduction.v` | `Reduction/*`: checked gcd factors, constructive favorable bases and actual half-of-bases counting, including nonsquarefree moduli. |
+| `Shor.v` | `OrderFinding/*`: orbit spectra and sampling meet classically computed power constants, actual preparation/QPE and arithmetic. Exact-order probability applies to all coprime bases, independently of factorability. |
+| `ExtrShor.v` / executable extraction | `ExtrShor/*`: a computable rational-times-pi U3/CNOT list, with exact realization equal to the constructed circuit, equality of its complete Born/grid laws and a checked typed assembly adapter. No real-number reflection is used in code generation. |
 | `Main.v` | `Main/ClassicalBody`, `Main/Success`, `Main/VerifiedBody`, `Main/Algorithm`, `Main/Execution`: complete uniform-base/gcd/quantum/classical body, checked receipt processing and independent retries. The raw-receipt law is proved equal to the body distribution. |
 | Original quantitative Main bound | `Main/SourceBounds`: the source kappa constant and original single-round/retry bounds are proved corollaries for the actual constructed algorithm. |
 | `Resource.v` / `ResourceShor.v` | `Resources`, arithmetic `*Resources` modules and `CompleteResources`: count actual native/exported instructions, include every cleanup/control operation, and prove polynomial gate and linear qubit bounds. Source extraction-gate constants are not reused as native counts. |
