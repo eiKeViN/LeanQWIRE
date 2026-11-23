@@ -7,19 +7,23 @@ verifying quantum circuits, proving algorithm and error-correction examples, and
 optimization and routing transformations.
 
 Mathematical, quantum and general computer-science foundations reuse Mathlib, Physlib and CSlib,
-with additions staged in [ForMathlib](ForMathlib/), [ForPhyslib](ForPhyslib/) and [ForCSlib](ForCSlib/).
+with staging areas in [ForMathlib](ForMathlib/), [ForPhyslib](ForPhyslib/) and [ForCSlib](ForCSlib/).
 
 | Ecosystem project | Scope | Implementation status |
 | --- | --- | --- |
-| [QWIRE / ReQWIRE](https://github.com/inQWIRE/QWIRE) | Typed circuits, density semantics, ancillas and reversible synthesis | [Implemented](QWIRE/) · source [`6cb3e5a`](https://github.com/inQWIRE/QWIRE/tree/6cb3e5acdf3cc7351ac839c2339f5124a160cc31) |
-| [SQIR](https://github.com/inQWIRE/SQIR) | Fixed-register programs, [algorithm/QEC cases](SQIR/Examples/README.md) and [constructed Shor](SQIR/Shor/README.md) | [Implemented](SQIR/) · source [`134fb942`](https://github.com/inQWIRE/SQIR/tree/134fb942265091baa3e3972f78f72da41827351f/SQIR) |
-| [VOQC](https://github.com/inQWIRE/SQIR) | Optimization, compilation, layouts and routing | [Implemented](VOQC/) · source [`134fb942`](https://github.com/inQWIRE/SQIR/tree/134fb942265091baa3e3972f78f72da41827351f/VOQC) |
-| [QuantumLib](https://github.com/inQWIRE/QuantumLib) | Mathematical and quantum foundations via Mathlib/Physlib | Foundations reused |
+| [QWIRE / ReQWIRE](https://github.com/inQWIRE/QWIRE) | Typed circuits, density semantics, ancillas and reversible synthesis | [Completed](QWIRE/) · source [`6cb3e5a`](https://github.com/inQWIRE/QWIRE/tree/6cb3e5acdf3cc7351ac839c2339f5124a160cc31) |
+| [SQIR](https://github.com/inQWIRE/SQIR) | Fixed-register programs, [algorithm/QEC cases](SQIR/Examples/README.md) and [constructed Shor](SQIR/Shor/README.md) | [Completed](SQIR/) · source [`134fb942`](https://github.com/inQWIRE/SQIR/tree/134fb942265091baa3e3972f78f72da41827351f/SQIR) |
+| [VOQC](https://github.com/inQWIRE/SQIR) | Optimization, compilation, layouts and routing | [Completed](VOQC/) · source [`134fb942`](https://github.com/inQWIRE/SQIR/tree/134fb942265091baa3e3972f78f72da41827351f/VOQC) |
+| [QuantumLib](https://github.com/inQWIRE/QuantumLib) | Mathematical and quantum foundations | Covered via Mathlib/Physlib |
 | [VQO](https://github.com/inQWIRE/VQO) | Compilation | Not implemented |
 | [Heisenberg-Logic](https://github.com/inQWIRE/Heisenberg-Logic) | Stabilizer reasoning | Not implemented |
 | [VyZX](https://github.com/inQWIRE/VyZX) | Diagrammatic reasoning and automation | Not implemented |
 | [ViCAR](https://github.com/inQWIRE/ViCAR) | Diagrammatic reasoning and automation | Not implemented |
 | [TensorRocq](https://github.com/inQWIRE/TensorRocq) | Diagrammatic reasoning and automation | Not implemented |
+
+Project status tracks the initial implementation stage: `Completed` marks finished initial
+implementation work; `In-progress` marks work underway. Code optimization will be considered
+in a future stage and is currently outside the project agenda.
 
 Language and ancilla references:
 [QWIRE Practice](https://arxiv.org/abs/1803.00699) and [ReQWIRE](https://arxiv.org/abs/1901.10118).
