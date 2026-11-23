@@ -20,7 +20,7 @@ import Lean.Util.CollectAxioms
 open Lean Elab Command in
 run_cmd do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  let roots := #[`QWIRE, `QWIRETests, `ForMathlib, `ForPhyslib, `ForCSLib]
+  let roots := #[`QWIRE, `QWIRETests, `ForMathlib, `ForPhyslib, `ForCSlib]
   let env ← getEnv
   let mut checked : Nat := 0
   for (n, _) in env.constants.toList do

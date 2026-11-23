@@ -1,0 +1,79 @@
+# QWIRE / ReQWIRE contracts and source correspondence
+
+## QWIRE / ReQWIRE source correspondence
+
+| Original responsibility | Lean implementation | Checked contract |
+| --- | --- | --- |
+| `Contexts.v`, wire types and primitives | `Types`, `ControlledUnitary`, `Gate`, `Gates/Basic`, `Gates/Control`, `Gates/ClassicalLogic` | Bit/qubit distinction; structural wire isomorphisms; standard gates, phases, recursively nested quantum/classical controls, nondestructive measurement and destructive Boolean channels. |
+| `HOASCircuits.v`, `HOASLib.v`, `TypeChecking.v` | `Frontend/Pattern`, `Program`, `Fresh` | Exact named resource patterns; uniqueness; executable routing and typed numeric selection; fresh allocation; host continuations; box/unbox and composition. |
+| `DBCircuits.v` | `Frontend/DeBruijn` | First-order positional representation, host-binder elimination, exact core-lowering equality and semantic preservation in both modes. |
+| `Denotation.v`, `SemanticLib.v` | `Circuit`, `Soundness`, `Classical` | Linear unnormalized density semantics; complete positivity; safe trace preservation; preservation of classical-wire block diagonality, including correlated tensor inputs. |
+| `Composition.v`, `Equations.v`, repetition in `HOASLib.v` | `Context`, `Equations`, `Combinators`, `Gates/Equations` | CSlib heterogeneous contexts; substitution congruence; generic repetition and tensor-pattern lifting; sequential, tensor, structural, gate and measurement equations. |
+| `UnitarySemantics.v` | `Unitary`, `Amplitude` | Syntactic dagger and both inverse laws for arbitrary unitaries; rectangular amplitude matrices for the preparation/assertion fragment; asserted density semantics equals matrix conjugation. |
+| `Ancilla.v` | `Ancilla`, `Prepare`, `Soundness` | Safe/asserted equality; equivalence with asserted trace preservation and probability-one cleanup; probability bounds; register allocation and cleanup. |
+| `Symmetric.v` | `Symmetric`, `Oracle/Reversible` | Corrected source-action certificates; reversible elementary syntax, dagger and inverse semantics. |
+| `Oracles.v` | `Oracle/Boolean`, `Compiler`, `Network`, `Primitives`, `Physical`, `Ancilla` | Recursive compute–uncompute Boolean compilation; source and arbitrary target correctness; all scratch restored; local NOT/CNOT/Toffoli realization; coherent matrix-map contract. |
+| `Arithmetic.v` | `Oracle/Arithmetic`, `ArithmeticPhysical` | Half/full adders; arbitrary-width ripple arithmetic; modular sum and carry; linear gate-count network; arbitrary target registers; carry cleanup. |
+| `HOASExamples.v`, `HOASProofs.v`, `Deutsch.v`, `GHZ.v` | `Examples/` | Coin/Bell and repeated lifting; arbitrary-size GHZ and coherent share; Deutsch, typed Deutsch–Jozsa network, teleportation, superdense coding and QFT network. |
+| `QASM.v`, `QASMPrinter.v`, `QASMExamples.v` | `QASM/Syntax`, `Expression`, `Export`, `Validation`, `Reversible`, `Unitary`, `Dynamic` | Full surface syntax and checked rendering; named static and recursive-control emission; closed dynamic allocation/measurement/lifting compilation with guarded outputs; raw-core reconstruction and static layout/operand proofs. |
+| `Monad.v`, `Monoid.v`, matrix/tensor support | Mathlib, Physlib and CSlib | Existing algebraic and quantum interfaces reused; additions recorded in [Mathlib](../../ForMathlib/docs/UpstreamPlacement.md) and [Physlib](../../ForPhyslib/docs/UpstreamPlacement.md) placement records. |
+
+Module names in this table are relative to `QWIRE/`. Tests exercise actual frontends, emitted
+instructions and circuit networks, as well as negative ancilla claims. [validation](Validation.md) records the
+final build and axiom audit; [the source-review snapshots](../../docs/history/SourceReviews.md) records the independent coverage review.
+
+## Semantic conventions
+
+Matrices and linear maps come from Mathlib and Physlib's QuantumInfo. A classical bit has a
+two-element basis and remains distinct from a qubit in the syntax. Classical compatibility forbids
+coherences between distinct classical-coordinate values while allowing quantum coherences and
+correlations.
+
+Dynamic lifting consumes a classical bit and sums the outputs of its two unnormalized diagonal
+branches. Safe assertions take a trace; asserted semantics selects the claimed basis outcome
+without renormalization. Validity compares both linear maps on every input matrix. The statewise
+probability-one and trace-preservation characterizations are proved equivalent.
+
+Tensor association and unit factors are explicit. Structural routing preserves wire kinds.
+Reversible compiler correctness includes arbitrary output targets and off-diagonal entries;
+workspace cleanup is a theorem about the assembled circuit with allocation and assertions.
+
+## Correspondence boundaries
+
+This is a Lean reimplementation with source-level responsibility correspondence, not a Coq-to-Lean
+translation or a machine-checked cross-language equivalence. Intrinsic resource typing replaces
+Coq's sparse optional contexts and separate extrinsic typing derivations. The fresh allocator uses
+monotone fresh names rather than recycling holes; first-order context annotations retain nominal
+names at the type level.
+
+The original repository contains admitted proofs. None are imported as axioms. Its unrestricted
+source-symmetry source-noop claim has a concrete counterexample; the corrected contract and exact
+finding are documented in [SourceSymmetry](SourceSymmetry.md).
+
+QASM serialization distinguishes named static, named recursive controls, and closed dynamic circuits.
+Opaque complex matrices require a supplied named elaboration; they are not automatically synthesized.
+Dynamic compilation returns guarded output layouts and has a configurable finite guard-expansion
+budget. Assertions are exported in safe semantics. Phase constructors require closed expressions
+and explicit domain certificates. Logical output ports are part of the export result. Static
+layout/instruction and raw reconstruction proofs do not establish an end-to-end theorem against an
+external OpenQASM interpreter. Independent parser/numerical checks are recorded in [validation](Validation.md).
+Original extraction helpers and notation are not Lean APIs. See [the source-review snapshots](../../docs/history/SourceReviews.md) for any remaining
+substantive implementation obligations; this table alone is not a claim of file-by-file theorem parity.
+
+The QFT example reconstructs the conventional controlled-phase cascade and output reversal. The
+pinned historical prototype omits controlled phases in its first two `rotations` cases; no equality
+to that prototype or the discrete Fourier matrix is claimed. Deutsch–Jozsa supplies the typed
+parameterized network and resource contracts; no decision theorem follows for an arbitrary supplied
+oracle without its promise and semantic specification.
+
+## Maintenance checks from source review
+
+- Frontend changes must preserve actual lowering, both density interpretations and wire kinds.
+  Host-function naturality is not assumed; `.embed` is the explicit typed core escape.
+- `Network.toCircuit` is an abstract permutation realization. Physical synthesis claims use
+  `Reversible` / `physicalCircuit` and their actual gate correspondence, with clean workspace
+  on the prepared subspace and arbitrary coherent input matrices.
+- Symmetry and cleanup changes must retain the corrected source-action condition; consult
+  [the counterexample and replacement contract](SourceSymmetry.md).
+- Export changes additionally follow [the QASM export contract](../QASM/docs/ExportContract.md). Closed review findings are
+  historical evidence, not a list of current missing capabilities.

@@ -1,4 +1,8 @@
-# Independent source and semantic review
+# Source-review snapshots
+
+These are dated development snapshots, not the current capability specification.
+Use the implementation READMEs for current contracts and local validation guides for commands.
+Numerical counts and statements about then-remaining work belong to their recorded stage.
 
 Reviewed against inQWIRE/QWIRE revision
 [`6cb3e5acdf3cc7351ac839c2339f5124a160cc31`](https://github.com/inQWIRE/QWIRE/tree/6cb3e5acdf3cc7351ac839c2339f5124a160cc31).
@@ -76,7 +80,7 @@ substantive connections, rather than correctness of a separately specified evalu
   builds the recursive gate network and proves typing/physicality; it does not yet prove equality
   to the discrete Fourier matrix or to the historical prototype with omitted early rotations. Deutsch–Jozsa supplies a typed network and resource contracts, not a decision theorem for arbitrary supplied oracles. Original example variants and historical optimization lemmas
   require individual correspondence work.
-- Final whole-project build and transitive axiom-audit results belong to `Validation.md`.
+- Final whole-project build and transitive axiom-audit results belong to `docs/history/ValidationStages.md`.
   Targeted builds during development do not substitute for that final check. The historical Coq
   project was inspected as source; its proof gaps are not imported as Lean axioms.
 
@@ -92,16 +96,16 @@ The initial work packages at LeanQWIRE commit `414bf114` were reviewed against t
 | Matrix semantics retains coherence, gate signs and execution order | Tests transport an imaginary off-diagonal matrix unit, check Hadamard's negative normalized entry, and distinguish X-then-Z from Z-then-X by amplitudes -1 and +1. |
 | Generic optimizer assumptions are discharged for actual gates | `cancel_matrix` instantiates `optimize_product` with `Gate.matrix`, proved primitive involutions, and `Gate.matrix_commute`. The public theorem leaves no commutation or semantic-preservation assumption for callers. |
 | Optimizer output is executable and respects interference barriers | Kernel reduction checks separated/interleaved/cascading cancellations, overlapping blockers, reversed CNOT operands, and a twelve-gate network reducing to identity. A raw input is checked before any cancellation, so malformed pairs cannot disappear before validation. |
-| Global audit includes every new implementation and regression package | `ProjectTests/Axioms.lean` imports all three test aggregates and checks implementation, test and staging module prefixes. Current results are in `Validation.md`. |
+| Global audit includes every new implementation and regression package | `ProjectTests/Axioms.lean` imports all three test aggregates and checks implementation, test and staging module prefixes. Current results are in `docs/history/ValidationStages.md`. |
 
 No semantic correctness issue remained in that review. Its result was a checked H/X/Z/CNOT
 fixed-register fragment and a conservative disjoint-support cancellation pass, with precise
-coverage boundaries in the implementation READMEs and `Sources.md`. This review does not expand
+coverage boundaries in the implementation READMEs and `docs/References.md`. This review does not expand
 those boundaries to complete SQIR/VOQC parity or a Coq-to-Lean equivalence theorem.
 
 ## Unitary and GateCancellation completion review (2026-11-22)
 
-The current [completion checklist](CapabilityCompletion.md) was reviewed against actual code,
+The current [completion checklist](UnitaryGateCancellation.md) was reviewed against actual code,
 source responsibility and the final public/default import graph.
 
 | Connection inspected | Current evidence |
@@ -113,7 +117,7 @@ source responsibility and the final public/default import graph.
 | Native Toffoli preserves phase and spectators | The exact fifteen instructions realize the full basis permutation on arbitrary registers. Independent tests use nonadjacent reordered controls and imaginary off-diagonal coherence. |
 | Every GateCancellation family reaches the runnable pass | Nine literal and nine gapped optimizer-output tests, plus guard/feedback blockers, exercise the default deterministic pass. `SourceMove.correct` discharges all nine exact interleaved equations; no unproved commutation assumption remains at its public API. |
 | Transformation-specific invariants are stated correctly | Full phase fusion preserves exact matrices/channels, gate-count bounds and directed CNOT constraints. Only the separate inverse-cancellation baseline claims output-sublist preservation. |
-| Every source and regression module is audited | Both public and test aggregates are imported explicitly by `ProjectTests/Axioms.lean`; static import-graph checking reports no orphan project module. Final counts and independent amplitude checks are in `Validation.md`. |
+| Every source and regression module is audited | Both public and test aggregates are imported explicitly by `ProjectTests/Axioms.lean`; static import-graph checking reports no orphan project module. Final counts and independent amplitude checks are in `docs/history/ValidationStages.md`. |
 
 Review found no remaining mathematical capability gap in this completion scope. The final
 whole-project build and axiom audit passed. Exact real-angle synthesis remains a mathematical
@@ -124,7 +128,7 @@ every helper lemma by name, or machine-checked equivalence to Coq.
 
 ## Remaining SQIR core completion review (2026-11-22)
 
-The [eight-file ledger](SQIRCoreCompletion.md) limits this review to the pinned upstream
+The [eight-file ledger](../../SQIR/docs/Core.md) limits this review to the pinned upstream
 `SQIR/` directory. Its source definitions were inspected alongside the actual Lean syntax,
 operators, emitted instructions and imported tests.
 
@@ -144,11 +148,11 @@ operators, emitted instructions and imported tests.
 These fixes close the material capability gaps found in the eight-file scope. Internal
 natural-index padding, source traversal fuel, helper lemma names, OCaml extraction packaging
 and cross-assistant equivalence remain subject to the explicit representation boundaries in
-the ledger. Final whole-project build and axiom-audit evidence is recorded in `Validation.md`.
+the ledger. Final whole-project build and axiom-audit evidence is recorded in `docs/history/ValidationStages.md`.
 
 ## Remaining VOQC completion review (2026-11-22)
 
-Independent reviews inspected all [23 pinned Coq source files](VOQCCompletion.md) against actual
+Independent reviews inspected all [23 pinned Coq source files](../../VOQC/docs/Coverage.md) against actual
 Lean transforms, intended operators and their public contracts. Ready capabilities were checked
 through targeted builds before the default whole-project build.
 
@@ -165,11 +169,11 @@ through targeted builds before the default whole-project build.
 No remaining material semantic defect or capability gap was found within the documented scope
 after these fixes. Source callback/tie-order adaptations, exact-real noncomputability and external
 packaging boundaries are centralized in the ledger. The final seven-target build and transitive
-axiom audit passed; counts and independent actual-output checks belong to `Validation.md`.
+axiom audit passed; counts and independent actual-output checks belong to `docs/history/ValidationStages.md`.
 
 ## SQIR algorithm and QEC example increment (2026-11-22)
 
-The [example ledger](SQIRExamples.md) fixes this increment to GHZ, Deutsch,
+The [example ledger](../../SQIR/Examples/docs/Coverage.md) fixes this increment to GHZ, Deutsch,
 Bernstein–Vazirani and the three-qubit bit/phase-flip codes. Independent review followed
 actual instruction definitions through their matrix semantics and emitted native lists.
 
@@ -187,11 +191,11 @@ No material defect remained within these first-increment contracts. Source syndr
 helpers can be recovered by linear extension from the syndrome-basis API; explicit source
 `|+>`/`|->` intermediate formulas are represented through the physical basis-change operator.
 Neither helper-name parity nor cross-assistant equivalence is claimed. Final build, axiom
-audit and independent numerical results are recorded in [Validation.md](Validation.md).
+audit and independent numerical results are recorded in [Validation.md](ValidationStages.md).
 
 ## Remaining non-Shor SQIR examples (2026-11-22)
 
-Independent source-responsibility review covered all remaining rows in [SQIRExamples.md](SQIRExamples.md).
+Independent source-responsibility review covered all remaining rows in [SQIRExamples.md](../../SQIR/Examples/docs/Coverage.md).
 
 | Reviewed connection | Outcome |
 | --- | --- |

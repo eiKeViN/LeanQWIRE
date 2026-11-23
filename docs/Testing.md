@@ -1,0 +1,23 @@
+# Whole-project validation
+
+From the repository root, use the pinned toolchain and manifests:
+
+```sh
+lake exe cache get  # setup or dependency-cache refresh
+lake build
+```
+
+The seven default targets build all public and regression aggregates and the
+[transitive axiom audit](../ProjectTests/README.md). Only `propext`, `Classical.choice` and
+`Quot.sound` are allowed; every implementation/test/staging module must remain reachable.
+Do not add proof holes, new axioms or `native_decide`. Check documentation links, staging
+dependency directions and `git diff --check` for relevant changes.
+
+Use the touched component's [QWIRE](../QWIRE/docs/Validation.md),
+[SQIR](../SQIR/docs/Validation.md), [Shor](../SQIR/Shor/docs/Validation.md) or
+[VOQC](../VOQC/docs/Validation.md) guide for meaningful independent checks. Exporters must
+consume actual Lean outputs rather than a second hand-written implementation.
+The [script index](../scripts/README.md) identifies entry points and optional dependencies.
+
+[Dated validation snapshots](history/ValidationStages.md) record historical results and
+counts. They are not a current build status or a substitute for rerunning relevant checks.

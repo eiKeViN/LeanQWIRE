@@ -1,10 +1,14 @@
-# Completion scope for the existing SQIR and VOQC modules
+# Initial unitary and GateCancellation scope
+
+These are dated development snapshots, not the current capability specification.
+Use the implementation READMEs for current contracts and local validation guides for commands.
+Numerical counts and statements about then-remaining work belong to their recorded stage.
 
 This initial completion increment covers the capabilities previously marked partial, against
 [`inQWIRE/SQIR@134fb942265091baa3e3972f78f72da41827351f`](https://github.com/inQWIRE/SQIR/tree/134fb942265091baa3e3972f78f72da41827351f).
 The scope is the unitary gate language, unitary circuit operations and the GateCancellation
-family. The subsequent [SQIR core completion](SQIRCoreCompletion.md) extends this to measurement,
-general programs, gate decompositions and the extraction gate set. The subsequent [VOQC completion](VOQCCompletion.md) covers the remaining optimization passes
+family. The subsequent [SQIR core completion](../../SQIR/docs/Core.md) extends this to measurement,
+general programs, gate decompositions and the extraction gate set. The subsequent [VOQC completion](../../VOQC/docs/Coverage.md) covers the remaining optimization passes
 and hardware mapping. Algorithm case studies and external extraction packaging remain separate.
 
 ## Unitary language and operations

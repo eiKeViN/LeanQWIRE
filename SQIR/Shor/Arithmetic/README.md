@@ -1,0 +1,5 @@
+# Shor reversible arithmetic
+
+Start with `ModularLayout` / `ModularWires` for the full physical layout, then the changed
+adder/summer/multiplier and its `*Resources` module. [Implementation contracts](../docs/Implementation.md)
+cover complete scratch restoration, endian adaptation and native resource bounds.

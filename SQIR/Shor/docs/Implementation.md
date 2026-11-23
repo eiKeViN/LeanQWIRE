@@ -3,7 +3,7 @@
 Reference: `inQWIRE/SQIR@134fb942265091baa3e3972f78f72da41827351f`, the twelve
 `examples/shor/*.v` files and their external-extraction README. This implementation
 completes the arithmetic, circuit-generation, sampling and quantum-resource responsibilities
-following the [mathematics stage](ShorMathematics.md).
+following the [mathematics stage](Mathematics.md).
 
 ## Final theorem and program
 
@@ -151,3 +151,14 @@ independent regression, not to the exact Lean theorem. Detailed results are in
 - The success domain is odd, non-prime-power `N>1`. Automatic prime/even/prime-power preprocessing
   is not part of that source theorem; the upstream runtime also leaves this preprocessing open.
   No unrestricted-input factoring guarantee or physical-noise theorem is claimed.
+
+## Implementation reuse decisions
+
+Reversible compilation reuses SQIR's X/SWAP/CNOT/Toffoli definitions, `NativeControlAt`,
+`NativeLowering` and extraction facilities. RCIR syntax, application wire layouts and arithmetic
+remain Shor-specific. `SymbolicNative` reuses native gate conventions; `SymbolicQPE` reuses
+`Examples/QFT*`; the export adapter reuses QWIRE `QASM/{Syntax,Expression,Export,Validation}`.
+Gate profiles count actual emitted lists. Receipt sampling reuses the existing PMF/body/
+first-success definitions. General mathematical searches are recorded with the corresponding
+[Mathlib](../../../ForMathlib/docs/UpstreamPlacement.md) and
+[Physlib](../../../ForPhyslib/docs/UpstreamPlacement.md) staging modules.

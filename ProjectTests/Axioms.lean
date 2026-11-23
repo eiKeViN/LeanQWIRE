@@ -18,7 +18,7 @@ open Lean Elab Command in
 run_cmd do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let roots := #[`QWIRE, `QWIRETests, `SQIR, `SQIRTests, `VOQC, `VOQCTests,
-    `ForMathlib, `ForPhyslib, `ForCSLib]
+    `ForMathlib, `ForPhyslib, `ForCSlib]
   let env ← getEnv
   let mut checked : Nat := 0
   for (n, _) in env.constants.toList do

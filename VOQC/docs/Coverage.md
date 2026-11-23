@@ -1,4 +1,4 @@
-# VOQC completion
+# VOQC contracts and source correspondence
 
 The reference is the **23 Coq files** in
 [`inQWIRE/SQIR/VOQC@134fb942265091baa3e3972f78f72da41827351f`](https://github.com/inQWIRE/SQIR/tree/134fb942265091baa3e3972f78f72da41827351f/VOQC).

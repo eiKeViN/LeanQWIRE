@@ -1,11 +1,10 @@
 # Shor mathematics: representations, consumers and proof interfaces
 
 Reference: `inQWIRE/SQIR@134fb942265091baa3e3972f78f72da41827351f`, the twelve
-`examples/shor/*.v` files. This first mathematical increment prepares verified
-interfaces for the eventual algorithm. It proves the spectral, sampling and classical
+`examples/shor/*.v` files. These reusable mathematical interfaces prove the spectral, sampling and classical
 recovery chain for an actual circuit satisfying an explicit valid-subspace multiplication
-contract. The subsequent [implementation stage](ShorCompletion.md) now constructs that circuit
-and discharges the contract inside the final `Algorithm.success` theorem.
+contract. The [constructed implementation](Implementation.md) supplies that circuit and
+discharges the contract inside the final `Algorithm.success` theorem.
 
 ## Final consumer and mathematical forms
 
@@ -39,7 +38,7 @@ implementation is a separate representation theorem, not an implicit assumption.
 | Arithmetic / residues / order | `ZMod.natCast_pow_eq_one_iff_mod`, `pow_mod_eq_one_iff_orderOf_dvd`, `orderOf_natCast_eq_iff` | Executable natural modular powers, `ZMod`, units and existing `orderOf` agree; minimal positive source order is characterized, including exponent-zero behavior. |
 | Periodic orbit | `ZMod.pow_mod_eq_pow_mod_iff`, `pow_mod_injective`, `orderOf_natCast_lt`, `Orbit.modularOrbit` | Orbit collisions are equality modulo the true period; one full period injects into actual computational registers and fits below N. |
 | Fourier eigenstates | `ZMod.fourierCoefficient_inner`, `Orbit.orthonormal`, `initial_decomposition`, `eigenvector`, `modular_eigenvector` | Normalized negative-character Fourier columns are orthonormal, reconstruct the actual orbit-zero basis state, and have positive forward-shift eigenphase `j/r`. Only action on valid orbit basis states is required. |
-| Clean workspace | `Orbit.cleanEncoding`, `cleanModularOrbit`, `ImplementsCleanModularMultiply`, `OrderFinding.clean_modular_default_success` | Data-first encoding is explicitly `|y> tensor |0 scratch>`, with BE value `(y%2^n)*2^w`, rather than encoding y across the whole target. The valid-input compiler contract derives the spectrum and full per-base recovery guarantee. |
+| Clean workspace | `Orbit.cleanEncoding`, `cleanModularOrbit`, `ImplementsCleanModularMultiply`, `OrderFinding.clean_modular_default_success` | Data-first encoding is explicitly `\|y> tensor \|0 scratch>`, with BE value `(y%2^n)*2^w`, rather than encoding y across the whole target. The valid-input compiler contract derives the spectrum and full per-base recovery guarantee. |
 | Good-order factor reduction | `Nat.gcd_sub_one_proper_of_sq_mod`, `ZMod.gcd_half_order_sub_one_proper` | Nontrivial modular square roots give proper gcd factors; a positive even true order supplies the square-root/nonidentity facts. No squarefree-modulus assumption is needed. |
 | Closest QPE grid | `SamplingGrid.nearest`, `sample`, `sample_injective`, `phase_error`, `legendre_approximation` | Exact rational computation with upward ties, a genuine injective `Fin r -> Fin Q` sample map, signed error `[-1/(2Q),1/(2Q))`, and strict Legendre accuracy for `r^2<Q`. |
 | Executable convergents / Legendre | `Rat.convergentOfNat`, `convergentOfNat_eq_real`, `denominator_mem_precision_budget` | Natural Euclidean computation equals Mathlib real convergents; reused Legendre theorem reaches actual finite candidate denominators. |
@@ -60,7 +59,8 @@ implementation is a separate representation theorem, not an implicit assumption.
 
 Application declarations live in `SQIR/Shor/`. Missing project-independent lemmas
 are staged under the corresponding Mathlib/Physlib namespace and mirrored directory.
-`docs/UpstreamPlacement.md` records the reuse searches and selected paths.
+The [Mathlib](../../../ForMathlib/docs/UpstreamPlacement.md) and
+[Physlib](../../../ForPhyslib/docs/UpstreamPlacement.md) placement records document the reuse searches and selected paths.
 
 ## Final mathematical consumer
 
@@ -138,7 +138,7 @@ an explicit `N=65` counterexample to the tempting but invalid arbitrary-involuti
 
 ## Implementation-stage correspondence
 
-The [constructed implementation](ShorCompletion.md) now supplies the modular arithmetic,
+The [constructed implementation](Implementation.md) now supplies the modular arithmetic,
 efficient variable-power code generation, complete sampling body, resource bounds and external
 execution interfaces. The following distinctions locate the boundary of the mathematical APIs.
 

@@ -9,7 +9,7 @@ public import Cslib.Foundations.Syntax.Context
 
 /-! # Typed circuit contexts
 
-Uses CSLib's heterogeneous single-hole-context interface. These contexts support replacing a
+Uses CSlib's heterogeneous single-hole-context interface. These contexts support replacing a
 subcircuit in sequential, tensor and dynamically lifted positions.
 -/
 

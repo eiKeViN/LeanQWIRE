@@ -1,6 +1,10 @@
-# Validation
+# Validation snapshots
 
-Checked on 2026-11-22 with Lean 4.36.0 and the pinned dependency manifest.
+These are dated development snapshots, not the current capability specification.
+Use the implementation READMEs for current contracts and local validation guides for commands.
+Numerical counts and statements about then-remaining work belong to their recorded stage.
+
+Snapshots recorded on 2026-11-22 and 2026-11-23 with Lean 4.36.0 and the pinned manifests.
 
 ## Primary checks
 
@@ -15,7 +19,7 @@ selects declarations by their defining project module, including
 upstream staging modules and generated/private declarations, and checks their transitive axiom
 dependencies. It rejects every axiom outside `propext`, `Classical.choice`, and `Quot.sound`.
 
-Current VOQC completion result: **`lake build` passed cleanly for all seven default targets**
+VOQC completion-stage result (2026-11-22): **`lake build` passed cleanly for all seven default targets**
 (**8330 build jobs** including cached dependencies). The whole-project audit checked
 **10709 project declarations**, including every new optimization, gate-conversion, measured-program,
 graph/layout, routing, totality, embedding and workflow declaration and regression. Every transitive
@@ -200,7 +204,7 @@ The complete VOQC workflows additionally have explicit connected-graph success c
 cross-width tensor/padding bridges. Their Full constraints refer to the CNOT edges actually
 emitted by native lowering. The false upstream exact real-to-rational postulate is refuted and
 replaced with the proved accepted domain and all-real IBM fallback documented in the
-[VOQC ledger](VOQCCompletion.md).
+[VOQC ledger](../../VOQC/docs/Coverage.md).
 
 The Lean results certify their stated source syntax, denotations, lowering passes and contracts.
 They do not establish cross-assistant equivalence to Coq. The QASM parser/numerical checks are
@@ -210,12 +214,12 @@ QASM checks supply clean scratch and arbitrary data inputs to the exported gate 
 Lean oracle wrappers separately prove initialization and cleanup.
 
 Historical source discrepancies and exact coverage boundaries are collected at the ends of
-`Sources.md`, `ParityReview.md` and `SourceSymmetry.md`. In particular, the QFT Fourier-matrix
+`docs/References.md`, `docs/history/SourceReviews.md` and `QWIRE/docs/SourceSymmetry.md`. For the QWIRE examples specifically, the QFT Fourier-matrix
 correspondence and a promise-based Deutsch–Jozsa decision theorem are not claimed.
 
 ## SQIR algorithm and QEC increment (2026-11-22)
 
-The first [example increment](SQIRExamples.md) passed all seven default targets with
+The first [example increment](../../SQIR/Examples/docs/Coverage.md) passed all seven default targets with
 `lake build` (8354 jobs). The transitive audit checked **10928 project declarations**
 and admitted only `propext`, `Classical.choice`, and `Quot.sound`. All **271** project
 implementation/regression/staging modules are reachable from the default aggregates.
@@ -250,7 +254,7 @@ passed at tolerance `1e-12`; the largest error was **1.49e-15**. Coverage includ
 
 These finite numerical checks supplement the arbitrary-width/arbitrary-amplitude Lean theorems.
 `git diff --check`, source proof-hole/axiom scans and relative documentation links also passed.
-Larger algorithm/QEC/Shor packages and external extraction packaging remain open in the ledger.
+At this stage the larger algorithm/QEC/Shor packages were outside the completed scope; later snapshots below record their implementation.
 
 ## Remaining non-Shor SQIR examples (2026-11-22)
 
@@ -285,7 +289,7 @@ passed at tolerance `1e-11`, with maximum error **5.53e-15**:
   target eigenstates.
 
 Independent review checked source scopes and actual semantic connections; the details and
-QFT reversal correction are in [ParityReview.md](ParityReview.md). Proof-hole/axiom scans,
+QFT reversal correction are in [ParityReview.md](SourceReviews.md). Proof-hole/axiom scans,
 `git diff --check`, relative document links and complete module reachability also passed.
 The first-increment 58 fixtures/226 comparisons remain recorded above, giving 737 fixtures
 and 1217 comparisons across the two example increments.
@@ -352,7 +356,7 @@ new APIs. Continued-fraction indexing agrees on legal samples; earliest/minimum 
 now formally equal. Independent review of the final consumer found no semantic defect in its
 encoding, coherent marginal, input domain, implementation premises or probability composition.
 The conservative QPE constant and PMF-versus-entropy boundary are centralized in
-[ShorMathematics.md](ShorMathematics.md). These results do not claim a general modular-arithmetic
+[ShorMathematics.md](../../SQIR/Shor/docs/Mathematics.md). These results do not claim a general modular-arithmetic
 circuit constructor, verified external entropy implementation, even/prime-power preprocessing,
 the source sharp QPE constant or actual emitted resource bounds.
 
@@ -364,7 +368,7 @@ register swaps and inverse-constant cleanup construct the full clean modular mul
 The computable native plan is proved equal to the constructed QPE circuit, including the
 complete Born law on the all-zero input. `Algorithm.success` and `legacy_success` consequently
 have no caller-supplied program or implementation premise. The new source/implementation
-ledger is [ShorCompletion.md](ShorCompletion.md).
+ledger is [ShorCompletion.md](../../SQIR/Shor/docs/Implementation.md).
 
 All seven default targets passed `lake build` (**8806 jobs**). The transitive audit checked
 **13291 environment declarations**, permitting only `propext`, `Classical.choice`, and

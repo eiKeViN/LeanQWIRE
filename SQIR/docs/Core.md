@@ -1,4 +1,4 @@
-# SQIR core completion
+# SQIR core contracts and source correspondence
 
 The reference is the eight files in
 [`inQWIRE/SQIR/SQIR@134fb942265091baa3e3972f78f72da41827351f`](https://github.com/inQWIRE/SQIR/tree/134fb942265091baa3e3972f78f72da41827351f/SQIR).
@@ -20,7 +20,7 @@ other VOQC optimization passes, placement/routing and external OCaml packaging a
 
 Module names are relative to `SQIR/`. Public APIs and regressions are imported by `SQIR.lean`
 and `SQIRTests.lean`; the default build includes the whole-project transitive axiom audit.
-See [Validation.md](Validation.md) for the final checks and independent numerical evidence.
+See the [validation guide](Validation.md) for commands and links to dated evidence.
 
 ## Semantic acceptance
 
@@ -63,3 +63,14 @@ not treated as an exact C3X gate merely because their basis permutations agree.
 Global phase equivalence is compositional for sequential contexts and implies channel equality.
 It is not a congruence for coherent control: a formerly global scalar becomes a relative phase
 between the disabled and enabled control blocks. A regression proves this distinction.
+
+## Register and proof-interface conventions
+
+Registers are functions `Fin n → Bool`. Matrix rows are output assignments and columns are
+input assignments; lists are in execution order, so a later gate multiplies on the left.
+External numerical checks explicitly interpret coordinate zero as the least significant bit.
+Application adapters such as Shor's estimator BE convention require their proved conversions.
+
+Physlib's `Ket.PhaseEquiv` concerns normalized states. Circuit operator phase equivalence
+therefore uses the SQIR relation and its channel bridge; it is not substituted under coherent
+control. Native control and extraction synthesize actual instructions, not arbitrary matrices.

@@ -1,81 +1,29 @@
-# LeanQWIRE development
+# Development
 
-## Scope and approach
+- Reuse the pinned Mathlib, Physlib/QuantumInfo and CSlib facilities before adding infrastructure.
+- Keep implementation syntax/contracts in `QWIRE/`, `SQIR/`, `VOQC/`; regressions in matching test directories.
+- Read the touched component's README and task-linked local guidance. Keep current contracts near code;
+  dated review/results belong in `docs/history/` and are not default context.
+- Preserve explicit semantic bridges and public contracts. No proof holes, new axioms or `native_decide`.
+- Keep README/AGENTS entry points short; link to one canonical explanation rather than copying it.
 
-Develop Lean counterparts to the inQWIRE ecosystem, with explicit source correspondence and
-checked proofs. Current implementation areas are QWIRE/ReQWIRE, SQIR unitary/measured programs and extraction gates,
-the VOQC optimization, compilation, layout and routing modules, and SQIR algorithm/QEC examples. Capability boundaries and source responsibilities are
-recorded in `docs/CapabilityCompletion.md`, `docs/SQIRCoreCompletion.md`, `docs/VOQCCompletion.md`, `docs/SQIRExamples.md`, `docs/ShorMathematics.md`, `docs/ShorCompletion.md` and each implementation README.
-Use the circuit work to develop reusable foundations and experience for larger, integrated quantum
-computing formalizations.
+## Foundations
 
-- Work in one repository. Let concrete verification tasks and actual dependencies guide module boundaries.
-- Reuse Mathlib, Physlib (including QuantumInfo), and CSLib before adding new infrastructure.
-- Establish explicit semantic contracts and connect alternative representations through proved correspondence theorems.
-- Develop mathematical interfaces and proof automation alongside applications that exercise them.
-- Record upstream sources and revisions, intended coverage, and the precise statements established in Lean.
+| Area | Intended upstream paths |
+| --- | --- |
+| `ForMathlib/` | `Mathlib/...` |
+| `ForPhyslib/` | Physlib / `QuantumInfo/...` |
+| `ForCSlib/` | `Cslib/...` |
 
-## Code placement
+For each foundational addition, search the pinned upstream recursively through relevant subject
+directories and inspect candidate declarations. Reuse a suitable API; otherwise mirror the closest
+path, use upstream namespaces and record the genuine gap, searches, destination and consumer in
+that staging area's placement record (README while empty). Add only content needed by a proof.
+Staging modules never import implementations. `ForMathlib` imports only Mathlib;
+other staging areas use their intended upstream and appropriate `ForMathlib` additions.
 
-Keep the root README as the repository overview. Each implementation directory has its own
-README with its component inventory, usage, and implementation-specific evidence links.
+## Validation
 
-Keep implementation-specific syntax, contracts, and applications in their matching directories
-(`QWIRE/`, `SQIR/`, `VOQC/`), with regressions in the corresponding `*Tests/` directories.
-Stage missing project-independent foundational content according to its intended upstream:
-
-| Staging area | Content | Mirrored path example |
-| --- | --- | --- |
-| `ForMathlib/` | General mathematics | `ForMathlib/LinearAlgebra/Matrix/...` → `Mathlib/LinearAlgebra/Matrix/...` |
-| `ForPhyslib/` | Physics and quantum information | `ForPhyslib/QuantumInfo/Channels/...` → `QuantumInfo/Channels/...` |
-| `ForCSLib/` | General computer-science infrastructure | `ForCSLib/Foundations/Syntax/...` → `Cslib/Foundations/Syntax/...` |
-
-Use upstream namespaces for staged declarations; the staging prefix is a local file location.
-Add content only when needed by an actual task. Empty staging areas may retain a README until a
-genuine gap is found.
-
-## Recursive upstream search
-
-For each proposed foundational addition:
-
-1. Search the pinned upstream libraries for an existing definition, theorem, or suitable abstraction.
-2. Select the intended upstream by subject, then inspect its relevant top-level directories.
-3. Descend recursively through the appropriate child directories, inspecting candidate module
-   documentation and declarations.
-4. Reuse an existing declaration when possible. Otherwise mirror the closest appropriate existing
-   file path. When the directory search reaches a genuinely missing level, create the smallest
-   suitable new directory/file there.
-5. Record the searched paths, missing functionality, selected destination, and consuming task in
-   `docs/UpstreamPlacement.md`.
-
-The initial extensions are in `ForPhyslib/QuantumInfo/Channels/MatrixMap.lean`; consult the placement
-record before extending them or introducing another foundational module.
-
-## Dependencies
-
-- Upstream staging modules must not import implementation modules (`QWIRE`, `SQIR`, `VOQC`).
-- `ForMathlib` must not import Physlib or CSLib.
-- `ForPhyslib` and `ForCSLib` should depend only on their intended upstream prerequisites and
-  appropriate `ForMathlib` additions.
-- Keep Lean and all dependency revisions pinned to a compatible set in `lean-toolchain`,
-  `lakefile.toml`, and `lake-manifest.json`.
-
-## Verification and records
-
-Use documented definitions and proofs in upstream style. Do not introduce `sorry`, proof holes,
-or new axioms.
-
-Before claiming success, build all project targets and run the semantic regression and headline
-axiom checks included in the default build:
-
-```sh
-lake exe cache get
-lake build
-```
-
-Use the cache command when setting up or refreshing dependencies. Document supported syntax,
-semantic contracts, and remaining coverage explicitly.
-
-- `docs/Sources.md`: upstream source correspondence, semantic conventions, and coverage.
-- `docs/UpstreamPlacement.md`: concrete reuse searches and placement decisions.
-- `docs/Validation.md`: checks performed and results established.
+Keep toolchain/dependency pins stable. Before claiming success run `lake build`, including all
+seven default targets and the transitive axiom audit. See [testing](docs/Testing.md) for checks,
+local validation guides and cache setup; update the matching source contract when coverage changes.
