@@ -44,4 +44,6 @@ The [whole-project audit](ProjectTests/README.md) includes every implementation 
 See the [SQIR core ledger](docs/SQIRCoreCompletion.md) and
 [VOQC completion ledger](docs/VOQCCompletion.md) for source responsibilities and boundaries. The [algorithm/QEC ledger](docs/SQIRExamples.md)
 tracks implemented non-Shor examples and the separate remaining Shor/external-execution work packages.
+The [Shor mathematics ledger](docs/ShorMathematics.md) records the implemented mathematical
+interfaces, their downstream consumers and remaining proof obligations.
 See [development guidance](AGENTS.md) for code placement and contribution requirements.

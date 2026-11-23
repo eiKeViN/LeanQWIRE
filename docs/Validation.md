@@ -289,3 +289,69 @@ QFT reversal correction are in [ParityReview.md](ParityReview.md). Proof-hole/ax
 `git diff --check`, relative document links and complete module reachability also passed.
 The first-increment 58 fixtures/226 comparisons remain recorded above, giving 737 fixtures
 and 1217 comparisons across the two example increments.
+
+## First Shor mathematical interfaces (2026-11-22)
+
+The new mathematical/consumer modules passed all seven default targets with `lake build`
+(**8698 jobs**). The transitive audit checked **12168 environment declarations**, all
+within the existing `propext`, `Classical.choice`, `Quot.sound` whitelist. All **361** project
+modules are reachable, with no orphan implementation/test/staging modules. The increment
+adds **53 production/regression/staging Lean modules, 5555 lines**, excluding scripts.
+No new proof holes, axioms or module warnings were found; documentation links and
+`git diff --check` passed. Dependency/toolchain manifests are unchanged.
+
+Meaningful acceptance proofs include:
+
+- Natural modular powers, actual unit-group order, arbitrary-exponent orbit collisions,
+  positive/zero exponent behavior, and nontrivial gcd factors for squarefree/nonsquarefree inputs.
+- Actual Boolean/BitVec/Fin/QFT value roundtrips, explicit BE/LE reversal, bounded-residue
+  valid-image characterization and numerical CNOT/XOR update contracts.
+- Exact non-dyadic nearest samples, finite range/injectivity, the signed half-open QPE interval,
+  Legendre accuracy, source-sized `2m+2` candidate lists and exact validated minimum order recovery.
+- `N=21,a=2`: nearest eight-bit `1/6` sample to actual convergents, exact order six and factor seven,
+  also through the physical-register adapter. No correct-order oracle is assumed in that theorem.
+- Actual native QPE(identity) output to normalized Born PMF, a uniform classical base and Option
+  postprocessing, exact success one half and an independent retry bound `(1/2)^t`.
+- Bad/noncoprime phase samples and accepted order multiples that can fail factor extraction;
+  every reported factor still satisfies the unconditional checked-output contract.
+- Actual nine-CNOT modular multiplication for `N=15,a=2`, all fifteen valid basis inputs,
+  orthonormal orbit eigenstates and exact coherent input expansion. An actual extension with
+  two clean workspace wires checks the data-first encoding and all 64 target coordinates.
+- Actual non-dyadic U1 eigenphase `1/3` QPE, both signs of rounding error, zero width, and the
+  general half-grid probability lower bound `1/4`. A centered finite Fourier sum proves the
+  constant without dividing by the phase error.
+- Native QPE/Born marginal, integer decoding and actual postprocessing succeed at least
+  `1/16` in the real `N=15,a=2` multiplier example, with and without workspace. The proof
+  supplies neither an eigenstate decomposition nor a probability premise.
+- Euler-product totient density `phi(r)/r >= 1/(log2 N+1)` and the exact weaker source
+  fourth-power estimate. Normalized convergent denominators are monotone for all natural
+  sample ratios, proving earliest-success/minimum selection equality for every validator.
+- Exact favorable-base half mass, including repeated-prime modulus 45. A checked modulus-65
+  counterexample rules out an invalid arbitrary-involution pairing argument.
+- Full uniform-base/gcd/native-QPE/Born/postprocessing body success at least
+  `1/[8(log2 N+1)]`, amplified retry failure and unconditional proper-factor support.
+  Its sole circuit premise is actual valid-input modular multiplication with clean scratch.
+- Weak orbit-only replacement powers preserve actual native vectors and complete PMF laws;
+  an actual U1 replacement fixture has different off-orbit action while preserving the input law.
+
+```sh
+lake env lean --run scripts/ExportShorMathFixtures.lean /tmp/shor-math-fixtures.json
+python -B scripts/check_shor_math.py /tmp/shor-math-fixtures.json
+```
+
+The exporter executes actual nearest-grid, register conversion, convergent denominator,
+modular validation and optimized factor APIs. The independent checker uses Python `Fraction`,
+a forward numerator/denominator convergent recurrence, elementary modular order search and
+source-style gcd extraction. **1406 exact fixtures passed**: 166 instances satisfying the
+sufficient exact-order conditions, 218 proper-factor outputs and 232 noncoprime phase cases.
+There is no numerical tolerance. Generic half-tie behavior is checked in the Lean regressions;
+legal dyadic fixture grids have no exact half-integer cases.
+
+Independent source/consumer review checked the twelve pinned Shor files and the actual
+new APIs. Continued-fraction indexing agrees on legal samples; earliest/minimum selection is
+now formally equal. Independent review of the final consumer found no semantic defect in its
+encoding, coherent marginal, input domain, implementation premises or probability composition.
+The conservative QPE constant and PMF-versus-entropy boundary are centralized in
+[ShorMathematics.md](ShorMathematics.md). These results do not claim a general modular-arithmetic
+circuit constructor, verified external entropy implementation, even/prime-power preprocessing,
+the source sharp QPE constant or actual emitted resource bounds.

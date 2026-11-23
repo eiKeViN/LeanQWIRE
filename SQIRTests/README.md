@@ -38,3 +38,21 @@ The remaining non-Shor examples are checked by `DeutschJozsa`, `Superdense`, `Te
 branches, actual hidden-period CNOT oracles, all generalized code error families, arbitrary
 unitary syndrome normalization, executable SWAP operand lists, finite-binary QPE and the
 source Grover reflection sign. The example ledger centralizes source correspondence.
+
+Shor mathematical foundations are exercised by `ShorOrder`, `ShorRegisters`,
+`ShorSamplingGrid`, `ShorContinuedFraction`, `ShorPostprocess`, `ShorProbability` and
+`ShorMathIntegration`. They cover source-shaped modular order, endian and valid-subspace
+interfaces, non-dyadic nearest samples, logarithmic candidate budgets, noncoprime phase
+failures, source/optimized gcd extraction, actual QPE Born/PMF sampling and independent
+retry bounds. The integration theorem returns factor seven of 21 from the nearest
+eight-bit `1/6` sample through the actual classical consumer, including its bit-register adapter.
+
+`ShorTotient`, `ShorOrbit`, `ShorQPEApproximation`, `ShorClassicalBody`,
+`ShorGoodBases` and `ShorAbstractOrderFinding` additionally exercise quantitative density,
+actual modular-multiplier native circuits, coherent Fourier eigenstates, non-dyadic general-QPE
+bounds, computed widths/gcd prechecks and complete native-QPE/Born/postprocessor consumers.
+The abstract-order-finding regression proves actual success at least `1/16` for the nine-CNOT
+multiplier at `N=15,a=2`, without an eigenvector or probability oracle.
+`ShorGoodBaseCounting` checks the exact source half-count and the failure of arbitrary
+involution pairing; `ShorOrbitPowers` checks a true native replacement with different
+off-orbit action and identical full physical measurement law.
