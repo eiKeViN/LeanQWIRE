@@ -1,5 +1,5 @@
-import SQIR.GateDecompositions
-import SQIR.MultiControlledSyntax
+import SQIR.GateDecompositions.Basic
+import SQIR.GateDecompositions.MultiControlledSyntax
 import Lean
 
 /-! Reify actual native gate-list definitions. Real angle expressions are reflected as exact

@@ -1,8 +1,8 @@
-import VOQC.Nam
-import VOQC.MainLcr
-import VOQC.MappingPipeline
-import VOQC.GreedyMapping
-import VOQC.FullMappingAdapter
+import VOQC.Main.Nam
+import VOQC.Main.Lcr
+import VOQC.SwapRoute.Pipeline
+import VOQC.GreedyLayout.Mapping
+import VOQC.MappingGateSet.FullAdapter
 import Lean
 import Lean.Data.Json.Basic
 

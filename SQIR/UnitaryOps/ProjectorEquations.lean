@@ -5,8 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import SQIR.UnitaryOps.Projectors
-public import SQIR.ProgramGates
-public import SQIR.ProgramControlAt
+public import SQIR.Syntax.ProgramGates
+public import SQIR.UnitaryOps.ProgramControlAt
 
 /-! # Projector transport, freshness and selected native-control blocks
 -/

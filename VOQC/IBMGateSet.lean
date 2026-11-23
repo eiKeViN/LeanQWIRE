@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import VOQC.GateSet
-public import SQIR.ExtractionFreshness
-public import SQIR.ExtractionParallel
+public import VOQC.GateSet.Basic
+public import SQIR.ExtractionGateSet.Freshness
+public import SQIR.ExtractionGateSet.Parallel
 
 /-! # The IBM U1/U2/U3/CNOT gate basis
 

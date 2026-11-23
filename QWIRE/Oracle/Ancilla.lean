@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import QWIRE.Oracle.Physical
-public import QWIRE.Prepare
+public import QWIRE.Ancilla.Prepare
 
 /-! # Complete Boolean oracle interface with hidden, verified scratch allocation -/
 

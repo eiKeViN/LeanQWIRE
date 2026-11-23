@@ -1,12 +1,12 @@
-import SQIR.Examples.DeutschJozsaInductive
-import SQIR.Examples.QPE
-import SQIR.Examples.GroverPadded
-import SQIR.Examples.Wiesner
+import SQIR.Examples.DeutschJozsa.Inductive
+import SQIR.Examples.QPE.Basic
+import SQIR.Examples.Grover.Padded
+import SQIR.Examples.Wiesner.Basic
 import SQIR.Examples.Simon
 import SQIR.Examples.Superdense
 import SQIR.Examples.Teleport
-import SQIR.Examples.NineQubitCode
-import SQIR.Examples.QFTReversal
+import SQIR.Examples.NineQubitCode.Basic
+import SQIR.Examples.QPE.Reversal
 import Lean
 
 /-! Reify actual native gate-list definitions. Real angle expressions are reflected as exact

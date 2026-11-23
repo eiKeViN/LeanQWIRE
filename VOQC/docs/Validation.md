@@ -2,6 +2,9 @@
 
 Run `lake build VOQC VOQCTests`; final acceptance uses the [whole-project checks](../../docs/Testing.md).
 Regressions are indexed in [VOQCTests](../../VOQCTests/docs/Coverage.md).
+Their paths mirror the source groups. Public-interface smoke tests may intentionally import
+`VOQC` or a group facade; production modules must use implementation leaves to preserve the
+[dependency boundary](Coverage.md#source-groups-and-dependencies).
 
 ```sh
 lake env lean --run scripts/ExportSQIRFixtures.lean /tmp/sqir-voqc-fixtures.json

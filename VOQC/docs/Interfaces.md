@@ -1,6 +1,9 @@
 # VOQC optimization, compilation and mapping
 
 Module paths below are relative to `VOQC/`.
+Public callers may import `VOQC` or a source-group facade such as `VOQC.RotationMerging`.
+Implementation imports use concrete leaves such as `VOQC.RotationMerging.Matching`; source
+folders express [ownership, not independent dependency layers](Coverage.md#source-groups-and-dependencies).
 
 Lean counterparts to the 23 Coq modules in the pinned upstream `VOQC/` directory. The library
 includes rational and general real-angle gate optimization, Boolean compilation, measured-program
@@ -8,13 +11,13 @@ simplification, checked layouts, routing and independent mapping validation.
 
 | Area | Main modules and contracts |
 | --- | --- |
-| Gate bases and conversion | `GateSet`, `FullGateSet`, `IBMGateSet`, `RzQGateSet`, `RotationBasis`: all 21 Full names, actual native lowering and operand-map laws, total IBM conversion and explicit exact rational domain. |
-| Circuit optimizers | `NotPropagation`, `HadamardReduction`, `FullCancellation`, `RotationMerging`: complete source families, gapped matching, actual output lists, exact matrix or witnessed phase contracts and appropriate graph preservation. |
-| General one-qubit gates | `ChangeRotationBasis`, `Optimize1qGates`, `Simplify1qGates`: all-real Euler synthesis into actual U3 parameters, nonlocal fresh-gap merging and every source simplification branch. |
-| Boolean compilation | `BooleanCompilation`: source expressions, eager clean workspace, actual X/CX/native CCX network and exact compute/uncompute matrix/channel contracts. |
-| Measured programs | `NonUnitaryListRepresentation`, `PropagateClassical`, `RemoveZRotationBeforeMeasure`: true-first branches, canonical blocks, guarded classical knowledge and exact arbitrary-matrix channels. |
-| Layout and graph | `LayoutIO`, `GraphChecking`, `GraphShapes`, `GraphPreferences`, `GreedyMapping`: executable bijections, raw checks, complete shortest-path search, four standard topologies and actual greedy placement. |
-| Mapping | `MappingTotality`, `FullMappingAdapter`, `MappingValidation`: path-to-SWAP/layout tracking, directed decompositions and cleanup, connected-graph success, independent validator and actual native output. |
+| Gate bases and conversion | `GateSet/Basic`, `FullGateSet/Basic`, `IBMGateSet`, `RzQGateSet`, `FullGateSet/RotationBasis`: all 21 Full names, actual native lowering and operand-map laws, total IBM conversion and explicit exact rational domain. |
+| Circuit optimizers | `NotPropagation/Basic`, `HadamardReduction/Basic`, `GateCancellation/FullCancellation`, `RotationMerging/Basic`: complete source families, gapped matching, actual output lists, exact matrix or witnessed phase contracts and appropriate graph preservation. |
+| General one-qubit gates | `ChangeRotationBasis`, `Optimize1qGates/Basic`, `Optimize1qGates/Simplify`: all-real Euler synthesis into actual U3 parameters, nonlocal fresh-gap merging and every source simplification branch. |
+| Boolean compilation | `BooleanCompilation/Basic`: source expressions, eager clean workspace, actual X/CX/native CCX network and exact compute/uncompute matrix/channel contracts. |
+| Measured programs | `NonUnitaryListRepresentation`, `PropagateClassical/Basic`, `RemoveZRotationBeforeMeasure/Basic`: true-first branches, canonical blocks, guarded classical knowledge and exact arbitrary-matrix channels. |
+| Layout and graph | `Layouts/IO`, `ConnectivityGraph/Checking`, `ConnectivityGraph/Shapes`, `ConnectivityGraph/Preferences`, `GreedyLayout/Mapping`: executable bijections, raw checks, complete shortest-path search, four standard topologies and actual greedy placement. |
+| Mapping | `SwapRoute/Totality`, `MappingGateSet/FullAdapter`, `MappingValidation/Basic`: path-to-SWAP/layout tracking, directed decompositions and cleanup, connected-graph success, independent validator and actual native output. |
 | Public workflows | `Main`: source Nam/light/IBM/LCR composition, counters, raw checks, widening/tensor bridge, optimization/routing with final layout frames and a sound arbitrary-real fallback. |
 
 See the [23-file source ledger](Coverage.md) for precise correspondence, review
@@ -64,11 +67,11 @@ and [RzQGateSet.v](https://github.com/inQWIRE/SQIR/blob/134fb942265091baa3e3972f
 | `propagate_*`, one-/two-qubit cancellation | `propagate`, `runPass` | Deterministic length-bounded propagation; a move is committed only when cancellation/fusion succeeds. |
 | Directed mapping constraints | `FullResult.respects` | Exact source-family movement plus cancellation introduces no forbidden CNOT edge. |
 
-`Matching.lean` checks the first instruction referencing a wire. `SourceMatching.lean` constructs
-rule certificates with all source gap conditions. `SourceMoveSemantics.lean` proves the full
-interleaved rules from the primitive register equations. `Rewrite.lean` composes exact certificates;
-`PhaseCancellation.lean` and `FullCancellation.lean` implement the executable passes. The generic
-involution-only `Cancellation.lean` remains separate; `InverseCancellation.lean` supports true
+`UnitaryListRepresentation/Matching.lean` checks the first instruction referencing a wire. `GateCancellation/SourceMatching.lean` constructs
+rule certificates with all source gap conditions. `GateCancellation/SourceMoveSemantics.lean` proves the full
+interleaved rules from the primitive register equations. `UnitaryListRepresentation/Rewrite.lean` composes exact certificates;
+`GateCancellation/PhaseCancellation.lean` and `GateCancellation/FullCancellation.lean` implement the executable passes. The generic
+involution-only `GateCancellation/Cancellation.lean` remains separate; `GateCancellation/InverseCancellation.lean` supports true
 adjoints without the false assumption that every phase is self-inverse.
 
 Run `lake build VOQC VOQCTests` from the repository root. The default build includes these

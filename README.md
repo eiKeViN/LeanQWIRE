@@ -9,6 +9,9 @@ circuit semantics, verification, compilation and reusable quantum foundations.
 | [SQIR](SQIR/README.md) | Fixed-register programs, algorithm/QEC cases and constructed Shor | [SQIRTests](SQIRTests/README.md) |
 | [VOQC](VOQC/README.md) | Optimization, compilation, layouts and routing | [VOQCTests](VOQCTests/README.md) |
 
+Source-responsibility groups have public import entry points; implementation and regression
+files are organized under their owning groups. Public declaration namespaces remain unchanged.
+
 Use the pinned toolchain from the repository root:
 
 ```sh

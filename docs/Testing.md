@@ -13,6 +13,10 @@ The seven default targets build all public and regression aggregates and the
 Do not add proof holes, new axioms or `native_decide`. Check documentation links, staging
 dependency directions and `git diff --check` for relevant changes.
 
+After module moves, check ordinary and `meta import` targets against actual source files,
+verify reachability and acyclicity, and rebuild project outputs. Keep dependency caches;
+old project import metadata must not substitute for the reorganized source graph.
+
 Use the touched component's [QWIRE](../QWIRE/docs/Validation.md),
 [SQIR](../SQIR/docs/Validation.md), [Shor](../SQIR/Shor/docs/Validation.md) or
 [VOQC](../VOQC/docs/Validation.md) guide for meaningful independent checks. Exporters must

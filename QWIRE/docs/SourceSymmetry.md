@@ -13,7 +13,9 @@ Let `s` be a source bit and `t` a target bit. Take
 The middle operation preserves the source, but `g;c;g` maps `(s,t)` to `(NOT s,NOT t)`.
 Preparing the source as zero and asserting zero afterwards therefore rejects the entire branch.
 Safe cleanup retains the branch. The Lean regression establishes this with actual typed circuits
-and arbitrary-matrix denotations, rather than assuming a Boolean execution model is sufficient:
+and arbitrary-matrix denotations, rather than assuming a Boolean execution model is sufficient.
+The regression file is `QWIRETests/Symmetric.lean` (import `QWIRETests.Symmetric`); the proof
+names below retain their original `QWIRETests.SourceSymmetry` namespace:
 
 | Lean result | Established fact |
 | --- | --- |
@@ -23,7 +25,7 @@ and arbitrary-matrix denotations, rather than assuming a Boolean execution model
 | `QWIRETests.SourceSymmetry.badCleanup_asserted` | Asserted interpretation has that entry equal to zero. |
 | `QWIRETests.SourceSymmetry.badCleanup_invalid` | The cleanup is invalid. |
 
-`QWIRE/Symmetric.lean` uses `SourceAction e a`: the source component of `e(s,t)` is `a(s)`
+`QWIRE/Symmetric.lean` uses `QWIRE.Reversible.SourceAction e a`: the source component of `e(s,t)` is `a(s)`
 for a source permutation `a`, independently of the target. Conjugation by `e` and its inverse
 then preserves a source-preserving middle operation. Identity, target operations, composition,
 and reversal have checked certificates.

@@ -1,6 +1,8 @@
 # QASM export contract
 
 Consumers: changes to QASM syntax, named elaboration, static/dynamic export and backend adapters.
+`QWIRE.QASM` is the public group entry. Internal adapters import concrete `QASM/*` leaves;
+public declaration namespaces remain unchanged by the source-group organization.
 
 - Static export returns `outputPorts`; a terminal structural swap may emit no gate, so the
   returned logical output order is part of the interface.

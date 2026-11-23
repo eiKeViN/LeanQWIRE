@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import SQIR.DensitySemantics
-public import SQIR.NativeSyntax
-public import VOQC.Matching
+public import SQIR.DensitySem.Program
+public import SQIR.UnitarySem.Native
+public import VOQC.UnitaryListRepresentation.Matching
 
 /-! # Nested instruction lists for measured optimization
 

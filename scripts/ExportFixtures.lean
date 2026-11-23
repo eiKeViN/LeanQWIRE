@@ -1,6 +1,6 @@
 import QWIRE.QASM.Dynamic
 import QWIRE.QASM.Reversible
-import QWIRE.Oracle.ArithmeticExport
+import QWIRE.Oracle.Arithmetic.Export
 
 /-! Export actual compiler outputs for the optional independent OpenQASM validation script. -/
 

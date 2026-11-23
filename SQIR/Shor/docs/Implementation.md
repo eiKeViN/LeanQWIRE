@@ -5,6 +5,30 @@ Reference: `inQWIRE/SQIR@134fb942265091baa3e3972f78f72da41827351f`, the twelve
 completes the arithmetic, circuit-generation, sampling and quantum-resource responsibilities
 following the [mathematics stage](Mathematics.md).
 
+## Module layout and imports
+
+Implementation paths below are relative to `SQIR/Shor/`. Multi-file source responsibilities
+have one directory and a same-name public import facade: `RCIR`, `QPEGeneral`, `ContFrac`,
+`Reduction`, `ExtrShor` and `Main`. The source `Shor.v` group uses the descriptive name
+`OrderFinding` to avoid `Shor/Shor/`; the established `Arithmetic/` directory remains the
+`ModMult.v` counterpart. Its resource proofs stay beside the arithmetic they count.
+
+`Registers.lean`, `Widths.lean` and `Probability.lean` remain shared root interfaces.
+`Resources.lean` and `CompleteResources.lean` are the single-file `Resource.v` and
+`ResourceShor.v` counterparts. General `NumTheory.v` / `EulerTotient.v` mathematics remains
+in its Mathlib staging homes, recorded in [Mathematics](Mathematics.md).
+
+Import `SQIR` or a source-group facade such as `SQIR.Shor.Main` for public use. Internal
+implementations import specific leaves, for example `SQIR.Shor.Main.Algorithm`. File/module
+paths do not rename declarations: that file still defines `SQIR.Shor.Algorithm.body` and
+`SQIR.Shor.Algorithm.success`.
+
+The file dependency graph, rather than a total ordering of source groups, is authoritative.
+For example, `OrderFinding/OrderRecovery` uses `Main/SourceBounds`, while the constructed Main
+body uses lower OrderFinding leaves. Arithmetic endian transport uses orbit-state interfaces,
+while constructed order finding uses the multiplier. Importing complete group facades inside
+these implementations would introduce cycles; leaf imports preserve the actual acyclic graph.
+
 ## Final theorem and program
 
 `SQIR.Shor.Algorithm.body N hN` uniformly selects a base in `[1,N)`, takes the immediate
@@ -25,7 +49,7 @@ reported number is a proper divisor. Output soundness needs `N>1`, without the o
 success promises. Raw external receipts have the stronger input-independent checked-output
 contract in `Execution.process_sound` and `runMeasured_sound`.
 
-`SourceBounds` also proves exact quantitative correspondence to the original Main theorem:
+`Main/SourceBounds` also proves exact quantitative correspondence to the original Main theorem:
 `Algorithm.legacy_success` gives `kappa/[2(log2 N)^4]` with
 `kappa=4*exp(-2)/pi^2`, and `legacy_retry_failure` gives the original amplified failure bound.
 They follow from the stronger bound above, without importing the source's sharper point-QPE
@@ -41,18 +65,22 @@ period one, where successful order recovery need not yield a proper factor.
 
 | Source responsibility | Lean implementation and established connection |
 | --- | --- |
-| `RCIR.v` | `ReversibleSyntax`, `Reversible`, `ReversibleSymbolic`: finite wire operands, explicit fresh-control validity, executable Boolean evaluation, inverse/map/frame laws and actual native compilation. The full basis permutation is **derived** from X/CNOT/controlled-gate implementations; arbitrary permutations are not instructions. |
-| Native controlled gates | `ReversibleOptimized`: existing exact native controlled-X decompositions replace generic control recipes. Full matrix equality, operand freshness and the conservative resource bound are proved. |
+| `RCIR.v` | `RCIR/Syntax`, `RCIR/Native`, `RCIR/Symbolic`: finite wire operands, explicit fresh-control validity, executable Boolean evaluation, inverse/map/frame laws and actual native compilation. The full basis permutation is **derived** from X/CNOT/controlled-gate implementations; arbitrary permutations are not instructions. |
+| Native controlled gates | `RCIR/Optimized`: existing exact native controlled-X decompositions replace generic control recipes. Full matrix equality, operand freshness and the conservative resource bound are proved. |
 | `ModMult.v` MAJ/UMA | `Arithmetic/Ripple`: actual Cuccaro gates on arbitrary distinct wire lists, sum modulo word capacity, preserved addend/carry/spectators, and compute-copy-uncompute carry extraction. Numeric sums are bridged to existing BitVec/Register representations. |
-| Comparison/subtraction | `Arithmetic/Compare`, `WordOps`, `WordSemantics`: bitwise complement and carry extraction, dirty-flag XOR, modular subtraction and complete restoration frames. |
+| Comparison/subtraction | `Arithmetic/Compare`, `Arithmetic/WordOps`, `Arithmetic/WordSemantics`: bitwise complement and carry extraction, dirty-flag XOR, modular subtraction and complete restoration frames. |
 | Modular addition | `Arithmetic/ModularAdd`: actual addition, modulus comparison, coherent subtraction, flag flip and comparison with the preserved addend. Both flags and every read-only register are restored; the target equals the modular sum. |
 | Modular accumulation | `Arithmetic/ModularSum`: n data-bit-controlled additions of classically prepared residues `(C*2^i)%N`, with all preparation reversed. This replaces the source's mutable doubling/history construction and preserves its multiplication responsibility. |
-| In-place clean modular multiplication | `Arithmetic/ModularMultiply`, `MultiplyCleanup`, `SwapWords`: compute the product into an accumulator, physically swap the n data bits, then run the inverse-constant computation backwards. `ModularInverse` reuses Mathlib's extended-Euclidean `ZMod.inv`; no order/factor search supplies the inverse. |
-| Register conventions | `Arithmetic/Endian`, `ModularLayout`, `ModularWires`: only the data operand labels are reversed between LE arithmetic and the public BE interface. No physical endian SWAP network is emitted; scratch labels remain fixed. |
-| `Shor.v` / `ExtrShor.v` | `ModularPowers`, `Initialization`, `ConstructedCircuit`, `OrderRecovery`: classically computed descending residue constants, actual one-X preparation and variable-power QPE. Arithmetic correctness discharges every implementation premise; exact-order probability applies to all coprime bases, independently of factorability. |
-| Executable extraction | `SymbolicNative`, `SymbolicQPE`, `ExecutablePlan`: a computable rational-times-pi U3/CNOT list, with exact realization equal to the constructed circuit, and equality of its complete Born/grid laws. No real-number reflection is used in code generation. |
-| `Main.v` | `Algorithm`, `Execution`: complete uniform-base/gcd/quantum/classical body, checked receipt processing and independent retries. The raw-receipt law is proved equal to the body distribution. |
-| Original quantitative Main bound | `SourceBounds`: the source kappa constant and original single-round/retry bounds are proved corollaries for the actual constructed algorithm. |
+| In-place clean modular multiplication | `Arithmetic/ModularMultiply`, `Arithmetic/MultiplyCleanup`, `Arithmetic/SwapWords`: compute the product into an accumulator, physically swap the n data bits, then run the inverse-constant computation backwards. `Arithmetic/ModularInverse` reuses Mathlib's extended-Euclidean `ZMod.inv`; no order/factor search supplies the inverse. |
+| Register conventions | `Registers` and `Arithmetic/Endian`, `Arithmetic/ModularLayout`, `Arithmetic/ModularWires`: only the data operand labels are reversed between LE arithmetic and the public BE interface. No physical endian SWAP network is emitted; scratch labels remain fixed. |
+| `QPEGeneral.v` | `QPEGeneral/Grid`, `QPEGeneral/Approximation`, `QPEGeneral/Sampling`: exact nearest samples, actual non-dyadic inverse-QFT bounds and Born/PMF marginals; these reuse the shared `Probability` interface. |
+| `ContFrac.v` | `ContFrac/Basic`, `ContFrac/ClassicalRecovery`, `ContFrac/RegisterRecovery`: bounded executable convergents and validation, exact-order recovery and the measured-register/factor consumer bridge. |
+| `NumTheory.v`, `EulerTotient.v` | General order, gcd, CRT, density and counting foundations are reused/staged under Mathlib. Application-specific checked factor extraction is in `Reduction/Postprocess`; see the mathematical ledger for the canonical APIs. |
+| `Reduction.v` | `Reduction/Postprocess`, `Reduction/GoodBases`, `Reduction/LocalOrders`, `Reduction/Counting`: checked gcd factors, constructive favorable bases and actual half-of-bases counting, including nonsquarefree moduli. |
+| `Shor.v` | `OrderFinding/OrbitStates`, `OrderFinding/Abstract`, `OrderFinding/OrbitPowers`, `OrderFinding/PhaseRecoveryProbability`, `OrderFinding/ModularPowers`, `OrderFinding/Initialization`, `OrderFinding/ConstructedCircuit`, `OrderFinding/OrderRecovery`: orbit spectra and sampling meet classically computed power constants, actual preparation/QPE and arithmetic. Exact-order probability applies to all coprime bases, independently of factorability. |
+| `ExtrShor.v` / executable extraction | `ExtrShor/SymbolicNative`, `ExtrShor/SymbolicQPE`, `ExtrShor/ExecutablePlan`, `ExtrShor/QASM`: a computable rational-times-pi U3/CNOT list, with exact realization equal to the constructed circuit, equality of its complete Born/grid laws and a checked typed assembly adapter. No real-number reflection is used in code generation. |
+| `Main.v` | `Main/ClassicalBody`, `Main/Success`, `Main/VerifiedBody`, `Main/Algorithm`, `Main/Execution`: complete uniform-base/gcd/quantum/classical body, checked receipt processing and independent retries. The raw-receipt law is proved equal to the body distribution. |
+| Original quantitative Main bound | `Main/SourceBounds`: the source kappa constant and original single-round/retry bounds are proved corollaries for the actual constructed algorithm. |
 | `Resource.v` / `ResourceShor.v` | `Resources`, arithmetic `*Resources` modules and `CompleteResources`: count actual native/exported instructions, include every cleanup/control operation, and prove polynomial gate and linear qubit bounds. Source extraction-gate constants are not reused as native counts. |
 
 The arithmetic word width is `n+2`. The physical target layout is
@@ -154,10 +182,11 @@ independent regression, not to the exact Lean theorem. Detailed results are in
 
 ## Implementation reuse decisions
 
-Reversible compilation reuses SQIR's X/SWAP/CNOT/Toffoli definitions, `NativeControlAt`,
-`NativeLowering` and extraction facilities. RCIR syntax, application wire layouts and arithmetic
-remain Shor-specific. `SymbolicNative` reuses native gate conventions; `SymbolicQPE` reuses
-`Examples/QFT*`; the export adapter reuses QWIRE `QASM/{Syntax,Expression,Export,Validation}`.
+Reversible compilation reuses SQIR's X/SWAP/CNOT/Toffoli definitions,
+`UnitaryOps/NativeControlAt`, `UnitaryOps/NativeLowering` and extraction facilities. RCIR syntax,
+application wire layouts and arithmetic remain Shor-specific. `ExtrShor/SymbolicNative` reuses
+native gate conventions; `ExtrShor/SymbolicQPE` reuses the actual Fourier/QPE leaves in
+`SQIR/Examples/QPE/`; the export adapter reuses QWIRE `QASM/{Syntax,Expression,Export,Validation}`.
 Gate profiles count actual emitted lists. Receipt sampling reuses the existing PMF/body/
 first-success definitions. General mathematical searches are recorded with the corresponding
 [Mathlib](../../../ForMathlib/docs/UpstreamPlacement.md) and

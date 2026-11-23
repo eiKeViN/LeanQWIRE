@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import QWIRE.Examples.Basic
+public import QWIRE.Examples.HOASExamples.Basic
 
 /-! # Teleportation with measurement and classical dynamic lifting -/
 

@@ -1,23 +1,26 @@
 # QWIRE and ReQWIRE
 
-Module paths below are relative to `QWIRE/`.
-Public entry points may be import facades; actual implementation homes are recorded in
+Module paths below are relative to `QWIRE/`; braces and `*` abbreviate member paths.
+For example `QWIRE.Contexts.Gates.Basic` is a module path; the public `QWIRE.Gates` namespace remains unchanged.
+Group entries are import facades; implementation homes and retained name exceptions are recorded in
 [module ownership](ModuleOwnership.md).
 
 The implementation connects typed circuit construction, matrix semantics, reversible synthesis,
 and concrete examples through checked Lean theorems.
 
-| Component | Main modules |
-| --- | --- |
-| Named linear resources, patterns, fresh allocation, box/unbox and alpha-renaming | `Frontend/` |
-| First-order positional lowering and semantic preservation | `Frontend/DeBruijn.lean` |
-| Safe/asserted density semantics, CP/TP and classical-wire soundness | `Circuit.lean`, `Soundness.lean`, `Classical.lean` |
-| Arbitrary coherent controls, dagger, rectangular amplitude semantics and channel bridge | `ControlledUnitary.lean`, `Unitary.lean`, `Amplitude.lean` |
-| Ancilla validity, success probabilities, register preparation and verified cleanup | `Ancilla.lean`, `Prepare.lean`, `Symmetric.lean` |
-| Recursive Boolean compute–uncompute compilation to local NOT/CNOT/Toffoli gates | `Oracle/Compiler.lean`, `Oracle/Physical.lean`, `Oracle/Ancilla.lean` |
-| Arbitrary-width reversible ripple addition with clean carry workspace | `Oracle/Arithmetic.lean`, `Oracle/ArithmeticPhysical.lean` |
-| Named OpenQASM syntax, static/dynamic compilation, recursive controls and output layouts | `QASM/` |
-| Coin/Bell preparation, Deutsch, arbitrary-size GHZ, teleportation and other examples | `Examples/` |
+| Component | Group entry | Implementation leaves |
+| --- | --- | --- |
+| Wire kinds, primitive gates and coherent controls | `Contexts.lean` | `Contexts/Types`, `Contexts/ControlledUnitary`, `Contexts/Gate`, `Contexts/Gates/*` |
+| Named resources, routing, fresh allocation and first-order lowering | `Frontend.lean` | `Frontend/{Pattern,Program,Fresh,Renaming,DeBruijn}` |
+| Density denotation, CP/TP and classical-wire support | `Denotation.lean` | `Denotation/{Circuit,Soundness,Classical}` |
+| Circuit contexts, repetition and tensor lifting | `Composition.lean` | `Composition/{Context,Combinators}` |
+| Structural and concrete gate equations | `Equations.lean` | `Equations/{Basic,Gates}` |
+| Unitary syntax, dagger and rectangular amplitudes | `UnitarySemantics.lean` | `UnitarySemantics/{Unitary,Amplitude}` |
+| Ancilla validity, register preparation and acceptance characterizations | `Ancilla.lean` | `Ancilla/{Basic,Prepare,Characterizations}`; corrected source symmetry is `Symmetric.lean` |
+| Boolean compute–uncompute and local NOT/CNOT/Toffoli synthesis | `Oracle.lean` | `Oracle/{Boolean,Compiler,Network,Primitives,Reversible,Physical,Ancilla}` |
+| Reversible ripple arithmetic and export | `Oracle/Arithmetic.lean` | `Oracle/Arithmetic/{Basic,Physical,Export}` |
+| OpenQASM syntax, named controls, static/dynamic export and layouts | `QASM.lean` | `QASM/*` |
+| Circuit examples | `Examples.lean` | `Examples/HOASExamples/*`, `Examples/GHZ/*` and single-file examples |
 
 Import the public interface with `import QWIRE`. Build from the repository root with the pinned Lean 4.36.0 toolchain:
 

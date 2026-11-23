@@ -4,16 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public meta import QWIRE.Types
+public meta import QWIRE.Contexts.Types
 public meta import QWIRE.QASM.Syntax
 public meta import QWIRE.QASM.Export
 public import QWIRE.QASM.Export
 public import QWIRE.QASM.Syntax
-public import QWIRE.Gates.Control
+public import QWIRE.Contexts.Gates.Control
 public meta import QWIRE.QASM.Unitary
 public import QWIRE.QASM.Unitary
 public import QWIRE.QASM.Expression
-public import QWIRE.Ancilla
+public import QWIRE.Ancilla.Basic
 
 /-! # Closed dynamic OpenQASM 2 compilation
 

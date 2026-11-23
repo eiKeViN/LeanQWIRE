@@ -6,7 +6,7 @@ module
 
 public import SQIR.Equivalences.GateIdentities
 public import SQIR.UnitaryOps.ProjectorEquations
-public import SQIR.PhaseEquivalence
+public import SQIR.Equivalences.PhaseConjugation
 
 /-! # Core gate and projector equation interface
 

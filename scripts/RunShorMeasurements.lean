@@ -1,5 +1,5 @@
 import Lean
-import SQIR.Shor.Execution
+import SQIR.Shor.Main.Execution
 
 /-! Checked classical runner for measurements returned by an external quantum backend.
 

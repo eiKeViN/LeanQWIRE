@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import VOQC.FullGateSet
-public import VOQC.ExactRationalAngles
+public import VOQC.FullGateSet.Basic
+public import VOQC.FullGateSet.ExactRationalAngles
 
 /-! # Exact rational-phase gate bases and their full-basis embedding
 

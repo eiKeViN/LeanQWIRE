@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import SQIR.Shor.Arithmetic.ModularLayout
-public import SQIR.Shor.OrbitStates
+public import SQIR.Shor.OrderFinding.OrbitStates
 
 /-! # Data-only endian conversion by wire relabeling
 

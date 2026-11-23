@@ -1,4 +1,4 @@
-import SQIR.Shor.RegisterRecovery
+import SQIR.Shor.ContFrac.RegisterRecovery
 import Lean.Data.Json.Basic
 
 /-! Export actual executable math APIs for an independent exact-arithmetic checker. -/

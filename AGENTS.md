@@ -4,6 +4,7 @@
 - Keep implementation syntax/contracts in `QWIRE/`, `SQIR/`, `VOQC/`; regressions in matching test directories.
 - Read the touched component's README and task-linked local guidance. Keep current contracts near code;
   dated review/results belong in `docs/history/` and are not default context.
+- Source groups express maintenance ownership. Internal imports target concrete leaves; group facades are public entry points.
 - Preserve explicit semantic bridges and public contracts. No proof holes, new axioms or `native_decide`.
 - Keep README/AGENTS entry points short; link to one canonical explanation rather than copying it.
 

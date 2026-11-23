@@ -1,7 +1,7 @@
 import SQIR.Examples.GHZ
 import SQIR.Examples.Deutsch
 import SQIR.Examples.BernsteinVazirani
-import SQIR.Examples.ThreeQubitChannel
+import SQIR.Examples.ThreeQubitCode.Channel
 import Lean
 
 /-! Reify actual native gate-list definitions. Real angle expressions are reflected as exact

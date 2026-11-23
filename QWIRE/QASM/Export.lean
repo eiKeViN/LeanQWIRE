@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import QWIRE.Gates.Basic
+public import QWIRE.Contexts.Gates.Basic
 
 /-! # OpenQASM 2 export of named static circuits
 

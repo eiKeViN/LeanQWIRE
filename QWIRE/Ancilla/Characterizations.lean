@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import QWIRE.Ancilla
+public import QWIRE.Ancilla.Basic
 public import QWIRE.Denotation.Soundness
 
 /-! # Ancilla validity, trace preservation and certain success

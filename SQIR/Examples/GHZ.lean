@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import SQIR.NativeLowering
-public import SQIR.NondeterministicSemantics
+public import SQIR.UnitaryOps.NativeLowering
+public import SQIR.NDSem
 
 /-! # SQIR GHZ preparation
 

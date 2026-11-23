@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import SQIR.Semantics
+public import SQIR.UnitarySem.Basic
 
 /-! # Computational projectors, definite-coordinate vectors and Pauli X
 -/

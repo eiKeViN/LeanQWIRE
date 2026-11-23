@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import SQIR.Examples.QFTReversal
+public import SQIR.Examples.QPE.Reversal
 public import ForMathlib.Data.BitVec.OfFn
 
 /-! # Integer interfaces for Shor's finite quantum registers

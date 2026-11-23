@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import QWIRE.Combinators
-public import QWIRE.Gates.Basic
-public import QWIRE.Prepare
-public import QWIRE.Classical
+public import QWIRE.Composition.Combinators
+public import QWIRE.Contexts.Gates.Basic
+public import QWIRE.Ancilla.Prepare
+public import QWIRE.Denotation.Classical
 
 /-! # The parameterized Deutsch–Jozsa circuit interface
 

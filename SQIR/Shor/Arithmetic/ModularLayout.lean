@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import SQIR.Shor.Arithmetic.WordSemantics
-public import SQIR.Shor.ReversibleSyntax
+public import SQIR.Shor.RCIR.Syntax
 public import SQIR.Shor.Arithmetic.WordOps
 
 /-! # Physical words for clean constant modular multiplication

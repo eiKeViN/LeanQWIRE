@@ -1,12 +1,12 @@
 module
 
 public import QWIRETests.Semantics
-public import QWIRETests.SourceSymmetry
-public import QWIRE.Frontend.Regression
-public import QWIRETests.OracleArithmetic
-public import QWIRETests.BooleanOracle
-public import QWIRETests.CoherentControl
-public import QWIRETests.CoherentOracle
-public import QWIRETests.Amplitude
-public import QWIRETests.DeutschJozsaShare
+public import QWIRETests.Symmetric
+public import QWIRETests.Frontend.Regression
+public import QWIRETests.Oracle.Arithmetic
+public import QWIRETests.Oracle.Boolean
+public import QWIRETests.Contexts.Controls
+public import QWIRETests.Oracle.Ancilla
+public import QWIRETests.UnitarySemantics.Amplitude
+public import QWIRETests.Examples.Integration
 import QWIRETests.Axioms

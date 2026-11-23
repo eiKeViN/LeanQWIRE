@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import SQIR.ProgramGates
-public import SQIR.Relabel
-public import SQIR.HadamardDuality
+public import SQIR.Syntax.ProgramGates
+public import SQIR.UnitaryOps.Relabel
+public import SQIR.Equivalences.HadamardDuality
 
 /-! # Exact H/Z, CNOT-control and SWAP identities
 -/

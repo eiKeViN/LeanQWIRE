@@ -1,6 +1,6 @@
 import Lean
-import SQIR.Shor.ExecutablePlan
-import SQIR.Shor.Execution
+import SQIR.Shor.ExtrShor.ExecutablePlan
+import SQIR.Shor.Main.Execution
 import SQIR.Shor.CompleteResources
 
 /-! Generate the proved exact-angle Shor gate plan and OpenQASM.

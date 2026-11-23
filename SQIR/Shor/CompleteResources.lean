@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import SQIR.Shor.ExecutablePlan
+public import SQIR.Shor.ExtrShor.ExecutablePlan
 public import SQIR.Shor.Arithmetic.ModularMultiplyResources
 
 /-! # Polynomial bounds for the complete actual exported Shor circuit

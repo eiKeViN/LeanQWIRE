@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import SQIR.Shor.Arithmetic.Ripple
-public import SQIR.Shor.ReversibleSymbolic
+public import SQIR.Shor.RCIR.Symbolic
 
 /-! # Native resource and physical-output contracts for the ripple circuits
 

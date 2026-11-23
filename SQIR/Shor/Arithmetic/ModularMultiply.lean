@@ -7,7 +7,7 @@ module
 public import SQIR.Shor.Arithmetic.ModularSum
 public import SQIR.Shor.Arithmetic.MultiplyCleanup
 public import SQIR.Shor.Arithmetic.Endian
-public import SQIR.Shor.ReversibleOptimized
+public import SQIR.Shor.RCIR.Optimized
 
 /-! # Constructed clean modular multipliers
 

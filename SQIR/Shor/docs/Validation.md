@@ -1,8 +1,13 @@
 # Shor validation
 
-Run the relevant `SQIRTests.Shor*` modules and finish with the
+Run the matching leaf modules under `SQIRTests/Shor/` and finish with the
 [whole-project checks](../../../docs/Testing.md). Public contracts are in
 [Mathematics](Mathematics.md) and [Implementation](Implementation.md).
+Test directories mirror `RCIR/`, `Arithmetic/`, `QPEGeneral/`, `ContFrac/`, `Reduction/`,
+`OrderFinding/`, `Main/` and `ExtrShor/`; shared register/probability/resource and staged
+number-theory regressions remain single files. For example, target
+`lake build SQIRTests.Shor.RCIR.Native SQIRTests.Shor.OrderFinding.OrderRecovery`.
+These are module paths; explicit theorem namespaces remain unchanged.
 
 Exact classical/bridge fixtures:
 

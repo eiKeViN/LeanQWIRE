@@ -1,4 +1,4 @@
-import SQIR.Frontend
+import SQIR.Syntax.Frontend
 import VOQC
 import Lean.Data.Json.Basic
 

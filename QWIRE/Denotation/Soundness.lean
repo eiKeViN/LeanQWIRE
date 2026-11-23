@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import QWIRE.Circuit
+public import QWIRE.Denotation.Circuit
 public import ForPhyslib.QuantumInfo.Channels.Soundness
 public import QuantumInfo.Channels.Bundled
 public import Mathlib.Logic.Equiv.Bool

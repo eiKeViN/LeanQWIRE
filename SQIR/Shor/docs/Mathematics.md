@@ -59,6 +59,9 @@ implementation is a separate representation theorem, not an implicit assumption.
 
 Application declarations live in `SQIR/Shor/`. Missing project-independent lemmas
 are staged under the corresponding Mathlib/Physlib namespace and mirrored directory.
+The [implementation layout](Implementation.md#module-layout-and-imports) locates source groups,
+shared interfaces and public import facades. Names in the API column are declaration names,
+not module paths; they are unchanged by the directory grouping.
 The [Mathlib](../../../ForMathlib/docs/UpstreamPlacement.md) and
 [Physlib](../../../ForPhyslib/docs/UpstreamPlacement.md) placement records document the reuse searches and selected paths.
 
@@ -82,7 +85,7 @@ The actual `PMF.firstSuccess` sampler has failure at most
 `(1-1/[8(log2 N+1)])^t`. `verifiedBody_sound` and `verifiedBody_retry_sound` prove that
 every supported reported result is a proper factor even for incorrect supplied programs;
 correct modular action is needed for the success lower bound. The QPE reference uses literal
-powers of U. `OrbitPowers` proves exact physical-law preservation for efficient variable
+powers of U. `OrderFinding/OrbitPowers` proves exact physical-law preservation for efficient variable
 replacements from weak orbit-basis agreement, so their arithmetic implementation can reuse
 these mathematics without proving global all-input matrix equality.
 
@@ -122,16 +125,16 @@ inequalities under explicit nonzero-denominator hypotheses. Bounded modular expo
 rational convergents are executed directly in regression guards. General correctness is proved
 in the kernel; runtime guards are additional implementation checks.
 
-`SQIRTests/ShorMathIntegration.lean` proves a single composed result in consumer form:
+`SQIRTests/Shor/ContFrac/Integration.lean` proves a single composed result in consumer form:
 for `N=21,a=2`, the nearest eight-bit sample of the non-dyadic `1/6` phase passes through
 actual convergent computation and modular validation to return factor seven. The same theorem
 accepts the actual big-endian measured-register representation. Tests also exercise the lost
 period from a noncoprime phase numerator and a positive order multiple that fails factor extraction.
 
-`SQIRTests/ShorProbability.lean` feeds an actual emitted QPE output through the physical Born
+`SQIRTests/Shor/Probability.lean` feeds an actual emitted QPE output through the physical Born
 sampler, a uniform classical choice and an Option postprocessor, then proves the independent
-retry bound. `ShorOrbit` verifies an actual nine-CNOT modular multiplier at `N=15,a=2`
-on all fifteen valid inputs and its two-workspace-wire extension. `ShorAbstractOrderFinding`
+retry bound. `SQIRTests/Shor/OrderFinding/Orbit.lean` verifies an actual nine-CNOT modular multiplier at `N=15,a=2`
+on all fifteen valid inputs and its two-workspace-wire extension. `SQIRTests/Shor/OrderFinding/Abstract.lean`
 then proves actual QPE/Born/postprocessor success at least `1/16`, with no spectral or
 probability premise. The half-count regressions cover repeated prime factors (`N=45`) and
 an explicit `N=65` counterexample to the tempting but invalid arbitrary-involution pairing.
@@ -145,8 +148,8 @@ execution interfaces. The following distinctions locate the boundary of the math
 | Contract | Required statement and consumer |
 | --- | --- |
 | Sharp source QPE constant | The proved universal constant is `1/4`, rather than `4/pi^2`. Actual per-good-base recovery still has the proved inverse-logarithmic lower bound above. No source sharp constant is inherited by declaration. |
-| Actual modular arithmetic | Implemented by `Arithmetic/ModularMultiply.program_implements`; `mulModBE` remains only the older reference function. Actual gates and complete scratch cleanup are proved. |
-| Final sampling / resources | `Algorithm`, `Execution`, `ExecutablePlan` and `CompleteResources` prove the actual body/export/receipt laws and emitted-list resource bounds. Fresh independent sampling is the documented execution adaptation; source seed-by-seed real-entropy identity is not asserted. |
+| Actual modular arithmetic | `Arithmetic/ModularMultiply.lean` proves `SQIR.Shor.Arithmetic.Modular.program_implements`; `mulModBE` remains only the older reference function. Actual gates and complete scratch cleanup are proved. |
+| Final sampling / resources | `Main/Algorithm`, `Main/Execution`, `ExtrShor/ExecutablePlan` and `CompleteResources` prove the actual body/export/receipt laws and emitted-list resource bounds. Fresh independent sampling is the documented execution adaptation; source seed-by-seed real-entropy identity is not asserted. |
 
 The original contract-based mathematical consumer remains reusable. The constructed algorithm
 instantiates it with proved arithmetic, while external backend and source-domain boundaries

@@ -5,14 +5,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 import QWIRETests.Semantics
-import QWIRETests.SourceSymmetry
-import QWIRE.Frontend.Regression
-import QWIRETests.OracleArithmetic
-import QWIRETests.BooleanOracle
-import QWIRETests.CoherentControl
-import QWIRETests.CoherentOracle
-import QWIRETests.Amplitude
-import QWIRETests.DeutschJozsaShare
+import QWIRETests.Symmetric
+import QWIRETests.Frontend.Regression
+import QWIRETests.Oracle.Arithmetic
+import QWIRETests.Oracle.Boolean
+import QWIRETests.Contexts.Controls
+import QWIRETests.Oracle.Ancilla
+import QWIRETests.UnitarySemantics.Amplitude
+import QWIRETests.Examples.Integration
 import Lean.Util.CollectAxioms
 
 /-! # Check transitive axiom dependencies of all imported project declarations -/

@@ -4,13 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public meta import QWIRE.Types
+public meta import QWIRE.Contexts.Types
 public meta import QWIRE.QASM.Syntax
 public meta import QWIRE.QASM.Export
 public meta import QWIRE.QASM.Expression
 public import QWIRE.QASM.Export
 public import QWIRE.QASM.Expression
-public import QWIRE.Gates.Control
+public import QWIRE.Contexts.Gates.Control
 
 /-! # Named recursively controlled unitary compilation
 

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import QWIRE.Circuit
+public import QWIRE.Denotation.Circuit
 public import Mathlib.Data.List.Basic
 
 /-! # Finite reversible gate networks

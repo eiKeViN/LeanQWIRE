@@ -9,35 +9,56 @@ floating-point execution, benchmark datasets and hardware performance are outsid
 
 | Source | Lean implementation | Established capability |
 | --- | --- | --- |
-| `GateSet.v` | `GateSet`, `GateSetEmbedding` | Generic arity-indexed named applications; raw operand checking; actual native lowering, locality, sound matching and operand-map naturality; tensor embeddings. |
-| `FullGateSet.v` | `FullGateSet`, `RotationBasis`, `ExactRationalAngles`; foundation `ForPhyslib/QuantumInfo/States/Pure/RotationBasis` | All 21 named constructors, explicit native decompositions, total exact IBM conversion, phase/H realization, and a sound partial rational conversion replacing the false source assumption below. |
+| `GateSet.v` | `GateSet/Basic`, `GateSet/Embedding` | Generic arity-indexed named applications; raw operand checking; actual native lowering, locality, sound matching and operand-map naturality; tensor embeddings. |
+| `FullGateSet.v` | `FullGateSet/Basic`, `FullGateSet/RotationBasis`, `FullGateSet/ExactRationalAngles`; foundation `ForPhyslib/QuantumInfo/States/Pure/RotationBasis` | All 21 named constructors, explicit native decompositions, total exact IBM conversion, phase/H realization, and a sound partial rational conversion replacing the false source assumption below. |
 | `IBMGateSet.v` | `IBMGateSet` | U1/U2/U3/CX, checked operands, concrete native semantics and exact Full/IBM bridges. |
 | `RzQGateSet.v` | `RzQGateSet`, existing SQIR rational phases | H/X/rational-phase/CX; exact normalization, phase addition/inversion and named Full conversion. |
 | `ChangeRotationBasis.v` | `ChangeRotationBasis`; foundation `ForPhyslib/QuantumInfo/States/Pure/EulerAngles` | Deterministic all-real Euler/YZY synthesis into actual U3 parameters, with its exact unit global scalar and singular cases; actual phase/H words. |
-| `UnitaryListRepresentation.v` | `Matching`, `Rewrite`, `UnitaryListMatching`, `MatchingPrefix`, `UnitaryListRepresentation` | First-reference searches, disjoint gaps, prefix/suffix removal, equality and replacement, operand blacklisting, and an actual LCR loop optimizer with correctness for every iteration count ≥ 2. |
-| `GateCancellation.v` | `GateCancellation`, `SourceMatching`, `SourceMoveSemantics`, `FullCancellation` | All nine named propagation families, phase fusion, inverse cancellation, exact channel/matrix preservation and directed connectivity. Completed in the earlier increment. |
-| `NotPropagation.v` | `NotPropagationFrame`, `NotPropagation` | Complete pending-X frame: H flush, phase negation with scalar, control-to-target propagation, final frame emission; phase/channel correctness and directed-edge preservation. |
-| `HadamardReduction.v` | `HadamardIdentities`, `HadamardMatching`, `HadamardRules`, `HadamardDnpm`, `HadamardReduction` | All four ordered/gapped source rules and the optional double-H CNOT reversal, with guards, priority, phase correctness and the appropriate connectivity contract. |
-| `BooleanCompilation.v` | `BooleanSyntax`, `BooleanCompiler`, `BooleanNative`, `BooleanCompilation` | Source Boolean expressions, eager workspace allocation and AND bound; actual X/CX/15-instruction-CCX compute/uncompute, target action, clean scratch restoration and complete-register matrix/channel correspondence. |
-| `RotationMerging.v` | `PhasePolynomial`, `RotationCone`, `RotationMatching`, `RotationMerging`, `PhasePolynomialFactorization` | Adaptive active-cone extraction and affine GF(2) parities; actual forward/backward rotation fusion, H blockers, exact X offsets, matrix/channel/cost/edge contracts, and independent H-free polynomial factorization. |
-| `Optimize1qGates.v` | `Optimize1qGates`, `NativePhaseEquivalence`, `Simplify1qGates`; foundation `ForPhyslib/QuantumInfo/States/Pure/RotationSimplification` | General U3 merging across untouched gates, CNOT barriers and source simplification branches; actual U3/U1/U2 output, explicit global phase, nonincreasing native count and unchanged ordered CNOT trace. |
+| `UnitaryListRepresentation.v` | `UnitaryListRepresentation/Matching`, `UnitaryListRepresentation/Rewrite`, `UnitaryListRepresentation/UnitaryListMatching`, `UnitaryListRepresentation/MatchingPrefix`, `UnitaryListRepresentation/Basic` | First-reference searches, disjoint gaps, prefix/suffix removal, equality and replacement, operand blacklisting, and an actual LCR loop optimizer with correctness for every iteration count ≥ 2. |
+| `GateCancellation.v` | `GateCancellation/Basic`, `GateCancellation/Cancellation`, `GateCancellation/InverseCancellation`, `GateCancellation/SourceMoves`, `GateCancellation/SourceMatching`, `GateCancellation/SourceMoveSemantics`, `GateCancellation/PhaseCancellation`, `GateCancellation/FullCancellation`, `GateCancellation/Frontend` | All nine named propagation families, phase fusion, inverse cancellation, exact channel/matrix preservation, directed connectivity and checked raw entry points; the generic cancellation baselines retain their separate contracts. |
+| `NotPropagation.v` | `NotPropagation/Frame`, `NotPropagation/Basic` | Complete pending-X frame: H flush, phase negation with scalar, control-to-target propagation, final frame emission; phase/channel correctness and directed-edge preservation. |
+| `HadamardReduction.v` | `HadamardReduction/Identities`, `HadamardReduction/Matching`, `HadamardReduction/Rules`, `HadamardReduction/Dnpm`, `HadamardReduction/Basic` | All four ordered/gapped source rules and the optional double-H CNOT reversal, with guards, priority, phase correctness and the appropriate connectivity contract. |
+| `BooleanCompilation.v` | `BooleanCompilation/Syntax`, `BooleanCompilation/Compiler`, `BooleanCompilation/Native`, `BooleanCompilation/Basic` | Source Boolean expressions, eager workspace allocation and AND bound; actual X/CX/15-instruction-CCX compute/uncompute, target action, clean scratch restoration and complete-register matrix/channel correspondence. |
+| `RotationMerging.v` | `RotationMerging/PhasePolynomial`, `RotationMerging/Cone`, `RotationMerging/Matching`, `RotationMerging/Basic`, `RotationMerging/Factorization` | Adaptive active-cone extraction and affine GF(2) parities; actual forward/backward rotation fusion, H blockers, exact X offsets, matrix/channel/cost/edge contracts, and independent H-free polynomial factorization. |
+| `Optimize1qGates.v` | `Optimize1qGates/Basic`, `Optimize1qGates/NativePhaseEquivalence`, `Optimize1qGates/Simplify`; foundation `ForPhyslib/QuantumInfo/States/Pure/RotationSimplification` | General U3 merging across untouched gates, CNOT barriers and source simplification branches; actual U3/U1/U2 output, explicit global phase, nonincreasing native count and unchanged ordered CNOT trace. |
 | `NonUnitaryListRepresentation.v` | `NonUnitaryListRepresentation` | Generic nested unitary-block/measurement lists, true-first decoding, CP/TP denotation, block-map congruence; rational canonicalization and first-measurement search with exact reconstruction/freshness certificates. |
-| `PropagateClassical.v` | `ClassicalProjection`, `ClassicalUnitary`, `PropagateClassical` | Known-bit propagation through unitary blocks and nested measurements, selected-branch removal, equal/disagreeing branch knowledge and reset continuation; unconditional whole-program channel correctness. |
-| `RemoveZRotationBeforeMeasure.v` | `MeasurementPhase`, `RemoveZRotationBeforeMeasure` | Actual first-phase/next-measurement search through independent commands and branches; one candidate per unitary block, recursive branch optimization and exact arbitrary-matrix channel preservation. |
-| `Layouts.v` | `Layouts`, `LayoutIO` | Logical-to-physical bijections, checked raw layout lists, inverse/round-trip laws, physical swaps and their actual register-permutation matrices. |
-| `ConnectivityGraph.v` | `ConnectivityGraph`, `GraphChecking`, `GraphSearchCorrectness`, `GraphShapes`, `GraphPreferences` | Directed edges and undirected adjacency; checked paths, complete shortest-path search, line/ring/grid/all-to-all connectivity, and deterministic distance-ranked preferences. |
-| `GreedyLayout.v` | `GreedyLayout`, `GreedyInvariants`, `GreedyMapping` | Actual source-order interaction allocation, preservation of assigned wires, safe completion of missing preferences and a total bijective layout. |
-| `MappingGateSet.v` | `MappingGateSet`, `FullMappingAdapter` | Generic unary payloads plus explicit CX/SWAP; actual full-register semantics and Full/native adapters. |
-| `MappingConstraints.v` | `MappingConstraints`, `NativeConstraints`, `MainConstraints` | Executable directed/undirected checks with reflection and preservation through lowering, conversion, optimization and decomposition. |
-| `SwapRoute.v` | `SwapRoute`, `CheckedSwapRoute`, `MappingCleanup`, `MappingDecomposition`, `MappingPipeline`, `MappingDecompositionTotality`, `MappingTotality` | Actual path-to-SWAP/layout recursion, support-scanned cleanup, 3/7-gate directed SWAP and reverse-CX decompositions; exact framed semantics, hardware-edge contracts and connected-graph success. |
-| `MappingValidation.v` | `MappingValidation`, `MappingCommutation` | Independent SWAP elimination into permutation frames and comparison through disjoint reorderings; sound acceptance using a proved unary matcher. |
-| `Main.v` | `MainStatistics`, `MainConversions`, `Nam`, `MainOptimization`, `MainLcr`, `MainLoop`, `MainMapping`, `MainPipeline`, `MainEmbedding`, `Main` | All named counters/arity partitions and Clifford counting, checked cast/padding, actual Nam/light/IBM/LCR pipelines, raw entry points, layout/routing/validation wrappers and combined optimization/mapping with output frames. |
+| `PropagateClassical.v` | `PropagateClassical/Projection`, `PropagateClassical/Unitary`, `PropagateClassical/Basic` | Known-bit propagation through unitary blocks and nested measurements, selected-branch removal, equal/disagreeing branch knowledge and reset continuation; unconditional whole-program channel correctness. |
+| `RemoveZRotationBeforeMeasure.v` | `RemoveZRotationBeforeMeasure/MeasurementPhase`, `RemoveZRotationBeforeMeasure/Basic` | Actual first-phase/next-measurement search through independent commands and branches; one candidate per unitary block, recursive branch optimization and exact arbitrary-matrix channel preservation. |
+| `Layouts.v` | `Layouts/Basic`, `Layouts/IO` | Logical-to-physical bijections, checked raw layout lists, inverse/round-trip laws, physical swaps and their actual register-permutation matrices. |
+| `ConnectivityGraph.v` | `ConnectivityGraph/Basic`, `ConnectivityGraph/Checking`, `ConnectivityGraph/SearchCorrectness`, `ConnectivityGraph/Shapes`, `ConnectivityGraph/Preferences` | Directed edges and undirected adjacency; checked paths, complete shortest-path search, line/ring/grid/all-to-all connectivity, and deterministic distance-ranked preferences. |
+| `GreedyLayout.v` | `GreedyLayout/Basic`, `GreedyLayout/Invariants`, `GreedyLayout/Mapping` | Actual source-order interaction allocation, preservation of assigned wires, safe completion of missing preferences and a total bijective layout. |
+| `MappingGateSet.v` | `MappingGateSet/Basic`, `MappingGateSet/FullAdapter` | Generic unary payloads plus explicit CX/SWAP; actual full-register semantics and Full/native adapters. |
+| `MappingConstraints.v` | `MappingConstraints/Basic`, `MappingConstraints/Native`, `MappingConstraints/Main` | Executable directed/undirected checks with reflection and preservation through lowering, conversion, optimization and decomposition. |
+| `SwapRoute.v` | `SwapRoute/Basic`, `SwapRoute/Checked`, `SwapRoute/Cleanup`, `SwapRoute/Decomposition`, `SwapRoute/Pipeline`, `SwapRoute/DecompositionTotality`, `SwapRoute/Totality` | Actual path-to-SWAP/layout recursion, support-scanned cleanup, 3/7-gate directed SWAP and reverse-CX decompositions; exact framed semantics, hardware-edge contracts and connected-graph success. |
+| `MappingValidation.v` | `MappingValidation/Basic`, `MappingValidation/Commutation` | Independent SWAP elimination into permutation frames and comparison through disjoint reorderings; sound acceptance using a proved unary matcher. |
+| `Main.v` | `Main/Statistics`, `Main/Conversions`, `Main/Nam`, `Main/Optimization`, `Main/Lcr`, `Main/Loop`, `Main/Mapping`, `Main/Pipeline`, `Main/PipelineTotality`, `Main/Embedding`; facade `Main` | All named counters/arity partitions and Clifford counting, checked cast/padding, actual Nam/light/IBM/LCR pipelines, raw entry points, layout/routing/validation wrappers, connected-graph workflow totality and combined optimization/mapping with output frames. |
 
 Names in this table are relative to `VOQC/` unless a full staging path is given.
-`VOQC/RotationBasis.lean` and the Physlib-staged `RotationBasis.lean` are different files;
+`VOQC/FullGateSet/RotationBasis.lean` and
+`ForPhyslib/QuantumInfo/States/Pure/RotationBasis.lean` are different files;
 the YZY conversion directly reuses the staged `EulerAngles` API. Production and regression
-aggregates are imported by the default whole-project axiom audit. Final evidence belongs in
-[Validation.md](Validation.md).
+aggregates are imported by the default whole-project axiom audit. The [validation guide](Validation.md)
+gives check commands and links to dated results.
+
+## Source groups and dependencies
+
+The table enumerates all **82 pre-grouping production modules** at their current homes across
+23 source responsibilities. Multi-file groups have an `X.lean` public import facade and an
+`X/` implementation directory. `Main` has ten implementation leaves and its existing facade;
+the four singleton groups remain `IBMGateSet`, `RzQGateSet`, `ChangeRotationBasis` and
+`NonUnitaryListRepresentation`. Foundations retain their separate upstream staging paths.
+
+Folders identify maintenance ownership, not independent dependency layers. Implementation
+imports must target concrete leaves, such as `VOQC.FullGateSet.Basic`, rather than whole-group
+facades. The leaf graph is acyclic, while collapsing it to source groups produces these cycles:
+
+- `GateCancellation`, `HadamardReduction`, `UnitaryListRepresentation`.
+- `FullGateSet`, `GreedyLayout`, `Main`, `MappingConstraints`, `MappingGateSet`,
+  `MappingValidation`, `Optimize1qGates`, `RzQGateSet`, `SwapRoute`.
+
+For example, `FullGateSet/RotationBasis` uses `RzQGateSet`, which imports `FullGateSet/Basic`;
+importing the full `FullGateSet` facade there would create a real module cycle. Keep shared
+helpers in one home and import those leaves from other source groups.
 
 ## A source assumption that cannot be ported
 

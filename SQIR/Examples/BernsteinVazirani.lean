@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import SQIR.ExtractionParallelTensor
-public import SQIR.NativeLowering
+public import SQIR.ExtractionGateSet.ParallelTensor
+public import SQIR.UnitaryOps.NativeLowering
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-! # Bernstein–Vazirani with an explicit phase-oracle contract

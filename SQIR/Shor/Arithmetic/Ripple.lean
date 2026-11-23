@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import SQIR.Shor.ReversibleSyntax
+public import SQIR.Shor.RCIR.Syntax
 public import SQIR.Shor.Registers
 public import Mathlib.Tactic
 

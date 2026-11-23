@@ -5,10 +5,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import SQIR.Syntax.UnitaryProgram
-public import SQIR.Semantics
-public import SQIR.RegisterSplit
-public import SQIR.Relabel
-public import SQIR.NativeSyntax
+public import SQIR.UnitarySem.Basic
+public import SQIR.Syntax.RegisterSplit
+public import SQIR.UnitaryOps.Relabel
+public import SQIR.UnitarySem.Native
 public import ForMathlib.LinearAlgebra.Matrix.UnitaryTransport
 public import ForPhyslib.QuantumInfo.States.Pure.Rotations
 public import ForPhyslib.QuantumInfo.States.Pure.Qubit

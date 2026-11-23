@@ -443,3 +443,40 @@ modules** are reachable and the import graph is acyclic. Dependency/toolchain pi
 The actual native-decomposition exporter and independent checker passed again: **26 words,
 13 families, 734 basis columns and 26 coherent inputs**, maximum amplitude error **2.73e-15**
 at tolerance `1e-12`, retaining all phases. Documentation links and `git diff --check` passed.
+
+## Source-responsibility groups (2026-11-23)
+
+The remaining implementation and regression files were assigned one canonical group, with
+**299 Lean file moves** and **55 public group entry points**. Existing semantic names such as
+QWIRE Frontend/QASM/Oracle and Shor Arithmetic are retained explicitly; OrderFinding is the
+descriptive Shor.v group. General foundations remain under their intended upstream paths.
+
+Internal imports use concrete leaves, including `meta import` declarations. Group directories
+describe ownership and navigation, not independent package layers. All **476 project modules**
+are reachable and acyclic, with no production-to-test dependency or cache-only import target.
+The test-only frontend regression now belongs to QWIRETests. Five previously promised import
+facades are retained; public declaration namespaces are unchanged. Fine-grained module paths
+follow the new layout.
+
+Every baseline Lean file was compared with its canonical destination. Declaration and proof
+tokens are unchanged; edits outside imports are declaration-free entry points and one removed
+pre-existing trailing space. Dependency/toolchain pins remain unchanged. Project outputs were
+rebuilt after the path migration; the final seven-target build passed **8936 jobs** and audited
+**13292 environment declarations**, with only `propext`, `Classical.choice` and `Quot.sound`.
+
+All sixteen selected export/check invocations passed on the reorganized source:
+
+| Independent check | Rechecked coverage |
+| --- | --- |
+| Native decompositions | 26 actual words across 13 families; 734 basis columns and 26 coherent inputs |
+| First algorithm/QEC examples | 58 fixtures and 226 comparisons |
+| Remaining algorithm/QEC examples | 679 native/measurement fixtures and 991 comparisons |
+| Rational cancellation | 15979 actual circuits, 65515 basis columns and 15979 coherent inputs |
+| Complete VOQC | 50435 optimized outputs, 221791 basis columns, 50969 coherent inputs, 50 LCR repetitions and 480 framed mapping words, including four reflected native outputs |
+| Shor mathematics | 1406 exact classical/bridge fixtures |
+| General Shor native export | N=3, a=2, precision=2; 674047 actual gates, full-state L2 error 2.51e-11, zero workspace/invalid-residue mass, exact QASM parity |
+
+The QWIRE exporter generated all seven QASM fixtures; the optional Qiskit parser was not rerun
+because Qiskit was unavailable. The actual Lean receipt consumer returned factor 3 for the
+modulus-15 receipt regression. These checks retain their existing phase, noise, external-parser
+and simulation boundaries; this reorganization adds no new algorithmic correctness claim.

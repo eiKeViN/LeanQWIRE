@@ -6,7 +6,7 @@ module
 
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fin.Tuple.Basic
-public import QWIRE.Types
+public import QWIRE.Contexts.Types
 
 /-! # Boolean expressions and reversible target updates
 

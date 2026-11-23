@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import SQIR.Examples.QPE
-public import SQIR.NativeControlAt
+public import SQIR.Examples.QPE.Basic
+public import SQIR.UnitaryOps.NativeControlAt
 
 /-! # Resource bounds for the actual emitted native circuits
 

@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import SQIR.Shor.Arithmetic.ModularLayout
-public import SQIR.Shor.Reversible
+public import SQIR.Shor.RCIR.Native
 
 /-! # Linear-size physical exchange of data and accumulator words -/
 

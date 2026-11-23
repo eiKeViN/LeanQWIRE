@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import SQIR.HadamardDuality
-public import SQIR.NativeLowering
+public import SQIR.Equivalences.HadamardDuality
+public import SQIR.UnitaryOps.NativeLowering
 
 /-! # Deutsch's algorithm with an explicit reversible-oracle contract
 

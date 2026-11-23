@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import QWIRE.Gates.Control
+public import QWIRE.Contexts.Gates.Control
 public import QWIRE.Denotation.Soundness
 
 /-! # The recursive QFT gate network

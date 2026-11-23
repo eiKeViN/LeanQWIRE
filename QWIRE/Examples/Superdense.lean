@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import QWIRE.Examples.Basic
-public import QWIRE.Gates.Control
-public import QWIRE.Classical
+public import QWIRE.Examples.HOASExamples.Basic
+public import QWIRE.Contexts.Gates.Control
+public import QWIRE.Denotation.Classical
 
 /-! # Superdense coding
 

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import QWIRE.Ancilla
+public import QWIRE.Ancilla.Basic
 public import ForPhyslib.QuantumInfo.Channels.SourcePreservation
 
 /-! # Source symmetry with an explicit control restriction
