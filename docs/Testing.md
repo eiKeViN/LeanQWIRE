@@ -10,6 +10,7 @@ lake build
 The seven default targets build all public and regression aggregates and the
 [transitive axiom audit](../ProjectTests/README.md). Only `propext`, `Classical.choice` and
 `Quot.sound` are allowed; every implementation/test/staging module must remain reachable.
+Upstream admitted proofs and postulates are not imported as axioms.
 Do not add proof holes, new axioms or `native_decide`. Check documentation links, staging
 dependency directions and `git diff --check` for relevant changes.
 
@@ -25,3 +26,12 @@ The [script index](../scripts/README.md) identifies entry points and optional de
 
 [Dated validation snapshots](history/ValidationStages.md) record historical results and
 counts. They are not a current build status or a substitute for rerunning relevant checks.
+
+## Source correspondence
+
+Implemented status refers to the checked source-responsibility contracts linked from the
+[main README](../README.md#overview). These are Lean counterparts, not a Coq-to-Lean translation
+or a machine-checked cross-assistant equivalence. Component contracts record representation
+and execution boundaries. [Source review snapshots](history/SourceReviews.md) preserve
+historical findings. Toolchain and dependency versions are fixed by `lean-toolchain`,
+`lakefile.toml` and `lake-manifest.json` in the repository root.

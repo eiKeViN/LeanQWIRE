@@ -1,4 +1,4 @@
 # Sources
 
-See [Sources in the main README](../README.md#sources) for the ecosystem table,
-implementation status, pinned inputs, papers and source-responsibility contracts.
+See the [main README ecosystem table](../README.md#overview) for implementation status,
+pinned inputs, papers and source-responsibility contracts.
