@@ -17,3 +17,10 @@ jobs:
         run: lake exe cache get
       - name: Build implementation and semantic regressions
         run: lake build
+      - name: Check executable Shor circuit export
+        run: |
+          lake env lean --run scripts/ExportShorCircuit.lean 3 2 /tmp/shor-small 2
+          python -B scripts/check_shor_circuits.py --self-test --qasm /tmp/shor-small.json
+          python -c 'from pathlib import Path; Path("/tmp/shor-receipts.json").write_text("[{\"base\":0,\"sample\":64},{\"base\":2,\"sample\":128},{\"base\":2,\"sample\":64}]")'
+          lake env lean --run scripts/RunShorMeasurements.lean 15 /tmp/shor-receipts.json > /tmp/shor-result.json
+          python -c 'import json; from pathlib import Path; assert json.loads(Path("/tmp/shor-result.json").read_text())["factor"] == 3'

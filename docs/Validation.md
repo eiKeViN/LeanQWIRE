@@ -355,3 +355,68 @@ The conservative QPE constant and PMF-versus-entropy boundary are centralized in
 [ShorMathematics.md](ShorMathematics.md). These results do not claim a general modular-arithmetic
 circuit constructor, verified external entropy implementation, even/prime-power preprocessing,
 the source sharp QPE constant or actual emitted resource bounds.
+
+## Constructed Shor algorithm and executable circuits (2026-11-23)
+
+This increment closes the implementation premises left in the mathematics stage. Actual
+Cuccaro gates, comparison/subtraction, modular addition, weighted accumulation, physical
+register swaps and inverse-constant cleanup construct the full clean modular multiplier.
+The computable native plan is proved equal to the constructed QPE circuit, including the
+complete Born law on the all-zero input. `Algorithm.success` and `legacy_success` consequently
+have no caller-supplied program or implementation premise. The new source/implementation
+ledger is [ShorCompletion.md](ShorCompletion.md).
+
+All seven default targets passed `lake build` (**8806 jobs**). The transitive audit checked
+**13291 environment declarations**, permitting only `propext`, `Classical.choice`, and
+`Quot.sound`. The increment adds **50 production/regression/staging Lean modules and 6004
+Lean lines**, excluding scripts; all **411 project modules** are reachable, with no orphans.
+No new warnings, proof holes or axioms were found. Python syntax, document links and
+`git diff --check` passed. Dependency and toolchain pins remain unchanged. These declaration
+and source counts are not counts of independent mathematical theorems.
+
+Kernel-checked acceptance includes full-register cleanup and spectator preservation;
+unreduced unit constants; the nonunit collision obstruction; odd and even exact orders;
+period one; the `N=15` and non-dyadic `N=21` constructed samplers; uniform-base/gcd/quantum
+body composition; original source-shaped success/retry bounds; unconditional proper-factor
+output; exact symbolic/native and typed QASM roundtrips; and native resource bounds for
+individual circuits and bounded sequential job lists. The generic exact-order event is
+separate from factor extraction and requires no even-order or minus-one promise.
+
+The independently simulated fixtures below use the **general arithmetic constructor**,
+not the earlier specialized nine-CNOT example. Their precision overrides keep simulation
+tractable; the default-width success theorems are checked separately in Lean.
+
+| Modulus/base | Precision | Qubits | Actual U3/CNOT gates | Full-state L2 error |
+| --- | ---: | ---: | ---: | ---: |
+| 3 / 2 | 2 | 18 | 674047 | 2.51e-11 |
+| 15 / 2 | 3 | 27 | 4031329 | 1.43e-10 |
+| 21 / 2 | 3 | 31 | 8810440 | 3.06e-10 |
+
+```sh
+lake env lean --run scripts/ExportShorCircuit.lean 3 2 /tmp/shor-small 2
+python -B scripts/check_shor_circuits.py --self-test --qasm /tmp/shor-small.json
+python -B scripts/run_shor.py 15 --attempts 4 --base 2 --precision 3
+```
+
+The checker executes every emitted native gate and compares complete complex amplitudes,
+including global phase, with direct modular-exponentiation/inverse-DFT amplitudes. All three
+fixtures had zero workspace-error and invalid-residue mass. QASM instructions, rational-pi
+angles, reversed classical measurement assignment, exact instruction counts and proved
+resource budgets also matched. Acceptance tolerance is `1e-8`; sparse pruning uses `1e-14`
+and a separately tracked cumulative L2 budget at most one quarter of that tolerance. The
+largest observed pruning budget was `1.55e-10`. These numerical checks supplement exact
+proofs and do not replace them.
+
+The actual automated `N=15` experiment produced raw samples **0, then 2**; the same Lean
+consumer used in the proof returned **null, then factor 3**, and the runner stopped after
+the second attempt. It generated and simulated the actual 4031329-gate circuit on each
+quantum attempt. This uses fixed-base/precision experiment modes, not an empirical check
+of the default-width uniform-base success rate. Additional interface checks cover the gcd
+shortcut, zero attempts, prime-input failure, rejected out-of-range samples, ignored
+backend-supplied factors and consistent experimental precision at export and consumption.
+
+The CI workflow now runs the small general-circuit/QASM check and the Lean receipt consumer
+after the full default build. External randomness, physical/simulator Born conformance,
+floating-point execution and text-parser correctness remain the explicit execution boundary;
+the typed codec, generated native circuit, checked output and ideal discrete probability
+laws are proved. The success domain remains odd non-prime-power `N>1`, as in the source.

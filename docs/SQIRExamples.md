@@ -40,10 +40,11 @@ actual nested measurement program; details belong to [Validation.md](Validation.
 
 ## Shor stack
 
-The first [mathematical interface increment](ShorMathematics.md) is implemented: register/order,
-orbit Fourier eigenstates, general QPE probability, quantitative totient estimates, nearest grids,
-executable continued fractions, classical recovery and actual Born/PMF consumers.
-The table below still records the full algorithm responsibilities, not a blanket completion claim.
+The [mathematical interfaces](ShorMathematics.md) and
+[constructed implementation](ShorCompletion.md) are implemented. The complete algorithm now
+derives its native-circuit sampling law and success guarantee from actual reversible arithmetic;
+no modular implementation premise is supplied by the caller. The responsibilities below have
+counterparts with the explicitly documented representation/resource refinements.
 
 | Package | Source | Required contract |
 | --- | --- | --- |
@@ -55,8 +56,9 @@ The table below still records the full algorithm responsibilities, not a blanket
 | End-to-end algorithm | `shor/ExtrShor.v`, `Main.v` | Extraction-gate circuit correspondence, execution/measurement/postprocessing/retries; returned factors are nontrivial and retry failure has the stated exponential bound under explicit input assumptions. |
 | Resource bounds | `shor/Resource.v`, `ResourceShor.v` | Count actual emitted gates; source polynomial constants cannot be transferred if the decomposition strategy changes. |
 
-`ghz/ExtrGHZ.v`, GHZ/Shor extraction helpers, OCaml/Dune/QASM packaging and runtime performance
-remain a separate external-execution work package. The source scan found no literal admitted
+Shor's external-execution counterparts are executable exact-angle/OpenQASM generation, a backend
+adapter and checked receipt processing. Source OCaml/Dune files are not copied into a Lean package;
+the external I/O/parser/backend boundary is documented in the implementation ledger. The source scan found no literal admitted
 proofs or axioms in the 27 main files; this is not a transitive audit of their Coq dependencies.
 
 ## Correspondence boundaries
@@ -69,8 +71,9 @@ the nine-qubit code additionally covers arbitrary single-qubit unitary errors. N
 fault-tolerant syndrome-extraction implementation. Simon does not include classical hidden-string
 postprocessing; Wiesner does not claim general unforgeability. General-eigenphase approximation
 bounds belong to the separate Shor `QPEGeneral.v` scope; the mathematics ledger records its
-proved `1/4` counterpart. General arithmetic circuits and external extraction packaging remain open.
+proved `1/4` counterpart. General arithmetic circuits and Shor's executable export/runner interface
+are implemented; external platform conformance remains the execution boundary.
 
 Validation commands and results are recorded in [Validation.md](Validation.md).
-Shor's separate ledger distinguishes proved mathematical/circuit-consumer contracts from
-remaining general arithmetic, concrete full-algorithm and execution/resource responsibilities.
+Shor's separate ledger records the constructed algorithm, actual emitted resource bounds and
+the exact source-domain/external-execution limits.

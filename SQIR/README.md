@@ -21,7 +21,7 @@ nondeterministic pure-state semantics are linked by an exact branch-sum theorem.
 | Measurement and general programs | `Measurement.lean`, `Program.lean`, `DensitySemantics.lean` | Full-register projectors; true-first unnormalized branches; CP/TP program channels; exact reset/set and bounded-loop semantics, retaining spectator coherence. |
 | Nondeterministic branches | `NondeterministicSemantics.lean` | Nonzero projected-vector guards, relational equivalence, complete finite path enumeration and exact density sum with duplicate-path multiplicities. |
 | Native named decompositions | `GateDecompositions.lean`, `RotationXDecompositions.lean`, `MultiControlledDecompositions.lean`, `MultiControlledRotations.lean`, `FourControlledDecomposition.lean` | Optimized CH/CU1/CU2/CU3/CCU1/CSWAP/CCZ, C3X/RC3X, RTX/CRTX, C3SQRTX/C4X; actual gate words with exact phases. |
-| Shor mathematical interfaces | `Shor/` | Registers/orders, orbit Fourier eigenstates, general QPE bounds, quantitative totient estimates, executable continued fractions and actual circuit/Born/PMF factor recovery; [math ledger](../docs/ShorMathematics.md). |
+| Shor algorithm | `Shor/` | Constructed reversible modular arithmetic, efficient variable-power QPE, actual native/Born factor recovery and retries, polynomial resources, executable exact-angle/QASM generation and checked external receipts; [implementation ledger](../docs/ShorCompletion.md). |
 | Algorithm and QEC case studies | `Examples/` | GHZ, Deutsch/DJ/BV, communication protocols, Simon, Wiesner, physical QFT/exact QPE, full padded Grover and three-/nine-qubit correction; actual native/measurement semantics and explicit oracle contracts. |
 | Extraction gate set | `ExtractionGateSet.lean` | Fourteen arity-indexed named gates; lossless operand checking; inverse, control, maps, parallel repetition and both native decomposition stages, with verified mathematical semantics. |
 
@@ -66,7 +66,7 @@ The core covers the eight files of the pinned upstream `SQIR/` directory, record
 [SQIR core ledger](../docs/SQIRCoreCompletion.md). The earlier unitary/GateCancellation checklist
 is in [CapabilityCompletion.md](../docs/CapabilityCompletion.md). The [algorithm/QEC ledger](../docs/SQIRExamples.md) covers all non-Shor mathematical
 examples, including the full nine-qubit and padded-oracle Grover contracts.
-The Shor [mathematical interfaces](../docs/ShorMathematics.md) prove actual circuit/order-recovery consumers and total sampled-body success under explicit modular implementation contracts; the ledger records remaining arithmetic-construction and execution obligations. VOQC passes and hardware mapping have their own
+The Shor [implementation](../docs/ShorCompletion.md) discharges those modular contracts using actual generated gates and proves the complete body's success, retries and resources; it also records external execution assumptions and source-domain limits. VOQC passes and hardware mapping have their own
 [completion scope](../docs/VOQCCompletion.md); external OCaml packaging remains separate.
 
 Internal positions are `Fin n`; CNOT operands carry a separation proof. Invalid named external

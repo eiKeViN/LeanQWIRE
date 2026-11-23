@@ -147,3 +147,34 @@ register consumer remain in `SQIR/Shor/`, rather than being staged as general ma
 For continued fractions, Mathlib's `of_den_mono` concerns unreduced generalized-CF denominators;
 the normalized Rat numerator/denominator monotonicity needed by earliest-success selection is
 proved in the existing staged RationalConvergents module, using upstream rational arithmetic.
+
+## Constructed Shor arithmetic and execution (2026-11-23)
+
+- For modular-adder flag erasure and weighted binary sums, searched Mathlib
+  `Data/Nat/{ModEq,Bitwise}`, `Algebra/BigOperators/{Fin,Group/Finset/Defs}` and core
+  `Init/Data/Nat/{Mod,Bitwise/Lemmas}` / `Init/Data/BitVec/Bitblast`. Reused the public
+  `Nat.mod_pow_succ`, `Nat.toNat_testBit` and `Finset.sum_nat_mod`; the missing flag and
+  finite-prefix multiplication bridges are in `ForMathlib/Data/Nat/ModEqArithmetic.lean`,
+  namespace Nat. Their actual consumers are clean modular addition and the controlled sum loop.
+- For executable inverses, reused Mathlib `ZMod.inv` and its `Nat.gcdA` extended-Euclidean
+  implementation, with the existing coprime multiplication theorem. The application only adds
+  natural-representative/range/cleanup bridges in `SQIR/Shor/Arithmetic/ModularInverse.lean`.
+  No new inverse, factorization or order-search algorithm supplies arithmetic constants.
+- For reversible compilation, searched existing SQIR `Syntax`, `Register`, `Semantics`,
+  `Equivalences`, `ProgramGates`, `NativeControlAt`, `NativeLowering`, `ExtractionSyntax` and
+  `ExtractionControl`. Reused exact X/SWAP/CNOT/Toffoli and fresh-coordinate native control.
+  Source-specific RCIR syntax and its arithmetic compiler remain in `SQIR/Shor/Reversible*`;
+  application wire layouts and ripple/comparison/modular operations remain under `Arithmetic/`.
+- Reused core `BitVec.ofBoolListLE` and bit/add/carry identities rather than introducing another
+  machine-word type. List-based arithmetic proofs have explicit equality bridges to existing
+  BitVec and Register LE interpretations. Data-only endian adaptation is proved operand relabeling.
+- For executable angles and export, inspected existing `SQIR/NativeSyntax`, `NativeControlAt`,
+  `GateDecompositions`, `Examples/QFT*`, and QWIRE `QASM/{Syntax,Expression,Export,Validation}`.
+  `SymbolicNative` retains rational coefficients of pi and proves exact realization into existing
+  native instructions; `SymbolicQPE` reuses the verified physical Fourier/control conventions.
+  `Shor/QASM` reuses QWIRE's AST and checked printer, adding only the typed gate codec and the
+  explicit BE-estimator/classical-register measurement adapter.
+- Gate profiles/resources measure actual native and exported lists. Independent receipt
+  sampling reuses the existing PMF/body/first-success definitions; `Execution` proves the receipt
+  law and checked-output contract. Backend I/O, RNG and physical conformance are kept at the
+  explicit external boundary, matching the source extraction's responsibility split.

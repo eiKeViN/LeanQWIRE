@@ -23,7 +23,7 @@ These directions are a reference inventory. Priorities and internal architecture
 | Implementation | Scope | Tests |
 | --- | --- | --- |
 | [QWIRE / ReQWIRE](QWIRE/README.md) | Typed circuit construction, matrix semantics, reversible synthesis, and examples | [QWIRETests](QWIRETests/README.md) |
-| [SQIR](SQIR/README.md) | Unitary and measured programs, density/pure-branch semantics, native decompositions, checked extraction IR, all non-Shor mathematical case studies and three-/nine-qubit QEC | [SQIRTests](SQIRTests/README.md) |
+| [SQIR](SQIR/README.md) | Unitary/measured semantics, native compilation, algorithm/QEC cases, and constructed Shor arithmetic/circuits/sampling with executable exact-angle export | [SQIRTests](SQIRTests/README.md) |
 | [VOQC](VOQC/README.md) | Verified rational/real gate optimization, Boolean compilation, measured-program passes, layout, routing and validation | [VOQCTests](VOQCTests/README.md) |
 
 Each implementation has its own README with its component inventory, usage, and verification
@@ -43,7 +43,8 @@ The default build checks all implementations, semantic regressions, and project 
 The [whole-project audit](ProjectTests/README.md) includes every implementation and test package.
 See the [SQIR core ledger](docs/SQIRCoreCompletion.md) and
 [VOQC completion ledger](docs/VOQCCompletion.md) for source responsibilities and boundaries. The [algorithm/QEC ledger](docs/SQIRExamples.md)
-tracks implemented non-Shor examples and the separate remaining Shor/external-execution work packages.
+tracks the algorithm/QEC examples. The [Shor implementation ledger](docs/ShorCompletion.md)
+records completed arithmetic, actual native circuit generation, sampling, resource bounds and execution interfaces.
 The [Shor mathematics ledger](docs/ShorMathematics.md) records the implemented mathematical
 interfaces, their downstream consumers and remaining proof obligations.
 See [development guidance](AGENTS.md) for code placement and contribution requirements.
