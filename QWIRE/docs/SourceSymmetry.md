@@ -14,7 +14,7 @@ The middle operation preserves the source, but `g;c;g` maps `(s,t)` to `(NOT s,N
 Preparing the source as zero and asserting zero afterwards therefore rejects the entire branch.
 Safe cleanup retains the branch. The Lean regression establishes this with actual typed circuits
 and arbitrary-matrix denotations, rather than assuming a Boolean execution model is sufficient.
-The regression file is `QWIRETests/Symmetric.lean` (import `QWIRETests.Symmetric`); the proof
+The regression file is `Tests/QWIRE/Symmetric.lean` (import `Tests.QWIRE.Symmetric`); the proof
 names below retain their original `QWIRETests.SourceSymmetry` namespace:
 
 | Lean result | Established fact |

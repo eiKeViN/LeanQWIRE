@@ -39,4 +39,4 @@ A concrete counterexample to an admitted source-symmetry claim and the corrected
 recorded in [SourceSymmetry.md](SourceSymmetry.md). Correspondence and export boundaries are
 collected at the ends of those documents.
 
-The semantic regressions and axiom audit are in [QWIRETests](../../QWIRETests/README.md).
+The semantic regressions and axiom audit are in [Tests.QWIRE](../../Tests/QWIRE/README.md).

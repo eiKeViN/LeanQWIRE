@@ -37,7 +37,7 @@ and `SQIR.DensitySem`. Internal dependencies import the relevant leaves: native 
 both structural inverse laws and the channel bridge, while pure command syntax needs neither
 the lowering algorithm nor density semantics. See [ownership](../../docs/ModuleOwnership.md).
 
-Regressions follow these families under `SQIRTests/UnitarySem/` and `SQIRTests/UnitaryOps/`;
+Regressions follow these families under `Tests/SQIR/UnitarySem/` and `Tests/SQIR/UnitaryOps/`;
 the [validation guide](../../docs/Validation.md) gives whole-project and independent checks.
 
 Real-angle synthesis performs mathematical real arithmetic and is noncomputable in Lean.

@@ -31,7 +31,7 @@ Partial-directory correspondences retain explicit filenames. The seven multi-fil
 Implementation leaves import other leaves, preserving the actual dependency order rather than
 assuming that source families are independent. Declaration namespaces such as `SQIR.UnitaryProgram`
 are unchanged by file placement. Public APIs and regressions are imported by `SQIR.lean`
-and `SQIRTests.lean`; the default build includes the whole-project transitive axiom audit.
+and `Tests/SQIR.lean`; the default build includes the whole-project transitive axiom audit.
 See the [validation guide](Validation.md) for commands and links to dated evidence.
 
 ## Semantic acceptance

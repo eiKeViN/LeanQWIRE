@@ -77,10 +77,10 @@ respective responsibilities and does not imply an unproved conversion between th
 
 ## Test locations and public names
 
-Regression modules mirror the implementation groups under `QWIRETests/`, while the deliberately
+Regression modules mirror the implementation groups under `Tests/QWIRE/`, while the deliberately
 cross-cutting semantic regression and axiom audit remain at its root. The old test-only
-`QWIRE/Frontend/Regression.lean` is now `QWIRETests/Frontend/Regression.lean` and is loaded only
+`QWIRE/Frontend/Regression.lean` is now `Tests/QWIRE/Frontend/Regression.lean` and is loaded only
 by test/audit aggregates. Its declaration namespace remains `QWIRE.Frontend.Regression`.
-Likewise the source-symmetry regression is imported as `QWIRETests.Symmetric`, while its named
+Likewise the source-symmetry regression is imported as `Tests.QWIRE.Symmetric`, while its named
 proofs retain the `QWIRETests.SourceSymmetry` namespace. File/module paths and declaration
 namespaces are recorded separately.

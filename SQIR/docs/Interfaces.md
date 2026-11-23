@@ -32,8 +32,8 @@ nondeterministic pure-state semantics are linked by an exact branch-sum theorem.
 | Algorithm and QEC case studies | `Examples/` | GHZ, Deutsch/DJ/BV, communication protocols, Simon, Wiesner, physical QFT/exact QPE, full padded Grover and three-/nine-qubit correction; actual native/measurement semantics and explicit oracle contracts. |
 | Extraction gate set | `ExtractionGateSet.lean` | Fourteen arity-indexed named gates; lossless operand checking; inverse, control, maps, parallel repetition and both native decomposition stages, with verified mathematical semantics. |
 
-Import `SQIR`. Run `lake build SQIR SQIRTests` from the repository root. The default build also
-runs the [whole-project axiom audit](../../ProjectTests/README.md).
+Import `SQIR`. Run `lake build SQIR +Tests.SQIR` from the repository root. The default build also
+runs the [whole-project axiom audit](../../Tests/Project/README.md).
 
 For named inputs, use `RawCircuit.check n` and the [VOQC cancellation pass](../../VOQC/README.md).
 For general real-angle programs, use `UnitaryProgram` and its `lower` function;

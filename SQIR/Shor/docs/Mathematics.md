@@ -125,16 +125,16 @@ inequalities under explicit nonzero-denominator hypotheses. Bounded modular expo
 rational convergents are executed directly in regression guards. General correctness is proved
 in the kernel; runtime guards are additional implementation checks.
 
-`SQIRTests/Shor/ContFrac/Integration.lean` proves a single composed result in consumer form:
+`Tests/SQIR/Shor/ContFrac/Integration.lean` proves a single composed result in consumer form:
 for `N=21,a=2`, the nearest eight-bit sample of the non-dyadic `1/6` phase passes through
 actual convergent computation and modular validation to return factor seven. The same theorem
 accepts the actual big-endian measured-register representation. Tests also exercise the lost
 period from a noncoprime phase numerator and a positive order multiple that fails factor extraction.
 
-`SQIRTests/Shor/Probability.lean` feeds an actual emitted QPE output through the physical Born
+`Tests/SQIR/Shor/Probability.lean` feeds an actual emitted QPE output through the physical Born
 sampler, a uniform classical choice and an Option postprocessor, then proves the independent
-retry bound. `SQIRTests/Shor/OrderFinding/Orbit.lean` verifies an actual nine-CNOT modular multiplier at `N=15,a=2`
-on all fifteen valid inputs and its two-workspace-wire extension. `SQIRTests/Shor/OrderFinding/Abstract.lean`
+retry bound. `Tests/SQIR/Shor/OrderFinding/Orbit.lean` verifies an actual nine-CNOT modular multiplier at `N=15,a=2`
+on all fifteen valid inputs and its two-workspace-wire extension. `Tests/SQIR/Shor/OrderFinding/Abstract.lean`
 then proves actual QPE/Born/postprocessor success at least `1/16`, with no spectral or
 probability premise. The half-count regressions cover repeated prime factors (`N=45`) and
 an explicit `N=65` counterexample to the tempting but invalid arbitrary-involution pairing.
