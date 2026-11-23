@@ -45,7 +45,7 @@ families each have a same-name `.lean` import facade. Their implementation leave
 other directly. QFT/reversal belong to the source `QPE.v` group but remain reusable without
 importing the complete QPE facade. Single-file cases remain single files. Public namespaces
 such as `SQIR.Examples.QFT` and `SQIR.Examples.Grover` are unchanged by these module paths.
-Tests mirror the case families under `SQIRTests/Examples/`; integration regressions keep one
+Tests mirror the case families under `Tests/SQIR/Examples/`; integration regressions keep one
 home rather than being copied for every source responsibility they exercise.
 
 ## Shor stack

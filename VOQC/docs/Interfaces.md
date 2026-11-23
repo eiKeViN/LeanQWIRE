@@ -21,7 +21,7 @@ simplification, checked layouts, routing and independent mapping validation.
 | Public workflows | `Main`: source Nam/light/IBM/LCR composition, counters, raw checks, widening/tensor bridge, optimization/routing with final layout frames and a sound arbitrary-real fallback. |
 
 See the [23-file source ledger](Coverage.md) for precise correspondence, review
-findings and representation boundaries. Import `VOQC`; run `lake build VOQC VOQCTests`.
+findings and representation boundaries. Import `VOQC`; run `lake build VOQC +Tests.VOQC`.
 The default build also runs the whole-project transitive axiom audit.
 
 ## Rational cancellation entry points
@@ -74,7 +74,7 @@ interleaved rules from the primitive register equations. `UnitaryListRepresentat
 involution-only `GateCancellation/Cancellation.lean` remains separate; `GateCancellation/InverseCancellation.lean` supports true
 adjoints without the false assumption that every phase is self-inverse.
 
-Run `lake build VOQC VOQCTests` from the repository root. The default build includes these
-[regressions](../../VOQCTests/README.md) and the whole-project axiom audit.
+Run `lake build VOQC +Tests.VOQC` from the repository root. The default build includes these
+[regressions](../../Tests/VOQC/README.md) and the whole-project axiom audit.
 
 For conversion, phase, mapping and execution boundaries, see the [source contracts](Coverage.md).

@@ -56,7 +56,7 @@ lives in `UnitaryOps/RegisterOperators.lean`.
 Algorithm families with several files similarly use `Examples/X/` plus an `Examples/X.lean`
 entry point. QFT and reversal belong to `Examples/QPE/`, matching their source `QPE.v` family;
 the Fourier leaf remains reusable independently of the complete QPE circuit. Tests mirror
-these families under `SQIRTests/`, with a single home for each coherent integration regression.
+these families under `Tests/SQIR/`, with a single home for each coherent integration regression.
 The four earlier compatibility facades above remain available; moved implementation leaves
 use their new module paths while public declaration namespaces stay unchanged.
 

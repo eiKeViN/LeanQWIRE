@@ -1,27 +1,27 @@
 # Shor validation
 
-Run the matching leaf modules under `SQIRTests/Shor/` and finish with the
+Run the matching leaf modules under `Tests/SQIR/Shor/` and finish with the
 [whole-project checks](../../../docs/Testing.md). Public contracts are in
 [Mathematics](Mathematics.md) and [Implementation](Implementation.md).
 Test directories mirror `RCIR/`, `Arithmetic/`, `QPEGeneral/`, `ContFrac/`, `Reduction/`,
 `OrderFinding/`, `Main/` and `ExtrShor/`; shared register/probability/resource and staged
 number-theory regressions remain single files. For example, target
-`lake build SQIRTests.Shor.RCIR.Native SQIRTests.Shor.OrderFinding.OrderRecovery`.
+`lake build +Tests.SQIR.Shor.RCIR.Native +Tests.SQIR.Shor.OrderFinding.OrderRecovery`.
 These are module paths; explicit theorem namespaces remain unchanged.
 
 Exact classical/bridge fixtures:
 
 ```sh
-lake env lean --run scripts/ExportShorMathFixtures.lean /tmp/shor-math-fixtures.json
-python -B scripts/check_shor_math.py /tmp/shor-math-fixtures.json
+lake env lean --run scripts/shor/ExportShorMathFixtures.lean /tmp/shor-math-fixtures.json
+python -B -m scripts.shor.check_shor_math /tmp/shor-math-fixtures.json
 ```
 
 Actual general arithmetic/native export and end-to-end experiment:
 
 ```sh
-lake env lean --run scripts/ExportShorCircuit.lean 3 2 /tmp/shor-small 2
-python -B scripts/check_shor_circuits.py --self-test --qasm /tmp/shor-small.json
-python -B scripts/run_shor.py 15 --attempts 4 --base 2 --precision 3
+lake env lean --run scripts/shor/ExportShorCircuit.lean 3 2 /tmp/shor-small 2
+python -B -m scripts.shor.check_shor_circuits --self-test --qasm /tmp/shor-small.json
+python -B -m scripts.shor.run_shor 15 --attempts 4 --base 2 --precision 3
 ```
 
 The standard-library checkers compare exact classical results or simulate every emitted gate

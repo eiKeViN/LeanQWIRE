@@ -7,12 +7,17 @@ lake exe cache get  # setup or dependency-cache refresh
 lake build
 ```
 
-The seven default targets build all public and regression aggregates and the
-[transitive axiom audit](../ProjectTests/README.md). Only `propext`, `Classical.choice` and
+The four default targets build all public and regression aggregates and the
+[transitive axiom audit](../Tests/Project/README.md). Only `propext`, `Classical.choice` and
 `Quot.sound` are allowed; every implementation/test/staging module must remain reachable.
 Upstream admitted proofs and postulates are not imported as axioms.
 Do not add proof holes, new axioms or `native_decide`. Check documentation links, staging
 dependency directions and `git diff --check` for relevant changes.
+
+Lean regression suites live under [Tests/](../Tests/README.md). Use `lake build Tests` for
+all suites, or `lake build +Tests.QWIRE`, `+Tests.SQIR` or `+Tests.VOQC` for a component.
+The project audit is included in the full suite; executable exporters and external checks remain
+in `scripts/`. Module paths use `Tests.*`; named test declarations keep their existing namespaces.
 
 After module moves, check ordinary and `meta import` targets against actual source files,
 verify reachability and acyclicity, and rebuild project outputs. Keep dependency caches;
