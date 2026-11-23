@@ -44,7 +44,7 @@ def mixedFixture (seed : Nat) : RawCircuit :=
 def main (args : List String) : IO Unit := do
   let path ← match args with
     | [path] => pure (System.FilePath.mk path)
-    | _ => throw (IO.userError "Usage: lake env lean --run scripts/ExportSQIRFixtures.lean OUTPUT.json")
+    | _ => throw (IO.userError "Usage: lake env lean --run scripts/voqc/ExportCancellationFixtures.lean OUTPUT.json")
   let mut fixtures : Array Json := #[]
   -- Exhaust all circuits of length at most four on two qubits.
   for k in List.range 5 do

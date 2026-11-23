@@ -32,7 +32,7 @@ def saveDynamic {w : Wire} (directory : System.FilePath) (name : String)
 def main (args : List String) : IO Unit := do
   let directory ← match args with
     | [path] => pure (System.FilePath.mk path)
-    | _ => throw (IO.userError "Usage: lake env lean --run scripts/ExportFixtures.lean OUTPUT_DIRECTORY")
+    | _ => throw (IO.userError "Usage: lake env lean --run scripts/qwire/ExportFixtures.lean OUTPUT_DIRECTORY")
   IO.FS.createDirAll directory
   IO.FS.writeFile (directory / "boolean.qasm") sample.toOpenQASM.source
   IO.FS.writeFile (directory / "ripple.qasm") (Arithmetic.rippleToOpenQASM 1).source

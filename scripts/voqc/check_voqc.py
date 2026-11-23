@@ -11,8 +11,8 @@ import math
 from pathlib import Path
 import json
 
-from check_sqir import execute as execute_rational, operands
-from check_decompositions import execute as execute_native
+from .simulation import execute as execute_rational, operands
+from scripts.native_simulation import execute as execute_native
 
 
 TOLERANCE = 1e-12

@@ -10,7 +10,7 @@ import json
 import math
 from pathlib import Path
 
-from check_decompositions import execute
+from scripts.native_simulation import execute
 
 
 def basis(width, index):

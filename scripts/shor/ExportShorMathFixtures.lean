@@ -16,7 +16,7 @@ def fixture (a N r m j : Nat) : Json :=
 def main (args : List String) : IO Unit := do
   let path ← match args with
     | [path] => pure path
-    | _ => throw (IO.userError "Usage: lake env lean --run scripts/ExportShorMathFixtures.lean OUTPUT.json")
+    | _ => throw (IO.userError "Usage: lake env lean --run scripts/shor/ExportShorMathFixtures.lean OUTPUT.json")
   let mut rows : Array Json := #[]
   for m in List.range 9 do
     for r in List.range' 1 20 do

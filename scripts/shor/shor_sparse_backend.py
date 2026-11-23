@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Floating sparse-native backend for scripts/run_shor.py.
+"""Floating sparse-native backend for scripts/shor/run_shor.py.
 
 Protocol: shor_sparse_backend.py CIRCUIT.qasm CIRCUIT.json
 Print one JSON object containing the measured estimator integer as ``sample``.
@@ -15,7 +15,8 @@ from pathlib import Path
 import secrets
 import sys
 
-from check_shor_circuits import SparseSimulator, check_qasm, natural, require, reverse_bits
+from .native import SparseSimulator, natural, require, reverse_bits
+from .qasm import check_qasm
 
 
 def main() -> None:

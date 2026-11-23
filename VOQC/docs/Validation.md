@@ -7,10 +7,10 @@ Their paths mirror the source groups. Public-interface smoke tests may intention
 [dependency boundary](Coverage.md#source-groups-and-dependencies).
 
 ```sh
-lake env lean --run scripts/ExportSQIRFixtures.lean /tmp/sqir-voqc-fixtures.json
-python -B scripts/check_sqir.py /tmp/sqir-voqc-fixtures.json
-lake env lean --run scripts/ExportVOQCFixtures.lean /tmp/voqc.json
-python -B scripts/check_voqc.py /tmp/voqc.json
+lake env lean --run scripts/voqc/ExportCancellationFixtures.lean /tmp/sqir-voqc-fixtures.json
+python -B -m scripts.voqc.check_cancellation /tmp/sqir-voqc-fixtures.json
+lake env lean --run scripts/voqc/ExportVOQCFixtures.lean /tmp/voqc.json
+python -B -m scripts.voqc.check_voqc /tmp/voqc.json
 ```
 
 Both checkers use the Python standard library. They run actual optimizer outputs, source-rule

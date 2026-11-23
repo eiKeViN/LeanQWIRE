@@ -12,16 +12,16 @@ These are module paths; explicit theorem namespaces remain unchanged.
 Exact classical/bridge fixtures:
 
 ```sh
-lake env lean --run scripts/ExportShorMathFixtures.lean /tmp/shor-math-fixtures.json
-python -B scripts/check_shor_math.py /tmp/shor-math-fixtures.json
+lake env lean --run scripts/shor/ExportShorMathFixtures.lean /tmp/shor-math-fixtures.json
+python -B -m scripts.shor.check_shor_math /tmp/shor-math-fixtures.json
 ```
 
 Actual general arithmetic/native export and end-to-end experiment:
 
 ```sh
-lake env lean --run scripts/ExportShorCircuit.lean 3 2 /tmp/shor-small 2
-python -B scripts/check_shor_circuits.py --self-test --qasm /tmp/shor-small.json
-python -B scripts/run_shor.py 15 --attempts 4 --base 2 --precision 3
+lake env lean --run scripts/shor/ExportShorCircuit.lean 3 2 /tmp/shor-small 2
+python -B -m scripts.shor.check_shor_circuits --self-test --qasm /tmp/shor-small.json
+python -B -m scripts.shor.run_shor 15 --attempts 4 --base 2 --precision 3
 ```
 
 The standard-library checkers compare exact classical results or simulate every emitted gate

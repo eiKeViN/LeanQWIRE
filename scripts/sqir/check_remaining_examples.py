@@ -11,7 +11,7 @@ import math
 from pathlib import Path
 from fractions import Fraction
 
-from check_decompositions import execute, u3
+from scripts.native_simulation import execute, u3
 
 
 def basis(n, j):

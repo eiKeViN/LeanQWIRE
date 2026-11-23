@@ -3,7 +3,7 @@ import SQIR.Shor.Main.Execution
 
 /-! Checked classical runner for measurements returned by an external quantum backend.
 
-Usage: lake env lean --run scripts/RunShorMeasurements.lean N receipts.json [precision]
+Usage: lake env lean --run scripts/shor/RunShorMeasurements.lean N receipts.json [precision]
 The file is an array of {"base":a,"sample":y}. Default precision is the verified
 computed estimatorWidth N; an override is for experiments and does not inherit
 the default-width success lower bound. Factor soundness holds at every precision.

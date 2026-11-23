@@ -9,17 +9,17 @@ complete-family facades are for imports, not replacements for the final whole-pr
 For native decomposition changes:
 
 ```sh
-lake env lean scripts/ExportDecompositionFixtures.lean
-python -B scripts/check_decompositions.py /tmp/leanqwire-decomposition-fixtures.json
+lake env lean scripts/sqir/ExportDecompositionFixtures.lean
+python -B -m scripts.sqir.check_decompositions /tmp/leanqwire-decomposition-fixtures.json
 ```
 
 For algorithm/QEC example changes:
 
 ```sh
-lake env lean scripts/ExportExampleFixtures.lean
-python -B scripts/check_examples.py /tmp/leanqwire-example-fixtures.json
-lake env lean scripts/ExportRemainingFixtures.lean
-python -B scripts/check_remaining_examples.py /tmp/leanqwire-remaining-fixtures.json
+lake env lean scripts/sqir/ExportExampleFixtures.lean
+python -B -m scripts.sqir.check_examples /tmp/leanqwire-example-fixtures.json
+lake env lean scripts/sqir/ExportRemainingFixtures.lean
+python -B -m scripts.sqir.check_remaining_examples /tmp/leanqwire-remaining-fixtures.json
 ```
 
 These Python checkers use the standard library. They consume actual native lists or measured

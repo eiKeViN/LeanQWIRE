@@ -5,7 +5,7 @@ import SQIR.Shor.CompleteResources
 
 /-! Generate the proved exact-angle Shor gate plan and OpenQASM.
 
-Usage: lake env lean --run scripts/ExportShorCircuit.lean N a PREFIX [precision]
+Usage: lake env lean --run scripts/shor/ExportShorCircuit.lean N a PREFIX [precision]
 The optional precision override is for circuit experiments; the default is the
 verified estimatorWidth N. Noncoprime bases return their checked classical factor.
 -/

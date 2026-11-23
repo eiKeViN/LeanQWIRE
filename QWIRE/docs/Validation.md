@@ -8,8 +8,8 @@ test-only; moved files retain their declaration namespaces. Select imports by mo
 For QASM/frontend/oracle changes:
 
 ```sh
-lake env lean --run scripts/ExportFixtures.lean /tmp/leanqwire-qasm-fixtures
-python -B scripts/check_qasm.py /tmp/leanqwire-qasm-fixtures
+lake env lean --run scripts/qwire/ExportFixtures.lean /tmp/leanqwire-qasm-fixtures
+python -B -m scripts.qwire.check_qasm /tmp/leanqwire-qasm-fixtures
 ```
 
 The external parser/checker needs Qiskit and NumPy. It checks seven actual exports, output

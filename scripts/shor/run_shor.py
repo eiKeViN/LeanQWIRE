@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Bounded Shor runner using the proved Lean generator and receipt checker.
 
-  python -B scripts/run_shor.py 15 --attempts 8
-  python -B scripts/run_shor.py 15 --attempts 8 --backend python hardware_adapter.py
+  python -B -m scripts.shor.run_shor 15 --attempts 8
+  python -B -m scripts.shor.run_shor 15 --attempts 8 --backend python hardware_adapter.py
 
 An external backend receives CIRCUIT.qasm and CIRCUIT.json as its final two argv
 items and must print one JSON object {"sample": integer}.  Backend-reported
@@ -28,7 +28,7 @@ import sys
 import tempfile
 
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 
 
 def command_json(command: list[str], timeout: float) -> dict:
@@ -44,7 +44,7 @@ def command_json(command: list[str], timeout: float) -> dict:
 
 
 def lean_command(script: str, *arguments: object) -> list[str]:
-    return ["lake", "env", "lean", "--run", str(REPO / "scripts" / script),
+    return ["lake", "env", "lean", "--run", str(REPO / "scripts" / "shor" / script),
             *(str(argument) for argument in arguments)]
 
 
@@ -57,7 +57,7 @@ def run(args: argparse.Namespace) -> dict:
     if args.precision is not None and args.precision < 0:
         raise ValueError("Experimental precision must be nonnegative")
     precision_arguments = [] if args.precision is None else [args.precision]
-    backend = args.backend or [sys.executable, "-B", str(REPO / "scripts" / "shor_sparse_backend.py")]
+    backend = args.backend or [sys.executable, "-B", "-m", "scripts.shor.shor_sparse_backend"]
     if not backend or not all(isinstance(value, str) and value for value in backend):
         raise ValueError("Backend argv must be nonempty")
     receipts: list[dict[str, int]] = []

@@ -346,7 +346,7 @@ private def mappingFixtureJson {n} (graph : ConnectivityGraph n) (label : String
       | some (a,b) => Json.arr #[layoutJson a,layoutJson b]))])
 
 def main (args : List String) : IO Unit := do
-  let [path] := args | throw (IO.userError "Usage: lake env lean --run scripts/ExportVOQCFixtures.lean OUTPUT.json")
+  let [path] := args | throw (IO.userError "Usage: lake env lean --run scripts/voqc/ExportVOQCFixtures.lean OUTPUT.json")
   IO.eprintln "Exporting actual rational passes"
   let mut fixtures : Array Json := #[]
   for k in List.range 4 do

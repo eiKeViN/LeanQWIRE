@@ -122,10 +122,10 @@ sequential schedule, giving at most `t*G(m,n)` for at most t quantum jobs; gcd-s
 
 ```sh
 lake build
-lake env lean --run scripts/ExportShorCircuit.lean 15 2 /tmp/shor15
-python -B scripts/check_shor_circuits.py --qasm /tmp/shor15.json
-lake env lean --run scripts/RunShorMeasurements.lean 15 receipts.json
-python -B scripts/run_shor.py 15 --attempts 8
+lake env lean --run scripts/shor/ExportShorCircuit.lean 15 2 /tmp/shor15
+python -B -m scripts.shor.check_shor_circuits --qasm /tmp/shor15.json
+lake env lean --run scripts/shor/RunShorMeasurements.lean 15 receipts.json
+python -B -m scripts.shor.run_shor 15 --attempts 8
 ```
 
 `ExportShorCircuit` writes a JSON exact-angle native plan and OpenQASM 2 text. Its optional final
@@ -154,7 +154,7 @@ native gates for small experiments. An external adapter can be supplied as
 and returns `{"sample": integer}`. Backend-reported factors are ignored. `--base` and `--precision`
 are explicit debugging/experiment modes; the success lower bound uses uniform bases and default
 precision. For a smaller quantum factoring demonstration, use
-`python -B scripts/run_shor.py 15 --attempts 4 --base 2 --precision 3`.
+`python -B -m scripts.shor.run_shor 15 --attempts 4 --base 2 --precision 3`.
 
 The independent checker simulates **the emitted U3/CNOT list**, using sparse complex amplitudes.
 It compares the complete output, including global phase and every scratch coordinate, against
