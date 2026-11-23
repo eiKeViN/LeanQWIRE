@@ -56,3 +56,11 @@ multiplier at `N=15,a=2`, without an eigenvector or probability oracle.
 `ShorGoodBaseCounting` checks the exact source half-count and the failure of arbitrary
 involution pairing; `ShorOrbitPowers` checks a true native replacement with different
 off-orbit action and identical full physical measurement law.
+
+The constructed Shor stage adds `ShorReversible*`, `ShorRipple`, `ShorModularAdd`,
+`ShorModularSum`, `ShorEndian`, `ShorModularMultiply`, `ShorConstructedCircuit`, `ShorOrderRecovery`,
+`ShorSymbolicQPE`, `ShorResources`, `ShorAssembly`, `ShorExecution` and `ShorAlgorithm`.
+These check actual reversible/native circuits, complete scratch cleanup, the generic all-zero
+Shor constructor, executable exact-angle realization, actual emitted resource bounds and the
+final success/retry/output statements without an implementation premise. See
+[ShorCompletion.md](../docs/ShorCompletion.md) for the independent exported-program validation.

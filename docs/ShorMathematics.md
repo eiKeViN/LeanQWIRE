@@ -4,7 +4,8 @@ Reference: `inQWIRE/SQIR@134fb942265091baa3e3972f78f72da41827351f`, the twelve
 `examples/shor/*.v` files. This first mathematical increment prepares verified
 interfaces for the eventual algorithm. It proves the spectral, sampling and classical
 recovery chain for an actual circuit satisfying an explicit valid-subspace multiplication
-contract. The construction of that general arithmetic circuit remains separate.
+contract. The subsequent [implementation stage](ShorCompletion.md) now constructs that circuit
+and discharges the contract inside the final `Algorithm.success` theorem.
 
 ## Final consumer and mathematical forms
 
@@ -135,14 +136,18 @@ then proves actual QPE/Born/postprocessor success at least `1/16`, with no spect
 probability premise. The half-count regressions cover repeated prime factors (`N=45`) and
 an explicit `N=65` counterexample to the tempting but invalid arbitrary-involution pairing.
 
-## Remaining contracts before concrete end-to-end Shor
+## Implementation-stage correspondence
+
+The [constructed implementation](ShorCompletion.md) now supplies the modular arithmetic,
+efficient variable-power code generation, complete sampling body, resource bounds and external
+execution interfaces. The following distinctions locate the boundary of the mathematical APIs.
 
 | Contract | Required statement and consumer |
 | --- | --- |
 | Sharp source QPE constant | The proved universal constant is `1/4`, rather than `4/pi^2`. Actual per-good-base recovery still has the proved inverse-logarithmic lower bound above. No source sharp constant is inherited by declaration. |
-| Actual modular arithmetic | Verify the source-style reversible arithmetic/controlled powers and scratch cleanup against the clean-subspace contract. `mulModBE` is not that verification. |
-| Final sampling / resources | Connect the chosen PMF model to external entropy/execution where required, and count the actual emitted circuits. Source resource constants are not inherited from semantic equivalence. |
+| Actual modular arithmetic | Implemented by `Arithmetic/ModularMultiply.program_implements`; `mulModBE` remains only the older reference function. Actual gates and complete scratch cleanup are proved. |
+| Final sampling / resources | `Algorithm`, `Execution`, `ExecutablePlan` and `CompleteResources` prove the actual body/export/receipt laws and emitted-list resource bounds. Fresh independent sampling is the documented execution adaptation; source seed-by-seed real-entropy identity is not asserted. |
 
-The actual-circuit orbit/order-finding mathematics is proved under a visible implementation
-contract. The remaining construction, sampling and resource obligations are not removed by
-that abstraction boundary.
+The original contract-based mathematical consumer remains reusable. The constructed algorithm
+instantiates it with proved arithmetic, while external backend and source-domain boundaries
+are centralized in the implementation ledger.

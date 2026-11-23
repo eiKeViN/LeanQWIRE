@@ -152,8 +152,8 @@ These proofs use actual SQIR instructions, exact amplitudes and explicit oracle 
 The three-qubit source helpers are expressed through basis-syndrome laws and exact H/Z
 change-of-basis operators, rather than replicating every tensor-notation lemma by name.
 Both complete workflows restore arbitrary logical matrices after tracing four ancillas.
-The separate Shor stack has mathematical implementations described below; its general
-reversible arithmetic construction and external extraction packaging remain open.
+The separate Shor stack has mathematical and constructed implementations described below,
+including general reversible arithmetic and executable exact-angle/OpenQASM generation.
 
 ## Shor mathematical interfaces
 
@@ -166,5 +166,8 @@ proved. Actual native-circuit Born sampling and classical postprocessing have a 
 lower bound `1/[4(log2 N+1)]` from a visible modular implementation contract. The QPE point
 constant is the proved `1/4`, rather than the source's sharper `4/pi^2`; the totient bound is
 stronger than the source fourth-power estimate. The ledger records exact favorable-base
-counting coverage. Actual general reversible arithmetic construction, concrete full algorithm
-correctness, external entropy equivalence and emitted resource counts remain separate.
+counting coverage. The [implementation stage](ShorCompletion.md) additionally constructs general
+reversible arithmetic, discharges those contracts in `Algorithm.success`, and proves actual native
+gate/qubit bounds. Exact-angle extraction and checked external receipt execution are implemented.
+The source real-entropy implementation is represented by proved fresh discrete receipt/body laws;
+external backend/float/parser conformance and seed-by-seed identity remain explicit boundaries.
