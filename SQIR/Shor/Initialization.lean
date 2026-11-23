@@ -6,7 +6,7 @@ module
 
 public import SQIR.Shor.OrbitStates
 public import SQIR.Shor.AbstractOrderFinding
-public import SQIR.Measurement
+public import SQIR.UnitaryOps.Projectors
 
 /-! # The actual one-X preparation of the clean Shor input
 

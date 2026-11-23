@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import SQIR.CoreEquivalences
+public import SQIR.UnitaryOps.ProjectorEquations
 
 /-! # Explicit global phases and arbitrary-real unitary-program equations
 

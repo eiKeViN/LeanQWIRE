@@ -7,7 +7,7 @@ module
 public import VOQC.Matching
 public import VOQC.Rewrite
 public import VOQC.PhaseCancellation
-public import SQIR.PhaseEquivalence
+public import SQIR.UnitarySem.PhaseEquivalence
 
 /-! # Lossless gapped-prefix matching for Hadamard reduction -/
 

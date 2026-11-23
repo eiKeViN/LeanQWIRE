@@ -7,16 +7,21 @@ other VOQC optimization passes, placement/routing and external OCaml packaging a
 
 ## Source responsibility ledger
 
-| Pinned source | Lean counterparts | Contract |
+| Pinned source | Primary implementation modules | Contract |
 | --- | --- | --- |
-| `SQIR.v` | `Syntax`, `Frontend`, `UnitaryProgram`, `ProgramGates`, `Program`, `ExtractionSyntax` | Real U3/CNOT and named gates; intrinsically bounded operands; checked raw applications with arity, bounds and distinctness; general skip/sequence/unitary/measurement programs; reset, set, finite repetition and bounded while. |
-| `UnitarySem.v` | `Semantics`, `UnitaryProgram`, `PhaseEquivalence`, `ProgramPhaseEquivalence`, `ProgramGates` | Exact full-register unitary matrices, composition/inverse/tensor equations, named-gate denotations, exact equivalence and scalar phase equivalence for arbitrary real-angle programs, and their density-channel connection. |
-| `UnitaryOps.v` | `NativeCU`, `NativeToffoli`, `NativeLowering`, `NativeControlAt`, `ProgramControlAt`, `ProgramOperations`, `Relabel`, `NativeEmbedding`, `Measurement`, `CoreEquivalences` | Actual native inverse/control emission; fresh existing control positions; exact native support through structured dagger; control/inverse/repetition compatibility; projectors and classical subspaces; exact enabled/disabled control blocks; operand maps, register extension and parallel composition. |
-| `Equivalences.v` | `Equivalences`, `HadamardDuality`, `PhaseEquivalence`, `CoreEquivalences` | Gate cancellation/propagation equations, H/Z, X on CNOT control/target, shared-control/target CNOT, SWAP symmetry/routing, and real-phase/projector/CNOT equations. Exact matrix equality and equality up to phase stay distinct. |
-| `DensitySem.v` | `Measurement`, `Program`, `DensitySemantics` | True-first unnormalized measurement branches; completely positive, trace-preserving program denotation on every complex matrix; zero and unitary bridges; semantic equivalence/congruence; exact two-Kraus reset/set, repetition and bounded-loop unrolling. |
+| `SQIR.v` | `Syntax`, `Frontend`, `Syntax/UnitaryProgram`, `ProgramGates`, `Program` | Real U3/CNOT and named gates; intrinsically bounded operands; checked raw applications with arity, bounds and distinctness; general skip/sequence/unitary/measurement programs; reset, set, finite repetition and bounded while. |
+| `UnitarySem.v` | `Semantics`, `UnitarySem/Program`, `UnitarySem/PhaseEquivalence`, `ProgramPhaseEquivalence` | Exact full-register unitary matrices, composition/inverse/tensor equations, named-gate denotations, exact equivalence and scalar phase equivalence for arbitrary real-angle programs, and their density-channel connection. |
+| `UnitaryOps.v` | `NativeCU`, `NativeToffoli`, `NativeLowering`, `NativeControlAt`, `ProgramControlAt`, `ProgramOperations`, `UnitaryOps/Structural`, `Relabel`, `NativeEmbedding`, `UnitaryOps/Projectors`, `UnitaryOps/ProjectorEquations` | Actual native inverse/control emission; fresh existing control positions; exact native support through structured dagger; control/inverse/repetition compatibility; projectors and classical subspaces; exact enabled/disabled control blocks; operand maps, register extension and parallel composition. |
+| `Equivalences.v` | `Equivalences`, `HadamardDuality`, `Equivalences/GateIdentities`, `Equivalences/PhaseConjugation` | Gate cancellation/propagation equations, H/Z, X on CNOT control/target, shared-control/target CNOT, SWAP symmetry/routing, and real-phase/projector/CNOT equations. Exact matrix equality and equality up to phase stay distinct. |
+| `DensitySem.v` | `DensitySem/UnitaryChannel`, `DensitySem/Measurement`, `DensitySemantics` | True-first unnormalized measurement branches; completely positive, trace-preserving program denotation on every complex matrix; zero and unitary bridges; semantic equivalence/congruence; exact two-Kraus reset/set, repetition and bounded-loop unrolling. |
 | `NDSem.v` | `NondeterministicSemantics` | Inductive reachable unnormalized vectors, nonzero projected-branch guard equivalent to nonzero Euclidean norm; relational equivalence/congruence and measure/reset absorption. Finite outcome enumeration retains duplicate paths and its density sum equals density semantics. |
 | `GateDecompositions.v` | `GateDecompositions`, `RotationXDecompositions`, `MultiControlledDecompositions`, `MultiControlledRotations`, `FourControlledDecomposition` | Literal native CH, CU1/CU2/CU3, CCU1, CSWAP, CCZ, C3X, relative-phase RC3X, RTX/CRTX, C3SQRTX and C4X networks; exact arbitrary-register semantic contracts and essential relative phases. |
 | `ExtractionGateSet.v` | `ExtractionSyntax`, `ExtractionGateSet`, `ExtractionParallelTensor` | All fourteen arity-indexed gate constructors; checked applications; inverse, operand maps, tensor-parallel repetition, controlled synthesis, named decompositions and both reductions to native U3/CNOT; exact semantic correspondence and explicit control-fuel behavior. |
+
+Each row names primary implementation homes. Density/ND interpretations reuse `Program`;
+unitary interpretation and gate equations reuse the syntax/gates and generic phase relation.
+`ExtractionSyntax` belongs to the specialized extraction IR. The [ownership record](ModuleOwnership.md)
+explains splits, shared consumers and the retained public import facades.
 
 Module names are relative to `SQIR/`. Public APIs and regressions are imported by `SQIR.lean`
 and `SQIRTests.lean`; the default build includes the whole-project transitive axiom audit.

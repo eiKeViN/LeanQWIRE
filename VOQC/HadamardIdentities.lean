@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import SQIR.HadamardDuality
-public import SQIR.PhaseEquivalence
+public import SQIR.UnitarySem.PhaseEquivalence
 
 /-! # Scalar-correct primitive identities for Hadamard reduction -/
 

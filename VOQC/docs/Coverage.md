@@ -10,17 +10,17 @@ floating-point execution, benchmark datasets and hardware performance are outsid
 | Source | Lean implementation | Established capability |
 | --- | --- | --- |
 | `GateSet.v` | `GateSet`, `GateSetEmbedding` | Generic arity-indexed named applications; raw operand checking; actual native lowering, locality, sound matching and operand-map naturality; tensor embeddings. |
-| `FullGateSet.v` | `FullGateSet`, `RotationBasis`, `ExactRationalAngles` | All 21 named constructors, explicit native decompositions, total exact IBM conversion, phase/H realization, and a sound partial rational conversion replacing the false source assumption below. |
+| `FullGateSet.v` | `FullGateSet`, `RotationBasis`, `ExactRationalAngles`; foundation `ForPhyslib/QuantumInfo/States/Pure/RotationBasis` | All 21 named constructors, explicit native decompositions, total exact IBM conversion, phase/H realization, and a sound partial rational conversion replacing the false source assumption below. |
 | `IBMGateSet.v` | `IBMGateSet` | U1/U2/U3/CX, checked operands, concrete native semantics and exact Full/IBM bridges. |
 | `RzQGateSet.v` | `RzQGateSet`, existing SQIR rational phases | H/X/rational-phase/CX; exact normalization, phase addition/inversion and named Full conversion. |
-| `ChangeRotationBasis.v` | `ChangeRotationBasis`; staged `EulerAngles`, `RotationBasis` | Deterministic all-real Euler/YZY synthesis into actual U3 parameters, with its exact unit global scalar and singular cases; actual phase/H words. |
+| `ChangeRotationBasis.v` | `ChangeRotationBasis`; foundation `ForPhyslib/QuantumInfo/States/Pure/EulerAngles` | Deterministic all-real Euler/YZY synthesis into actual U3 parameters, with its exact unit global scalar and singular cases; actual phase/H words. |
 | `UnitaryListRepresentation.v` | `Matching`, `Rewrite`, `UnitaryListMatching`, `MatchingPrefix`, `UnitaryListRepresentation` | First-reference searches, disjoint gaps, prefix/suffix removal, equality and replacement, operand blacklisting, and an actual LCR loop optimizer with correctness for every iteration count ≥ 2. |
 | `GateCancellation.v` | `GateCancellation`, `SourceMatching`, `SourceMoveSemantics`, `FullCancellation` | All nine named propagation families, phase fusion, inverse cancellation, exact channel/matrix preservation and directed connectivity. Completed in the earlier increment. |
 | `NotPropagation.v` | `NotPropagationFrame`, `NotPropagation` | Complete pending-X frame: H flush, phase negation with scalar, control-to-target propagation, final frame emission; phase/channel correctness and directed-edge preservation. |
 | `HadamardReduction.v` | `HadamardIdentities`, `HadamardMatching`, `HadamardRules`, `HadamardDnpm`, `HadamardReduction` | All four ordered/gapped source rules and the optional double-H CNOT reversal, with guards, priority, phase correctness and the appropriate connectivity contract. |
 | `BooleanCompilation.v` | `BooleanSyntax`, `BooleanCompiler`, `BooleanNative`, `BooleanCompilation` | Source Boolean expressions, eager workspace allocation and AND bound; actual X/CX/15-instruction-CCX compute/uncompute, target action, clean scratch restoration and complete-register matrix/channel correspondence. |
 | `RotationMerging.v` | `PhasePolynomial`, `RotationCone`, `RotationMatching`, `RotationMerging`, `PhasePolynomialFactorization` | Adaptive active-cone extraction and affine GF(2) parities; actual forward/backward rotation fusion, H blockers, exact X offsets, matrix/channel/cost/edge contracts, and independent H-free polynomial factorization. |
-| `Optimize1qGates.v` | `Optimize1qGates`, `NativePhaseEquivalence`, `Simplify1qGates`; staged `RotationSimplification` | General U3 merging across untouched gates, CNOT barriers and source simplification branches; actual U3/U1/U2 output, explicit global phase, nonincreasing native count and unchanged ordered CNOT trace. |
+| `Optimize1qGates.v` | `Optimize1qGates`, `NativePhaseEquivalence`, `Simplify1qGates`; foundation `ForPhyslib/QuantumInfo/States/Pure/RotationSimplification` | General U3 merging across untouched gates, CNOT barriers and source simplification branches; actual U3/U1/U2 output, explicit global phase, nonincreasing native count and unchanged ordered CNOT trace. |
 | `NonUnitaryListRepresentation.v` | `NonUnitaryListRepresentation` | Generic nested unitary-block/measurement lists, true-first decoding, CP/TP denotation, block-map congruence; rational canonicalization and first-measurement search with exact reconstruction/freshness certificates. |
 | `PropagateClassical.v` | `ClassicalProjection`, `ClassicalUnitary`, `PropagateClassical` | Known-bit propagation through unitary blocks and nested measurements, selected-branch removal, equal/disagreeing branch knowledge and reset continuation; unconditional whole-program channel correctness. |
 | `RemoveZRotationBeforeMeasure.v` | `MeasurementPhase`, `RemoveZRotationBeforeMeasure` | Actual first-phase/next-measurement search through independent commands and branches; one candidate per unitary block, recursive branch optimization and exact arbitrary-matrix channel preservation. |
@@ -33,7 +33,9 @@ floating-point execution, benchmark datasets and hardware performance are outsid
 | `MappingValidation.v` | `MappingValidation`, `MappingCommutation` | Independent SWAP elimination into permutation frames and comparison through disjoint reorderings; sound acceptance using a proved unary matcher. |
 | `Main.v` | `MainStatistics`, `MainConversions`, `Nam`, `MainOptimization`, `MainLcr`, `MainLoop`, `MainMapping`, `MainPipeline`, `MainEmbedding`, `Main` | All named counters/arity partitions and Clifford counting, checked cast/padding, actual Nam/light/IBM/LCR pipelines, raw entry points, layout/routing/validation wrappers and combined optimization/mapping with output frames. |
 
-Names in this table are relative to `VOQC/` unless identified as staged. Production and regression
+Names in this table are relative to `VOQC/` unless a full staging path is given.
+`VOQC/RotationBasis.lean` and the Physlib-staged `RotationBasis.lean` are different files;
+the YZY conversion directly reuses the staged `EulerAngles` API. Production and regression
 aggregates are imported by the default whole-project axiom audit. Final evidence belongs in
 [Validation.md](Validation.md).
 

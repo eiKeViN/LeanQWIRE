@@ -5,8 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import VOQC.PhaseCancellation
-public import SQIR.CoreEquivalences
-public import SQIR.PhaseEquivalence
+public import SQIR.Equivalences.GateIdentities
+public import SQIR.UnitarySem.PhaseEquivalence
 public import Mathlib.Data.List.FinRange
 
 /-! # Exact finite X frames used by NOT propagation -/

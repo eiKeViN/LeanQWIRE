@@ -6,7 +6,7 @@ module
 
 public import VOQC.BooleanCompiler
 public import SQIR.NativeToffoli
-public import SQIR.Measurement
+public import SQIR.UnitaryOps.Projectors
 
 /-! # Boolean compiler instructions realize an actual native SQIR permutation
 

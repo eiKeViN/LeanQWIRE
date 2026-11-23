@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import SQIR.NativeToffoli
-public import SQIR.Measurement
+public import SQIR.UnitaryOps.Projectors
 
 /-! # Three-qubit repetition code with coherent syndrome recovery
 

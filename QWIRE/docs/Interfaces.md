@@ -1,6 +1,8 @@
 # QWIRE and ReQWIRE
 
 Module paths below are relative to `QWIRE/`.
+Public entry points may be import facades; actual implementation homes are recorded in
+[module ownership](ModuleOwnership.md).
 
 The implementation connects typed circuit construction, matrix semantics, reversible synthesis,
 and concrete examples through checked Lean theorems.

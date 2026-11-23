@@ -424,3 +424,22 @@ after the full default build. External randomness, physical/simulator Born confo
 floating-point execution and text-parser correctness remain the explicit execution boundary;
 the typed codec, generated native circuit, checked output and ideal discrete probability
 laws are proved. The success domain remains odd non-prime-power `N>1`, as in the source.
+
+## Cross-source module ownership (2026-11-23)
+
+Five mixed implementation files were separated into twelve implementation leaves, retaining
+their original public import facades and declaration namespaces. Syntax, unitary interpretation,
+operations and density bridges now have distinct homes; QWIRE physical soundness precedes
+ancilla characterizations. The [SQIR](../../SQIR/docs/ModuleOwnership.md) and
+[QWIRE](../../QWIRE/docs/ModuleOwnership.md) records distinguish definitions, consumers and
+similar basenames. Coherent syntax/gate interfaces were assigned one owner without duplication.
+
+All eighteen moved source segments were checked byte-for-byte against the original declaration
+and proof bodies. Other Lean edits only narrow imports or make the actual phase-conjugation
+dependency explicit. All seven default targets passed (**8830 jobs**); the transitive audit
+checked **13292 environment declarations** with only the existing three axioms. All **423 project
+modules** are reachable and the import graph is acyclic. Dependency/toolchain pins are unchanged.
+
+The actual native-decomposition exporter and independent checker passed again: **26 words,
+13 families, 734 basis columns and 26 coherent inputs**, maximum amplitude error **2.73e-15**
+at tolerance `1e-12`, retaining all phases. Documentation links and `git diff --check` passed.

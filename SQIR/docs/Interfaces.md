@@ -1,6 +1,8 @@
 # SQIR programs and extraction gates
 
 Module paths below are relative to `SQIR/`.
+Public entry points may be import facades; actual implementation homes are recorded in
+[module ownership](ModuleOwnership.md).
 
 Fixed-register quantum circuits with exact complex matrix semantics. The executable named layer
 supports H/X/Z, rational phase gates, S/T and their adjoints, and CNOT. The general-angle layer

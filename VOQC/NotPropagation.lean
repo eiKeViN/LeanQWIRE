@@ -6,6 +6,7 @@ module
 
 public import VOQC.NotPropagationFrame
 public import VOQC.Frontend
+public import SQIR.Equivalences.PhaseConjugation
 
 /-! # Full pending-X propagation over rational SQIR circuits
 

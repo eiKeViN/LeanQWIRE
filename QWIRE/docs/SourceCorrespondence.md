@@ -7,20 +7,22 @@
 | `Contexts.v`, wire types and primitives | `Types`, `ControlledUnitary`, `Gate`, `Gates/Basic`, `Gates/Control`, `Gates/ClassicalLogic` | Bit/qubit distinction; structural wire isomorphisms; standard gates, phases, recursively nested quantum/classical controls, nondestructive measurement and destructive Boolean channels. |
 | `HOASCircuits.v`, `HOASLib.v`, `TypeChecking.v` | `Frontend/Pattern`, `Program`, `Fresh` | Exact named resource patterns; uniqueness; executable routing and typed numeric selection; fresh allocation; host continuations; box/unbox and composition. |
 | `DBCircuits.v` | `Frontend/DeBruijn` | First-order positional representation, host-binder elimination, exact core-lowering equality and semantic preservation in both modes. |
-| `Denotation.v`, `SemanticLib.v` | `Circuit`, `Soundness`, `Classical` | Linear unnormalized density semantics; complete positivity; safe trace preservation; preservation of classical-wire block diagonality, including correlated tensor inputs. |
+| `Denotation.v`, `SemanticLib.v` | `Circuit`, `Denotation/Soundness`, `Classical` | Linear unnormalized density semantics; complete positivity; safe trace preservation; preservation of classical-wire block diagonality, including correlated tensor inputs. |
 | `Composition.v`, `Equations.v`, repetition in `HOASLib.v` | `Context`, `Equations`, `Combinators`, `Gates/Equations` | CSlib heterogeneous contexts; substitution congruence; generic repetition and tensor-pattern lifting; sequential, tensor, structural, gate and measurement equations. |
 | `UnitarySemantics.v` | `Unitary`, `Amplitude` | Syntactic dagger and both inverse laws for arbitrary unitaries; rectangular amplitude matrices for the preparation/assertion fragment; asserted density semantics equals matrix conjugation. |
-| `Ancilla.v` | `Ancilla`, `Prepare`, `Soundness` | Safe/asserted equality; equivalence with asserted trace preservation and probability-one cleanup; probability bounds; register allocation and cleanup. |
+| `Ancilla.v` | `Ancilla`, `Prepare`, `Ancilla/Characterizations` | Safe/asserted equality; equivalence with asserted trace preservation and probability-one cleanup; probability bounds; register allocation and cleanup. |
 | `Symmetric.v` | `Symmetric`, `Oracle/Reversible` | Corrected source-action certificates; reversible elementary syntax, dagger and inverse semantics. |
-| `Oracles.v` | `Oracle/Boolean`, `Compiler`, `Network`, `Primitives`, `Physical`, `Ancilla` | Recursive compute–uncompute Boolean compilation; source and arbitrary target correctness; all scratch restored; local NOT/CNOT/Toffoli realization; coherent matrix-map contract. |
-| `Arithmetic.v` | `Oracle/Arithmetic`, `ArithmeticPhysical` | Half/full adders; arbitrary-width ripple arithmetic; modular sum and carry; linear gate-count network; arbitrary target registers; carry cleanup. |
+| `Oracles.v` | `Oracle/Boolean`, `Oracle/Compiler`, `Oracle/Network`, `Oracle/Primitives`, `Oracle/Physical`, `Oracle/Ancilla` | Recursive compute–uncompute Boolean compilation; source and arbitrary target correctness; all scratch restored; local NOT/CNOT/Toffoli realization; coherent matrix-map contract. |
+| `Arithmetic.v` | `Oracle/Arithmetic`, `Oracle/ArithmeticPhysical` | Half/full adders; arbitrary-width ripple arithmetic; modular sum and carry; linear gate-count network; arbitrary target registers; carry cleanup. |
 | `HOASExamples.v`, `HOASProofs.v`, `Deutsch.v`, `GHZ.v` | `Examples/` | Coin/Bell and repeated lifting; arbitrary-size GHZ and coherent share; Deutsch, typed Deutsch–Jozsa network, teleportation, superdense coding and QFT network. |
-| `QASM.v`, `QASMPrinter.v`, `QASMExamples.v` | `QASM/Syntax`, `Expression`, `Export`, `Validation`, `Reversible`, `Unitary`, `Dynamic` | Full surface syntax and checked rendering; named static and recursive-control emission; closed dynamic allocation/measurement/lifting compilation with guarded outputs; raw-core reconstruction and static layout/operand proofs. |
+| `QASM.v`, `QASMPrinter.v`, `QASMExamples.v` | `QASM/Syntax`, `QASM/Expression`, `QASM/Export`, `QASM/Validation`, `QASM/Reversible`, `QASM/Unitary`, `QASM/Dynamic` | Full surface syntax and checked rendering; named static and recursive-control emission; closed dynamic allocation/measurement/lifting compilation with guarded outputs; raw-core reconstruction and static layout/operand proofs. |
 | `Monad.v`, `Monoid.v`, matrix/tensor support | Mathlib, Physlib and CSlib | Existing algebraic and quantum interfaces reused; additions recorded in [Mathlib](../../ForMathlib/docs/UpstreamPlacement.md) and [Physlib](../../ForPhyslib/docs/UpstreamPlacement.md) placement records. |
 
-Module names in this table are relative to `QWIRE/`. Tests exercise actual frontends, emitted
-instructions and circuit networks, as well as negative ancilla claims. [validation](Validation.md) records the
-final build and axiom audit; [the source-review snapshots](../../docs/history/SourceReviews.md) records the independent coverage review.
+Module names in this table are relative to `QWIRE/`; directory prefixes distinguish similar
+basenames. The [ownership record](ModuleOwnership.md) separates physical soundness from ancilla
+characterizations and explains grouped source rows. The public `QWIRE.Soundness` facade remains available. Tests exercise actual frontends, emitted instructions and circuit networks, including negative
+ancilla claims. The [validation guide](Validation.md) gives checks and links to dated results;
+[review snapshots](../../docs/history/SourceReviews.md) preserve independent coverage findings.
 
 ## Semantic conventions
 
