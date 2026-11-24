@@ -1,12 +1,17 @@
-# Shor mathematics: representations, consumers and proof interfaces
+# Shor mathematical contracts
 
-Reference: `inQWIRE/SQIR@134fb942265091baa3e3972f78f72da41827351f`, the twelve
-`examples/shor/*.v` files. These reusable mathematical interfaces prove the spectral, sampling and classical
-recovery chain for an actual circuit satisfying an explicit valid-subspace multiplication
-contract. The [constructed implementation](Implementation.md) supplies that circuit and
-discharges the contract inside the final `Algorithm.success` theorem.
+These reusable interfaces prove the spectral, sampling and classical recovery chain for an
+actual circuit satisfying an explicit valid-subspace multiplication contract. The
+[constructed algorithm](../Contracts.md#constructed-factoring-body) supplies the circuit and
+discharges that contract inside `Algorithm.success`. The [source map](../SourceMap.md) owns
+the pinned reference and source scope; [regression coverage](../../../../Tests/SQIR/Shor/docs/Coverage.md)
+and [validation](../Validation.md) describe the available checks. Canonical application leaves
+include [Registers](../../Registers.lean), [Widths](../../Widths.lean),
+[OrbitStates](../../OrderFinding/OrbitStates.lean), [Abstract](../../OrderFinding/Abstract.lean),
+[ClassicalRecovery](../../ContFrac/ClassicalRecovery.lean) and
+[VerifiedBody](../../Main/VerifiedBody.lean).
 
-## Final consumer and mathematical forms
+## Representations and consumer inputs
 
 The source takes natural `0 < a < N`, a minimal positive modular order `r`,
 widths satisfying `N < 2^n <= 2*N` and `N^2 < 2^m <= 2*N^2`, and clean arithmetic
@@ -49,23 +54,44 @@ implementation is a separate representation theorem, not an implicit assumption.
 | Partial quantum measurement | `estimator_probability` | PMF marginal over the measured estimator equals the existing QPE partial Born sum, with all target/workspace coordinates summed. |
 | General QPE approximation | `inverse_phase_normSq_lowerBound`, `variable_nearest_probability`, `native_nearest_probability` | The actual inverse-QFT finite sum gives probability at least `1/4` for any phase within half a grid spacing. This includes width zero and both endpoints. The sharper source `4/pi^2` constant is not claimed. |
 | Coherent orbit measurement | `Complex.sum_normSq_linearCombination_of_orthonormal`, `OrderFinding.outcome_probability`, `gridSampler_nearest` | Actual coherent input expansion, unitary QPE output and physical target summation give the exact equal-weight eigenphase mixture. Each selected grid point has mass at least `1/(4r)`. |
-| Quantitative coprime density | `Nat.le_totient_mul_log2_add_one`, `one_div_log2_add_one_le_totient_div_of_le`, `exp_neg_two_div_log2_pow_four_le_totient_div` | Euler's product and distinct-prime counting prove `phi(r)/r >= 1/(log2 N+1)`, including `r=1`, and imply the weaker source fourth-power estimate. No density estimate is assumed. |
-| Actual per-base recovery | `OrderFinding.postprocess_success`, `postprocess_default_success`, `modular_default_success` | The actual native-circuit Born sampler, integer decoding and executable postprocessor succeed with mass at least `phi(r)/(4r)`, or `1/[4(log2 N+1)]` at the computed width, from the implementation's modular action contract. |
+| Quantitative coprime density | `Nat.le_totient_mul_log2_add_one`, `one_div_log2_add_one_le_totient_div_of_le`, `exp_neg_two_div_log2_pow_four_le_totient_div` | For `0<r<=N`, Euler's product and distinct-prime counting prove `phi(r)/r >= 1/(log2 N+1)`, including `r=1`, and imply the weaker source fourth-power estimate. No density estimate is assumed. |
+| Per-good-base factor recovery | `OrderFinding.postprocess_success`, `postprocess_default_success`, `modular_default_success` | Under the [per-base premises](#per-base-factor-recovery), the actual native-circuit Born sampler, integer decoding and executable factor postprocessor succeed with mass at least `phi(r)/(4r)`, or `1/[4(log2 N+1)]` at computed width, from the modular action contract. |
 | Constructive favorable bases | `Nat.exists_coprime_factors_of_not_isPrimePow`, `GoodBases.crtRoot`, `two_le_card_favorable` | Coprime prime-power splitting and CRT construct actual nontrivial involutions for every odd non-prime-power input, with proper-factor and positive sampling-mass consequences. |
-| Half of source bases | `IsCyclic.two_mul_card_orderOf_multiplicity_eq_le`, `GoodBases.card_interval_le_two_mul_card_favorable`, `uniform_favorable_probability_half` | A fixed two-adic order stratum occupies at most half an even cyclic group. Prime-power unit cyclicity, CRT local-order mismatch and all nonunit gcd cases give actual favorable mass at least `1/2` on `[1,N)`. No counting premise is supplied by callers. |
+| Half of source bases | `IsCyclic.two_mul_card_orderOf_multiplicity_eq_le`, `GoodBases.card_interval_le_two_mul_card_favorable`, `uniform_favorable_probability_half` | A fixed two-adic order stratum occupies at most half an even cyclic group. Prime-power unit cyclicity, CRT local-order mismatch and all nonunit gcd cases give actual favorable mass at least `1/2` on `[1,N)` for odd non-prime-power `N>1`. No counting premise is supplied by callers. |
 | Efficient replacement powers | `OrderFinding.ImplementsOrbitPowers`, `variableCircuitPMF_eq`, `variableGridSampler_eq`, `variable_postprocess_default_success` | Agreement on orbit basis states alone gives equality of actual native outputs and full measurement laws with the literal-power reference. Replacement powers inherit the complete postprocessing bound, including arbitrary clean-workspace embeddings. |
 | Success / counting / retries | `PMF.toOuterMeasure_toReal_ge_injective`, `sampleAndPostprocess_success_lowerBound`, `PMF.firstSuccess_failure_bound` | Distinct favorable samples contribute distinct probability; sequential base/outcome event bounds multiply; the actual independent first-success sampler has exact failure `p(None)^t` and amplified real upper bounds. |
 | Complete mathematical body | `verifiedBody`, `verifiedBody_success`, `verifiedBody_retry_failure`, `verifiedBody_retry_sound` | Uniform base selection, gcd precheck, actual native clean-QPE sampling and executable postprocessing compose. Only the actual modular implementation contract remains a circuit premise; outputs and amplified failure satisfy the final contracts below. |
 
 Application declarations live in `SQIR/Shor/`. Missing project-independent lemmas
 are staged under the corresponding Mathlib/Physlib namespace and mirrored directory.
-The [implementation layout](Implementation.md#module-layout-and-imports) locates source groups,
+The [module layout](../Architecture.md#module-layout-and-imports) locates source groups,
 shared interfaces and public import facades. Names in the API column are declaration names,
 not module paths; they are unchanged by the directory grouping.
-The [Mathlib](../../../ForMathlib/docs/UpstreamPlacement.md) and
-[Physlib](../../../ForPhyslib/docs/UpstreamPlacement.md) placement records document the reuse searches and selected paths.
+The [Mathlib](../../../../ForMathlib/docs/UpstreamPlacement.md) and
+[Physlib](../../../../ForPhyslib/docs/UpstreamPlacement.md) placement records document the reuse searches and selected paths.
 
-## Final mathematical consumer
+## Per-base factor recovery
+
+`OrderFinding.postprocess_success` requires `r=orderOf(a mod N)`, `a>0`, `N>1`,
+`a.Coprime N`, `r^2<2^m`, `Even r` and `a^(r/2)%N != N-1`, together with an injective
+orbit and an actual program that shifts every orbit basis state once. Its reported-factor
+mass is at least `phi(r)/(4r)`. The default-width wrapper discharges precision and density
+to give `1/[4(log2 N+1)]`; it retains the favorable-order conditions.
+
+The modular and clean-workspace wrappers replace the orbit/injectivity/shift inputs by
+`N<=2^n` and the corresponding valid-residue modular-multiplication contract, retaining
+`a>0`, `N>1`, coprimality, even order and the minus-one exclusion. The clean version uses
+`|1 data>|0 scratch>` as its target input. These factor guarantees differ from the
+[constructed exact-order recovery theorem](../Contracts.md#constructed-exact-order-recovery),
+which also applies to odd orders and period one without factor-extraction conditions.
+
+The general QPE interfaces require a normalized target eigenvector and the specified
+phase/power action. Coherent orbit measurement derives those facts from a nonzero finite
+period, an injective physical orbit and actual orbit-shift action, starting at orbit exponent
+zero with zero estimators. No spectrum or normalization oracle is supplied to the modular
+consumer.
+
+## Conditional mathematical consumer
 
 For `1<N`, odd N and N not a prime power, `verifiedBody_success` proves
 
@@ -115,7 +141,7 @@ these mathematics without proving global all-input matrix equality.
    source's zero fallback can itself return factor two while the short-circuiting interface
    returns `None`; arbitrary-modulus output identity is not claimed.
 
-## Proof support and acceptance
+## Proof support
 
 Canonical conversion lemmas support existing Lean automation rather than introducing a parallel
 arithmetic tactic framework. Register roundtrips, PMF/Born evaluations and validator equations
@@ -125,32 +151,16 @@ inequalities under explicit nonzero-denominator hypotheses. Bounded modular expo
 rational convergents are executed directly in regression guards. General correctness is proved
 in the kernel; runtime guards are additional implementation checks.
 
-`Tests/SQIR/Shor/ContFrac/Integration.lean` proves a single composed result in consumer form:
-for `N=21,a=2`, the nearest eight-bit sample of the non-dyadic `1/6` phase passes through
-actual convergent computation and modular validation to return factor seven. The same theorem
-accepts the actual big-endian measured-register representation. Tests also exercise the lost
-period from a noncoprime phase numerator and a positive order multiple that fails factor extraction.
+## Constructed consumers and limits
 
-`Tests/SQIR/Shor/Probability.lean` feeds an actual emitted QPE output through the physical Born
-sampler, a uniform classical choice and an Option postprocessor, then proves the independent
-retry bound. `Tests/SQIR/Shor/OrderFinding/Orbit.lean` verifies an actual nine-CNOT modular multiplier at `N=15,a=2`
-on all fifteen valid inputs and its two-workspace-wire extension. `Tests/SQIR/Shor/OrderFinding/Abstract.lean`
-then proves actual QPE/Born/postprocessor success at least `1/16`, with no spectral or
-probability premise. The half-count regressions cover repeated prime factors (`N=45`) and
-an explicit `N=65` counterexample to the tempting but invalid arbitrary-involution pairing.
+The [arithmetic contract](Arithmetic.md) supplies `Arithmetic.Modular.program_implements`,
+with actual gates and complete scratch cleanup. `mulModBE` remains an arithmetic reference
+function. The [constructed factoring body](../Contracts.md#constructed-factoring-body) closes
+the modular-implementation premise, while the [resource contract](Resources.md) counts the
+actual emitted lists and the [execution contract](Execution.md) states export/receipt laws
+and external assumptions.
 
-## Implementation-stage correspondence
-
-The [constructed implementation](Implementation.md) now supplies the modular arithmetic,
-efficient variable-power code generation, complete sampling body, resource bounds and external
-execution interfaces. The following distinctions locate the boundary of the mathematical APIs.
-
-| Contract | Required statement and consumer |
-| --- | --- |
-| Sharp source QPE constant | The proved universal constant is `1/4`, rather than `4/pi^2`. Actual per-good-base recovery still has the proved inverse-logarithmic lower bound above. No source sharp constant is inherited by declaration. |
-| Actual modular arithmetic | `Arithmetic/ModularMultiply.lean` proves `SQIR.Shor.Arithmetic.Modular.program_implements`; `mulModBE` remains only the older reference function. Actual gates and complete scratch cleanup are proved. |
-| Final sampling / resources | `Main/Algorithm`, `Main/Execution`, `ExtrShor/ExecutablePlan` and `CompleteResources` prove the actual body/export/receipt laws and emitted-list resource bounds. Fresh independent sampling is the documented execution adaptation; source seed-by-seed real-entropy identity is not asserted. |
-
-The original contract-based mathematical consumer remains reusable. The constructed algorithm
-instantiates it with proved arithmetic, while external backend and source-domain boundaries
-are centralized in the implementation ledger.
+The universal point-QPE constant here is `1/4`; the sharper source `4/pi^2` is not claimed.
+The inverse-logarithmic per-base bound and the constructed source-rate corollaries are
+proved without assuming the sharper constant. Fresh independent sampling is the execution
+adaptation; source seed-by-seed real-entropy identity is not asserted.

@@ -1,7 +1,9 @@
 # Oracle assembly and native compilation
 
-Reference: `OQASM.v` and `OQASMProof.v` at the [pinned VQO source](Coverage.md).
-Public import: `VQO.OQASM`; [the facade](../OQASM.lean) selects the public interfaces.
+This contract covers symbolic oracle assembly, source invariants, inversion and actual native lowering.
+
+Reference: `OQASM.v` and `OQASMProof.v` at the [pinned VQO source](../SourceMap.md).
+Public import: `VQO.OQASM`; [the facade](../../OQASM.lean) selects the public interfaces.
 
 ## Source state and execution
 
@@ -61,12 +63,12 @@ No premise assumes a correct quantum implementation or correct intermediate exec
 - Intrinsic coordinates replace unbounded source operands. Empty skip needs no dummy wire;
   zero-width identities and total natural-number edge behavior are explicit extensions.
 - The compiler uses its own actual gate constructions; source helper declarations and emitted
-  gate lists need not be identical. The [coverage scope](Coverage.md#scope-and-evidence) states
+  gate lists need not be identical. The [coverage scope](../SourceMap.md#scope-and-evidence) states
   the source-correspondence boundary.
 
 ## Local execution certificates
 
-`OQASM.Ready` and [its finite checker](../OQASM/Domain.lean) state per-instruction source-value,
+`OQASM.Ready` and [its finite checker](../../OQASM/Domain.lean) state per-instruction source-value,
 precision, inverse-Fourier consistency, fresh-control and layout-neutrality requirements.
 Sequencing checks the actual symbolic intermediate state. `Domain.check_iff` decides exactly
 this certificate; `Ready.compile_exists` and `Ready.compile_correct` prove actual lowering
@@ -75,7 +77,10 @@ and has its own explicit precision bounds, independently of the global typed-sta
 It is a sufficient execution domain, not a characterization of every physically correct circuit.
 
 The [PQASM extension](PQASM.md#native-lowering-and-execution-domain) reuses this local interface
-and [the H transition proofs](../OQASM/Hadamard.lean). Their maintenance home remains OQASM.
+and [the H transition proofs](../../OQASM/Hadamard.lean). Their maintenance home remains OQASM.
 
-For regression responsibilities, see [VQO tests](../../Tests/VQO/docs/Coverage.md#oqasm).
-For independent actual-circuit checks, see [validation](Validation.md#oqasm-and-classical-arithmetic).
+For regression responsibilities, see [VQO tests](../../../Tests/VQO/docs/Coverage.md#oqasm).
+For independent actual-circuit checks, see [validation](../Validation.md#oqasm-and-classical-arithmetic).
+
+Canonical interfaces are the [compiler](../../OQASM/Compiler.lean), [typed correctness theorem](../../OQASM/Correctness.lean)
+and [local execution domain](../../OQASM/Domain.lean).

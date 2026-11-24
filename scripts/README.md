@@ -2,12 +2,12 @@
 
 Tools for exporting actual implementation outputs, independently checking them and running
 checked Shor workflows. Use the component guides below for commands, input/output conventions
-and interpretation of results; use [Whole-project validation](../docs/Testing.md) for build
+and interpretation of results; use [Whole-project validation](../docs/Validation.md) for build
 prerequisites and CI coverage.
 
 `check_audit_coverage.py` and `ReportAuditCoverage.lean` check that project source modules
 are loaded and selected by the axiom audit. For commands and scope, read
-[Whole-project validation](../docs/Testing.md).
+[Whole-project validation](../docs/Validation.md).
 
 | Tools (relative to `scripts/`) | Usage and contracts |
 | --- | --- |
@@ -23,7 +23,7 @@ are loaded and selected by the axiom audit. For commands and scope, read
 | `vqo/ExportPQASMFixtures.lean`, `vqo/check_pqasm_fixtures.py` | [PQASM transforms, native inverses and source/domain checks](../VQO/docs/Validation.md#pqasm-extension) |
 | `shor/ExportShorMathFixtures.lean`, `shor/check_shor_math.py` | [Exact Shor classical/bridge fixtures](../SQIR/Shor/docs/Validation.md) |
 | `shor/ExportShorCircuit.lean`, `shor/check_shor_circuits.py` | [Actual native export and QASM checks](../SQIR/Shor/docs/Validation.md) |
-| `shor/RunShorMeasurements.lean`, `shor/run_shor.py`, `shor/shor_sparse_backend.py` | [Checked receipts and backend runner](../SQIR/Shor/docs/Implementation.md) |
+| `shor/RunShorMeasurements.lean`, `shor/run_shor.py`, `shor/shor_sparse_backend.py` | [Checked receipts and backend runner](../SQIR/Shor/docs/contracts/Execution.md) |
 
 `native_simulation.py` provides dense U3/CNOT interpretation shared by SQIR and VOQC.
 `voqc/simulation.py` provides the local rational-gate interpreter. Shor's sparse simulator

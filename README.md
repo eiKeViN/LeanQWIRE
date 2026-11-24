@@ -31,7 +31,8 @@ Language and ancilla references:
 ## Getting started
 
 - For guidance on extending the library and reusing foundations, read [Development](AGENTS.md).
-- For build checks, semantic regressions and the axiom audit, read [Validation](docs/Testing.md).
+- For build checks, semantic regressions and the axiom audit, read [Validation](docs/Validation.md).
+- For documentation roles, naming and review, read [Documentation](docs/Documentation.md).
 - For previous source reviews and validation records, read [History](docs/history/README.md).
 
 Public import entry points:

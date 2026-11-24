@@ -10,5 +10,5 @@ public import VQO.RZArith
 The source alternate gate-set adapter is represented by the existing exact
 U3/CNOT compiler. Arithmetic constructors, checked raw recipes, whole-program
 entry points and oracle adapters share that compiler. Commands and literal
-source/refinement boundaries are documented in `docs/ImperativeCompilation.md`.
+source/refinement boundaries are documented in `docs/contracts/ImperativeCompilation.md`.
 -/

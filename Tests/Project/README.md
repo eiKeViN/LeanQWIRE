@@ -9,4 +9,4 @@ The coverage reporter reruns the same audit after loading the full test aggregat
 failures and source discovery.
 
 For running the audit and its source-module coverage guard, read
-[Whole-project validation](../../docs/Testing.md).
+[Whole-project validation](../../docs/Validation.md).

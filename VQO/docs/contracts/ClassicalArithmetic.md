@@ -1,7 +1,9 @@
 # Classical arithmetic contracts
 
-Reference: `CLArith.v` at the [pinned VQO source](Coverage.md).
-Public import: `VQO.CLArith`; [the facade](../CLArith.lean) selects the arithmetic interfaces.
+This contract covers classical word arithmetic, complete workspace behavior and native/resource guarantees.
+
+Reference: `CLArith.v` at the [pinned VQO source](../SourceMap.md).
+Public import: `VQO.CLArith`; [the facade](../../CLArith.lean) selects the arithmetic interfaces.
 
 ## Words, gates and arithmetic guarantees
 
@@ -49,5 +51,8 @@ bridges alone are not presented as proofs of a numerical multiplication or quoti
 - Gate and qubit bounds describe exact constructed circuits and conservative costs. Hardware
   optimization remains outside this initial implementation stage.
 
-For regression responsibilities, see [VQO tests](../../Tests/VQO/docs/Coverage.md#classical-arithmetic).
-For independent actual-circuit checks, see [validation](Validation.md#oqasm-and-classical-arithmetic).
+For regression responsibilities, see [VQO tests](../../../Tests/VQO/docs/Coverage.md#classical-arithmetic).
+For independent actual-circuit checks, see [validation](../Validation.md#oqasm-and-classical-arithmetic).
+
+Canonical interfaces are the [arithmetic facade](../../CLArith.lean), [division/oracle proofs](../../CLArith/Division.lean)
+and [shared reversible native bridge](../../OQASM/ReversibleNative.lean).

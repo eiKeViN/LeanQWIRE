@@ -7,6 +7,7 @@
 - Source groups express maintenance ownership. Internal imports target concrete leaves; group facades are public entry points.
 - Preserve explicit semantic bridges and public contracts. No proof holes, new axioms or `native_decide`.
 - Keep README/AGENTS entry points short; link to one canonical explanation rather than copying it.
+- For documentation changes follow [the documentation standard](docs/Documentation.md).
 
 ## Foundations
 
@@ -26,5 +27,5 @@ other staging areas use their intended upstream and appropriate `ForMathlib` add
 ## Validation
 
 Keep toolchain/dependency pins stable. Before claiming success run `lake build`, including all
-configured default targets and the transitive axiom audit. See [testing](docs/Testing.md) for checks,
+configured default targets and the transitive axiom audit. See [validation](docs/Validation.md) for checks,
 local validation guides and cache setup; update the matching source contract when coverage changes.

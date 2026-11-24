@@ -1,7 +1,10 @@
 # Fourier arithmetic source contracts
 
-Reference: [`RZArith.v` at e57d3fc](https://github.com/inQWIRE/VQO/blob/e57d3fcbe91265285cd6f75f03706f0366fe7bd2/RZArith.v).
-The public entry point is `VQO.RZArith`; internal consumers import concrete leaves.
+This contract covers finite Fourier words, arithmetic guarantees, literal source recipes and their checked limits.
+
+Reference: `RZArith.v` in the [pinned source map](../SourceMap.md#fourier-arithmetic-responsibilities).
+The public entry point is `VQO.RZArith`; [the facade](../../RZArith.lean) selects the public interfaces.
+Internal consumers import concrete leaves.
 
 ## Words, phases and compilation
 
@@ -29,19 +32,6 @@ mode-check failures are separate results; successful bounds checking alone does 
 that coherent controls or Fourier operations have valid input modes. Dummy-wire skips become
 the existing empty skip. Allocation/address helpers are represented by explicit finite schemas
 and bijective layouts, rather than duplicated extraction tables.
-
-## Source responsibilities
-
-| Source group | Lean responsibility |
-| --- | --- |
-| Constant/full variable add/sub and normal wrappers (41–55, 2950–2957, 2990–4435) | `Word`, `Constant`, `Variable`; source rotations, finite-word arithmetic, endian bridges and structural contracts. |
-| High-bit comparisons and Fourier flag extraction (57–66, proofs through 1012) | `Compare`, `Arithmetic`; sign-bit extraction and its signed-range interpretation. |
-| Modular addition, flag cleanup and multiplication (69–128, proofs through 2890) | `Modular`, `ModularMultiply`, `WeightedSum`; literal Fourier constructions and modular arithmetic. |
-| Natural/fixed-point products and add/multiply benchmarks (2892–2987, 4512–4550) | `Products`; literal loops, shifts, copies and uncomputation. |
-| Constant/full comparison, remainder/division wrappers (4436–4508) | `Division` and `Raw`; checked constructions, including rejection of invalid source endpoints. |
-| Partial-QFT arithmetic and approximate division (4556–4666) | `Approximate`; literal retained-prefix construction and checked operands. |
-| `exp_scope`, type/state/frame proof helpers | OQASM support, exact whole-state updates, inference and existing invariant/inverse theorems. |
-| `vars_for_*`, `avs_for_*`, `*_out`, `real_*`, `trans_*` | The corresponding constructor with explicit finite schema/layout, checked elaboration, and actual native compilation. Source allocation inconsistencies are retained as rejected cases. |
 
 The source's late product, division and approximation sections primarily provide definitions
 and property-test expressions. Their presence does not supply a universal arithmetic theorem.
@@ -113,3 +103,9 @@ The Fourier division family requires sign-bit headroom; the classical division f
 all-modulus/zero-modulus theorem does not transfer automatically. Source `findnum` and natural
 subtraction behavior remain literal. Validity, numeric correctness, and approximation accuracy
 are separate contracts.
+
+Canonical interfaces include [checked raw compilation](../../RZArith/Checked.lean),
+[arithmetic proofs](../../RZArith/Arithmetic.lean), [raw correspondence](../../RZArith/Correspondence.lean)
+and [modular correspondence](../../RZArith/ModularCorrespondence.lean).
+For regressions, use [Fourier arithmetic tests](../../../Tests/VQO/docs/Coverage.md#fourier-arithmetic);
+for independent execution, use [validation](../Validation.md#fourier-arithmetic).

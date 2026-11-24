@@ -1,10 +1,13 @@
-# SQIR tests
+# SQIR regression coverage
 
 Module names below are relative to `Tests/SQIR/`.
 
-Tests for the [fixed-register implementation](../../../SQIR/README.md).
+Tests for the [fixed-register implementation](../../../SQIR/README.md) and its
+[core contracts](../../../SQIR/docs/Contracts.md).
 Paths mirror implementation families; public test namespaces need not match these paths.
 Each integration regression keeps one owner even when it exercises several source contracts.
+
+## Core regressions
 
 | Module | Responsibility |
 | --- | --- |
@@ -30,7 +33,7 @@ Each integration regression keeps one owner even when it exercises several sourc
 | `ExtractionGateSet/ParallelTensor.lean` | All five unary names, independent tensor powers, physical H, zero-width identity, product amplitudes and accumulated complex phases. |
 
 Use the [SQIR validation guide](../../../SQIR/docs/Validation.md) for component builds and
-independent export checks, and [whole-project validation](../../../docs/Testing.md) for final
+independent export checks, and [whole-project validation](../../../docs/Validation.md) for final
 acceptance and the project audit.
 
 ## Algorithm and QEC regressions
@@ -50,23 +53,12 @@ acceptance and the project audit.
 | `Examples/Simon.lean` | Concrete hidden-period CNOT oracles and their sampling law. |
 | `Examples/Wiesner/Basic.lean` | Encoding/decoding, mismatch probabilities and the actual measured program. |
 
-The [example ledger](../../../SQIR/Examples/docs/Coverage.md) records source correspondence,
-oracle promises and error-model boundaries.
+The [example contracts](../../../SQIR/Examples/docs/Contracts.md) own oracle promises and
+error-model boundaries; the [example source map](../../../SQIR/Examples/docs/SourceMap.md) owns
+pinned correspondence.
 
 ## Shor regressions
 
-The following paths are relative to `Tests/SQIR/Shor/` and retain their declaration namespaces.
-
-| Modules | Responsibility |
-| --- | --- |
-| `NumTheory`, `Registers`, `QPEGeneral/Grid`, `ContFrac/Basic`, `Reduction/Postprocess`, `Probability`, `ContFrac/Integration` | Source-shaped modular order, endian and valid-subspace interfaces, non-dyadic nearest samples, logarithmic candidate budgets, noncoprime phase failures, source/optimized gcd extraction, actual QPE Born/PMF sampling and independent retry bounds. Integration returns factor seven of 21 from the nearest eight-bit `1/6` sample through the actual classical consumer and bit-register adapter. |
-| `EulerTotient`, `OrderFinding/Orbit`, `QPEGeneral/Approximation`, `Main/ClassicalBody`, `Reduction/GoodBases`, `OrderFinding/Abstract` | Quantitative density, actual modular-multiplier native circuits, coherent Fourier eigenstates, non-dyadic general-QPE bounds, computed widths/gcd prechecks and complete native-QPE/Born/postprocessor consumers. Abstract order finding proves success at least `1/16` for the nine-CNOT multiplier at `N=15,a=2`, without an eigenvector or probability oracle. |
-| `Reduction/Counting` | Exact source half-count and the failure of arbitrary involution pairing. |
-| `OrderFinding/OrbitPowers` | A native replacement with different off-orbit action and identical full physical measurement law. |
-| `RCIR/Native`, `RCIR/Optimized`, `Arithmetic/Ripple`, `Arithmetic/ModularAdd`, `Arithmetic/ModularSum`, `Arithmetic/Endian`, `Arithmetic/ModularMultiply`, `OrderFinding/ConstructedCircuit`, `OrderFinding/OrderRecovery` | Actual reversible/native arithmetic, complete scratch cleanup and the generic all-zero Shor constructor and order-recovery path. |
-| `ExtrShor/SymbolicQPE`, `Resources`, `ExtrShor/Assembly`, `Main/Execution`, `Main/Algorithm` | Executable exact-angle realization, actual emitted resource bounds and final success/retry/output statements without an implementation premise. |
-| `Main/SourceBounds` | The smallest logarithmic boundary for `sourceKappa ≤ 1/8`, the source-rate lower bound for the constructed sampler at `N=15`, and axiom reports for the source constant and legacy success/retry bounds. |
-
-Use [Shor validation](../../../SQIR/Shor/docs/Validation.md) for focused build targets and
-independent exported-program checks. The [implementation ledger](../../../SQIR/Shor/docs/Implementation.md)
-records the current circuit and execution contracts.
+The local [Shor regression index](../Shor/docs/Coverage.md) owns arithmetic, number theory,
+QPE/order recovery, resource and executable-interface coverage. Use [Shor validation](../../../SQIR/Shor/docs/Validation.md)
+for its focused build and independent exported-program procedures.
