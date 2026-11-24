@@ -2,7 +2,7 @@
 
 Reference: `OQIMP.v`, `OracleExample.v`, `Testing.v`, `ArithTesting.v` and
 `ExtrOQASM.v` at [VQO e57d3fc](https://github.com/inQWIRE/VQO/tree/e57d3fcbe91265285cd6f75f03706f0366fe7bd2).
-PQASM is a separate remaining source group.
+The Hadamard extension has its own [PQASM guide](PQASM.md).
 
 ## Source responsibilities
 

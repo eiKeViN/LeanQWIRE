@@ -1,8 +1,8 @@
 # VQO implementation contracts and source correspondence
 
 Reference: [inQWIRE/VQO@e57d3fcbe91265285cd6f75f03706f0366fe7bd2](https://github.com/inQWIRE/VQO/tree/e57d3fcbe91265285cd6f75f03706f0366fe7bd2).
-The current milestone covers OQASM, arithmetic, the imperative front end and oracle examples.
-PQASM remains a separate final milestone. Source correspondence
+The initial implementation covers OQASM, arithmetic, the imperative front end, oracle examples
+and the PQASM extension. Source correspondence
 tracks mathematical and executable responsibilities; auxiliary Coq proof scripts are not APIs.
 
 ## Source groups
@@ -19,7 +19,7 @@ tracks mathematical and executable responsibilities; auxiliary Coq proof scripts
 | `OQIMP.v` | `OQIMP/*` | Source syntax, types, histories, execution, partial evaluation, both compiler flags and whole-program/native entry points; explicit literal-source and executable-refinement boundaries. Detailed guarantees follow below. |
 | `OracleExample.v` | `OracleExample/*` | Source constant initialization, ChaCha core/collision, Taylor/power and division recipes, compile adapters and independent actual-output checks. Source invalid entry points remain observable; no universal cryptographic/analytic correctness claim. |
 | `Testing.v`, `ArithTesting.v` | `Tests/VQO/*` and `scripts/vqo/` | Semantic, word-conversion, inversion, arithmetic and actual-native test responsibilities use deterministic regressions and independent fixtures. Coq QuickChick generator/shrinker machinery is adapted rather than copied. Source conjectures remain distinct from universal theorems. |
-| `PQASM.v` | Not implemented | Experimental language extension remains separate. |
+| `PQASM.v` | `PQASM/*`, `OQASM/{Domain,Hadamard}` | Literal syntax, inverse, evaluation, extended source typing, invariant preservation, complete mode inference, exact actual-native compilation and all three source constructions. See [PQASM](PQASM.md) for source-rule and execution-domain boundaries. |
 
 `Estimate.v` is not in the pinned `_CoqProject` default build and is not included in this milestone.
 Generated OCaml and QASM files in `experiments/` are outputs, rather than additional proof libraries.

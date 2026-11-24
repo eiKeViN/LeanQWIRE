@@ -20,6 +20,7 @@ are loaded and selected by the axiom audit. For commands and scope, read
 | `vqo/ExportFixtures.lean`, `vqo/check_fixtures.py` | [OQASM and classical oracle arithmetic](../VQO/docs/Validation.md) |
 | `vqo/ExportRZFixtures.lean`, `vqo/check_rz_fixtures.py` | [Literal Fourier arithmetic and source rejection checks](../VQO/docs/Validation.md) |
 | `vqo/ExportOQIMPFixtures.lean`, `vqo/check_oqimp_fixtures.py` | [Imperative compiler, oracle and complete-word checks](../VQO/docs/Validation.md) |
+| `vqo/ExportPQASMFixtures.lean`, `vqo/check_pqasm_fixtures.py` | [PQASM transforms, native inverses and source/domain checks](../VQO/docs/Validation.md#pqasm-extension) |
 | `shor/ExportShorMathFixtures.lean`, `shor/check_shor_math.py` | [Exact Shor classical/bridge fixtures](../SQIR/Shor/docs/Validation.md) |
 | `shor/ExportShorCircuit.lean`, `shor/check_shor_circuits.py` | [Actual native export and QASM checks](../SQIR/Shor/docs/Validation.md) |
 | `shor/RunShorMeasurements.lean`, `shor/run_shor.py`, `shor/shor_sparse_backend.py` | [Checked receipts and backend runner](../SQIR/Shor/docs/Implementation.md) |
