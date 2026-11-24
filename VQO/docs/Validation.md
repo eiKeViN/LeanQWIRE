@@ -112,3 +112,29 @@ supplement the exact proof contracts in [Coverage](Coverage.md); the
 the limits of complete-program, Taylor and cryptographic claims.
 The [imperative milestone snapshot](../../docs/history/ValidationStages.md#2026-11-24-vqo-imperative-and-oracle-mainline)
 records the build, audit and independent-check results.
+
+## PQASM extension
+
+`Tests.VQO.PQASM` includes exact source type inference and rejection, prefix-mode and Fourier
+invariant preservation, source-typed native correctness, mixed spectators, layout changes,
+controls, QFT/SR/RQFT, valid H images and rejected arbitrary Phi inputs. Literal recipe ASTs,
+cutoffs, zero widths and bounds failures have separate regressions. Run the actual-output check:
+
+```sh
+lake env lean --run scripts/vqo/ExportPQASMFixtures.lean /tmp/pqasm-fixtures.json
+python -B -m scripts.vqo.check_pqasm_fixtures /tmp/pqasm-fixtures.json
+```
+
+The exporter invokes the actual PQASM compiler. The Python checker compares complete complex
+vectors against independent direct Fourier/phase/H kernels, including positive-cutoff source
+behavior, partial transforms, separately compiled source inverses and actual emitted native
+adjoints. Inputs retain scalar phases, a coherent spectator and noncanonical physical placement.
+The checker uses tolerance `1e-8` with a separate pruning budget and requires its fault injections
+to be detected. It reports literal source inference separately from local-domain acceptance;
+an inferred source mode alone does not establish an input Fourier-consistency invariant.
+
+The [PQASM guide](PQASM.md) states the exact source restrictions, physical H domain and inverse
+contracts. Numerical cases supplement the universal Lean compilation theorems; they do not
+prove an analytic approximation-error bound.
+The [PQASM snapshot](../../docs/history/ValidationStages.md#2026-11-24-vqo-pqasm-extension)
+records the completed milestone's build, audit and independent-check results.

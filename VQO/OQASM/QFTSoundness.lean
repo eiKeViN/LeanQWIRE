@@ -153,7 +153,7 @@ theorem hadamard_phase_factor (bit : Bool) (hk : 0 < k) :
     simpa only [one_div] using Examples.QFT.turn_half
   cases bit <;> simp [hhalf]
 
-private theorem hadamard_nor_entry (bit out : Bool) (phase : Phase k) (hk : 0 < k) :
+theorem hadamard_nor_entry (bit out : Bool) (phase : Phase k) (hk : 0 < k) :
     Phase.factor phase * (qubitUnitary Qubit.H).val out bit =
       (State.hadamard (Val.nor bit phase)).amplitude out := by
   rw [hadamard_entry]

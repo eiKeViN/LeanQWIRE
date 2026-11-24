@@ -604,3 +604,44 @@ correspondence, actual unary selector arithmetic, actual raw-to-ripple correspon
 pure/mixed condition comparison and exact native lifting. The pinned source has no full
 statement/function/program compiler-correctness theorem; these checks add no such blanket claim.
 Source compiler/example defects and the separately named assembly repairs remain explicit.
+
+## 2026-11-24 VQO PQASM extension
+
+Baseline: `2d0fb48c77b81eced38a1085b2f3d0d784107358` (merged PR #8); source:
+`inQWIRE/VQO@e57d3fcbe91265285cd6f75f03706f0366fe7bd2`, `PQASM.v`.
+The [PQASM guide](../../VQO/docs/PQASM.md) owns the current source and native contracts.
+This completes the initial VQO source-group implementation; existing arithmetic and imperative
+proof boundaries remain unchanged.
+
+The final configured `lake build` passed **9196 jobs**. The transitive audit checked **17874
+imported project declarations**, allowing only `propext`, `Classical.choice` and `Quot.sound`.
+The fresh coverage guard checked **607 project source modules**, all loaded and selected.
+All eight audit-coverage regressions passed. Toolchain and dependency pins were unchanged.
+
+Fresh actual compiler export and independent checking passed:
+
+| Check | Recorded result |
+| --- | --- |
+| Actual native circuits | 37 cases, 452 complete complex input states |
+| Independent references | Direct DFT, literal partial-transform kernels, controlled phases and tensor H/RZ |
+| Numerical error | Maximum L2 `4.952095633958572e-15`, tolerance `1e-8` with a separate pruning budget |
+| Literal source inference | 19 accepted cases; rejected constructions retain the original register/prefix rules |
+| Local symbolic execution domain | 35 cases safe on every sampled input; two source-inverse cases are checked only as physical circuits |
+| Rejections | Three explicit bounds/unsafe-H domain cases; additional negative Lean regressions |
+| Inverses | Separately compiled source inverse, actual native adjoint and a complete physical round trip |
+| Fault sensitivity | All three global-phase, spectator and rotation-angle injections detected |
+
+Samples retain scalar phases, a coherent spectator and noncanonical layouts; both canonical
+and reversed layouts are included. The spectator is classified Had 0, permitting its arbitrary
+relative phase within the extended source state invariant. Source typing acceptance and local
+domain checks remain separately recorded.
+
+Universal results include complete literal type inference, mode/Fourier invariant preservation,
+source-typed derivation of every native execution premise, exact full-vector native lowering
+and recovery by the actual native adjoint. The general-Phi symbolic inverse failure remains an
+explicit regression. The source file contains no correctness lemmas; these Lean results do not
+add an analytic approximation bound or a Coq-to-Lean equivalence claim.
+
+Independent workers reviewed the source contracts, native proofs, numerical kernels and final
+documentation without finding additional material gaps. The PQASM exporter/checker is included
+in CI alongside the existing VQO suites.

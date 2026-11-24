@@ -274,3 +274,30 @@ Review corrections included exact SHA constant extraction and correct threading 
 source function-history result. Final literal/executable documentation and actual selector
 connections were independently checked. Build/audit/numerical results are recorded in
 [Validation stages](ValidationStages.md#2026-11-24-vqo-imperative-and-oracle-mainline).
+
+## VQO PQASM extension (2026-11-24)
+
+Reviewed all active definitions and rules in `PQASM.v` at
+`inQWIRE/VQO@e57d3fcbe91265285cd6f75f03706f0366fe7bd2`: syntax, inverse, symbolic semantics,
+typing, well-formedness and the three constructions. The file contains no correctness lemmas.
+The [current PQASM guide](../../VQO/docs/PQASM.md) owns the correspondence and proof contracts.
+
+The source extends modes by an inclusive Had prefix. H advances that prefix in ascending order,
+whereas the half K-graph recipe descends. The full approximate-QFT recipe can use a control in
+a Had register, which the inherited OQASM whole-register rule rejects despite the control's
+particular value remaining Nor. Positive cutoffs also omit initial Hadamards. These behaviors
+and the syntax-sensitive standalone Had RZ/RRZ rules are retained and regression-tested.
+
+The source H operation discards general Phi relative phases, so its symbolic inverse is not
+valid on every source value. The native bridge explicitly checks Nor or exact Hadamard-image
+inputs. Separate local readiness certificates support the source recipes without silently
+broadening their literal typing rules. Typed state invariants derive readiness internally;
+the native correctness theorem has no assumed body-correctness premise. Actual emitted native
+adjoints recover certified forward inputs, while separately compiled source inverses require
+their own execution-domain check.
+
+Independent reviews checked the native contracts, source-only typing bridge, recipe ASTs,
+cutoff/endian conventions and independent numerical kernels. The initial VQO implementation
+now includes its final source group; existing arithmetic, imperative, approximation and
+cryptographic proof boundaries remain explicit. Results are recorded in
+[Validation stages](ValidationStages.md#2026-11-24-vqo-pqasm-extension).
