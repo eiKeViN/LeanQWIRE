@@ -1,5 +1,8 @@
 # QWIRE / ReQWIRE contracts and source correspondence
 
+The upstream source snapshot is
+[`inQWIRE/QWIRE@6cb3e5acdf3cc7351ac839c2339f5124a160cc31`](https://github.com/inQWIRE/QWIRE/tree/6cb3e5acdf3cc7351ac839c2339f5124a160cc31).
+
 ## QWIRE / ReQWIRE source correspondence
 
 | Original responsibility | Lean implementation | Checked contract |

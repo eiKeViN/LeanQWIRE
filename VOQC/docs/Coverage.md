@@ -44,9 +44,9 @@ gives check commands and links to dated results.
 
 ## Source groups and dependencies
 
-The table covers all **82 pre-grouping production modules** at their current homes across
-23 source responsibilities. Multi-file groups have an `X.lean` public import facade and an
-`X/` implementation directory. `Main` has ten implementation leaves and its existing facade;
+The table groups Lean implementation modules by the 23 source responsibilities above.
+Multi-file groups have an `X.lean` public import facade and an `X/` implementation directory.
+`Main` has ten implementation leaves and its existing facade;
 the four singleton groups remain `IBMGateSet`, `RzQGateSet`, `ChangeRotationBasis` and
 `NonUnitaryListRepresentation`. Foundations retain their separate upstream staging paths.
 

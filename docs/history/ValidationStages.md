@@ -6,6 +6,26 @@ Numerical counts and statements about then-remaining work belong to their record
 
 Snapshots recorded on 2026-11-22 and 2026-11-23 with Lean 4.36.0 and the pinned manifests.
 
+## Recorded stages and checks
+
+The last stage recorded here is [Source-responsibility groups (2026-11-23)](#source-responsibility-groups-2026-11-23).
+Its build and audit counts describe that snapshot, not the validation status of a later revision.
+Earlier counts belong to their named stages; they are retained as historical evidence.
+
+- [Primary checks](#primary-checks): QWIRE baseline and early SQIR/VOQC build and audit results.
+- [Semantic checks](#semantic-checks): coverage recorded through the VOQC completion stage.
+- [Independent OpenQASM checks](#independent-openqasm-checks).
+- [Independent SQIR / VOQC checks](#independent-sqir--voqc-checks).
+- [Independent native-decomposition checks](#independent-native-decomposition-checks).
+- [Independent complete VOQC checks](#independent-complete-voqc-checks).
+- [Evidence boundaries](#evidence-boundaries).
+- [SQIR algorithm and QEC increment (2026-11-22)](#sqir-algorithm-and-qec-increment-2026-11-22).
+- [Remaining non-Shor SQIR examples (2026-11-22)](#remaining-non-shor-sqir-examples-2026-11-22).
+- [First Shor mathematical interfaces (2026-11-22)](#first-shor-mathematical-interfaces-2026-11-22).
+- [Constructed Shor algorithm and executable circuits (2026-11-23)](#constructed-shor-algorithm-and-executable-circuits-2026-11-23).
+- [Cross-source module ownership (2026-11-23)](#cross-source-module-ownership-2026-11-23).
+- [Source-responsibility groups (2026-11-23)](#source-responsibility-groups-2026-11-23).
+
 ## Primary checks
 
 ```sh

@@ -1,9 +1,8 @@
-# Whole-project checks
+# Whole-project axiom audit
 
-`Axioms.lean` imports every public implementation aggregate and its regression suite, and audits the transitive
-axiom dependencies of all imported implementation, regression and staging declarations.
-Only `propext`, `Classical.choice`, and `Quot.sound` are allowed.
+`Axioms.lean` imports the public implementation and regression aggregates, then checks the
+transitive axiom dependencies of their imported project and staging declarations.
+Only `propext`, `Classical.choice` and `Quot.sound` are allowed.
 
-Run `lake build` from the repository root to build all packages and run this audit.
-
-See the [whole-project validation guide](../../docs/Testing.md).
+For running the audit and separately checking source-module reachability, read
+[Whole-project validation](../../docs/Testing.md).

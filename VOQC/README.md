@@ -1,7 +1,7 @@
 # VOQC
 
-[Interfaces](docs/Interfaces.md) · [Source contracts](docs/Coverage.md) · [Validation](docs/Validation.md)
+Verified circuit optimization, gate-set conversion, layout and routing.
 
-Import `VOQC`. Run `lake build VOQC +Tests.VOQC` from the repository root;
-final acceptance uses the [whole-project checks](../docs/Testing.md).
-Each multi-file source group also has a public `VOQC.X` import facade.
+- For feature locations and rational-phase cancellation APIs, read [Interfaces](docs/Interfaces.md).
+- For upstream responsibilities and semantic boundaries, read [Source contracts](docs/Coverage.md).
+- For build, regression and independent numerical checks, read [Validation](docs/Validation.md).

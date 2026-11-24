@@ -1,4 +1,6 @@
-# QWIRE and ReQWIRE
+# QWIRE / ReQWIRE interface map
+
+Use this map to choose public imports and locate implementation leaves.
 
 Module paths below are relative to `QWIRE/`; braces and `*` abbreviate member paths.
 For example `QWIRE.Contexts.Gates.Basic` is a module path; the public `QWIRE.Gates` namespace remains unchanged.
@@ -22,18 +24,11 @@ and concrete examples through checked Lean theorems.
 | OpenQASM syntax, named controls, static/dynamic export and layouts | `QASM.lean` | `QASM/*` |
 | Circuit examples | `Examples.lean` | `Examples/HOASExamples/*`, `Examples/GHZ/*` and single-file examples |
 
-Import the public interface with `import QWIRE`. Build from the repository root with the pinned Lean 4.36.0 toolchain:
+Import the public interface with `import QWIRE`. See [validation](Validation.md) for component
+and export checks, and the [whole-project checks](../../docs/Testing.md) for setup, the default
+build and the axiom policy.
 
-```sh
-lake exe cache get
-lake build
-```
-
-The default build checks the implementation, executable semantic regressions, and transitive axiom
-dependencies of all imported project declarations. The axiom whitelist is `propext`,
-`Classical.choice`, and `Quot.sound`.
-
-See [source correspondence](SourceCorrespondence.md), [validation](Validation.md), and the
+See [source correspondence](SourceCorrespondence.md) and the
 [independent parity review](../../docs/history/SourceReviews.md) for the exact implemented contracts and evidence.
 A concrete counterexample to an admitted source-symmetry claim and the corrected condition are
 recorded in [SourceSymmetry.md](SourceSymmetry.md). Correspondence and export boundaries are

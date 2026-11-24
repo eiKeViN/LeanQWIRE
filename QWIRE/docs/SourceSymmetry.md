@@ -1,7 +1,9 @@
 # Source symmetry: a necessary control restriction
 
-The pinned `Symmetric.v` defines `sym_gate` by closing source symmetry under `g · c · g`
-for every X, CNOT, or Toffoli gate `g`. Its lemma `symmetric_gate_noop_source` asserts that
+The pinned [`Symmetric.v`](https://github.com/inQWIRE/QWIRE/blob/6cb3e5acdf3cc7351ac839c2339f5124a160cc31/Symmetric.v#L749-L753)
+defines `sym_gate` by closing source symmetry under `g · c · g`
+for every X, CNOT, or Toffoli gate `g`. Its lemma
+[`symmetric_gate_noop_source`](https://github.com/inQWIRE/QWIRE/blob/6cb3e5acdf3cc7351ac839c2339f5124a160cc31/Symmetric.v#L1255-L1259) asserts that
 this construction preserves the source-noop property. The source file leaves that lemma
 `Admitted`.
 

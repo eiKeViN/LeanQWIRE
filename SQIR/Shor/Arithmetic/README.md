@@ -1,6 +1,9 @@
 # Shor reversible arithmetic
 
-This established directory is the `ModMult.v` counterpart; resource proofs stay beside their circuits.
-Start with `ModularLayout` / `ModularWires` for the full physical layout, then the changed
-adder/summer/multiplier and its `*Resources` module. [Implementation contracts](../docs/Implementation.md)
-cover complete scratch restoration, endian adaptation and native resource bounds.
+Reversible addition and modular multiplication with clean workspace, endian bridges
+and native resource bounds.
+
+Read [ModularLayout](ModularLayout.lean) and [ModularWires](ModularWires.lean) for register
+conventions. Circuit definitions and their resource proofs are kept together; see
+[Implementation contracts](../docs/Implementation.md) for their guarantees and
+[Validation](../docs/Validation.md) for checks.

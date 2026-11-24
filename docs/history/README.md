@@ -1,8 +1,8 @@
 # Historical records
 
-These snapshots preserve completed work-package reviews and validation receipts. Read current
-contracts through the implementation READMEs; history is loaded only for provenance or regression investigation.
+Completed work-package reviews and validation records. Consult these for provenance or
+regression investigation; use the component guides for current contracts and commands.
 
-- [Source and semantic review snapshots](SourceReviews.md)
-- [Validation stages and numerical results](ValidationStages.md)
-- [Initial unitary/GateCancellation scope](UnitaryGateCancellation.md)
+- For source correspondence, corrections and evidence boundaries, read [Source reviews](SourceReviews.md).
+- For stage-specific builds, numerical checks and results, read [Validation stages](ValidationStages.md).
+- For the initial unitary/cancellation scope and acceptance criteria, read [Unitary/GateCancellation](UnitaryGateCancellation.md).

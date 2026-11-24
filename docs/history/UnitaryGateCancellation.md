@@ -11,6 +11,9 @@ family. The subsequent [SQIR core completion](../../SQIR/docs/Core.md) extends t
 general programs, gate decompositions and the extraction gate set. The subsequent [VOQC completion](../../VOQC/docs/Coverage.md) covers the remaining optimization passes
 and hardware mapping. Algorithm case studies and external extraction packaging remain separate.
 
+The [completion review recorded on 2026-11-22](SourceReviews.md#unitary-and-gatecancellation-completion-review-2026-11-22)
+reports the implementation evidence for this historical scope and checklist.
+
 ## Unitary language and operations
 
 | Responsibility | Required implementation and contract |

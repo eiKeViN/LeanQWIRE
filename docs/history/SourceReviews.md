@@ -4,12 +4,14 @@ These are dated development snapshots, not the current capability specification.
 Use the implementation READMEs for current contracts and local validation guides for commands.
 Numerical counts and statements about then-remaining work belong to their recorded stage.
 
+## Initial QWIRE review (historical)
+
 Reviewed against inQWIRE/QWIRE revision
 [`6cb3e5acdf3cc7351ac839c2339f5124a160cc31`](https://github.com/inQWIRE/QWIRE/tree/6cb3e5acdf3cc7351ac839c2339f5124a160cc31).
 The review followed actual circuit construction through lowering and matrix denotation, rather
 than treating similarly named Boolean functions or theorem names as implementation parity.
 
-## Checked connections
+### Checked connections
 
 | Source responsibility | Lean witnesses | What the connection establishes |
 | --- | --- | --- |
@@ -29,7 +31,7 @@ corollary is supported by a structural translation theorem. Oracle correctness l
 both an executable clean-workspace theorem and a matrix-denotation bridge. These results are
 substantive connections, rather than correctness of a separately specified evaluator alone.
 
-## Findings incorporated during review
+### Findings incorporated during review
 
 1. **Output routing must survive export.** A terminal structural swap emits no physical gate.
    Returning only text lost its logical output order. `Exported.outputPorts` now retains this
@@ -48,7 +50,7 @@ substantive connections, rather than correctness of a separately specified evalu
    The replacement `SourceAction` restriction requires the conjugating source action to be
    independent of targets; its source-preservation and cleanup results are proved.
 
-## Remaining parity and evidence boundaries
+### Remaining parity and evidence boundaries
 
 - This is a Lean reimplementation with explicit responsibility-level correspondence. There is
   no executable translation from the pinned Coq syntax, no cross-assistant semantic-equivalence
@@ -96,7 +98,7 @@ The initial work packages at LeanQWIRE commit `414bf114` were reviewed against t
 | Matrix semantics retains coherence, gate signs and execution order | Tests transport an imaginary off-diagonal matrix unit, check Hadamard's negative normalized entry, and distinguish X-then-Z from Z-then-X by amplitudes -1 and +1. |
 | Generic optimizer assumptions are discharged for actual gates | `cancel_matrix` instantiates `optimize_product` with `Gate.matrix`, proved primitive involutions, and `Gate.matrix_commute`. The public theorem leaves no commutation or semantic-preservation assumption for callers. |
 | Optimizer output is executable and respects interference barriers | Kernel reduction checks separated/interleaved/cascading cancellations, overlapping blockers, reversed CNOT operands, and a twelve-gate network reducing to identity. A raw input is checked before any cancellation, so malformed pairs cannot disappear before validation. |
-| Global audit includes every new implementation and regression package | `ProjectTests/Axioms.lean` imports all three test aggregates and checks implementation, test and staging module prefixes. Current results are in `docs/history/ValidationStages.md`. |
+| Global audit includes every new implementation and regression package | `ProjectTests/Axioms.lean` imports all three test aggregates and checks implementation, test and staging module prefixes. This stage's results are recorded under [Primary checks](ValidationStages.md#primary-checks). |
 
 No semantic correctness issue remained in that review. Its result was a checked H/X/Z/CNOT
 fixed-register fragment and a conservative disjoint-support cancellation pass, with precise
@@ -105,10 +107,10 @@ those boundaries to complete SQIR/VOQC parity or a Coq-to-Lean equivalence theor
 
 ## Unitary and GateCancellation completion review (2026-11-22)
 
-The current [completion checklist](UnitaryGateCancellation.md) was reviewed against actual code,
+The [completion checklist](UnitaryGateCancellation.md) for this increment was reviewed against actual code,
 source responsibility and the final public/default import graph.
 
-| Connection inspected | Current evidence |
+| Connection inspected | Evidence at this stage |
 | --- | --- |
 | Non-involutory phases have genuine adjoints | Rational phase addition, periodic normalization and inverse; T²=S rather than identity; X–S–X retains its explicit global phase. The old blanket involution assumption is absent from the full pass. |
 | Full real U3 convention and controlled phase are retained | U3 entries and inverse match source angles. The six native CU factors include the leading control-phase correction, with exact matrix equality for all real parameters. |

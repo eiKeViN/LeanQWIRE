@@ -1,4 +1,7 @@
-# VOQC optimization, compilation and mapping
+# VOQC features and rational cancellation interfaces
+
+Use the area table to locate VOQC functionality and its contracts. The remaining sections
+detail rational cancellation entry points, source rules and implementation locations.
 
 Module paths below are relative to `VOQC/`.
 Public callers may import `VOQC` or a source-group facade such as `VOQC.RotationMerging`.
@@ -20,9 +23,8 @@ simplification, checked layouts, routing and independent mapping validation.
 | Mapping | `SwapRoute/Totality`, `MappingGateSet/FullAdapter`, `MappingValidation/Basic`: path-to-SWAP/layout tracking, directed decompositions and cleanup, connected-graph success, independent validator and actual native output. |
 | Public workflows | `Main`: source Nam/light/IBM/LCR composition, counters, raw checks, widening/tensor bridge, optimization/routing with final layout frames and a sound arbitrary-real fallback. |
 
-See the [23-file source ledger](Coverage.md) for precise correspondence, review
-findings and representation boundaries. Import `VOQC`; run `lake build VOQC +Tests.VOQC`.
-The default build also runs the whole-project transitive axiom audit.
+See the [23-file source ledger](Coverage.md) for precise correspondence, review findings and
+representation boundaries, and the [validation guide](Validation.md) for build and check commands.
 
 ## Rational cancellation entry points
 
@@ -73,8 +75,3 @@ interleaved rules from the primitive register equations. `UnitaryListRepresentat
 `GateCancellation/PhaseCancellation.lean` and `GateCancellation/FullCancellation.lean` implement the executable passes. The generic
 involution-only `GateCancellation/Cancellation.lean` remains separate; `GateCancellation/InverseCancellation.lean` supports true
 adjoints without the false assumption that every phase is self-inverse.
-
-Run `lake build VOQC +Tests.VOQC` from the repository root. The default build includes these
-[regressions](../../Tests/VOQC/README.md) and the whole-project axiom audit.
-
-For conversion, phase, mapping and execution boundaries, see the [source contracts](Coverage.md).

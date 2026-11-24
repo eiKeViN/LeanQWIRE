@@ -1,5 +1,8 @@
 # ForPhyslib
 
-Stage demonstrated Physlib / QuantumInfo gaps using mirrored upstream paths and namespaces.
-Read the matching [reuse/placement record](docs/UpstreamPlacement.md) before extending a module;
-follow the [root development rules](../AGENTS.md).
+Project-independent quantum-information additions intended for Physlib / QuantumInfo,
+organized using upstream paths and namespaces.
+
+For reuse searches, demonstrated gaps and placement decisions, read
+[Upstream placement](docs/UpstreamPlacement.md). Before extending this directory, read
+[Development](../AGENTS.md).
