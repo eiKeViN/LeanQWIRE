@@ -17,6 +17,7 @@ are loaded and selected by the axiom audit. For commands and scope, read
 | `sqir/ExportRemainingFixtures.lean`, `sqir/check_remaining_examples.py` | [Other algorithm/QEC examples](../SQIR/docs/Validation.md) |
 | `voqc/ExportCancellationFixtures.lean`, `voqc/check_cancellation.py` | [SQIR/VOQC cancellation](../VOQC/docs/Validation.md) |
 | `voqc/ExportVOQCFixtures.lean`, `voqc/check_voqc.py` | [Full optimizers, LCR and mapping](../VOQC/docs/Validation.md) |
+| `vqo/ExportFixtures.lean`, `vqo/check_fixtures.py` | [OQASM and classical oracle arithmetic](../VQO/docs/Validation.md) |
 | `shor/ExportShorMathFixtures.lean`, `shor/check_shor_math.py` | [Exact Shor classical/bridge fixtures](../SQIR/Shor/docs/Validation.md) |
 | `shor/ExportShorCircuit.lean`, `shor/check_shor_circuits.py` | [Actual native export and QASM checks](../SQIR/Shor/docs/Validation.md) |
 | `shor/RunShorMeasurements.lean`, `shor/run_shor.py`, `shor/shor_sparse_backend.py` | [Checked receipts and backend runner](../SQIR/Shor/docs/Implementation.md) |

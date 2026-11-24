@@ -11,7 +11,7 @@ public import Lean
 namespace Tests.Project
 
 public def isAuditedModule (moduleName : Lean.Name) : Bool :=
-  #[`QWIRE, `SQIR, `VOQC, `Tests, `ForMathlib, `ForPhyslib, `ForCSlib].any
+  #[`QWIRE, `SQIR, `VOQC, `VQO, `Tests, `ForMathlib, `ForPhyslib, `ForCSlib].any
     (·.isPrefixOf moduleName)
 
 end Tests.Project
