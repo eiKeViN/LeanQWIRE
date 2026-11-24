@@ -45,7 +45,32 @@ and bijective layouts, rather than duplicated extraction tables.
 
 The source's late product, division and approximation sections primarily provide definitions
 and property-test expressions. Their presence does not supply a universal arithmetic theorem.
-The [coverage contract](Coverage.md) states the proved and independently tested guarantee levels.
+The [arithmetic guarantees](#arithmetic-guarantees) distinguish universal proofs from finite checks.
+
+## Arithmetic guarantees
+
+`Raw.Expr.check` certifies checked elaboration, structural well-formedness and source typing.
+`Raw.Checked.compile_sound` uses the existing exact native compiler theorem; acceptance itself
+supplies no numeric formula.
+
+| Capability | General proved arithmetic behavior | Additional evidence and boundaries |
+| --- | --- | --- |
+| `rz_adder'`, `rz_sub'`, full loops and normal wrappers | Partial low-constant-bit addition/subtraction, full modular word addition/subtraction, and exact inverse behavior. Complete symbolic states retain every local phase and spectator. | Generic typing, bounds, precision and native arithmetic corollaries; explicit raw-to-bounded correspondence. Constants above the word size are cut. |
+| `rz_full_adder`, `rz_full_sub` and normal wrappers | Variable little-endian controls add/subtract their finite word into the big-endian Phi target; normal wrappers expose little-endian arithmetic. Complete controls and spectators survive. | Control/target separation and source bounds are explicit; structural and native contracts are separate from numeric evaluation. |
+| `qft_cu`, `qft_acu`, `rz_compare` | Dirty-flag XOR of the high bit or its complement; compare restores the Fourier word. Signed `A<M` interpretation has the explicit half-word and `A<2*M` restrictions. | Equality and dirty-flag cases checked in actual native circuits. An unrestricted unsigned comparator is not claimed. |
+| `mod_adder` | Reduced sum `(A+B)%M`, clean flag restored, all phases and spectators retained. Requires reduced inputs and `M<2^(width-1)`. | Actual SR/QFT/RQFT construction, general typing/precision/native bridge; modulus-one extension is allowed where the theorem's premises hold. |
+| `rz_modmult'`, `rz_modmult_half` | Every prefix accumulates `(B+A*(X%2^n))%M`; full half-multiplier gives `(B+A*X)%M` with arbitrary reduced initial `B`. | No coprimality or reduced-constant condition; clean flag, endian placement and headroom remain explicit. |
+| `rz_modmult_full` | From reduced `X` and zero second word, transfers `(A*X)%M` to the second word and clears the original input, given `A*Ainv%M=1`. | Complete-state equality and source inverse proof with genuine typing/precision/invariant premises; no intermediate arithmetic-correctness premise. |
+| Alternative modular construction | Literal controlled alternative and half/full source loops are retained. | Independent native finite checks; no universal alternative numeric theorem is claimed. |
+| Natural products and benchmarks | Literal source loops and wrappers are implemented. | Actual native product/dirty-accumulator/benchmark arithmetic independently checked on finite operands. No universal whole-product value theorem is claimed. |
+| Fixed-point products | Literal source truncation, reversal, scratch and cleanup sequences are retained. | `flt_mult` has an invalid normal-entry mode sequence. `flt_full_mult` has a tested input-reversal/cleanup discrepancy; no ideal fixed-point or complete symbolic workspace-restoration theorem is claimed. |
+| Remainder/division | Literal stage, oracle and divmod constructions, with checked bounds/modes. | Signed-payload divmod is independently tested. `rz_moder` rejects Phi copy controls; `rz_div` has a concrete accepted-but-wrong quotient counterexample. No general Fourier quotient/remainder formula is claimed. |
+| Approximate add/sub/divmod | Literal partial-QFT, retained-prefix, shift and SWAP constructions. | Independent finite prefix-arithmetic checks and rejected bad swap/allocation schemas. No analytic error bound or universal approximate-division arithmetic theorem is claimed. |
+
+`Correspondence` and `ModularCorrespondence` connect the literal raw recipes used by extraction
+to the bounded constructors used by the main arithmetic proofs. Sequencing association is
+handled explicitly. This is a checked connection between the Lean representations; the overall
+Coq-to-Lean correspondence remains source-reviewed, rather than machine-translated.
 
 ## Signed and truncated arithmetic
 

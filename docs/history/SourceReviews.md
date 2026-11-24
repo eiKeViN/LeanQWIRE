@@ -234,7 +234,7 @@ Phi controls in the full comparator and remainder copy, a complement subtractor 
 and incompatible swap/allocation bounds. These were retained, documented and checked, rather
 than repaired under an unchanged source-equivalence claim. Partial-QFT `b` means retained
 prefix length; finite checks supply no analytic approximation bound. Universal and tested-only
-properties remain separate in the [coverage contract](../../VQO/docs/Coverage.md#fourier-arithmetic-contracts).
+properties remain separate in the [coverage contract](../../VQO/docs/FourierArithmetic.md#arithmetic-guarantees).
 
 Independent review found no remaining mathematical blockers after the explicit source
 dispositions and documentation corrections. Build, audit and native-check results are recorded

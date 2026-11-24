@@ -17,9 +17,9 @@ are loaded and selected by the axiom audit. For commands and scope, read
 | `sqir/ExportRemainingFixtures.lean`, `sqir/check_remaining_examples.py` | [Other algorithm/QEC examples](../SQIR/docs/Validation.md) |
 | `voqc/ExportCancellationFixtures.lean`, `voqc/check_cancellation.py` | [SQIR/VOQC cancellation](../VOQC/docs/Validation.md) |
 | `voqc/ExportVOQCFixtures.lean`, `voqc/check_voqc.py` | [Full optimizers, LCR and mapping](../VOQC/docs/Validation.md) |
-| `vqo/ExportFixtures.lean`, `vqo/check_fixtures.py` | [OQASM and classical oracle arithmetic](../VQO/docs/Validation.md) |
-| `vqo/ExportRZFixtures.lean`, `vqo/check_rz_fixtures.py` | [Literal Fourier arithmetic and source rejection checks](../VQO/docs/Validation.md) |
-| `vqo/ExportOQIMPFixtures.lean`, `vqo/check_oqimp_fixtures.py` | [Imperative compiler, oracle and complete-word checks](../VQO/docs/Validation.md) |
+| `vqo/ExportFixtures.lean`, `vqo/check_fixtures.py` | [OQASM and classical oracle arithmetic](../VQO/docs/Validation.md#oqasm-and-classical-arithmetic) |
+| `vqo/ExportRZFixtures.lean`, `vqo/check_rz_fixtures.py` | [Literal Fourier arithmetic and source rejection checks](../VQO/docs/Validation.md#fourier-arithmetic) |
+| `vqo/ExportOQIMPFixtures.lean`, `vqo/check_oqimp_fixtures.py` | [Imperative compiler, oracle and complete-word checks](../VQO/docs/Validation.md#imperative-compilation-and-oracles) |
 | `vqo/ExportPQASMFixtures.lean`, `vqo/check_pqasm_fixtures.py` | [PQASM transforms, native inverses and source/domain checks](../VQO/docs/Validation.md#pqasm-extension) |
 | `shor/ExportShorMathFixtures.lean`, `shor/check_shor_math.py` | [Exact Shor classical/bridge fixtures](../SQIR/Shor/docs/Validation.md) |
 | `shor/ExportShorCircuit.lean`, `shor/check_shor_circuits.py` | [Actual native export and QASM checks](../SQIR/Shor/docs/Validation.md) |

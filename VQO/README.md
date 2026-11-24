@@ -1,15 +1,15 @@
 # VQO
 
-Oracle assembly, imperative compilation, native lowering, arithmetic and oracle examples.
-The source reference is [inQWIRE/VQO@e57d3fc](https://github.com/inQWIRE/VQO/tree/e57d3fcbe91265285cd6f75f03706f0366fe7bd2).
+Oracle assembly, classical/Fourier arithmetic, imperative compilation, oracle examples and
+the PQASM Hadamard extension. Source: [inQWIRE/VQO@e57d3fc](https://github.com/inQWIRE/VQO/tree/e57d3fcbe91265285cd6f75f03706f0366fe7bd2).
 
-- For implemented capabilities, proof contracts and source adaptations, read [Coverage](docs/Coverage.md).
-- For Fourier words, literal source issues and arithmetic conventions, read [Fourier arithmetic](docs/FourierArithmetic.md).
-- For the imperative front end, program refinements and oracle examples, read [Imperative compilation](docs/ImperativeCompilation.md).
-- For the Hadamard extension, literal source rules and native execution domains, read [PQASM](docs/PQASM.md).
-- For semantic regressions and independent circuit checks, read [Validation](docs/Validation.md).
-- For whole-project build and audit commands, read [Project validation](../docs/Testing.md).
+- For source correspondence and contract ownership, start with [Coverage](docs/Coverage.md).
+- For source state, typing, inverses and actual native lowering, read [OQASM](docs/OQASM.md).
+- For word arithmetic, workspace and native guarantees, read [classical arithmetic](docs/ClassicalArithmetic.md).
+- For Fourier word conventions, arithmetic guarantees and literal source issues, read [Fourier arithmetic](docs/FourierArithmetic.md).
+- For imperative execution, compiler guarantees, program refinements and oracles, read [imperative compilation](docs/ImperativeCompilation.md).
+- For Had-prefix rules and physical H/inverse domains, read [PQASM](docs/PQASM.md).
+- To select regressions, read [test responsibilities](../Tests/VQO/docs/Coverage.md); for independent checks, read [validation](docs/Validation.md).
+- For whole-project build/audit commands, read [project validation](../docs/Testing.md).
 
-Public imports are `VQO`, `VQO.OQASM`, `VQO.CLArith`, `VQO.RZArith`, `VQO.OQIMP`,
-`VQO.OracleExample`, `VQO.Extraction` and `VQO.PQASM`.
-Internal implementations import concrete leaves.
+Use `import VQO` for the public aggregate; [VQO.lean](../VQO.lean) lists the narrower group facades.

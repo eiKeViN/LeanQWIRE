@@ -87,27 +87,25 @@ by itself equate a complete OQIMP program with its source-level imperative seman
 
 The pinned source proves condition and unary-statement compiler correspondences under detailed
 typing, store, precision and scratch premises. It contains no complete statement-, function-
-or program-compiler semantic-correctness theorem. The Lean API states its contracts directly:
+or program-compiler semantic-correctness theorem. The Lean guarantees are:
 
-- Finite-store initialization, lookup/update, exact factor inference, argument arity and checker
-  environment preservation have universal proofs.
-- Partial evaluation and classical conditions are related to runtime history semantics through
-  `ClassicalAgreement`, with successful resolution and source typing conditions stated explicitly.
-- Classical unary compilation is related to the source history update for supported operators.
-- Fourier constant/variable add/sub selectors have complete-state finite-word arithmetic and
-  exact actual-native contracts; compiler-result and inverse-history equations use the actual
-  `comUnary` branch.
-- Classical circuit correspondence transports the actual raw source circuits to the existing
-  verified ripple backend before using arithmetic theorems. Quantum-condition and native
-  interfaces use this same construction.
-- Actual Classic constant add/sub restores every non-target wire and has numeric/native
-  contracts with clean temporary-word/carry premises. Both backend XOR selectors have
-  general dirty-target word and frame laws. Mixed C/Q comparisons explicitly prepare and
-  unprepare the constant word, retaining dirty result flags and restoring all scratch/data.
+| Capability | General proved contract | Tested scope and limits |
+| --- | --- | --- |
+| Syntax, finite stores and typing | Exact factor inference, checker environment preservation, argument arity, finite-slot initialization and lookup/update/frame laws. | Every source operator and statement form is present. Type acceptance alone is not compiler totality or arithmetic safety. |
+| Runtime and partial evaluation | `ClassicalAgreement` relates partial reads to arbitrary runtime histories, including checked errors. Full fuel-interpreter soundness covers statements, loops, calls and literal programs. History restoration is proved. | Literal binary/global-tag defects and a separately named binary-operand correction are explicit. Fuel exhaustion and unavailable lookup remain distinct from `Value.error`. |
+| Classical unary compilation | Every supported classical unary operator, scalar/array/constant arguments and classical aliases: actual CStore update agrees with the source history push under stated typing/read/history premises. | No generated circuit is needed in the classical branch. |
+| Fourier unary arithmetic | Actual constant/variable add/sub selectors have universal complete-state arithmetic and exact native contracts. Fixed-point selectors select the same finite-word circuits after partial normalization. Actual `comUnary` selection/history equations are proved. | Finite words, wraparound, precision, source bounds and source mode invariants remain explicit; no ideal real-arithmetic interpretation is substituted. |
+| Classical unary circuits | Actual MAJ/UMA add/sub recipes are related to the existing verified ripple backend. Variable and constant selectors have universal word arithmetic and exact native action; constant wrappers restore every non-target wire. Both backend XOR selectors have general dirty-target word/frame laws. | Carry, workspace and placement requirements remain explicit. The correspondence concerns the actual emitted raw recipes, not an unrelated arithmetic implementation. |
+| Conditions | Universal classical `lt`/`eq`/Nat-parity partial-evaluation correspondence; quantum parity rejection; actual Q/Q and mixed C/Q `lt`/`eq` selectors have dirty-flag arithmetic, restored carry/data/workspace and exact native contracts. | Both flags use the source classical comparator. Mixed selectors require a clean temporary word. Alias checks, numeric-operand failure and complete branch scope are explicit in the source guide. |
+| Full compiler | Every source-supported arithmetic, control-flow, inverse and function-call branch is executable. Diagnostics reject selected known source defects; checked lowering proves exact actual OQASM/native semantics. | There is no universal whole-OQIMP-compiler semantic theorem in the pinned source or this milestone. An empty diagnostic list and native acceptance do not prove high-level arithmetic correctness. |
+| Program assembly | Allocation intervals/injectivity, initialization, reserved-register separation, finite schema bounds, actual translation provenance and exact native semantics. | Literal body-dropping/allocation defects are preserved. Explicit executable wrappers repair program assembly; tested functional calls have no arguments. Statement-level source defects remain separate. |
+| Oracle examples | All source example families and adapters are present; explicit Pi/4 input introduces no axiom. | Full 32-bit ChaCha core is checked by actual compiled classical AST execution; small actual native circuits cover both flags. Taylor/collision/security/analytic correctness is not inferred from syntax or test definitions. |
 
-The [coverage contract](Coverage.md) is authoritative for exact branch coverage and remaining
-proof boundaries. Finite successful examples do not create a universal whole-program compiler
-theorem, a cryptographic security proof or an analytic Taylor/approximation error bound.
+Source condition/unary compiler correspondence is represented by branch-specific proof APIs
+and explicit premises. General map/helper scripts are consolidated. No theorem claims that
+every source-valid program compiles, that every accepted source recipe implements its advertised
+arithmetic, or that source-only conjectures were proved. Source issues have rejection cases or
+literal counterexamples alongside independently valid end-to-end examples.
 
 ## Literal-source issues
 

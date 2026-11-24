@@ -534,7 +534,7 @@ tested whole-product or quotient assertions into universal arithmetic theorems.
 
 Baseline: `72bd6414482617687aac674072dbaf7ce9254046`; source:
 `inQWIRE/VQO@e57d3fcbe91265285cd6f75f03706f0366fe7bd2`, `RZArith.v`.
-The [current contracts](../../VQO/docs/Coverage.md#fourier-arithmetic-contracts) distinguish
+The [current contracts](../../VQO/docs/FourierArithmetic.md#arithmetic-guarantees) distinguish
 universal arithmetic, checked literal constructions and source counterexamples.
 
 The configured full `lake build` passed **9082 jobs**, auditing **15438 imported project
