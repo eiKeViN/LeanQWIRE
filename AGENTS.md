@@ -1,7 +1,7 @@
 # Development
 
 - Reuse the pinned Mathlib, Physlib/QuantumInfo and CSlib facilities before adding infrastructure.
-- Keep implementation syntax/contracts in `QWIRE/`, `SQIR/`, `VOQC/`; regressions in matching `Tests/` component directories.
+- Keep implementation syntax/contracts in the owning component directory; regressions in the matching directory under `Tests/`.
 - Read the touched component's README and task-linked local guidance. Keep current contracts near code;
   dated review/results belong in `docs/history/` and are not default context.
 - Source groups express maintenance ownership. Internal imports target concrete leaves; group facades are public entry points.
@@ -26,5 +26,5 @@ other staging areas use their intended upstream and appropriate `ForMathlib` add
 ## Validation
 
 Keep toolchain/dependency pins stable. Before claiming success run `lake build`, including all
-four default targets and the transitive axiom audit. See [testing](docs/Testing.md) for checks,
+configured default targets and the transitive axiom audit. See [testing](docs/Testing.md) for checks,
 local validation guides and cache setup; update the matching source contract when coverage changes.

@@ -7,14 +7,15 @@ lake exe cache get  # setup or dependency-cache refresh
 lake build
 ```
 
-The four default targets, `QWIRE`, `SQIR`, `VOQC` and `Tests`, build the public and regression
+The default targets declared in [lakefile.toml](../lakefile.toml) build the public and regression
 aggregates, including the [transitive axiom audit](../Tests/Project/Axioms.lean).
 The audit checks the transitive axiom dependencies of imported implementation, regression and
 staging declarations; only `propext`, `Classical.choice` and `Quot.sound` are allowed.
 It does not scan source files or detect modules missing from the import graph.
 
 Lean regression suites live under [Tests/](../Tests/README.md). Use `lake build Tests` for
-all suites, or `lake build +Tests.QWIRE`, `+Tests.SQIR` or `+Tests.VOQC` for a component.
+all suites. For one component, build its `Tests.<Component>` aggregate; for example,
+`lake build +Tests.QWIRE`.
 The project audit is included in the full suite. Module paths use `Tests.*`; named test
 declarations keep their existing namespaces.
 
@@ -28,9 +29,9 @@ must not be imported as axioms.
 
 ## Independent executable checks
 
-Use the touched component's [QWIRE](../QWIRE/docs/Validation.md),
-[SQIR](../SQIR/docs/Validation.md), [Shor](../SQIR/Shor/docs/Validation.md) or
-[VOQC](../VOQC/docs/Validation.md) guide to select independent checks for the changed contract.
+Follow the affected component's README to its validation guide to select independent checks
+for the changed contract. The [component overview](../README.md#overview) links to the
+implementation directories.
 These exporters and Python checkers live in `scripts/` and run separately from `lake build`.
 Exporters must consume actual Lean outputs; the checkers compare independently stated expected
 behavior. Run Python entry points from the repository root with
@@ -40,13 +41,13 @@ entry points and optional dependencies, including Qiskit and NumPy for QWIRE's e
 ## CI coverage
 
 The [Lean workflow](../.github/workflows/lean.yml) runs `lake build` on pushes and pull requests.
-It also imports the standard-library SQIR, VOQC and Shor Python entry points as a smoke check.
+It also imports the standard-library Python entry points listed there as a smoke check.
 Importing those modules does not execute their fixture checks.
 
-The workflow executes the Shor circuit export for `N=3`, `a=2`, precision `2`, checks its emitted
-gates and matching QASM with simulator self-tests, and feeds fixed measurement receipts through
-the Lean consumer for `N=15`, asserting factor `3`. Other component fixture checks and the
-end-to-end Shor sampling runner remain separate validation commands.
+The workflow also exports a small constructed Shor circuit, checks its native-gate amplitudes
+and QASM, runs simulator self-tests, and checks the expected factor from fixed measurement receipts.
+The workflow defines the exact commands, inputs and assertions. Other component fixture checks
+and the end-to-end Shor sampling runner remain separate validation commands.
 
 ## Results and source correspondence
 

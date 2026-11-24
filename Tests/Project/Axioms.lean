@@ -12,7 +12,7 @@ import Tests.SQIR
 import Tests.VOQC
 import Lean.Util.CollectAxioms
 
-/-! # Transitive axiom audit across all implementation and test packages -/
+/-! # Transitive axiom audit of imported project declarations -/
 
 open Lean Elab Command in
 run_cmd do
@@ -31,4 +31,4 @@ run_cmd do
             throwError "Unexpected axiom {ax} in {n} ({moduleName})"
         checked := checked + 1
   if checked = 0 then throwError "Project axiom audit found no declarations"
-  logInfo m!"Checked {checked} project declarations across QWIRE, SQIR, VOQC and staging modules: only propext, Classical.choice, Quot.sound"
+  logInfo m!"Checked {checked} imported project declarations: only propext, Classical.choice, Quot.sound"
