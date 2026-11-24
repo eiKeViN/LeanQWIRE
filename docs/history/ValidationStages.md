@@ -2,9 +2,9 @@
 
 These are dated development snapshots, not the current capability specification.
 Use the implementation READMEs for current contracts and local validation guides for commands.
-Numerical counts and statements about then-remaining work belong to their recorded stage.
-
-Snapshots recorded on 2026-11-22 and 2026-11-23 with Lean 4.36.0 and the pinned manifests.
+Numerical counts, toolchain/dependency versions and statements about then-remaining work belong
+to their recorded stage. Commands retain historical paths; use the
+[current script index](../../scripts/README.md) for tool locations.
 
 ## Recorded stages and checks
 
