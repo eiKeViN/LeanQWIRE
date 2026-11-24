@@ -15,7 +15,7 @@ with staging areas in [ForMathlib](ForMathlib/), [ForPhyslib](ForPhyslib/) and [
 | [SQIR](https://github.com/inQWIRE/SQIR) | Fixed-register programs, [algorithm/QEC cases](SQIR/Examples/README.md) and [constructed Shor](SQIR/Shor/README.md) | [Completed](SQIR/) · source [`134fb942`](https://github.com/inQWIRE/SQIR/tree/134fb942265091baa3e3972f78f72da41827351f/SQIR) |
 | [VOQC](https://github.com/inQWIRE/SQIR) | Optimization, compilation, layouts and routing | [Completed](VOQC/) · source [`134fb942`](https://github.com/inQWIRE/SQIR/tree/134fb942265091baa3e3972f78f72da41827351f/VOQC) |
 | [QuantumLib](https://github.com/inQWIRE/QuantumLib) | Mathematical and quantum foundations | Covered via Mathlib/Physlib |
-| [VQO](https://github.com/inQWIRE/VQO) | Oracle compilation and arithmetic | [In-progress](VQO/) · OQASM, classical and Fourier arithmetic · source [`e57d3fc`](https://github.com/inQWIRE/VQO/tree/e57d3fcbe91265285cd6f75f03706f0366fe7bd2) |
+| [VQO](https://github.com/inQWIRE/VQO) | Oracle compilation and arithmetic | [In-progress](VQO/) · imperative/oracle mainline implemented; PQASM remains · source [`e57d3fc`](https://github.com/inQWIRE/VQO/tree/e57d3fcbe91265285cd6f75f03706f0366fe7bd2) |
 | [Heisenberg-Logic](https://github.com/inQWIRE/Heisenberg-Logic) | Stabilizer reasoning | Not implemented |
 | [VyZX](https://github.com/inQWIRE/VyZX) | Diagrammatic reasoning and automation | Not implemented |
 | [ViCAR](https://github.com/inQWIRE/ViCAR) | Diagrammatic reasoning and automation | Not implemented |

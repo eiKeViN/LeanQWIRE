@@ -1,7 +1,8 @@
 # VQO implementation contracts and source correspondence
 
 Reference: [inQWIRE/VQO@e57d3fcbe91265285cd6f75f03706f0366fe7bd2](https://github.com/inQWIRE/VQO/tree/e57d3fcbe91265285cd6f75f03706f0366fe7bd2).
-The current milestone covers OQASM, classical arithmetic and Fourier arithmetic. Source correspondence
+The current milestone covers OQASM, arithmetic, the imperative front end and oracle examples.
+PQASM remains a separate final milestone. Source correspondence
 tracks mathematical and executable responsibilities; auxiliary Coq proof scripts are not APIs.
 
 ## Source groups
@@ -13,10 +14,11 @@ tracks mathematical and executable responsibilities; auxiliary Coq proof scripts
 | `OQASMProof.v` type/state results | `OQASM/{ModePreservation,Inverse,FourierSemantics,FourierArithmetic,InvariantPreservation}` | Mode preservation, constructive Fourier-consistency closure under SR/SRR, complete source inverse, phase interpretation and explicit precision bounds. |
 | `OQASMProof.v` compilation | `OQASM/{Compiler,Acceptance,Soundness,Series,QFTSoundness,Correctness}` | Executable actual U3/CNOT lists; total compilation of typed/well-formed expressions; exact source-to-native vector equality including phases, spectators, coherent controls and changing layouts. Arbitrary physical-subregister laws reuse `SQIR/UnitaryOps/NativeSubregister`. |
 | `CLArith.v` | `CLArith/*`, `OQASM/{Reversible,ReversibleNative}` | Real Boolean gate constructions, word arithmetic, classical oracle adapters, and equality of the actual OQASM compiler's full operator with the existing reversible compiler. Detailed guarantee levels follow below. |
-| `ExtrOQASM.v` native/exact-angle role used here | Existing `SQIR.Shor.SymbolicNative`, executable classical native adapters and `scripts/vqo/ExportFixtures.lean` | Rational coefficients of π, bounded operands and actual circuit reification; no real-to-float reflection is used in circuit generation. Remaining higher-level example extraction awaits its source groups. |
+| `ExtrOQASM.v` | `Extraction`, existing `SQIR.Shor.SymbolicNative`, `OQIMP/Native`, `OracleExample/Compilation` and `scripts/vqo/` | Rational coefficients of π, actual U3/CNOT reification and checked imperative/example entry points. The existing exact OQASM compiler replaces the source alternate-gate-set adapter; the primitive gate-equivalence/freshness responsibilities are reused. |
 | `RZArith.v` | `RZArith/*` | Genuine Fourier arithmetic, universal main-word and modular contracts, checked literal late constructions and explicit source defects. See the guarantee table below and [source conventions](FourierArithmetic.md). |
-| `OQIMP.v`, `OracleExample.v` | Not implemented | Imperative front end, partial evaluation, full oracle examples and their compiler remain later work. |
-| `Testing.v`, `ArithTesting.v` | Current-milestone regressions under `Tests/VQO/` and `scripts/vqo/` | Deterministic semantic and actual-native checks for implemented capabilities. The full source QuickChick framework/example suite is not claimed ported. |
+| `OQIMP.v` | `OQIMP/*` | Source syntax, types, histories, execution, partial evaluation, both compiler flags and whole-program/native entry points; explicit literal-source and executable-refinement boundaries. Detailed guarantees follow below. |
+| `OracleExample.v` | `OracleExample/*` | Source constant initialization, ChaCha core/collision, Taylor/power and division recipes, compile adapters and independent actual-output checks. Source invalid entry points remain observable; no universal cryptographic/analytic correctness claim. |
+| `Testing.v`, `ArithTesting.v` | `Tests/VQO/*` and `scripts/vqo/` | Semantic, word-conversion, inversion, arithmetic and actual-native test responsibilities use deterministic regressions and independent fixtures. Coq QuickChick generator/shrinker machinery is adapted rather than copied. Source conjectures remain distinct from universal theorems. |
 | `PQASM.v` | Not implemented | Experimental language extension remains separate. |
 
 `Estimate.v` is not in the pinned `_CoqProject` default build and is not included in this milestone.
@@ -153,3 +155,26 @@ uses the existing exact native compiler theorem; acceptance itself supplies no n
 to the bounded constructors used by the main arithmetic proofs. Sequencing association is
 handled explicitly. This is a checked connection between the Lean representations; the overall
 Coq-to-Lean correspondence remains source-reviewed, rather than machine-translated.
+
+## Imperative compilation and examples
+
+The [imperative source guide](ImperativeCompilation.md) owns detailed responsibility mappings,
+literal defects, program-assembly refinements and extraction conventions.
+
+| Capability | General proved contract | Tested scope and limits |
+| --- | --- | --- |
+| Syntax, finite stores and typing | Exact factor inference, checker environment preservation, argument arity, finite-slot initialization and lookup/update/frame laws. | Every source operator and statement form is present. Type acceptance alone is not compiler totality or arithmetic safety. |
+| Runtime and partial evaluation | `ClassicalAgreement` relates partial reads to arbitrary runtime histories, including checked errors. Full fuel-interpreter soundness covers statements, loops, calls and literal programs. History restoration is proved. | Literal binary/global-tag defects and a separately named binary-operand correction are explicit. Fuel exhaustion and unavailable lookup remain distinct from `Value.error`. |
+| Classical unary compilation | Every supported classical unary operator, scalar/array/constant arguments and classical aliases: actual CStore update agrees with the source history push under stated typing/read/history premises. | No generated circuit is needed in the classical branch. |
+| Fourier unary arithmetic | Actual constant/variable add/sub selectors have universal complete-state arithmetic and exact native contracts. Fixed-point selectors select the same finite-word circuits after partial normalization. Actual `comUnary` selection/history equations are proved. | Finite words, wraparound, precision, source bounds and source mode invariants remain explicit; no ideal real-arithmetic interpretation is substituted. |
+| Classical unary circuits | Actual MAJ/UMA add/sub recipes are related to the existing verified ripple backend. Variable and constant selectors have universal word arithmetic and exact native action; constant wrappers restore every non-target wire. Both backend XOR selectors have general dirty-target word/frame laws. | Carry, workspace and placement requirements remain explicit. The correspondence concerns the actual emitted raw recipes, not an unrelated arithmetic implementation. |
+| Conditions | Universal classical `lt`/`eq`/Nat-parity partial-evaluation correspondence; quantum parity rejection; actual Q/Q and mixed C/Q `lt`/`eq` selectors have dirty-flag arithmetic, restored carry/data/workspace and exact native contracts. | Both flags use the source classical comparator. Mixed selectors require a clean temporary word. Alias checks, numeric-operand failure and complete branch scope are explicit in the source guide. |
+| Full compiler | Every source-supported arithmetic, control-flow, inverse and function-call branch is executable. Diagnostics reject selected known source defects; checked lowering proves exact actual OQASM/native semantics. | There is no universal whole-OQIMP-compiler semantic theorem in the pinned source or this milestone. An empty diagnostic list and native acceptance do not prove high-level arithmetic correctness. |
+| Program assembly | Allocation intervals/injectivity, initialization, reserved-register separation, finite schema bounds, actual translation provenance and exact native semantics. | Literal body-dropping/allocation defects are preserved. Explicit executable wrappers repair program assembly; tested functional calls have no arguments. Statement-level source defects remain separate. |
+| Oracle examples | All source example families and adapters are present; explicit Pi/4 input introduces no axiom. | Full 32-bit ChaCha core is checked by actual compiled classical AST execution; small actual native circuits cover both flags. Taylor/collision/security/analytic correctness is not inferred from syntax or test definitions. |
+
+Source condition/unary compiler correspondence is represented by branch-specific proof APIs
+and explicit premises. General map/helper scripts are consolidated. No theorem claims that
+every source-valid program compiles, that every accepted source recipe implements its advertised
+arithmetic, or that source-only conjectures were proved. Source issues have rejection cases or
+literal counterexamples alongside independently valid end-to-end examples.
