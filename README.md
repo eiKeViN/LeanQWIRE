@@ -34,13 +34,6 @@ Language and ancilla references:
 - For build checks, semantic regressions and the axiom audit, read [Validation](docs/Testing.md).
 - For previous source reviews and validation records, read [History](docs/history/README.md).
 
-Build from the repository root using the pinned toolchain and dependencies:
-
-```sh
-lake exe cache get
-lake build
-```
-
 Public import entry points:
 
 ```lean
