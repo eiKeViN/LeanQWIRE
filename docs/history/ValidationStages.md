@@ -529,3 +529,39 @@ modular multiplication input-to-output transfer is implemented by a real final e
 The source-history algorithm replacement and conservative finite-Phi precision restriction
 are recorded in the current coverage contract. Numerical checks do not turn the remaining
 tested whole-product or quotient assertions into universal arithmetic theorems.
+
+## 2026-11-24 VQO Fourier arithmetic
+
+Baseline: `72bd6414482617687aac674072dbaf7ce9254046`; source:
+`inQWIRE/VQO@e57d3fcbe91265285cd6f75f03706f0366fe7bd2`, `RZArith.v`.
+The [current contracts](../../VQO/docs/Coverage.md#fourier-arithmetic-contracts) distinguish
+universal arithmetic, checked literal constructions and source counterexamples.
+
+The configured full `lake build` passed **9082 jobs**, auditing **15438 imported project
+declarations** with only `propext`, `Classical.choice` and `Quot.sound`. The fresh coverage
+guard found **550 project source modules**, all loaded and selected. All eight Python
+audit-coverage regressions passed. Toolchain/dependency pins were unchanged.
+
+The new actual-native exporter/checker passed **40 circuits and 605 input states**,
+**five source bounds/mode rejections**, and **three deliberate polarity/global-phase/spectator
+faults**. Maximum complete-vector L2 error was **2.7607047986406416e-13**, tolerance `1e-8`.
+Every sample included nonzero scalar phases, a coherent Phi spectator, full workwire comparison
+and reversed physical placement. The exported instructions came from checked literal recipes.
+Python expectations used independent integer arithmetic and amplitude interpretation.
+
+Checks included dirty-flag comparison, main/alternative modular sums and transfers, nonunit
+unreduced constant accumulation, full small product/accumulator combinations, both benchmarks,
+retained-prefix arithmetic and signed-payload exact/approximate divmod examples. A separately
+labelled accepted source quotient counterexample checked literal XOR-by-two behavior for
+width 3, divisor 3 and input 0; it did not validate a quotient specification.
+
+Universal Lean results cover constant/variable add/sub, signed high-bit comparison, reduced
+modular addition, every modular accumulation prefix and inverse-based full modular transfer.
+Exact native arithmetic theorems use genuine source typing, precision and invariant premises.
+Raw/bounded correspondence connects extraction recipes to these proofs. Late whole-product,
+division and approximation properties retain their finite-evidence boundaries.
+
+Independent review found no remaining blockers within the stated contracts. The pinned source's
+late mode, allocation, complement, fixed-product cleanup and quotient-headroom defects are
+preserved and regression-tested; see the [source issue guide](../../VQO/docs/FourierArithmetic.md#literal-source-issues).
+The imperative front end and oracle examples remain a subsequent VQO milestone.

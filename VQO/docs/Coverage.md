@@ -1,7 +1,7 @@
 # VQO implementation contracts and source correspondence
 
 Reference: [inQWIRE/VQO@e57d3fcbe91265285cd6f75f03706f0366fe7bd2](https://github.com/inQWIRE/VQO/tree/e57d3fcbe91265285cd6f75f03706f0366fe7bd2).
-The current milestone covers OQASM and the classical-arithmetic family. Source correspondence
+The current milestone covers OQASM, classical arithmetic and Fourier arithmetic. Source correspondence
 tracks mathematical and executable responsibilities; auxiliary Coq proof scripts are not APIs.
 
 ## Source groups
@@ -9,12 +9,12 @@ tracks mathematical and executable responsibilities; auxiliary Coq proof scripts
 | Source responsibility | Lean home | Implemented contract |
 | --- | --- | --- |
 | `BasicUtility.v`, `MathSpec.v` used by this milestone | Existing Mathlib, SQIR and `OQASM/Phase`, `FourierArithmetic` | Finite words, modular arithmetic, updates and exact dyadic phases; existing foundations are reused. |
-| `OQASM.v` | `OQASM/{State,Syntax,Semantics,Typing,Layout}` | Every source instruction, independent executable symbolic evaluation, finite register schema, source modes, bounded operands and bijective layouts. |
+| `OQASM.v` | `OQASM/{State,Syntax,Semantics,Typing,TypeCheck,Layout}` | Every source instruction, independent executable symbolic evaluation, finite register schema, source modes, bounded operands and bijective layouts. Executable mode inference is sound and complete for `Typed`. |
 | `OQASMProof.v` type/state results | `OQASM/{ModePreservation,Inverse,FourierSemantics,FourierArithmetic,InvariantPreservation}` | Mode preservation, constructive Fourier-consistency closure under SR/SRR, complete source inverse, phase interpretation and explicit precision bounds. |
 | `OQASMProof.v` compilation | `OQASM/{Compiler,Acceptance,Soundness,Series,QFTSoundness,Correctness}` | Executable actual U3/CNOT lists; total compilation of typed/well-formed expressions; exact source-to-native vector equality including phases, spectators, coherent controls and changing layouts. Arbitrary physical-subregister laws reuse `SQIR/UnitaryOps/NativeSubregister`. |
 | `CLArith.v` | `CLArith/*`, `OQASM/{Reversible,ReversibleNative}` | Real Boolean gate constructions, word arithmetic, classical oracle adapters, and equality of the actual OQASM compiler's full operator with the existing reversible compiler. Detailed guarantee levels follow below. |
 | `ExtrOQASM.v` native/exact-angle role used here | Existing `SQIR.Shor.SymbolicNative`, executable classical native adapters and `scripts/vqo/ExportFixtures.lean` | Rational coefficients of π, bounded operands and actual circuit reification; no real-to-float reflection is used in circuit generation. Remaining higher-level example extraction awaits its source groups. |
-| `RZArith.v` | Not implemented | OQASM's Fourier primitives are present; the separate Fourier arithmetic library remains a later milestone. |
+| `RZArith.v` | `RZArith/*` | Genuine Fourier arithmetic, universal main-word and modular contracts, checked literal late constructions and explicit source defects. See the guarantee table below and [source conventions](FourierArithmetic.md). |
 | `OQIMP.v`, `OracleExample.v` | Not implemented | Imperative front end, partial evaluation, full oracle examples and their compiler remain later work. |
 | `Testing.v`, `ArithTesting.v` | Current-milestone regressions under `Tests/VQO/` and `scripts/vqo/` | Deterministic semantic and actual-native checks for implemented capabilities. The full source QuickChick framework/example suite is not claimed ported. |
 | `PQASM.v` | Not implemented | Experimental language extension remains separate. |
@@ -127,3 +127,29 @@ bridges alone are not presented as proofs of a numerical multiplication or quoti
   on arbitrary amplitudes and coherent contexts.
 - Gate and qubit bounds describe exact constructed circuits and conservative costs. Hardware
   optimization remains outside this initial implementation stage.
+
+## Fourier arithmetic contracts
+
+The [Fourier source guide](FourierArithmetic.md) records word conventions, responsibility groups,
+finite-schema adaptations and literal source issues. `Raw.Expr.check` returns a certificate of
+checked elaboration, structural well-formedness and source typing. `Raw.Checked.compile_sound`
+uses the existing exact native compiler theorem; acceptance itself supplies no numeric formula.
+
+| Capability | General proved arithmetic behavior | Additional evidence and boundaries |
+| --- | --- | --- |
+| `rz_adder'`, `rz_sub'`, full loops and normal wrappers | Partial low-constant-bit addition/subtraction, full modular word addition/subtraction, and exact inverse behavior. Complete symbolic states retain every local phase and spectator. | Generic typing, bounds, precision and native arithmetic corollaries; explicit raw-to-bounded correspondence. Constants above the word size are cut. |
+| `rz_full_adder`, `rz_full_sub` and normal wrappers | Variable little-endian controls add/subtract their finite word into the big-endian Phi target; normal wrappers expose little-endian arithmetic. Complete controls and spectators survive. | Control/target separation and source bounds are explicit; structural and native contracts are separate from numeric evaluation. |
+| `qft_cu`, `qft_acu`, `rz_compare` | Dirty-flag XOR of the high bit or its complement; compare restores the Fourier word. Signed `A<M` interpretation has the explicit half-word and `A<2*M` restrictions. | Equality and dirty-flag cases checked in actual native circuits. An unrestricted unsigned comparator is not claimed. |
+| `mod_adder` | Reduced sum `(A+B)%M`, clean flag restored, all phases and spectators retained. Requires reduced inputs and `M<2^(width-1)`. | Actual SR/QFT/RQFT construction, general typing/precision/native bridge; modulus-one extension is allowed where the theorem's premises hold. |
+| `rz_modmult'`, `rz_modmult_half` | Every prefix accumulates `(B+A*(X%2^n))%M`; full half-multiplier gives `(B+A*X)%M` with arbitrary reduced initial `B`. | No coprimality or reduced-constant condition; clean flag, endian placement and headroom remain explicit. |
+| `rz_modmult_full` | From reduced `X` and zero second word, transfers `(A*X)%M` to the second word and clears the original input, given `A*Ainv%M=1`. | Complete-state equality and source inverse proof with genuine typing/precision/invariant premises; no intermediate arithmetic-correctness premise. |
+| Alternative modular construction | Literal controlled alternative and half/full source loops are retained. | Independent native finite checks; no universal alternative numeric theorem is claimed. |
+| Natural products and benchmarks | Literal source loops and wrappers are implemented. | Actual native product/dirty-accumulator/benchmark arithmetic independently checked on finite operands. No universal whole-product value theorem is claimed. |
+| Fixed-point products | Literal source truncation, reversal, scratch and cleanup sequences are retained. | `flt_mult` has an invalid normal-entry mode sequence. `flt_full_mult` has a tested input-reversal/cleanup discrepancy; no ideal fixed-point or complete symbolic workspace-restoration theorem is claimed. |
+| Remainder/division | Literal stage, oracle and divmod constructions, with checked bounds/modes. | Signed-payload divmod is independently tested. `rz_moder` rejects Phi copy controls; `rz_div` has a concrete accepted-but-wrong quotient counterexample. No general Fourier quotient/remainder formula is claimed. |
+| Approximate add/sub/divmod | Literal partial-QFT, retained-prefix, shift and SWAP constructions. | Independent finite prefix-arithmetic checks and rejected bad swap/allocation schemas. No analytic error bound or universal approximate-division arithmetic theorem is claimed. |
+
+`Correspondence` and `ModularCorrespondence` connect the literal raw recipes used by extraction
+to the bounded constructors used by the main arithmetic proofs. Sequencing association is
+handled explicitly. This is a checked connection between the Lean representations; the overall
+Coq-to-Lean correspondence remains source-reviewed, rather than machine-translated.

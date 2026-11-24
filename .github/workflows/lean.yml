@@ -35,3 +35,7 @@ jobs:
         run: |
           lake env lean --run scripts/vqo/ExportFixtures.lean /tmp/vqo-fixtures.json
           python -B -m scripts.vqo.check_fixtures /tmp/vqo-fixtures.json
+      - name: Check actual Fourier arithmetic circuits
+        run: |
+          lake env lean --run scripts/vqo/ExportRZFixtures.lean /tmp/vqo-rz-fixtures.json
+          python -B -m scripts.vqo.check_rz_fixtures /tmp/vqo-rz-fixtures.json

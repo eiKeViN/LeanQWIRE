@@ -61,6 +61,8 @@ Importing those modules does not execute their fixture checks.
 
 The workflow also exports a small constructed Shor circuit, checks its native-gate amplitudes
 and QASM, runs simulator self-tests, and checks the expected factor from fixed measurement receipts.
+It exports the VQO classical/OQASM and Fourier arithmetic fixtures and runs their independent
+complete-state native checks, including literal-source rejection and fault-injection regressions.
 The workflow defines the exact commands, inputs and assertions. Other component fixture checks
 and the end-to-end Shor sampling runner remain separate validation commands.
 

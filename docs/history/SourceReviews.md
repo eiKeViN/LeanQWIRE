@@ -214,3 +214,28 @@ width-three/four literal-list regressions and full numerical Fourier checks now 
 The source Grover negative-reflection convention is preserved exactly, rather than silently
 discarding its iteration-dependent global sign. No material source-scope gap remained after
 these fixes. Shor, its general-phase probability bounds and external extraction remain separate.
+
+## VQO Fourier arithmetic (2026-11-24)
+
+The pinned `RZArith.v` contains 107 definition/fixpoint/inductive items and 115 source lemmas
+at `inQWIRE/VQO@e57d3fcbe91265285cd6f75f03706f0366fe7bd2`. Review mapped its source responsibilities.
+The [current Fourier guide](../../VQO/docs/FourierArithmetic.md) owns detailed correspondence
+and restrictions; extraction metadata is adapted to explicit checked finite schemas/layouts.
+
+The main source proofs are represented by whole-state finite-word arithmetic, explicit endian
+bridges, signed comparison bounds, modular flag cleanup and inverse-based product transfer.
+The implementation uses actual Fourier instructions and native compilation. Literal raw and
+bounded proof-oriented constructors have checked correspondence rather than unrelated recipes.
+Executable source typing has both soundness and completeness proofs.
+
+The late source definitions exposed several issues: missing Fourier transforms in `flt_mult`,
+Phi controls in the full comparator and remainder copy, a complement subtractor computing
+`M-x-1`, fixed-product cleanup reversing an input, an accepted quotient-headroom counterexample,
+and incompatible swap/allocation bounds. These were retained, documented and checked, rather
+than repaired under an unchanged source-equivalence claim. Partial-QFT `b` means retained
+prefix length; finite checks supply no analytic approximation bound. Universal and tested-only
+properties remain separate in the [coverage contract](../../VQO/docs/Coverage.md#fourier-arithmetic-contracts).
+
+Independent review found no remaining mathematical blockers after the explicit source
+dispositions and documentation corrections. Build, audit and native-check results are recorded
+in [Validation stages](ValidationStages.md#2026-11-24-vqo-fourier-arithmetic).

@@ -20,6 +20,17 @@ Some concrete Boolean-syntax checks materialize intermediate states in a Vector.
 executor is proved equal to the actual circuit evaluator; its output is compared with
 independently supplied numeric results. No native-decide axiom is used.
 
+`Tests.VQO.RZArith` checks big/little-endian arithmetic, wraparound, partial constant loops,
+borrow, dirty local phases and spectators, variable controls, signed comparison, modular
+flag cleanup and half-multiplier accumulation. It instantiates the universal
+numeric and exact native theorems on noncanonical layouts. The OQASM mode-checker suite checks
+sound/complete acceptance and distinct freshness, neutrality, mode and bound failures.
+
+Late-family regressions preserve the literal source behavior, including the complement
+subtractor's off-by-one result, the fixed-point multiplier's changed input, the accepted
+wrong-quotient example and rejected Phi controls, bad swaps and inconsistent allocations.
+These cases are explained in the [Fourier source guide](FourierArithmetic.md#literal-source-issues).
+
 ## Independent actual-native check
 
 From the repository root:
@@ -27,6 +38,8 @@ From the repository root:
 ```sh
 lake env lean --run scripts/vqo/ExportFixtures.lean /tmp/vqo-fixtures.json
 python -B -m scripts.vqo.check_fixtures /tmp/vqo-fixtures.json
+lake env lean --run scripts/vqo/ExportRZFixtures.lean /tmp/vqo-rz-fixtures.json
+python -B -m scripts.vqo.check_rz_fixtures /tmp/vqo-rz-fixtures.json
 ```
 
 The exporter consumes actual implementation outputs, not copied gate recipes. The checker
@@ -43,9 +56,21 @@ respect the source's per-step finite-word truncation, rather than substituting i
 multiplication. Numerical tolerance defaults to `1e-8`; the checker independently rejects
 excessive pruning. Its JSON summary gives current fixture/input counts and maximum vector error.
 
+The Fourier exporter uses checked literal recipes and their actual emitted U3/CNOT lists.
+Its independent reference uses Python integers, without taking expected values from the Lean
+source evaluator. Every sample includes nonzero scalar phases, a coherent Phi spectator and
+a reversed physical placement. Comparisons retain the complete output vector and workwires.
+Main/alternative modular arithmetic, dirty product accumulators, source fixed-point behavior,
+signed-payload divmod and retained-prefix arithmetic are covered. The wrong-quotient fixture
+deliberately checks the recorded literal counterexample, rather than validating division.
+Source bounds/mode rejection cases are recorded separately. Polarity, global-phase and
+spectator-phase fault injections must all be detected. CI runs both VQO exporters/checkers.
+
 These numerical checks supplement the declared exact proofs. They do not promote a tested
 whole-product or quotient property to a universal theorem. The [coverage contract](Coverage.md)
 is authoritative for guarantee levels, source adaptations and remaining VQO groups.
 
 The [dated validation snapshot](../../docs/history/ValidationStages.md#2026-11-24-vqo-oqasm-and-classical-arithmetic)
 records the initial milestone's build, audit and independent-check results.
+The [Fourier milestone snapshot](../../docs/history/ValidationStages.md#2026-11-24-vqo-fourier-arithmetic)
+records the subsequent arithmetic proofs, source counterexamples and native checks.
