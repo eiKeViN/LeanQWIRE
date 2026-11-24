@@ -1,13 +1,19 @@
 # Shor validation
 
-Run the matching leaf modules under `Tests/SQIR/Shor/` and finish with the
-[whole-project checks](../../../docs/Testing.md). Public contracts are in
-[Mathematics](Mathematics.md) and [Implementation](Implementation.md).
+Run these commands from the repository root. Build the matching leaf modules under
+`Tests/SQIR/Shor/` and finish with the [whole-project checks](../../../docs/Testing.md).
+Run the independent Python checkers below separately; `lake build` alone does not execute them.
+Public contracts are in [Mathematics](Mathematics.md) and [Implementation](Implementation.md).
 Test directories mirror `RCIR/`, `Arithmetic/`, `QPEGeneral/`, `ContFrac/`, `Reduction/`,
 `OrderFinding/`, `Main/` and `ExtrShor/`; shared register/probability/resource and staged
-number-theory regressions remain single files. For example, target
-`lake build +Tests.SQIR.Shor.RCIR.Native +Tests.SQIR.Shor.OrderFinding.OrderRecovery`.
-These are module paths; explicit theorem namespaces remain unchanged.
+number-theory regressions remain single files. The following targets are starting points;
+include other leaf tests affected by the change. Module paths do not rename theorem namespaces.
+
+| Change | Lean targets to pass to `lake build` | Independent checks below |
+| --- | --- | --- |
+| Mathematical postprocessing | `+Tests.SQIR.Shor.ContFrac.Integration +Tests.SQIR.Shor.Reduction.Postprocess` | Export the math fixtures and run `check_shor_math`. |
+| Arithmetic circuits | `+Tests.SQIR.Shor.Arithmetic.ModularMultiply +Tests.SQIR.Shor.RCIR.Native` | Export the small circuit, then run simulator self-tests and the full amplitude comparison below. |
+| Export / measurement mapping | `+Tests.SQIR.Shor.ExtrShor.Assembly +Tests.SQIR.Shor.Main.Execution` | Compare emitted QASM with the JSON plan, then run the receipt experiment below. |
 
 Exact classical/bridge fixtures:
 
@@ -32,5 +38,7 @@ classical measurement map. The runner's receipts pass through the same Lean fact
 Precision/base overrides are circuit experiments, not empirical checks of the default-width
 uniform-base success rate. Numerical tolerances and sparse-pruning budgets supplement exact
 kernel proofs. External RNG, parser/backend Born conformance, floating-point realization and
-noise remain execution assumptions. The [dated snapshots](../../../docs/history/ValidationStages.md)
-record the N=3/15/21 general-circuit results and the measured 0→2, null→3 factoring trace.
+noise remain execution assumptions. The
+[2026-11-23 implementation snapshot](../../../docs/history/ValidationStages.md#constructed-shor-algorithm-and-executable-circuits-2026-11-23)
+records the N=3/15/21 general-circuit results. Its N=15 experiment sampled 0 and then 2;
+the Lean consumer returned `null` and then factor 3. The runner stopped after the second attempt.

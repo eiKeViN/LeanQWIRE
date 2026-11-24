@@ -1,6 +1,7 @@
 # QWIRE
 
-[Interfaces](docs/Interfaces.md) · [Source contracts](docs/SourceCorrespondence.md) · [Source symmetry](docs/SourceSymmetry.md) · [Validation](docs/Validation.md)
+Typed quantum circuits with density semantics, ancilla assertions and reversible synthesis.
 
-Import `QWIRE`, or a group entry listed in [Interfaces](docs/Interfaces.md). Run `lake build QWIRE +Tests.QWIRE` from the repository root;
-final acceptance uses the [whole-project checks](../docs/Testing.md).
+- For components, public imports and implementation locations, read [Interfaces](docs/Interfaces.md).
+- For upstream responsibilities and semantic boundaries, read [Source contracts](docs/SourceCorrespondence.md).
+- For build, regression and external QASM checks, read [Validation](docs/Validation.md).

@@ -26,7 +26,9 @@ the `VOQC` aggregate or a group facade deliberately.
 | `Main/Basic`, `Main/Statistics`, `Main/Embedding` | Actual Nam/light/IBM/LCR workflows, all counters/arity partitions/Clifford tests, checked raw casts, irrational-domain boundary, named-SWAP mapping and actual connected routing from smaller logical to larger physical registers. |
 | `Main/PipelineTotality` | Exact rational-domain acceptance for strict workflows and connected-graph success of the total all-real optimization/mapping fallback. |
 
-Run `lake build +Tests.VOQC` or the complete `lake build`. Finite instruction-list expectations use
-kernel reduction (`decide +kernel`), not `native_decide`. General correctness theorems quantify
-over arbitrary register width, real parameters and complex input matrices as stated. Independent
-actual-output check commands are in the [validation guide](../../../VOQC/docs/Validation.md); final counts are historical snapshots.
+Finite instruction-list expectations use kernel reduction (`decide +kernel`), not `native_decide`.
+General correctness theorems quantify over arbitrary register width, real parameters and complex
+input matrices as stated. Use the [VOQC validation guide](../../../VOQC/docs/Validation.md) for
+component builds and independent actual-output checks, and
+[whole-project validation](../../../docs/Testing.md) for final acceptance, the project audit and
+historical result links.

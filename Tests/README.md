@@ -1,6 +1,8 @@
 # Lean regressions and project checks
 
-[QWIRE](QWIRE/README.md) · [SQIR](SQIR/README.md) · [VOQC](VOQC/README.md) · [Project audit](Project/README.md).
-Run `lake build Tests` for all suites, or `lake build +Tests.QWIRE` (likewise SQIR/VOQC) for one component.
-Internal families mirror their implementations; named test declarations retain their existing namespaces.
-See [validation](../docs/Testing.md) for the complete build and independent tools in `scripts/`.
+Lean regression suites for QWIRE, SQIR and VOQC, together with the project-wide axiom audit.
+
+For regression responsibilities, read [QWIRE](QWIRE/README.md), [SQIR](SQIR/README.md)
+or [VOQC](VOQC/README.md). The [Project audit](Project/README.md) checks transitive axiom dependencies.
+For build entry points, source-graph checks and independent external checks, read
+[Whole-project validation](../docs/Testing.md).

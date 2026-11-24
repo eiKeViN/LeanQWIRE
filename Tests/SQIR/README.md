@@ -1,4 +1,7 @@
-# Tests.SQIR
+# SQIR regressions
 
-[Regression coverage](docs/Coverage.md) · [Validation](../../SQIR/docs/Validation.md).
-Run `lake build +Tests.SQIR`; finish with the [whole-project checks](../../docs/Testing.md).
+Regression checks for program semantics, native decompositions, algorithms, QEC and Shor.
+
+For selecting a regression, read [Coverage](docs/Coverage.md).
+For build and independent checks, read [SQIR validation](../../SQIR/docs/Validation.md)
+or [Shor validation](../../SQIR/Shor/docs/Validation.md).

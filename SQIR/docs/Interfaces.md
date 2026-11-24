@@ -1,6 +1,7 @@
-# SQIR programs and extraction gates
+# SQIR interface guide
 
-Module paths below are relative to `SQIR/`.
+Choose APIs and import entry points by the circuit or program capability you need.
+SQIR module paths below are relative to `SQIR/`; `ForPhyslib/` paths are relative to the repository root.
 Public entry points may be import facades; actual implementation homes are recorded in
 [module ownership](ModuleOwnership.md).
 Use `SQIR.Syntax`, `SQIR.UnitarySem`, `SQIR.UnitaryOps`, `SQIR.Equivalences`, `SQIR.DensitySem`,
@@ -32,8 +33,8 @@ nondeterministic pure-state semantics are linked by an exact branch-sum theorem.
 | Algorithm and QEC case studies | `Examples/` | GHZ, Deutsch/DJ/BV, communication protocols, Simon, Wiesner, physical QFT/exact QPE, full padded Grover and three-/nine-qubit correction; actual native/measurement semantics and explicit oracle contracts. |
 | Extraction gate set | `ExtractionGateSet.lean` | Fourteen arity-indexed named gates; lossless operand checking; inverse, control, maps, parallel repetition and both native decomposition stages, with verified mathematical semantics. |
 
-Import `SQIR`. Run `lake build SQIR +Tests.SQIR` from the repository root. The default build also
-runs the [whole-project axiom audit](../../Tests/Project/README.md).
+Import `SQIR` for the full API. See the [validation guide](Validation.md) for build,
+regression and independent-check commands.
 
 For named inputs, use `RawCircuit.check n` and the [VOQC cancellation pass](../../VOQC/README.md).
 For general real-angle programs, use `UnitaryProgram` and its `lower` function;

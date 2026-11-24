@@ -1,4 +1,6 @@
-# Tests.QWIRE
+# QWIRE regressions
 
-[Regression coverage](docs/Coverage.md) · [Validation](../../QWIRE/docs/Validation.md).
-Run `lake build +Tests.QWIRE`; finish with the [whole-project checks](../../docs/Testing.md).
+Regression checks for circuit semantics, frontend lowering, controls and ancilla handling.
+
+For selecting a regression, read [Coverage](docs/Coverage.md).
+For build commands and external QASM checks, read [Validation](../../QWIRE/docs/Validation.md).

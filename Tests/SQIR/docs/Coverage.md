@@ -3,7 +3,7 @@
 Module names below are relative to `Tests/SQIR/`.
 
 Tests for the [fixed-register implementation](../../../SQIR/README.md).
-Paths mirror implementation families; public test namespaces need not match the new paths.
+Paths mirror implementation families; public test namespaces need not match these paths.
 Each integration regression keeps one owner even when it exercises several source contracts.
 
 | Module | Responsibility |
@@ -29,8 +29,9 @@ Each integration regression keeps one owner even when it exercises several sourc
 | `ExtractionGateSet/Basic.lean` | All fourteen names, native counts, arity/bounds/alias rejection, genuine inverse phase, decomposition stages and control-fuel success/failure. |
 | `ExtractionGateSet/ParallelTensor.lean` | All five unary names, independent tensor powers, physical H, zero-width identity, product amplitudes and accumulated complex phases. |
 
-Run `lake build +Tests.SQIR` from the repository root. The default project build also runs these
-regressions and audits the transitive axiom dependencies of imported project declarations.
+Use the [SQIR validation guide](../../../SQIR/docs/Validation.md) for component builds and
+independent export checks, and [whole-project validation](../../../docs/Testing.md) for final
+acceptance and the project audit.
 
 ## Algorithm and QEC regressions
 
@@ -54,28 +55,18 @@ oracle promises and error-model boundaries.
 
 ## Shor regressions
 
-Shor mathematical foundations are exercised by `Shor/NumTheory`, `Shor/Registers`,
-`Shor/QPEGeneral/Grid`, `Shor/ContFrac/Basic`, `Shor/Reduction/Postprocess`, `Shor/Probability` and
-`Shor/ContFrac/Integration`. They cover source-shaped modular order, endian and valid-subspace
-interfaces, non-dyadic nearest samples, logarithmic candidate budgets, noncoprime phase
-failures, source/optimized gcd extraction, actual QPE Born/PMF sampling and independent
-retry bounds. The integration theorem returns factor seven of 21 from the nearest
-eight-bit `1/6` sample through the actual classical consumer, including its bit-register adapter.
+The following paths are relative to `Tests/SQIR/Shor/` and retain their declaration namespaces.
 
-`Shor/EulerTotient`, `Shor/OrderFinding/Orbit`, `Shor/QPEGeneral/Approximation`, `Shor/Main/ClassicalBody`,
-`Shor/Reduction/GoodBases` and `Shor/OrderFinding/Abstract` additionally exercise quantitative density,
-actual modular-multiplier native circuits, coherent Fourier eigenstates, non-dyadic general-QPE
-bounds, computed widths/gcd prechecks and complete native-QPE/Born/postprocessor consumers.
-The abstract-order-finding regression proves actual success at least `1/16` for the nine-CNOT
-multiplier at `N=15,a=2`, without an eigenvector or probability oracle.
-`Shor/Reduction/Counting` checks the exact source half-count and the failure of arbitrary
-involution pairing; `Shor/OrderFinding/OrbitPowers` checks a true native replacement with different
-off-orbit action and identical full physical measurement law.
+| Modules | Responsibility |
+| --- | --- |
+| `NumTheory`, `Registers`, `QPEGeneral/Grid`, `ContFrac/Basic`, `Reduction/Postprocess`, `Probability`, `ContFrac/Integration` | Source-shaped modular order, endian and valid-subspace interfaces, non-dyadic nearest samples, logarithmic candidate budgets, noncoprime phase failures, source/optimized gcd extraction, actual QPE Born/PMF sampling and independent retry bounds. Integration returns factor seven of 21 from the nearest eight-bit `1/6` sample through the actual classical consumer and bit-register adapter. |
+| `EulerTotient`, `OrderFinding/Orbit`, `QPEGeneral/Approximation`, `Main/ClassicalBody`, `Reduction/GoodBases`, `OrderFinding/Abstract` | Quantitative density, actual modular-multiplier native circuits, coherent Fourier eigenstates, non-dyadic general-QPE bounds, computed widths/gcd prechecks and complete native-QPE/Born/postprocessor consumers. Abstract order finding proves success at least `1/16` for the nine-CNOT multiplier at `N=15,a=2`, without an eigenvector or probability oracle. |
+| `Reduction/Counting` | Exact source half-count and the failure of arbitrary involution pairing. |
+| `OrderFinding/OrbitPowers` | A native replacement with different off-orbit action and identical full physical measurement law. |
+| `RCIR/Native`, `RCIR/Optimized`, `Arithmetic/Ripple`, `Arithmetic/ModularAdd`, `Arithmetic/ModularSum`, `Arithmetic/Endian`, `Arithmetic/ModularMultiply`, `OrderFinding/ConstructedCircuit`, `OrderFinding/OrderRecovery` | Actual reversible/native arithmetic, complete scratch cleanup and the generic all-zero Shor constructor and order-recovery path. |
+| `ExtrShor/SymbolicQPE`, `Resources`, `ExtrShor/Assembly`, `Main/Execution`, `Main/Algorithm` | Executable exact-angle realization, actual emitted resource bounds and final success/retry/output statements without an implementation premise. |
+| `Main/SourceBounds` | The smallest logarithmic boundary for `sourceKappa ≤ 1/8`, the source-rate lower bound for the constructed sampler at `N=15`, and axiom reports for the source constant and legacy success/retry bounds. |
 
-The constructed Shor stage adds `Shor/RCIR/Native`, `Shor/RCIR/Optimized`, `Shor/Arithmetic/Ripple`, `Shor/Arithmetic/ModularAdd`,
-`Shor/Arithmetic/ModularSum`, `Shor/Arithmetic/Endian`, `Shor/Arithmetic/ModularMultiply`, `Shor/OrderFinding/ConstructedCircuit`, `Shor/OrderFinding/OrderRecovery`,
-`Shor/ExtrShor/SymbolicQPE`, `Shor/Resources`, `Shor/ExtrShor/Assembly`, `Shor/Main/Execution` and `Shor/Main/Algorithm`.
-These check actual reversible/native circuits, complete scratch cleanup, the generic all-zero
-Shor constructor, executable exact-angle realization, actual emitted resource bounds and the
-final success/retry/output statements without an implementation premise. See
-[the Shor implementation ledger](../../../SQIR/Shor/docs/Implementation.md) for independent exported-program validation.
+Use [Shor validation](../../../SQIR/Shor/docs/Validation.md) for focused build targets and
+independent exported-program checks. The [implementation ledger](../../../SQIR/Shor/docs/Implementation.md)
+records the current circuit and execution contracts.
