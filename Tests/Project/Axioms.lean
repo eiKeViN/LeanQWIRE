@@ -7,9 +7,11 @@ module
 import QWIRE
 import SQIR
 import VOQC
+import VQO
 import Tests.QWIRE
 import Tests.SQIR
 import Tests.VOQC
+import Tests.VQO
 public meta import Tests.Project.AuditScope
 import Lean.Util.CollectAxioms
 

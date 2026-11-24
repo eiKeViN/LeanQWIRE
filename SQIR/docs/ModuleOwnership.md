@@ -35,6 +35,7 @@ For example, `VOQC/NotPropagation/Frame.lean` imports the generic phase relation
 | `Syntax/Program.lean` | `SQIR.v`: general command syntax and derived commands | Density and nondeterministic semantics consume this one syntax. The file contains no density interpretation to split out. |
 | `Syntax/ProgramGates.lean` | `SQIR.v`: named general-program gates and basic realization contracts | Unitary semantics and gate synthesis reuse the same small gate interface; its definitions and immediate correctness lemmas stay together. |
 | `ExtractionGateSet/Syntax.lean` | `ExtractionGateSet.v`: the fourteen-name checked extraction IR | The general SQIR syntax row describes a related language capability, not a second owner of this specialized IR. |
+| `UnitaryOps/NativeSubregister.lean` | `UnitaryOps.v`: native operand embeddings and tensor action | VQO's Fourier compiler consumes the same arbitrary-placement matrix/product-state laws; it does not own a second native semantics. |
 
 These files now live in their owning groups. Their users do not gain copies. The
 [core ledger](Core.md) names implementation homes separately from shared interfaces.

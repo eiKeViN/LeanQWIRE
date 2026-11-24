@@ -8,6 +8,7 @@ public import SQIR.UnitaryOps.NativeCU
 public import SQIR.UnitaryOps.NativeCnotControl
 public import SQIR.UnitaryOps.NativeControlAt
 public import SQIR.UnitaryOps.NativeEmbedding
+public import SQIR.UnitaryOps.NativeSubregister
 public import SQIR.UnitaryOps.NativeLowering
 public import SQIR.UnitaryOps.NativeToffoli
 public import SQIR.UnitaryOps.ProgramControlAt

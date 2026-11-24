@@ -500,3 +500,32 @@ The QWIRE exporter generated all seven QASM fixtures; the optional Qiskit parser
 because Qiskit was unavailable. The actual Lean receipt consumer returned factor 3 for the
 modulus-15 receipt regression. These checks retain their existing phase, noise, external-parser
 and simulation boundaries; this reorganization adds no new algorithmic correctness claim.
+
+## 2026-11-24 VQO OQASM and classical arithmetic
+
+Baseline: `c5da8b9747245dac3f34b371dd9e32e9b1f0055f`; source:
+`inQWIRE/VQO@e57d3fcbe91265285cd6f75f03706f0366fe7bd2`.
+The [current VQO contracts](../../VQO/docs/Coverage.md) distinguish closed OQASM correctness,
+parameterized arithmetic results, independently checked late endpoints and deferred source groups.
+
+The configured full `lake build` passed **9022 jobs**. The transitive audit checked
+**14567 imported project declarations**, using only `propext`, `Classical.choice` and `Quot.sound`.
+The fresh source-module coverage guard found **520 project source modules**, all loaded and
+selected. The eight Python audit-coverage regressions also passed. Toolchain and dependency
+pins were unchanged.
+
+The actual-native exporter/checker passed **61 circuits and 4227 inputs**, with maximum
+complete-vector L2 error **2.8808452835189828e-12** at tolerance `1e-8`. Checks retained scalar
+phase and every scratch/spectator coordinate. They covered finite-word products, dirty
+accumulators, source fixed-point truncation, quotient/remainder dirty-XOR outputs, moduli zero
+through nine, nonunit modular accumulation, retained modular-doubling flags, and OQASM Fourier,
+inverse, virtual-layout and controlled execution. Deliberately wrong comparison polarity,
+an extra spectator X and an extra global scalar phase were each rejected by the checker.
+
+Independent source review found and corrected repeated-halving truncation of oversized fixed
+constants. Separate-output oracle cleanup now requires global output freshness/injectivity;
+the multiply/add benchmark requires the swapped-input layout to be valid. The source's
+modular multiplication input-to-output transfer is implemented by a real final exchange.
+The source-history algorithm replacement and conservative finite-Phi precision restriction
+are recorded in the current coverage contract. Numerical checks do not turn the remaining
+tested whole-product or quotient assertions into universal arithmetic theorems.
