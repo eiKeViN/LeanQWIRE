@@ -17,6 +17,10 @@ jobs:
         run: lake exe cache get
       - name: Build implementation and semantic regressions
         run: lake build
+      - name: Check audit coverage and coverage regressions
+        run: |
+          python -B -m unittest discover -s Tests/Project -p 'test_*.py'
+          python -B -m scripts.check_audit_coverage
       - name: Check standard-library Python imports
         run: |
           python -B -c 'import importlib; [importlib.import_module("scripts." + name) for name in ("sqir.check_decompositions", "sqir.check_examples", "sqir.check_remaining_examples", "voqc.check_cancellation", "voqc.check_voqc", "shor.check_shor_math", "shor.check_shor_circuits", "shor.run_shor", "shor.shor_sparse_backend")]'

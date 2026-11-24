@@ -5,6 +5,10 @@ checked Shor workflows. Use the component guides below for commands, input/outpu
 and interpretation of results; use [Whole-project validation](../docs/Testing.md) for build
 prerequisites and CI coverage.
 
+`check_audit_coverage.py` and `ReportAuditCoverage.lean` check that project source modules
+are loaded and selected by the axiom audit. For commands and scope, read
+[Whole-project validation](../docs/Testing.md).
+
 | Tools (relative to `scripts/`) | Usage and contracts |
 | --- | --- |
 | `qwire/ExportFixtures.lean`, `qwire/check_qasm.py` | [QWIRE export](../QWIRE/docs/Validation.md); requires Qiskit/NumPy |

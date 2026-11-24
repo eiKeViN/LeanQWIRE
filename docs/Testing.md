@@ -11,7 +11,21 @@ The default targets declared in [lakefile.toml](../lakefile.toml) build the publ
 aggregates, including the [transitive axiom audit](../Tests/Project/Axioms.lean).
 The audit checks the transitive axiom dependencies of imported implementation, regression and
 staging declarations; only `propext`, `Classical.choice` and `Quot.sound` are allowed.
-It does not scan source files or detect modules missing from the import graph.
+The audit itself sees only imported modules. After building, run the coverage guard:
+
+```sh
+python -B -m scripts.check_audit_coverage
+python -B -m unittest discover -s Tests/Project -p 'test_*.py'
+```
+
+The guard derives source modules from Lake library roots and project `.lean` files, then runs
+[the Lean reporter](../scripts/ReportAuditCoverage.lean) afresh. The reporter loads `Tests`,
+reruns the same axiom audit on that environment, and emits loaded and selected module names.
+The guard rejects unregistered source modules, missing imports and selector omissions, including
+empty facade modules. Independent `scripts/` programs and hidden dependency/build trees are
+excluded. Library selection comes from `lakefile.toml`; audit selection is shared in
+[AuditScope.lean](../Tests/Project/AuditScope.lean). No extra component registry is maintained.
+Run `lake build` first so the reporter uses rebuilt project artifacts.
 
 Lean regression suites live under [Tests/](../Tests/README.md). Use `lake build Tests` for
 all suites. For one component, build its `Tests.<Component>` aggregate; for example,
@@ -20,8 +34,8 @@ The project audit is included in the full suite. Module paths use `Tests.*`; nam
 declarations keep their existing namespaces.
 
 Every implementation, test and staging module must remain reachable from the project aggregates.
-After module moves, separately compare ordinary and `meta import` targets with actual source
-files, verify reachability and acyclicity, and rebuild project outputs. Keep dependency caches;
+After module moves, rebuild project outputs and run the coverage guard. Separately verify
+import acyclicity and the intended public aggregate structure. Keep dependency caches;
 old project import metadata must not substitute for the reorganized source graph. Check
 documentation links, staging dependency directions and `git diff --check` for relevant changes.
 Do not add proof holes, new axioms or `native_decide`; upstream admitted proofs and postulates
@@ -41,7 +55,8 @@ entry points and optional dependencies, including Qiskit and NumPy for QWIRE's e
 ## CI coverage
 
 The [Lean workflow](../.github/workflows/lean.yml) runs `lake build` on pushes and pull requests.
-It also imports the standard-library Python entry points listed there as a smoke check.
+It also runs the audit coverage guard and its regression tests, then imports the
+standard-library Python entry points listed there as a smoke check.
 Importing those modules does not execute their fixture checks.
 
 The workflow also exports a small constructed Shor circuit, checks its native-gate amplitudes
