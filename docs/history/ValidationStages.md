@@ -565,3 +565,42 @@ Independent review found no remaining blockers within the stated contracts. The 
 late mode, allocation, complement, fixed-product cleanup and quotient-headroom defects are
 preserved and regression-tested; see the [source issue guide](../../VQO/docs/FourierArithmetic.md#literal-source-issues).
 The imperative front end and oracle examples remain a subsequent VQO milestone.
+
+## 2026-11-24 VQO imperative and oracle mainline
+
+Baseline: `dcc2108d937155db3a6d0686ee88e4ea8af32d88`; source:
+`inQWIRE/VQO@e57d3fcbe91265285cd6f75f03706f0366fe7bd2`.
+This milestone implements the remaining imperative, oracle and extraction responsibilities;
+PQASM remains separate. The [current contracts](../../VQO/docs/ImperativeCompilation.md)
+distinguish literal behavior, explicit program-assembly refinements and proof guarantees.
+
+The full configured `lake build` passed **9164 jobs** without warnings in the new modules.
+The transitive audit checked **17354 imported project declarations**, allowing only
+`propext`, `Classical.choice` and `Quot.sound`. The fresh coverage guard checked **591 source
+modules**, all loaded and selected. All eight audit-coverage regressions passed. Toolchain and
+dependency pins were unchanged.
+
+Fresh actual compiler export and independent checking passed:
+
+| Check | Recorded result |
+| --- | --- |
+| Actual small native circuits | 29 circuits, 1528 complete complex input states |
+| Native numerical error | Maximum L2 `6.084733993544419e-13`, tolerance `1e-8` |
+| Actual 32-bit compiled classical ChaCha ASTs | One double round and ten double rounds, independent integer/RFC pre-feed-forward vectors, clean scratch |
+| Source constants | All 64 round constants and eight SHA-224 initial words; exact integer prime-root reference and independent source-order comparison |
+| Compile-time classical arithmetic | Four independently checked partial results, with no emitted circuit |
+| Literal arithmetic counterexamples | Three separately labelled native fixtures |
+| Rejections | Nine source/bounds/mode/diagnostic cases |
+| Fault sensitivity | All three arithmetic/global-phase/spectator injections detected |
+
+Every small native sample retained scalar phase, a coherent spectator, all scratch wires and
+reversed physical placement. Full 32-bit cases used actual X/CU/shift AST Boolean execution,
+rather than attempting a large full-state simulation. Checked end-to-end examples included
+both backend flags, dirty targets, inverse history, scaled quarter rounds, no-argument
+compute/copy/uncompute calls and complete programs through the executable assembly route.
+
+Universal proofs include full interpreter soundness, classical partial evaluation/history
+correspondence, actual unary selector arithmetic, actual raw-to-ripple correspondence,
+pure/mixed condition comparison and exact native lifting. The pinned source has no full
+statement/function/program compiler-correctness theorem; these checks add no such blanket claim.
+Source compiler/example defects and the separately named assembly repairs remain explicit.

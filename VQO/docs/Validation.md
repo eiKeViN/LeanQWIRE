@@ -74,3 +74,41 @@ The [dated validation snapshot](../../docs/history/ValidationStages.md#2026-11-2
 records the initial milestone's build, audit and independent-check results.
 The [Fourier milestone snapshot](../../docs/history/ValidationStages.md#2026-11-24-vqo-fourier-arithmetic)
 records the subsequent arithmetic proofs, source counterexamples and native checks.
+
+## Imperative compilation and oracle checks
+
+`Tests.VQO.OQIMP` checks finite maps/types, partial evaluation against arbitrary runtime histories,
+literal/corrected execution, binary-source and global-tag counterexamples, array bounds,
+inverse/history behavior, loop indexing and function calls. Actual statement compiler checks
+cover C/Q cases, both flags, source failures, quantum comparisons and explicit executable
+program refinements. The compiled circuit is checked separately from source arithmetic intent.
+
+`Tests.VQO.OracleExamples` checks literal source data/ASTs and RFC word vectors. For independent
+actual-output checks, run:
+
+```sh
+lake env lean --run scripts/vqo/ExportOQIMPFixtures.lean /tmp/oqimp-fixtures.json
+python -B -m scripts.vqo.check_oqimp_fixtures /tmp/oqimp-fixtures.json
+```
+
+The exporter invokes the actual imperative compiler, checks its raw OQASM output, and emits
+the actual native gate list. Every small native sample uses nonzero scalar phases, a coherent
+spectator and reversed physical placement; complete vectors/workwires are compared at tolerance
+`1e-8`, with a separate pruning budget. Cases include both arithmetic flags, dirty targets,
+constant folding, inverse history, scaled quarter rounds, no-argument compute/copy/uncompute
+calls, complete executable programs and division examples under explicit valid schemas.
+
+Full 32-bit ChaCha checks execute the actual compiled classical X/CU/shift AST on Boolean
+arrays, for one double round and ten double rounds. They compare independent integer arithmetic
+and RFC 8439 pre-feed-forward vectors, including clean scratch. They do not simulate the full
+quantum state of the large circuit. All 64 SHA round constants and eight source SHA-224 initial
+words are checked against exact integer prime roots. Source partial results, literal arithmetic
+counterexamples and source/bounds/mode rejections are counted separately. Phase, spectator and
+arithmetic fault injections must be detected.
+
+CI runs the new exporter/checker alongside the earlier arithmetic suites. Numerical examples
+supplement the exact proof contracts in [Coverage](Coverage.md); the
+[imperative source guide](ImperativeCompilation.md) states refinements, source defects and
+the limits of complete-program, Taylor and cryptographic claims.
+The [imperative milestone snapshot](../../docs/history/ValidationStages.md#2026-11-24-vqo-imperative-and-oracle-mainline)
+records the build, audit and independent-check results.

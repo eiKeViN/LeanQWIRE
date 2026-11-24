@@ -239,3 +239,38 @@ properties remain separate in the [coverage contract](../../VQO/docs/Coverage.md
 Independent review found no remaining mathematical blockers after the explicit source
 dispositions and documentation corrections. Build, audit and native-check results are recorded
 in [Validation stages](ValidationStages.md#2026-11-24-vqo-fourier-arithmetic).
+
+## VQO imperative and oracle mainline (2026-11-24)
+
+Source responsibility review covered `OQIMP.v`, `OracleExample.v`, `Testing.v`,
+`ArithTesting.v` and `ExtrOQASM.v` at `inQWIRE/VQO@e57d3fcbe91265285cd6f75f03706f0366fe7bd2`.
+The [current guide](../../VQO/docs/ImperativeCompilation.md) owns the responsibility map and
+literal/refinement distinctions. PQASM remains outside this milestone.
+
+The implementation preserves source finite stores, C/Q types, expression/program forms,
+partial evaluation, history semantics and both arithmetic compiler flags. The literal
+interpreter is proved sound for the independent statement/loop/program relations. Actual
+classical source circuits are connected to the existing verified ripple backend before
+arithmetic or condition theorems are used. The source condition/unary proof responsibilities
+are represented by explicit branch-specific contracts and genuine native lifting; no complete
+OQIMP compiler theorem existed upstream or is inferred from these results.
+
+Independent review identified binary-operand and global-tag semantic defects, discarded
+function bodies, ignored call arguments/returns, frozen loop indices, allocation mismatch,
+numeric alias-precheck failure, product/division routing errors, swapped conditional scratch
+arguments and rotation-direction divergence. Oracle review additionally identified invalid
+quarter-round/collision environments and incomplete DMC/DMQ schemas. These are exposed as
+literal behavior, counterexamples or checked failures. Explicit executable assembly wrappers
+repair body retention, coherent allocation and global initialization without silently changing
+the statement compiler.
+
+Source examples are represented directly, including all source constants and an explicit
+π/4 parameter. The source initializer's eight initial words are SHA-224 data despite its
+SHA-256 name. Checked compilation exposes original silent SKIP fallbacks as failures.
+Independent actual-output checks cover finite native examples and full-word compiled classical
+ChaCha execution; they do not establish Taylor error bounds or cryptographic security.
+
+Review corrections included exact SHA constant extraction and correct threading of the
+source function-history result. Final literal/executable documentation and actual selector
+connections were independently checked. Build/audit/numerical results are recorded in
+[Validation stages](ValidationStages.md#2026-11-24-vqo-imperative-and-oracle-mainline).

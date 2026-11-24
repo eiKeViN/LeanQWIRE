@@ -39,3 +39,7 @@ jobs:
         run: |
           lake env lean --run scripts/vqo/ExportRZFixtures.lean /tmp/vqo-rz-fixtures.json
           python -B -m scripts.vqo.check_rz_fixtures /tmp/vqo-rz-fixtures.json
+      - name: Check imperative compiler and oracle outputs
+        run: |
+          lake env lean --run scripts/vqo/ExportOQIMPFixtures.lean /tmp/vqo-oqimp-fixtures.json
+          python -B -m scripts.vqo.check_oqimp_fixtures /tmp/vqo-oqimp-fixtures.json

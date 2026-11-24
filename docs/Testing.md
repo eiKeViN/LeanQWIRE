@@ -63,6 +63,8 @@ The workflow also exports a small constructed Shor circuit, checks its native-ga
 and QASM, runs simulator self-tests, and checks the expected factor from fixed measurement receipts.
 It exports the VQO classical/OQASM and Fourier arithmetic fixtures and runs their independent
 complete-state native checks, including literal-source rejection and fault-injection regressions.
+It also checks imperative-compiler native outputs and actual full-word classical oracle ASTs,
+with the separate numerical, Boolean and literal-counterexample scopes in the VQO guide.
 The workflow defines the exact commands, inputs and assertions. Other component fixture checks
 and the end-to-end Shor sampling runner remain separate validation commands.
 
