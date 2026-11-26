@@ -29,6 +29,9 @@ Lean paths below are relative to `HeisenbergLogic/` unless an owning component i
 | `Measurement.v`: branch satisfaction, unitary/sequence/conditional rules and `MEAS_RULE` | `Measurement/Logic.lean` | [Branch Hoare rules](contracts/Measurement.md#branch-assertions-and-hoare-rules) | Zero-vector branch vacuity, witnessed disjunction and fresh classical-destination premise are explicit. |
 | `Predicates.v`: `Predicate`, `Cap`, `Cup`, `Sep`; semantic implication and structural rules | `Predicate/*` | [Structured predicates](contracts/Predicates.md#predicate-forms-and-wire-partitions) | Operator atoms, intrinsic wire partitions, exact tensor/reindexing transport and bridges to the existing triple interfaces. |
 | `Predicates.v`: well-formed observables; `HoareHeisenbergLogic.v`: `Eigenvector_Heisenberg_semantics` | `WellFormed.lean`; reuses `Pauli/Trace.lean` | [Restricted reverse semantics](contracts/Predicates.md#well-formedness-and-reverse-semantics) | Semantic Hermitian involutions and trace premises; a Frobenius-trace proof replaces source spectral bookkeeping. |
+| `Separability.v`: binary check matrices, symplectic commutation and independent families | `Stabilizer/Binary.lean`; reuses Mathlib `ZMod` and linear independence | [Binary coordinates](contracts/StabilizerSpaces.md#binary-coordinates-and-phases) | Intrinsic coordinate equivalence, exact matrix signs and finite independence/commutation certificates. |
+| `Separability.v`: `projectorListT`, `dimension_stabilizeByListT` | `Stabilizer/Dimension.lean` | [Actual fixed-space dimension](contracts/StabilizerSpaces.md#the-actual-common-fixed-space) | Product projector, trace expansion and Mathlib projection trace; binary independence discharges trace cancellation. |
+| `HoareHeisenbergLogic.v`: `separability_proof_n` and partitioned predicate semantics | `Separability/Product.lean`, `Predicate/Product.lean` | [Pure product characterization](contracts/StabilizerSpaces.md#actual-partitioned-product-vectors) | Per-block full independent real-sign commuting families replace the global padded-family premise packaging. |
 
 `Pauli/*` denotes Lean implementation files under that directory, excluding documentation and
 the sibling facade. Physlib's gate matrices and the existing local-unitary infrastructure keep
@@ -39,7 +42,7 @@ rule: its nonadditive correctness domain excludes T. The supported T implementat
 to additive propagation. `Normalization.v` performs stabilizer-generator/pivot elimination;
 collecting additive terms is separate from the generator-normalization layer above.
 
-Excluded are coefficient division, the remaining measurement automation, product-state
-separability, the remaining source tactics, and graph-state, Toffoli and error-correction examples.
+Excluded are coefficient division, the remaining measurement automation and source tactics,
+and graph-state, Toffoli and error-correction examples.
 This responsibility map records mathematical correspondence; it is not a machine-checked
 Coq-to-Lean equivalence or a claim to reproduce every source theorem.

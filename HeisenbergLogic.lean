@@ -9,3 +9,4 @@ public import HeisenbergLogic.Stabilizer
 public import HeisenbergLogic.Measurement
 public import HeisenbergLogic.Predicate
 public import HeisenbergLogic.WellFormed
+public import HeisenbergLogic.Separability

@@ -29,5 +29,10 @@ essential hypotheses, universal normalization-checker success, cyclic starts and
 output correspondence. See [predicate contracts](../../../HeisenbergLogic/docs/contracts/Predicates.md)
 and [structural contracts](../../../HeisenbergLogic/docs/contracts/Stabilizer.md).
 
+[Binary](../Binary.lean), [Dimension](../Dimension.lean) and [Separability](../Separability.lean)
+exercise the binary/phase bridge, actual space dimensions, independent/commuting/real-phase
+premises, closed product-state characterization and nonseparable underconstrained inputs.
+The [stabilizer-space contract](../../../HeisenbergLogic/docs/contracts/StabilizerSpaces.md) owns these guarantees.
+
 The [test aggregate](../../HeisenbergLogic.lean) is imported by the project axiom audit.
 Use [validation](../../../HeisenbergLogic/docs/Validation.md) for focused and final checks.

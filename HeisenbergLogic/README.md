@@ -14,9 +14,10 @@ import HeisenbergLogic
 - To use structured predicates and restricted reverse semantics, read [Predicates](docs/contracts/Predicates.md).
 - To compute and check propagated assertions, read [Symbolic propagation](docs/contracts/Symbolic.md).
 - To normalize monomial generator families, read [Generator normalization](docs/contracts/Stabilizer.md).
+- To establish stabilizer dimensions and product-state separation, read [Stabilizer spaces](docs/contracts/StabilizerSpaces.md).
 - To reason about measurement and classical branches, read [Measurement](docs/contracts/Measurement.md).
 - To review the pinned upstream scope and adaptations, read [Source map](docs/SourceMap.md).
 - To select regressions, read [Test coverage](../Tests/HeisenbergLogic/docs/Coverage.md).
 - To run the package checks and project audit, read [Validation](docs/Validation.md).
 
-Stabilizer dimension, product-state separability and the remaining source automation remain later work.
+The remaining source automation and application corpus remain later work.

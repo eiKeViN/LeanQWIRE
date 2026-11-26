@@ -27,6 +27,8 @@ merely because their interpretation is mathematical.
 ## Well-formedness and reverse semantics
 
 `WellFormed A` states that A is Hermitian, A² = I and trace A = 0. It implies unitarity.
+This semantic contract replaces the source's restricted-addition syntax; no equivalence with
+an inductive syntactic parser is claimed.
 Constructors cover nonidentity Pauli strings and signed atoms, normalized sums of
 anticommuting well-formed observables, and actual unitary circuit conjugation. Pauli traces
 are proved universally, including the identity trace and zero-width register.

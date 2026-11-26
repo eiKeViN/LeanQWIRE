@@ -68,6 +68,12 @@ and final row permutations preserve exactly the simultaneous +1 eigenspace. Ever
 including signed identities and redundant constraints, is retained. Separate accepted
 first-wire certificates and scalar-contradiction diagnostics have their own precise guarantees.
 
+## Stabilizer spaces
+
+The [stabilizer-space contract](contracts/StabilizerSpaces.md) connects binary independence,
+commutation and real signs to the dimension of the actual common fixed space, and establishes
+pure-product characterization on sufficiently constrained wire partitions.
+
 ## Measurement and classical branches
 
 The [measurement contract](contracts/Measurement.md) describes partial classical stores,
