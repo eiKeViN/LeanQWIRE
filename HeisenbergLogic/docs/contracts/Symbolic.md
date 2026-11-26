@@ -74,6 +74,6 @@ See [validation](../Validation.md#independent-symbolic-output-checks) for comman
 
 This layer covers selected additive and reflexive-propagation responsibilities. Generator
 normalization and measured programs have their own [generator](Stabilizer.md) and
-[measurement](Measurement.md) contracts. The complete source Cap/Cup/Sep language,
-reverse completeness, separability and remaining tactics/examples are outside
-these symbolic-propagation contracts.
+[measurement](Measurement.md) contracts. Structured predicates and restricted reverse semantics
+have their own [contract](Predicates.md). Product-state separability and remaining tactics/examples
+are outside these symbolic-propagation contracts.

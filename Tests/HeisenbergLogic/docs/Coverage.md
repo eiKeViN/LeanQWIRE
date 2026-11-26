@@ -23,5 +23,11 @@ retained zero branches, repeated measurement and classical feedback, selected-wi
 updates and the measured-program rules. The [measurement contract](../../../HeisenbergLogic/docs/contracts/Measurement.md)
 distinguishes one-way projected-constraint soundness from image-space completeness.
 
+[Predicate](../Predicate.lean), [WellFormed](../WellFormed.lean) and [Structure](../Structure.lean)
+exercise the full predicate forms, tensor/wire transport, restricted reverse semantics and its
+essential hypotheses, universal normalization-checker success, cyclic starts and annotated
+output correspondence. See [predicate contracts](../../../HeisenbergLogic/docs/contracts/Predicates.md)
+and [structural contracts](../../../HeisenbergLogic/docs/contracts/Stabilizer.md).
+
 The [test aggregate](../../HeisenbergLogic.lean) is imported by the project axiom audit.
 Use [validation](../../../HeisenbergLogic/docs/Validation.md) for focused and final checks.

@@ -49,8 +49,8 @@ at the intertwining level before applying soundness.
 
 An arbitrary semantic triple does not imply intertwining. In particular, algebraic rules
 cannot be inferred from arbitrary triples with an empty nonzero +1 eigenspace. The source's
-well-formed-type and reverse-completeness machinery is outside this package. The exact
-definitions, hypotheses and generic rules are in [Logic](../Logic.lean).
+well-formed observable class now has a [restricted reverse theorem](contracts/Predicates.md).
+The unrestricted definitions and generic forward rules are in [Logic](../Logic.lean).
 
 ## Executable symbolic assertions
 
