@@ -1,6 +1,6 @@
 name = "leanqwire"
 version = "0.1.0"
-defaultTargets = ["QWIRE", "SQIR", "VOQC", "VQO", "Tests"]
+defaultTargets = ["QWIRE", "SQIR", "VOQC", "VQO", "HeisenbergLogic", "Tests"]
 
 [[require]]
 name = "mathlib"
@@ -34,6 +34,9 @@ name = "VOQC"
 
 [[lean_lib]]
 name = "VQO"
+
+[[lean_lib]]
+name = "HeisenbergLogic"
 
 [[lean_lib]]
 name = "Tests"

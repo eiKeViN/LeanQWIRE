@@ -8,10 +8,12 @@ import QWIRE
 import SQIR
 import VOQC
 import VQO
+import HeisenbergLogic
 import Tests.QWIRE
 import Tests.SQIR
 import Tests.VOQC
 import Tests.VQO
+import Tests.HeisenbergLogic
 public meta import Tests.Project.AuditScope
 import Lean.Util.CollectAxioms
 
