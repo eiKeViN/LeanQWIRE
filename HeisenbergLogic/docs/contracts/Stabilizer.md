@@ -56,8 +56,14 @@ rank, a minimal generator set or a unique canonical representation.
 It checks the selected head pivot when present, or the all-I column when no pivot was selected.
 At width zero there is no first-wire requirement.
 `normalizeChecked` runs the actual normalizer and accepts only a successful form check. Its
-soundness theorem supplies semantic equivalence and the accepted form. There is no
-always-success or complete multi-column structural theorem for this checker.
+soundness theorem supplies semantic equivalence and the accepted form. The structural layer
+proves that the actual normalizer always satisfies this form and that the checked interface
+returns its actual result. No commutation or nonzero-state premise is added.
+
+`normalizeFrom` processes the same complete wire list from a typed cyclic start, matching the
+source's rotating scan convention. The first processed wire has the source shape after the
+entire sweep. Annotated output bridges transport the stable row IDs through the final output
+permutation. This does not claim a unique canonical form or binary reduced row echelon form.
 
 `PhasedPauli.toAssertion` preserves the exact matrix. `ofAssertion?` first collects terms and
 accepts exactly one coefficient/word term with coefficient 1, i, -1 or -i. General T-produced

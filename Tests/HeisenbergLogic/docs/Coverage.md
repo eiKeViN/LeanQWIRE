@@ -23,5 +23,25 @@ retained zero branches, repeated measurement and classical feedback, selected-wi
 updates and the measured-program rules. The [measurement contract](../../../HeisenbergLogic/docs/contracts/Measurement.md)
 distinguishes one-way projected-constraint soundness from image-space completeness.
 
+[Predicate](../Predicate.lean), [WellFormed](../WellFormed.lean) and [Structure](../Structure.lean)
+exercise the full predicate forms, tensor/wire transport, restricted reverse semantics and its
+essential hypotheses, universal normalization-checker success, cyclic starts and annotated
+output correspondence. See [predicate contracts](../../../HeisenbergLogic/docs/contracts/Predicates.md)
+and [structural contracts](../../../HeisenbergLogic/docs/contracts/Stabilizer.md).
+
+[Binary](../Binary.lean), [Dimension](../Dimension.lean) and [Separability](../Separability.lean)
+exercise the binary/phase bridge, actual space dimensions, independent/commuting/real-phase
+premises, closed product-state characterization and nonseparable underconstrained inputs.
+The [stabilizer-space contract](../../../HeisenbergLogic/docs/contracts/StabilizerSpaces.md) owns these guarantees.
+
+[Field](../Field.lean), [Equality](../Equality.lean), [Clifford](../Clifford.lean) and
+[Automation](../Automation.lean) exercise exact inverse/division, order-independent checks,
+direct phase-aware gate transport, three-state register lookup and certified full-program rules.
+[Applications](../Applications.lean), [SourceToffoli](../SourceToffoli.lean),
+[SteaneQEC](../SteaneQEC.lean), [Separation](../Separation.lean)
+and [Benchmarks](../Benchmarks.lean)
+instantiate the source clients and scale checks. The [automation](../../../HeisenbergLogic/docs/contracts/Automation.md)
+and [application](../../../HeisenbergLogic/docs/contracts/Applications.md) contracts state evidence boundaries.
+
 The [test aggregate](../../HeisenbergLogic.lean) is imported by the project axiom audit.
 Use [validation](../../../HeisenbergLogic/docs/Validation.md) for focused and final checks.

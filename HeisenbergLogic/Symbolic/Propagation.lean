@@ -208,7 +208,8 @@ private theorem cnotImage_sound {n : Nat} (c t q : Fin n) (hct : c ≠ t) (p : P
     · rw [intertwines_singleton]
       simpa [cnotImage, hqc, hqt] using Conjugation.cnot_spectator c t q hct hqc hqt p
 
-private theorem image_sound {n : Nat} (g : Gate n) (q : Fin n) (p : Pauli)
+/-- The exact local generator image is sound for each gate in the checked support domain. -/
+theorem image_sound {n : Nat} (g : Gate n) (q : Fin n) (p : Pauli)
     (hs : supported g = true) :
     Intertwines [g] (Pauli.at q p).val (image g q p).denote := by
   cases g with
@@ -280,12 +281,13 @@ private theorem imageAssertion_sound {n : Nat} (g : Gate n) (a : Assertion n)
 
 /-- Executable forward transport through one supported SQIR gate. -/
 def forwardGate {n : Nat} (g : Gate n) (a : Assertion n) : Option (Assertion n) :=
-  if supported g then some ((imageAssertion g a).collectTerms) else none
+  if supported g then some ((imageAssertion g a).collectFast) else none
 
 /-- Every successful symbolic gate step transports the exact full-register operator. -/
 theorem forwardGate_sound {n : Nat} {g : Gate n} {a b : Assertion n}
     (h : forwardGate g a = some b) : Intertwines [g] a.denote b.denote := by
   unfold forwardGate at h
+  simp only [Assertion.collectFast_eq_collectTerms] at h
   split at h
   next hs =>
     have hb : (imageAssertion g a).collectTerms = b := Option.some.inj h
@@ -300,15 +302,43 @@ theorem forwardGate_of_unsupported {n : Nat} (g : Gate n) (a : Assertion n)
 
 /-- Execute symbolic transport in the actual SQIR circuit's left-to-right gate order. -/
 def forward {n : Nat} : Circuit n → Assertion n → Option (Assertion n)
-  | [], a => some a.collectTerms
+  | [], a => some a.collectFast
   | g :: gs, a => (forwardGate g a).bind (forward gs)
+
+/-- Transparent kernel proof view of propagation, retaining exact collection order. -/
+def forwardReference {n : Nat} : Circuit n → Assertion n → Option (Assertion n)
+  | [], a => some a.collectTerms
+  | g :: gs, a =>
+    if supported g then forwardReference gs ((imageAssertion g a).collectTerms) else none
+
+/-- Runtime hash acceleration has exactly the transparent reference's output. -/
+theorem forward_eq_reference {n : Nat} (c : Circuit n) (a : Assertion n) :
+    forward c a = forwardReference c a := by
+  induction c generalizing a with
+  | nil => simp only [forward, forwardReference, Assertion.collectFast_eq_collectTerms]
+  | cons g gs ih =>
+    simp only [forward, forwardGate, Assertion.collectFast_eq_collectTerms, forwardReference]
+    split <;> simp_all
+
+/-- Every circuit in the declared executable gate domain has an actual computed output. -/
+theorem forward_exists {n : Nat} (c : Circuit n) (a : Assertion n)
+    (hc : ∀ g ∈ c, supported g = true) : ∃ b, forward c a = some b := by
+  induction c generalizing a with
+  | nil => exact ⟨a.collectFast, rfl⟩
+  | cons g gs ih =>
+    have hg : supported g = true := hc g List.mem_cons_self
+    have hgs : ∀ k ∈ gs, supported k = true :=
+      fun k hk => hc k (List.mem_cons_of_mem g hk)
+    obtain ⟨b, hb⟩ := ih ((imageAssertion g a).collectFast) hgs
+    exact ⟨b, by simp only [forward, forwardGate, hg, ↓reduceIte, Option.bind_some, hb]⟩
 
 /-- Successful propagation is universally sound at every width and for every exact assertion. -/
 theorem forward_sound {n : Nat} {c : Circuit n} {a b : Assertion n}
     (h : forward c a = some b) : Intertwines c a.denote b.denote := by
   induction c generalizing a b with
   | nil =>
-    have hb : a.collectTerms = b := Option.some.inj h
+    have hb : a.collectTerms = b := by
+      simpa only [Assertion.collectFast_eq_collectTerms] using Option.some.inj h
     subst b
     simpa only [Assertion.denote_collectTerms] using Intertwines.skip a.denote
   | cons g gs ih =>

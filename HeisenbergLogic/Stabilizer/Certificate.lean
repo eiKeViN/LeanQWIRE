@@ -10,8 +10,8 @@ public import HeisenbergLogic.Stabilizer.Normalization
 
 The shape certificate checks the first processed wire on the result's underlying tableau.
 Pivot identifiers refer to those stable rows, before the final output-order permutation.
-Acceptance certifies the source column form and semantic equivalence; no always-success or
-reduced-row-echelon-form claim is made.
+Acceptance certifies the source column form and semantic equivalence. Universal success is
+proved separately in `Structure`; no reduced-row-echelon-form claim is made.
 
 The client bridge decodes additive assertions as phase-aware Pauli rows and transports their
 simultaneous +1-eigenspace semantics through the actual normalizer. Scalar-identity detection

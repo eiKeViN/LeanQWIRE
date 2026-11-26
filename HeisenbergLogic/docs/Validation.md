@@ -82,6 +82,19 @@ This is finite path/row evidence, not runtime evaluation of Lean's noncomputable
 amplitudes. The [measurement contract](contracts/Measurement.md) states the general guarantees
 and source adaptations.
 
+## Source-scale workloads
+
+Run the actual-output benchmark checks from the repository root:
+
+```sh
+lake env lean --run scripts/heisenberg/RunBenchmarks.lean
+```
+
+The runner exercises the pinned source sizes for GHZ, repeated and parallel T, and complete
+graphs. It checks exact output data and forces word labels; its printed timings describe the
+current run. Closed theorem coverage and runtime-scale evidence are distinguished in the
+[application contract](contracts/Applications.md). They do not assert general running-time bounds.
+
 ## Whole-project acceptance
 
 For final acceptance run:
@@ -96,6 +109,11 @@ The full default build includes this component, its regression aggregate and the
 axiom audit. The coverage guard independently verifies that all registered source modules are
 loaded and selected by that audit. The workflow and the root validation guide own project-wide
 procedures. The independent Heisenberg checkers use the Python standard library.
+
+For a cold build with limited memory, first build
+`+HeisenbergLogic.Applications.SteaneQEC`, then
+`+HeisenbergLogic.Applications.GraphBenchmarks` with `lake build`. This checks the larger
+kernel certificates in sequence before the full default build; CI follows that ordering.
 
 The [contracts](Contracts.md) state what the theorems establish. A successful Lean build does
 not establish cross-language equivalence to the pinned Coq source.

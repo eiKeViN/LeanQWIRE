@@ -17,6 +17,10 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch Mathlib cache
         run: lake exe cache get
+      - name: Check source-scale kernel certificates in sequence
+        run: |
+          lake build +HeisenbergLogic.Applications.SteaneQEC
+          lake build +HeisenbergLogic.Applications.GraphBenchmarks
       - name: Build implementation and semantic regressions
         run: lake build
       - name: Check audit coverage and coverage regressions
@@ -61,3 +65,5 @@ jobs:
         run: |
           lake env lean --run scripts/heisenberg/ExportMeasurementFixtures.lean /tmp/heisenberg-measurement.json
           python -B -m scripts.heisenberg.check_measurement /tmp/heisenberg-measurement.json --self-test
+      - name: Check source-scale Heisenberg outputs
+        run: lake env lean --run scripts/heisenberg/RunBenchmarks.lean

@@ -14,8 +14,8 @@ complex or real values.
 
 The source's `QC2C` instead uses `(a + b/√2) + i(c + d/√2)`. Its second and fourth rational
 coordinates are halved when expressed in this layer's √2 basis. This is a representation
-adaptation, not a floating-point approximation. Full source coefficient division is outside
-this package.
+adaptation, not a floating-point approximation. The [field extension](Automation.md#exact-arithmetic-and-comparison)
+adds exact division and injective complex evaluation; propagation itself needs only ring operations.
 
 An `Assertion n` is a list of coefficient/Pauli-string terms. Its denotation is the sum of
 the exact coefficient evaluations times the existing string matrices. Empty sums, repeated
@@ -55,8 +55,9 @@ The Boolean `check` compares a computed result with a supplied expected assertio
 collected syntax. Term order participates in comparison, so reordered equal sums may fail.
 Its soundness theorem yields intertwining, and `check_triple` yields Hoare validity.
 Successful checks retain assertion signs and phases. A failed check does not prove
-semantic inequivalence: coefficient-evaluation injectivity, basis independence and a complete
-semantic equality decision are not established here.
+semantic inequivalence. Coefficient evaluation is now proved injective by the field layer;
+basis independence and a complete semantic equality decision are not established by this check.
+The separate [equality API](Automation.md#exact-arithmetic-and-comparison) supplies order-independent comparison.
 
 ## Computed examples and evidence
 
@@ -74,6 +75,6 @@ See [validation](../Validation.md#independent-symbolic-output-checks) for comman
 
 This layer covers selected additive and reflexive-propagation responsibilities. Generator
 normalization and measured programs have their own [generator](Stabilizer.md) and
-[measurement](Measurement.md) contracts. The complete source Cap/Cup/Sep language,
-reverse completeness, separability and remaining tactics/examples are outside
-these symbolic-propagation contracts.
+[measurement](Measurement.md) contracts. Structured predicates and restricted reverse semantics
+have their own [contract](Predicates.md). [Stabilizer spaces](StabilizerSpaces.md),
+[whole-program automation](Automation.md) and [applications](Applications.md) describe the other clients.
