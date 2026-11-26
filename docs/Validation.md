@@ -69,9 +69,17 @@ entry points and optional dependencies, including Qiskit and NumPy for QWIRE's e
 
 ## CI coverage
 
-The [Lean workflow](../.github/workflows/lean.yml) checks generated audit wiring before setup,
-then runs `lake build` on pushes and pull requests.
-It also runs the audit coverage guard and generation/coverage regression tests, then imports the
+The [Lean workflow](../.github/workflows/lean.yml) runs on pushes to `main` that change Lean
+sources, Python verification code, the pinned toolchain/dependency configuration or the workflow
+itself. Documentation-only changes, other branch pushes, pull-request events and tag pushes
+do not trigger it. The workflow owns the exact path filters; extend them when CI starts consuming
+new kinds of build or verification inputs. Changes to code and documentation together still run CI.
+
+Triggered runs check generated audit wiring before setup, then run `lake build`.
+Local validation remains the responsibility of branch and pull-request authors.
+Before resuming an existing branch, synchronize its workflow with current `main`: GitHub uses
+the workflow version at the event's commit/ref, so an older branch can retain the old triggers.
+The workflow also runs the audit coverage guard and generation/coverage regression tests, then imports the
 standard-library Python entry points listed there as a smoke check.
 Importing those modules does not execute their fixture checks.
 
