@@ -59,16 +59,10 @@ It also runs the audit coverage guard and its regression tests, then imports the
 standard-library Python entry points listed there as a smoke check.
 Importing those modules does not execute their fixture checks.
 
-The workflow also exports a small constructed Shor circuit, checks its native-gate amplitudes
-and QASM, runs simulator self-tests, and checks the expected factor from fixed measurement receipts.
-It exports the VQO classical/OQASM and Fourier arithmetic fixtures and runs their independent
-complete-state native checks, including literal-source rejection and fault-injection regressions.
-It also checks imperative-compiler native outputs and actual full-word classical oracle ASTs,
-with the separate numerical, Boolean and literal-counterexample scopes in the VQO guide.
-PQASM fixtures compare actual native gates to independent Fourier/phase/Hadamard kernels,
-including separately compiled inverses, adjoints and source/domain rejection cases.
-The workflow defines the exact commands, inputs and assertions. Other component fixture checks
-and the end-to-end Shor sampling runner remain separate validation commands.
+The workflow also runs selected actual-output checks and checked-runner examples. It owns
+which commands run in CI, their inputs and assertions; component validation guides own usage
+and evidence limits. Checks not invoked by the workflow remain separate validation commands,
+even when their Python modules appear in its import smoke check.
 
 ## Results and source correspondence
 

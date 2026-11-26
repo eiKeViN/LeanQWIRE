@@ -1,25 +1,14 @@
 # PQASM extension
 
-Reference: `PQASM.v` at [VQO e57d3fc](https://github.com/inQWIRE/VQO/blob/e57d3fcbe91265285cd6f75f03706f0366fe7bd2/PQASM.v).
+This contract covers literal Had-prefix typing, physical H execution domains and actual native correctness.
+
+Reference: `PQASM.v` in the [pinned source map](../SourceMap.md#pqasm-responsibilities).
 Public import: `VQO.PQASM`. The pinned source defines the extension and three constructions;
 it contains no correctness lemmas. The Lean implementation adds the proof contracts below.
 
-## Source responsibilities
-
-| Source responsibility | Lean home | Contract |
-| --- | --- | --- |
-| `pexp` | `PQASM/Syntax` | Embedded OQASM, H and sequencing over bounded logical coordinates. |
-| `inv_pexp` | `PQASM/Syntax`, `Examples` | Reverse order, invert embedded instructions, retain H; syntactic inverse is involutive. |
-| `pexp_sem` | `PQASM/Syntax` | Independent symbolic execution, including the literal `State.hadamard` rule. |
-| `well_typed_pexp` | `PQASM/{Typing,TypeCheck}` | Extended Nor/Phi/Had modes, lifted OQASM rules and exact standalone Had rotation rules; inference is sound and complete for these rules. |
-| `pexp_WF` | `PQASM/Syntax` | Intrinsic bounded coordinates and embedded OQASM well-formedness; explicit finite phase precision. |
-| `many_CR` | `PQASM/Examples` | Literal control-distance cutoff, recursive order and rotation indices. |
-| `appx_QFT` | `PQASM/Examples` | Literal partial recursion, including omitted initial Hadamards for positive cutoffs. |
-| `half_k_graph` | `PQASM/Examples` | Literal descending H/RZ sequence. |
-
 Natural-operand recipes elaborate through `Raw.Expr.elaborate`. Bounds failure is `none`;
 nontrivial operands are never clamped or silently dropped. The source's dummy-wire SKIP is an
-empty identity, as in the existing OQASM adapter. No dependency or source pin changes.
+empty identity, as in the existing OQASM adapter.
 
 ## Source typing and invariants
 
@@ -47,10 +36,9 @@ their actual input values meet the physical semantic conditions.
 H is the genuine native Hadamard, using the existing Physlib matrix identity. Its proof is
 `OQASM/Hadamard`, reusing the existing product-state local-transition bridge and `Qubit.H_sq`.
 
-`OQASM.Ready` states local source-value, phase-precision, canonical inverse-Fourier, fresh-control
-and layout-neutrality requirements for every embedded instruction. `PQASM.Ready` adds H on a
-Nor value or an exact Hadamard image of a Nor value, plus sequencing through actual symbolic
-execution. Untouched Phi spectators may have arbitrary relative phases. The finite
+`PQASM.Ready` embeds the [OQASM local execution certificate](OQASM.md#local-execution-certificates)
+and adds H on a Nor value or an exact Hadamard image of a Nor value. Sequencing uses actual
+symbolic execution. Untouched Phi spectators may have arbitrary relative phases. The finite
 `Domain.check_iff` theorems decide exactly these certificates; they do not characterize every
 program for which a native circuit could happen to agree with symbolic execution.
 
@@ -78,12 +66,15 @@ every certified forward input. A separately compiled source inverse needs its ow
 
 ## Validation and scope
 
-The [validation guide](Validation.md#pqasm-extension) covers source-rule regressions, exact
+The [validation guide](../Validation.md#pqasm-extension) covers source-rule regressions, exact
 native theorem instances and independent actual-circuit checks. The latter use direct Fourier,
 phase and H kernels, retaining positive-cutoff behavior and complete complex amplitudes.
 
-All initial responsibilities of the pinned PQASM source are implemented. Source correspondence
-is reviewed rather than established by a Coq-to-Lean equivalence theorem. Native compilation
-correctness does not supply a universal approximation-error bound or an additional graph-state
-theorem for these examples. The existing arithmetic and imperative proof boundaries in
-[Coverage](Coverage.md) continue to apply to VQO's completed initial implementation.
+Native compilation correctness does not supply a universal approximation-error bound or an
+additional graph-state theorem for these examples. The [coverage scope](../SourceMap.md#scope-and-evidence)
+defines the initial implementation stage and source-correspondence boundary; the other
+capability guides retain their own arithmetic and imperative proof limits.
+
+Canonical interfaces are the [public facade](../../PQASM.lean), [source-to-domain theorem](../../PQASM/SourceSoundness.lean),
+[local domain/checker](../../PQASM/Domain.lean) and [native/dagger correctness](../../PQASM/Correctness.lean).
+For regressions, use [PQASM tests](../../../Tests/VQO/docs/Coverage.md#pqasm).

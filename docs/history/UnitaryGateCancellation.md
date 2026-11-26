@@ -7,8 +7,8 @@ Numerical counts and statements about then-remaining work belong to their record
 This initial completion increment covers the capabilities previously marked partial, against
 [`inQWIRE/SQIR@134fb942265091baa3e3972f78f72da41827351f`](https://github.com/inQWIRE/SQIR/tree/134fb942265091baa3e3972f78f72da41827351f).
 The scope is the unitary gate language, unitary circuit operations and the GateCancellation
-family. The subsequent [SQIR core completion](../../SQIR/docs/Core.md) extends this to measurement,
-general programs, gate decompositions and the extraction gate set. The subsequent [VOQC completion](../../VOQC/docs/Coverage.md) covers the remaining optimization passes
+family. The subsequent [SQIR core completion](../../SQIR/docs/SourceMap.md) extends this to measurement,
+general programs, gate decompositions and the extraction gate set. The subsequent [VOQC completion](../../VOQC/docs/SourceMap.md) covers the remaining optimization passes
 and hardware mapping. Algorithm case studies and external extraction packaging remain separate.
 
 The [completion review recorded on 2026-11-22](SourceReviews.md#unitary-and-gatecancellation-completion-review-2026-11-22)

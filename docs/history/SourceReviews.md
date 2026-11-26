@@ -130,7 +130,7 @@ every helper lemma by name, or machine-checked equivalence to Coq.
 
 ## Remaining SQIR core completion review (2026-11-22)
 
-The [eight-file ledger](../../SQIR/docs/Core.md) limits this review to the pinned upstream
+The [eight-file ledger](../../SQIR/docs/SourceMap.md) limits this review to the pinned upstream
 `SQIR/` directory. Its source definitions were inspected alongside the actual Lean syntax,
 operators, emitted instructions and imported tests.
 
@@ -154,7 +154,7 @@ the ledger. Final whole-project build and axiom-audit evidence is recorded in `d
 
 ## Remaining VOQC completion review (2026-11-22)
 
-Independent reviews inspected all [23 pinned Coq source files](../../VOQC/docs/Coverage.md) against actual
+Independent reviews inspected all [23 pinned Coq source files](../../VOQC/docs/SourceMap.md) against actual
 Lean transforms, intended operators and their public contracts. Ready capabilities were checked
 through targeted builds before the default whole-project build.
 
@@ -175,7 +175,7 @@ axiom audit passed; counts and independent actual-output checks belong to `docs/
 
 ## SQIR algorithm and QEC example increment (2026-11-22)
 
-The [example ledger](../../SQIR/Examples/docs/Coverage.md) fixes this increment to GHZ, Deutsch,
+The [example ledger](../../SQIR/Examples/docs/SourceMap.md) fixes this increment to GHZ, Deutsch,
 Bernstein–Vazirani and the three-qubit bit/phase-flip codes. Independent review followed
 actual instruction definitions through their matrix semantics and emitted native lists.
 
@@ -197,7 +197,7 @@ audit and independent numerical results are recorded in [Validation.md](Validati
 
 ## Remaining non-Shor SQIR examples (2026-11-22)
 
-Independent source-responsibility review covered all remaining rows in [SQIRExamples.md](../../SQIR/Examples/docs/Coverage.md).
+Independent source-responsibility review covered all remaining rows in [SQIRExamples.md](../../SQIR/Examples/docs/SourceMap.md).
 
 | Reviewed connection | Outcome |
 | --- | --- |
@@ -219,7 +219,7 @@ these fixes. Shor, its general-phase probability bounds and external extraction 
 
 The pinned `RZArith.v` contains 107 definition/fixpoint/inductive items and 115 source lemmas
 at `inQWIRE/VQO@e57d3fcbe91265285cd6f75f03706f0366fe7bd2`. Review mapped its source responsibilities.
-The [current Fourier guide](../../VQO/docs/FourierArithmetic.md) owns detailed correspondence
+The [current Fourier guide](../../VQO/docs/contracts/FourierArithmetic.md) owns detailed correspondence
 and restrictions; extraction metadata is adapted to explicit checked finite schemas/layouts.
 
 The main source proofs are represented by whole-state finite-word arithmetic, explicit endian
@@ -234,7 +234,7 @@ Phi controls in the full comparator and remainder copy, a complement subtractor 
 and incompatible swap/allocation bounds. These were retained, documented and checked, rather
 than repaired under an unchanged source-equivalence claim. Partial-QFT `b` means retained
 prefix length; finite checks supply no analytic approximation bound. Universal and tested-only
-properties remain separate in the [coverage contract](../../VQO/docs/Coverage.md#fourier-arithmetic-contracts).
+properties remain separate in the [coverage contract](../../VQO/docs/contracts/FourierArithmetic.md#arithmetic-guarantees).
 
 Independent review found no remaining mathematical blockers after the explicit source
 dispositions and documentation corrections. Build, audit and native-check results are recorded
@@ -244,7 +244,7 @@ in [Validation stages](ValidationStages.md#2026-11-24-vqo-fourier-arithmetic).
 
 Source responsibility review covered `OQIMP.v`, `OracleExample.v`, `Testing.v`,
 `ArithTesting.v` and `ExtrOQASM.v` at `inQWIRE/VQO@e57d3fcbe91265285cd6f75f03706f0366fe7bd2`.
-The [current guide](../../VQO/docs/ImperativeCompilation.md) owns the responsibility map and
+The [current guide](../../VQO/docs/contracts/ImperativeCompilation.md) owns the responsibility map and
 literal/refinement distinctions. PQASM remains outside this milestone.
 
 The implementation preserves source finite stores, C/Q types, expression/program forms,
@@ -280,7 +280,7 @@ connections were independently checked. Build/audit/numerical results are record
 Reviewed all active definitions and rules in `PQASM.v` at
 `inQWIRE/VQO@e57d3fcbe91265285cd6f75f03706f0366fe7bd2`: syntax, inverse, symbolic semantics,
 typing, well-formedness and the three constructions. The file contains no correctness lemmas.
-The [current PQASM guide](../../VQO/docs/PQASM.md) owns the correspondence and proof contracts.
+The [current PQASM guide](../../VQO/docs/contracts/PQASM.md) owns the correspondence and proof contracts.
 
 The source extends modes by an inclusive Had prefix. H advances that prefix in ascending order,
 whereas the half K-graph recipe descends. The full approximate-QFT recipe can use a control in

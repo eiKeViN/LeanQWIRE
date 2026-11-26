@@ -1,140 +1,121 @@
 # VQO validation
 
-Run the pinned whole-project build and audit coverage checks described in
-[Project validation](../../docs/Testing.md). The public source and test aggregates include the
-VQO modules, so the ordinary transitive axiom audit checks their declarations.
+Use [project validation](../../docs/Validation.md) for the pinned build and transitive axiom/coverage
+audit. For selecting Lean regressions, use [test responsibilities](../../Tests/VQO/docs/Coverage.md).
+This guide owns the independent actual-output procedures and their interpretation.
 
-## Lean regressions
+## Prerequisites and Lean checks
 
-`Tests.VQO.OQASM` checks actual native instruction lists, rejected invalid controls, virtual
-layout changes, mixed normal/Fourier states, finite-precision boundaries, complete
-`Typed.compile_sound` composition, source inversion and the actual OQASM/RCIR operator bridge.
-It includes the 16-gate Fourier adder and separately source-inverted 32-gate exact roundtrip.
+Run every command here from the repository root after the pinned setup in
+[project validation](../../docs/Validation.md). The fixture checkers require Python 3 with
+only the standard library; there are no optional Python packages or external quantum backends
+for these procedures. Build the VQO regression aggregate, or replace its target with the
+specific suite selected from the [regression index](../../Tests/VQO/docs/Coverage.md):
 
-`Tests.VQO.CLArith` checks noncontiguous/permuted words, carries and overflow, source strict
-comparison polarity, dirty flags/spectators, constant truncation, clean modular arithmetic,
-nonunit/unreduced multiply-accumulation, retained doubling flags and division/oracle cleanup.
-Generic remainder results cover natural modulus zero and oversized divisors explicitly.
+```sh
+lake build +Tests.VQO
+```
 
-Some concrete Boolean-syntax checks materialize intermediate states in a Vector. The local
-executor is proved equal to the actual circuit evaluator; its output is compared with
-independently supplied numeric results. No native-decide axiom is used.
+A successful Lean build checks the selected theorem/regression modules and their imports.
+The whole-project build and axiom/coverage audit remain separate final checks described in
+[project validation](../../docs/Validation.md).
 
-`Tests.VQO.RZArith` checks big/little-endian arithmetic, wraparound, partial constant loops,
-borrow, dirty local phases and spectators, variable controls, signed comparison, modular
-flag cleanup and half-multiplier accumulation. It instantiates the universal
-numeric and exact native theorems on noncanonical layouts. The OQASM mode-checker suite checks
-sound/complete acceptance and distinct freshness, neutrality, mode and bound failures.
+## Independent circuit checks
 
-Late-family regressions preserve the literal source behavior, including the complement
-subtractor's off-by-one result, the fixed-point multiplier's changed input, the accepted
-wrong-quotient example and rejected Phi controls, bad swaps and inconsistent allocations.
-These cases are explained in the [Fourier source guide](FourierArithmetic.md#literal-source-issues).
+Each Lean exporter below takes one output filename and writes JSON containing actual
+implementation outputs. Its matching Python checker reads that JSON and prints a summary to
+standard output; a failed assertion or nonzero exit is a failed check. Counts and maximum
+errors come from the current summary rather than a maintained corpus total. Successful checks
+establish the finite exported cases against independent integer, amplitude or matrix references;
+they supplement the exact [capability contracts](Contracts.md).
 
-## Independent actual-native check
+All native-state comparisons use the complete complex-vector L2 distance
+`‖actual − expected‖₂`, with default tolerance `1e-8`. Scalar phase, every scratch/spectator
+coordinate and the exported input/output physical layouts are retained; vectors are not
+identified up to global phase. The sparse U3/CNOT interpreter uses a `1e-14` pruning threshold
+and independently requires the accumulated sum of discarded L2 norms to be at most one quarter
+of the comparison tolerance. The final L2 comparison must separately satisfy the tolerance;
+these are distinct checks. Each checker's `--tolerance` option changes the comparison budget.
+The Fourier, imperative and PQASM checkers restrict it to a finite positive value at most
+`1e-6`; use the default for the procedures below.
 
-From the repository root:
+### OQASM and classical arithmetic
 
 ```sh
 lake env lean --run scripts/vqo/ExportFixtures.lean /tmp/vqo-fixtures.json
 python -B -m scripts.vqo.check_fixtures /tmp/vqo-fixtures.json
+```
+
+The checker reuses the sparse U3/CNOT interpreter, with independent Python integer specifications
+for arithmetic and a separate product-amplitude interpretation for symbolic states. Fixtures
+cover complete two-bit product operand/dirty-accumulator combinations, three-bit division
+inputs with moduli zero through nine, dirty XOR quotient/remainder outputs, out-of-place and fixed-point products,
+multiply/add benchmarks, nonunit modular accumulation, modular doubling, source QFT/RQFT and
+virtual/control contexts. Fixed-point references retain per-step finite-word truncation.
+
+### Fourier arithmetic
+
+```sh
 lake env lean --run scripts/vqo/ExportRZFixtures.lean /tmp/vqo-rz-fixtures.json
 python -B -m scripts.vqo.check_rz_fixtures /tmp/vqo-rz-fixtures.json
 ```
 
-The exporter consumes actual implementation outputs, not copied gate recipes. The checker
-reuses the existing sparse U3/CNOT interpreter, with independent Python integer specifications
-for arithmetic and a separate product-amplitude interpretation for symbolic states. It
-compares complete vectors, including scalar phase and every scratch/spectator coordinate.
-It does not identify states only up to global phase.
+Checked literal recipes produce the actual U3/CNOT lists. The checker limits native fixtures
+to at most 16 qubits. Independent Python integer references do not take expected values
+from the Lean source evaluator. Every sample has nonzero scalar
+phases, a coherent Phi spectator and reversed physical placement. Coverage includes main and
+alternative modular arithmetic, dirty product accumulators, source fixed-point behavior,
+signed-payload divmod and retained-prefix arithmetic. The wrong-quotient fixture checks the
+recorded literal counterexample; it does not validate division. Bounds/mode rejections are
+separate, and polarity, global-phase and spectator-phase fault injections must be detected.
+See [literal source issues](contracts/FourierArithmetic.md#literal-source-issues) for their contracts.
 
-Fixtures cover complete two-bit product operand/dirty-accumulator combinations, three-bit
-division inputs with moduli zero through nine, dirty XOR quotient/remainder outputs,
-out-of-place and fixed-point products, multiply/add benchmarks, nonunit modular accumulation,
-modular doubling, source QFT/RQFT and virtual/control contexts. Fixed-point reference results
-respect the source's per-step finite-word truncation, rather than substituting ideal real
-multiplication. Numerical tolerance defaults to `1e-8`; the checker independently rejects
-excessive pruning. Its JSON summary gives current fixture/input counts and maximum vector error.
-
-The Fourier exporter uses checked literal recipes and their actual emitted U3/CNOT lists.
-Its independent reference uses Python integers, without taking expected values from the Lean
-source evaluator. Every sample includes nonzero scalar phases, a coherent Phi spectator and
-a reversed physical placement. Comparisons retain the complete output vector and workwires.
-Main/alternative modular arithmetic, dirty product accumulators, source fixed-point behavior,
-signed-payload divmod and retained-prefix arithmetic are covered. The wrong-quotient fixture
-deliberately checks the recorded literal counterexample, rather than validating division.
-Source bounds/mode rejection cases are recorded separately. Polarity, global-phase and
-spectator-phase fault injections must all be detected. CI runs both VQO exporters/checkers.
-
-These numerical checks supplement the declared exact proofs. They do not promote a tested
-whole-product or quotient property to a universal theorem. The [coverage contract](Coverage.md)
-is authoritative for guarantee levels, source adaptations and remaining VQO groups.
-
-The [dated validation snapshot](../../docs/history/ValidationStages.md#2026-11-24-vqo-oqasm-and-classical-arithmetic)
-records the initial milestone's build, audit and independent-check results.
-The [Fourier milestone snapshot](../../docs/history/ValidationStages.md#2026-11-24-vqo-fourier-arithmetic)
-records the subsequent arithmetic proofs, source counterexamples and native checks.
-
-## Imperative compilation and oracle checks
-
-`Tests.VQO.OQIMP` checks finite maps/types, partial evaluation against arbitrary runtime histories,
-literal/corrected execution, binary-source and global-tag counterexamples, array bounds,
-inverse/history behavior, loop indexing and function calls. Actual statement compiler checks
-cover C/Q cases, both flags, source failures, quantum comparisons and explicit executable
-program refinements. The compiled circuit is checked separately from source arithmetic intent.
-
-`Tests.VQO.OracleExamples` checks literal source data/ASTs and RFC word vectors. For independent
-actual-output checks, run:
+### Imperative compilation and oracles
 
 ```sh
 lake env lean --run scripts/vqo/ExportOQIMPFixtures.lean /tmp/oqimp-fixtures.json
 python -B -m scripts.vqo.check_oqimp_fixtures /tmp/oqimp-fixtures.json
 ```
 
-The exporter invokes the actual imperative compiler, checks its raw OQASM output, and emits
-the actual native gate list. Every small native sample uses nonzero scalar phases, a coherent
-spectator and reversed physical placement; complete vectors/workwires are compared at tolerance
-`1e-8`, with a separate pruning budget. Cases include both arithmetic flags, dirty targets,
-constant folding, inverse history, scaled quarter rounds, no-argument compute/copy/uncompute
-calls, complete executable programs and division examples under explicit valid schemas.
+The exporter invokes the actual imperative compiler, checks its raw OQASM output and emits
+the native list. The checker limits these native fixtures to at most 16 qubits. Small native
+samples retain nonzero scalar phases, a coherent spectator, reversed physical placement and
+complete workwires. Cases include both arithmetic flags,
+dirty targets, constant folding, inverse history, scaled quarter rounds, no-argument
+compute/copy/uncompute calls, complete executable programs and division under valid schemas.
 
 Full 32-bit ChaCha checks execute the actual compiled classical X/CU/shift AST on Boolean
-arrays, for one double round and ten double rounds. They compare independent integer arithmetic
-and RFC 8439 pre-feed-forward vectors, including clean scratch. They do not simulate the full
-quantum state of the large circuit. All 64 SHA round constants and eight source SHA-224 initial
-words are checked against exact integer prime roots. Source partial results, literal arithmetic
-counterexamples and source/bounds/mode rejections are counted separately. Phase, spectator and
-arithmetic fault injections must be detected.
+arrays for one and ten double rounds. Independent integer arithmetic and RFC 8439
+pre-feed-forward vectors, including clean scratch, are compared. These are distinct from
+small full-state quantum simulation. All 64 SHA round constants and eight SHA-224 initial
+words are checked against exact integer prime roots. Partial results, literal arithmetic
+counterexamples and source/bounds/mode rejections are counted separately. Phase, spectator
+and arithmetic fault injections must be detected. [Imperative contracts](contracts/ImperativeCompilation.md)
+state the program refinements and cryptographic/analytic proof boundaries.
 
-CI runs the new exporter/checker alongside the earlier arithmetic suites. Numerical examples
-supplement the exact proof contracts in [Coverage](Coverage.md); the
-[imperative source guide](ImperativeCompilation.md) states refinements, source defects and
-the limits of complete-program, Taylor and cryptographic claims.
-The [imperative milestone snapshot](../../docs/history/ValidationStages.md#2026-11-24-vqo-imperative-and-oracle-mainline)
-records the build, audit and independent-check results.
-
-## PQASM extension
-
-`Tests.VQO.PQASM` includes exact source type inference and rejection, prefix-mode and Fourier
-invariant preservation, source-typed native correctness, mixed spectators, layout changes,
-controls, QFT/SR/RQFT, valid H images and rejected arbitrary Phi inputs. Literal recipe ASTs,
-cutoffs, zero widths and bounds failures have separate regressions. Run the actual-output check:
+### PQASM extension
 
 ```sh
 lake env lean --run scripts/vqo/ExportPQASMFixtures.lean /tmp/pqasm-fixtures.json
 python -B -m scripts.vqo.check_pqasm_fixtures /tmp/pqasm-fixtures.json
 ```
 
-The exporter invokes the actual PQASM compiler. The Python checker compares complete complex
-vectors against independent direct Fourier/phase/H kernels, including positive-cutoff source
-behavior, partial transforms, separately compiled source inverses and actual emitted native
-adjoints. Inputs retain scalar phases, a coherent spectator and noncanonical physical placement.
-The checker uses tolerance `1e-8` with a separate pruning budget and requires its fault injections
-to be detected. It reports literal source inference separately from local-domain acceptance;
-an inferred source mode alone does not establish an input Fourier-consistency invariant.
+Actual PQASM native outputs, limited by the checker to at most 10 qubits, are compared to
+independent direct Fourier/phase/H kernels, including positive-cutoff source behavior, partial
+transforms, separately compiled source
+inverses and actual emitted native adjoints. Inputs retain scalar phases, a coherent spectator
+and noncanonical placement. Fault injections must be detected. Literal source inference is
+reported separately from local-domain acceptance: an inferred mode alone does not establish
+an input Fourier-consistency invariant. The [PQASM contract](contracts/PQASM.md) specifies the
+physical H/inverse domain and source restrictions; finite checks add no analytic approximation bound.
 
-The [PQASM guide](PQASM.md) states the exact source restrictions, physical H domain and inverse
-contracts. Numerical cases supplement the universal Lean compilation theorems; they do not
-prove an analytic approximation-error bound.
-The [PQASM snapshot](../../docs/history/ValidationStages.md#2026-11-24-vqo-pqasm-extension)
-records the completed milestone's build, audit and independent-check results.
+## Automation and recorded results
+
+The [Lean workflow](../../.github/workflows/lean.yml) determines which checks run in CI and
+owns their exact CI inputs and assertions. The procedures above can also be run independently.
+Dated records are evidence for their recorded revisions, not the current validation status:
+
+- [OQASM and classical arithmetic](../../docs/history/ValidationStages.md#2026-11-24-vqo-oqasm-and-classical-arithmetic)
+- [Fourier arithmetic](../../docs/history/ValidationStages.md#2026-11-24-vqo-fourier-arithmetic)
+- [Imperative compilation and oracles](../../docs/history/ValidationStages.md#2026-11-24-vqo-imperative-and-oracle-mainline)
+- [PQASM](../../docs/history/ValidationStages.md#2026-11-24-vqo-pqasm-extension)

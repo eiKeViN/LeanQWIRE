@@ -1,15 +1,10 @@
 # VQO
 
-Oracle assembly, imperative compilation, native lowering, arithmetic and oracle examples.
-The source reference is [inQWIRE/VQO@e57d3fc](https://github.com/inQWIRE/VQO/tree/e57d3fcbe91265285cd6f75f03706f0366fe7bd2).
+Oracle assembly, classical/Fourier arithmetic, imperative compilation, oracle examples and
+the PQASM Hadamard extension. Use `import VQO` for the public aggregate;
+[VQO.lean](../VQO.lean) lists the narrower group facades.
 
-- For implemented capabilities, proof contracts and source adaptations, read [Coverage](docs/Coverage.md).
-- For Fourier words, literal source issues and arithmetic conventions, read [Fourier arithmetic](docs/FourierArithmetic.md).
-- For the imperative front end, program refinements and oracle examples, read [Imperative compilation](docs/ImperativeCompilation.md).
-- For the Hadamard extension, literal source rules and native execution domains, read [PQASM](docs/PQASM.md).
-- For semantic regressions and independent circuit checks, read [Validation](docs/Validation.md).
-- For whole-project build and audit commands, read [Project validation](../docs/Testing.md).
-
-Public imports are `VQO`, `VQO.OQASM`, `VQO.CLArith`, `VQO.RZArith`, `VQO.OQIMP`,
-`VQO.OracleExample`, `VQO.Extraction` and `VQO.PQASM`.
-Internal implementations import concrete leaves.
+- To implement or review a capability, start with [contracts](docs/Contracts.md).
+- To review pinned source correspondence and adaptations, use the [source map](docs/SourceMap.md).
+- To select regressions, use [test responsibilities](../Tests/VQO/docs/Coverage.md).
+- To run focused Lean or independent actual-output checks, use [validation](docs/Validation.md).

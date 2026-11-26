@@ -224,7 +224,7 @@ The complete VOQC workflows additionally have explicit connected-graph success c
 cross-width tensor/padding bridges. Their Full constraints refer to the CNOT edges actually
 emitted by native lowering. The false upstream exact real-to-rational postulate is refuted and
 replaced with the proved accepted domain and all-real IBM fallback documented in the
-[VOQC ledger](../../VOQC/docs/Coverage.md).
+[VOQC ledger](../../VOQC/docs/SourceMap.md).
 
 The Lean results certify their stated source syntax, denotations, lowering passes and contracts.
 They do not establish cross-assistant equivalence to Coq. The QASM parser/numerical checks are
@@ -239,7 +239,7 @@ correspondence and a promise-based Deutsch–Jozsa decision theorem are not clai
 
 ## SQIR algorithm and QEC increment (2026-11-22)
 
-The first [example increment](../../SQIR/Examples/docs/Coverage.md) passed all seven default targets with
+The first [example increment](../../SQIR/Examples/docs/SourceMap.md) passed all seven default targets with
 `lake build` (8354 jobs). The transitive audit checked **10928 project declarations**
 and admitted only `propext`, `Classical.choice`, and `Quot.sound`. All **271** project
 implementation/regression/staging modules are reachable from the default aggregates.
@@ -376,7 +376,7 @@ new APIs. Continued-fraction indexing agrees on legal samples; earliest/minimum 
 now formally equal. Independent review of the final consumer found no semantic defect in its
 encoding, coherent marginal, input domain, implementation premises or probability composition.
 The conservative QPE constant and PMF-versus-entropy boundary are centralized in
-[ShorMathematics.md](../../SQIR/Shor/docs/Mathematics.md). These results do not claim a general modular-arithmetic
+[ShorMathematics.md](../../SQIR/Shor/docs/contracts/Mathematics.md). These results do not claim a general modular-arithmetic
 circuit constructor, verified external entropy implementation, even/prime-power preprocessing,
 the source sharp QPE constant or actual emitted resource bounds.
 
@@ -388,7 +388,7 @@ register swaps and inverse-constant cleanup construct the full clean modular mul
 The computable native plan is proved equal to the constructed QPE circuit, including the
 complete Born law on the all-zero input. `Algorithm.success` and `legacy_success` consequently
 have no caller-supplied program or implementation premise. The new source/implementation
-ledger is [ShorCompletion.md](../../SQIR/Shor/docs/Implementation.md).
+ledger is [ShorCompletion.md](../../SQIR/Shor/docs/Contracts.md).
 
 All seven default targets passed `lake build` (**8806 jobs**). The transitive audit checked
 **13291 environment declarations**, permitting only `propext`, `Classical.choice`, and
@@ -450,8 +450,8 @@ laws are proved. The success domain remains odd non-prime-power `N>1`, as in the
 Five mixed implementation files were separated into twelve implementation leaves, retaining
 their original public import facades and declaration namespaces. Syntax, unitary interpretation,
 operations and density bridges now have distinct homes; QWIRE physical soundness precedes
-ancilla characterizations. The [SQIR](../../SQIR/docs/ModuleOwnership.md) and
-[QWIRE](../../QWIRE/docs/ModuleOwnership.md) records distinguish definitions, consumers and
+ancilla characterizations. The [SQIR](../../SQIR/docs/Architecture.md) and
+[QWIRE](../../QWIRE/docs/Architecture.md) records distinguish definitions, consumers and
 similar basenames. Coherent syntax/gate interfaces were assigned one owner without duplication.
 
 All eighteen moved source segments were checked byte-for-byte against the original declaration
@@ -505,7 +505,7 @@ and simulation boundaries; this reorganization adds no new algorithmic correctne
 
 Baseline: `c5da8b9747245dac3f34b371dd9e32e9b1f0055f`; source:
 `inQWIRE/VQO@e57d3fcbe91265285cd6f75f03706f0366fe7bd2`.
-The [current VQO contracts](../../VQO/docs/Coverage.md) distinguish closed OQASM correctness,
+The [current VQO contracts](../../VQO/docs/Contracts.md) distinguish closed OQASM correctness,
 parameterized arithmetic results, independently checked late endpoints and deferred source groups.
 
 The configured full `lake build` passed **9022 jobs**. The transitive audit checked
@@ -534,7 +534,7 @@ tested whole-product or quotient assertions into universal arithmetic theorems.
 
 Baseline: `72bd6414482617687aac674072dbaf7ce9254046`; source:
 `inQWIRE/VQO@e57d3fcbe91265285cd6f75f03706f0366fe7bd2`, `RZArith.v`.
-The [current contracts](../../VQO/docs/Coverage.md#fourier-arithmetic-contracts) distinguish
+The [current contracts](../../VQO/docs/contracts/FourierArithmetic.md#arithmetic-guarantees) distinguish
 universal arithmetic, checked literal constructions and source counterexamples.
 
 The configured full `lake build` passed **9082 jobs**, auditing **15438 imported project
@@ -563,7 +563,7 @@ division and approximation properties retain their finite-evidence boundaries.
 
 Independent review found no remaining blockers within the stated contracts. The pinned source's
 late mode, allocation, complement, fixed-product cleanup and quotient-headroom defects are
-preserved and regression-tested; see the [source issue guide](../../VQO/docs/FourierArithmetic.md#literal-source-issues).
+preserved and regression-tested; see the [source issue guide](../../VQO/docs/contracts/FourierArithmetic.md#literal-source-issues).
 The imperative front end and oracle examples remain a subsequent VQO milestone.
 
 ## 2026-11-24 VQO imperative and oracle mainline
@@ -571,7 +571,7 @@ The imperative front end and oracle examples remain a subsequent VQO milestone.
 Baseline: `dcc2108d937155db3a6d0686ee88e4ea8af32d88`; source:
 `inQWIRE/VQO@e57d3fcbe91265285cd6f75f03706f0366fe7bd2`.
 This milestone implements the remaining imperative, oracle and extraction responsibilities;
-PQASM remains separate. The [current contracts](../../VQO/docs/ImperativeCompilation.md)
+PQASM remains separate. The [current contracts](../../VQO/docs/contracts/ImperativeCompilation.md)
 distinguish literal behavior, explicit program-assembly refinements and proof guarantees.
 
 The full configured `lake build` passed **9164 jobs** without warnings in the new modules.
@@ -609,7 +609,7 @@ Source compiler/example defects and the separately named assembly repairs remain
 
 Baseline: `2d0fb48c77b81eced38a1085b2f3d0d784107358` (merged PR #8); source:
 `inQWIRE/VQO@e57d3fcbe91265285cd6f75f03706f0366fe7bd2`, `PQASM.v`.
-The [PQASM guide](../../VQO/docs/PQASM.md) owns the current source and native contracts.
+The [PQASM guide](../../VQO/docs/contracts/PQASM.md) owns the current source and native contracts.
 This completes the initial VQO source-group implementation; existing arithmetic and imperative
 proof boundaries remain unchanged.
 
