@@ -3,7 +3,7 @@
 The pinned reference is
 [`inQWIRE/Heisenberg-Logic@1eee6d7faa7b1d3363974850533998b19592b7e3`](https://github.com/inQWIRE/Heisenberg-Logic/tree/1eee6d7faa7b1d3363974850533998b19592b7e3).
 This map covers the semantic core, executable additive propagation and phase-aware generator
-normalization, rather than the complete upstream library.
+normalization and measured classical-quantum programs, rather than the complete upstream library.
 Lean paths below are relative to `HeisenbergLogic/` unless an owning component is named.
 
 | Upstream responsibility | Primary Lean home / explicit reuse | Contract | Adaptation |
@@ -23,6 +23,10 @@ Lean paths below are relative to `HeisenbergLogic/` unless an owning component i
 | `PivotRule.v`: `FirstColInv`, `FirstQubitNormalized_out`, `pivots_normalize_first_qubit_ok` | `Stabilizer/Certificate.lean` | [Accepted first-wire certificates](contracts/Stabilizer.md#checked-forms-client-bridges-and-contradictions) | Acceptance has a soundness theorem; universal checker success and complete source structural-rule parity are not claimed. |
 | `HoareHeisenbergLogic.v`: `normalization_admissible` and variants | `Stabilizer/Certificate.lean` | [Symbolic clients](contracts/Stabilizer.md#checked-forms-client-bridges-and-contradictions) | Checked phase-only monomial decoding and exact `TripleAll` postcondition transport. |
 | Bell/GHZ normalization clients | `Stabilizer/Examples.lean`; reuses actual `Symbolic.forward` and SQIR GHZ circuits | [Examples](contracts/Stabilizer.md#examples-and-independent-evidence) | Exact computed normalized generators and independent small-register checks. |
+| `Measurement.v`: classical registers, `cpred`, evaluation and register support | `Measurement/Classical.lean` | [Stores and outcomes](contracts/Measurement.md#stores-outcomes-and-execution) | Option-valued lookup functions retain absence; arbitrary stores have no finite-map invariant. |
+| `Measurement.v`: measured programs and classical-quantum branch execution | `Measurement/Program.lean`; reuses actual SQIR circuit matrices and projectors | [Execution](contracts/Measurement.md#stores-outcomes-and-execution) | Both unnormalized outcomes remain present, with source true mapped to SQIR computational bit false; executable paths have a denotation bridge. |
+| `Measurement.v`: `apply_MEAS'` and generator measurement rules | `Measurement/Projector.lean`, `Measurement/Update.lean`; reuses existing row products | [Generator updates](contracts/Measurement.md#projectors-and-generator-updates) | One measured-column clearing replaces the full cyclic sweep; an empty input also gains the sound outcome row. Projected-input satisfaction is proved. |
+| `Measurement.v`: branch satisfaction, unitary/sequence/conditional rules and `MEAS_RULE` | `Measurement/Logic.lean` | [Branch Hoare rules](contracts/Measurement.md#branch-assertions-and-hoare-rules) | Zero-vector branch vacuity, witnessed disjunction and fresh classical-destination premise are explicit. |
 
 `Pauli/*` denotes Lean implementation files under that directory, excluding documentation and
 the sibling facade. Physlib's gate matrices and the existing local-unitary infrastructure keep
@@ -34,7 +38,7 @@ to additive propagation. `Normalization.v` performs stabilizer-generator/pivot e
 collecting additive terms is separate from the generator-normalization layer above.
 
 Excluded are the complete Cap/Cup/Sep predicate language, reverse completeness, coefficient
-division, measurement and classical control, separability, the remaining source pivot/structural
+division, the remaining measurement automation, separability, the remaining source pivot/structural
 theorems and tactics, and graph-state, Toffoli and error-correction examples.
 This responsibility map records mathematical correspondence; it is not a machine-checked
 Coq-to-Lean equivalence or a claim to reproduce every source theorem.

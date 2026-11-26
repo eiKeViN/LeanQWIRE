@@ -73,6 +73,7 @@ assertion coefficients. These finite numerical fixtures supplement the universal
 See [validation](../Validation.md#independent-symbolic-output-checks) for commands and metrics.
 
 This layer covers selected additive and reflexive-propagation responsibilities. Generator
-normalization has its own [contract](Stabilizer.md). The complete source Cap/Cup/Sep language,
-reverse completeness, measurement, separability and remaining tactics/examples are outside
+normalization and measured programs have their own [generator](Stabilizer.md) and
+[measurement](Measurement.md) contracts. The complete source Cap/Cup/Sep language,
+reverse completeness, separability and remaining tactics/examples are outside
 these symbolic-propagation contracts.

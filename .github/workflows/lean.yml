@@ -57,3 +57,7 @@ jobs:
         run: |
           lake env lean --run scripts/heisenberg/ExportNormalizationFixtures.lean /tmp/heisenberg-normalization.json
           python -B -m scripts.heisenberg.check_normalization /tmp/heisenberg-normalization.json --self-test
+      - name: Check measurement paths and generator updates
+        run: |
+          lake env lean --run scripts/heisenberg/ExportMeasurementFixtures.lean /tmp/heisenberg-measurement.json
+          python -B -m scripts.heisenberg.check_measurement /tmp/heisenberg-measurement.json --self-test

@@ -8,7 +8,7 @@ lake build HeisenbergLogic
 lake build +Tests.HeisenbergLogic
 ```
 
-The first command checks the public Pauli, logic, symbolic, generator-normalization and example
+The first command checks the public Pauli, logic, symbolic, generator-normalization, measurement and example
 modules. The second checks the [regression responsibilities](../../Tests/HeisenbergLogic/docs/Coverage.md), including
 phase-sensitive rules and the boundary between semantic triples and matrix intertwining.
 The Lean checks cover exact matrix semantics and executable symbolic output through soundness
@@ -57,6 +57,31 @@ lost-sign error. Exact external checks remain finite executable evidence; the un
 equivalence theorem supplies the general semantic guarantee. Larger GHZ clients are checked
 symbolically in Lean, without dense matrix expansion. Counts come from current checker output.
 
+## Independent measurement checks
+
+Export actual measured-program paths, stores and row updates, then run the exact reference:
+
+```sh
+lake env lean --run scripts/heisenberg/ExportMeasurementFixtures.lean /tmp/heisenberg-measurement.json
+python -B -m scripts.heisenberg.check_measurement /tmp/heisenberg-measurement.json --self-test
+```
+
+The computable paths record the actual selected circuits, projectors and store writes. Their
+universal Lean denotation bridge connects them to the noncomputable complex-vector execution.
+The checker independently replays the fixture programs and interprets their full path matrices
+over Gaussian rationals Q(i), on one to three wires. Its exact fixture gate domain is X, Z,
+CNOT and phase gates with half-integer coefficients of π; H and T are outside this checker's
+matrix domain. It checks complete ordered branch metadata over the fixtures' observed classical
+registers and retains zero branches. Exact row-space inclusion checks all input vectors against
+the computed projected generator constraints, rather than comparing a few sample states. Coordinate
+zero is computational-basis bit zero; outcome true selects P₀ and false selects P₁. There is no
+sampling, tolerance, phase quotient or conditional normalization. Current fixture counts and
+fault-detection results come from the checker output.
+
+This is finite path/row evidence, not runtime evaluation of Lean's noncomputable complex
+amplitudes. The [measurement contract](contracts/Measurement.md) states the general guarantees
+and source adaptations.
+
 ## Whole-project acceptance
 
 For final acceptance run:
@@ -70,7 +95,7 @@ python -B -m unittest discover -s Tests/Project -p 'test_*.py'
 The full default build includes this component, its regression aggregate and the transitive
 axiom audit. The coverage guard independently verifies that all registered source modules are
 loaded and selected by that audit. The workflow and the root validation guide own project-wide
-procedures. Both independent Heisenberg checkers use the Python standard library.
+procedures. The independent Heisenberg checkers use the Python standard library.
 
 The [contracts](Contracts.md) state what the theorems establish. A successful Lean build does
 not establish cross-language equivalence to the pinned Coq source.

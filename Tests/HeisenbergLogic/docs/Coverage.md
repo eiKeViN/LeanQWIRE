@@ -18,5 +18,10 @@ rectangular/empty tableaus, and actual symbolic-output normalization clients. Th
 [generator contract](../../../HeisenbergLogic/docs/contracts/Stabilizer.md) separates universal
 semantic preservation from accepted structural certificates and physical code assumptions.
 
+[Measurement](../Measurement.lean) exercises partial-store lookup and writes, outcome signs,
+retained zero branches, repeated measurement and classical feedback, selected-wire generator
+updates and the measured-program rules. The [measurement contract](../../../HeisenbergLogic/docs/contracts/Measurement.md)
+distinguishes one-way projected-constraint soundness from image-space completeness.
+
 The [test aggregate](../../HeisenbergLogic.lean) is imported by the project axiom audit.
 Use [validation](../../../HeisenbergLogic/docs/Validation.md) for focused and final checks.

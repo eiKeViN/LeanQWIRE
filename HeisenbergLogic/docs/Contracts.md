@@ -1,7 +1,7 @@
 # Heisenberg logic contracts
 
 This package provides exact Pauli operator semantics, sound rules, executable additive
-propagation and phase-aware generator normalization. The [source map](SourceMap.md)
+propagation, phase-aware generator normalization and measured classical-quantum programs. The [source map](SourceMap.md)
 owns the pinned upstream reference and scope.
 
 ## Operators and conventions
@@ -68,6 +68,13 @@ and final row permutations preserve exactly the simultaneous +1 eigenspace. Ever
 including signed identities and redundant constraints, is retained. Separate accepted
 first-wire certificates and scalar-contradiction diagnostics have their own precise guarantees.
 
+## Measurement and classical branches
+
+The [measurement contract](contracts/Measurement.md) describes partial classical stores,
+unnormalized branch semantics, actual SQIR projectors, phase-aware generator updates and
+sound measured-program Hoare rules. Executable paths have a checked semantic bridge to the
+complex-vector execution. Source result `true` denotes +Z, hence computational-basis bit zero.
+
 ## Examples
 
 [Examples](../Examples.lean) uses the existing SQIR GHZ circuit for explicit two-qubit Bell
@@ -86,8 +93,9 @@ distinctness proof rule out invalid locations. The upstream syntax instead inter
 invalid applications as identity; equality on those invalid inputs is not claimed here.
 
 Pauli strings use intrinsic width, eliminating malformed lengths. The vacuum case is an
-explicit extension of source interfaces that require positive width. Measurement, density
-assertions and nonunitary Hoare rules are not part of these unitary contracts.
+explicit extension of source interfaces that require positive width. The measured-program
+layer extends these unitary contracts with explicit branches; density assertions and normalized
+conditional-state reasoning remain outside its assertion language.
 
 [Regressions](../../Tests/HeisenbergLogic/docs/Coverage.md) exercise signs, placement and logical
 boundaries. [Validation](Validation.md) distinguishes focused checking from whole-project acceptance.
