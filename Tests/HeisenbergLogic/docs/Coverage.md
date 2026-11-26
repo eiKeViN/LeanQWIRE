@@ -11,5 +11,12 @@ placement, unsupported-phase rejection and the sound expected-output checker. Th
 domain and semantic guarantees. Computed algorithm examples also live in the production
 symbolic example module.
 
+[Stabilizer](../Stabilizer.lean) exercises four-phase rows and checked decoding, distinct-row
+operations and self-replacement rejection, source pivot priority/clearing/order, retained signed
+identity rows, scalar-contradiction soundness and its incompleteness, first-wire certificates,
+rectangular/empty tableaus, and actual symbolic-output normalization clients. The
+[generator contract](../../../HeisenbergLogic/docs/contracts/Stabilizer.md) separates universal
+semantic preservation from accepted structural certificates and physical code assumptions.
+
 The [test aggregate](../../HeisenbergLogic.lean) is imported by the project axiom audit.
 Use [validation](../../../HeisenbergLogic/docs/Validation.md) for focused and final checks.

@@ -2,8 +2,8 @@
 
 The pinned reference is
 [`inQWIRE/Heisenberg-Logic@1eee6d7faa7b1d3363974850533998b19592b7e3`](https://github.com/inQWIRE/Heisenberg-Logic/tree/1eee6d7faa7b1d3363974850533998b19592b7e3).
-This map covers the semantic core and executable additive-propagation packages, rather than
-the complete upstream library.
+This map covers the semantic core, executable additive propagation and phase-aware generator
+normalization, rather than the complete upstream library.
 Lean paths below are relative to `HeisenbergLogic/` unless an owning component is named.
 
 | Upstream responsibility | Primary Lean home / explicit reuse | Contract | Adaptation |
@@ -17,6 +17,12 @@ Lean paths below are relative to `HeisenbergLogic/` unless an owning component i
 | `Predicates.v`: `TType`, `AType`, `gMulT`, `gMulA`, `gScaleA`, `translateA`; `ReflexiveAutomation.v`: `QT_QA_plus`, `QA_plus`, `QA_reduce` | `Symbolic/Assertion.lean`; reuses `Pauli/Product.lean` | [Additive assertions](contracts/Symbolic.md#exact-coefficients-and-assertions) | Typed-width lists, exact coefficient arithmetic, signed products and denotation-preserving term collection. |
 | `ReflexiveAutomation.v`: `H_P/S_P/T_P/CNOT_P`, their additive lifts, `prog_A/prog_A_correct` and executable `*_PQ/*_AQ/prog_AQ/compute_PCQ` | `Symbolic/Propagation.lean` | [Supported propagation and checking](contracts/Symbolic.md#supported-circuits-and-soundness) | Uses actual SQIR syntax and returns failure on unsupported rational phases; successful results have an intertwining theorem. |
 | GHZ and repeated-T automatic reasoning responsibilities | `Symbolic/Examples.lean`; reuses `SQIR/Examples/GHZ.lean` | [Computed examples](contracts/Symbolic.md#computed-examples-and-evidence) | Exact computed assertions, with finite independent small-register output checks. |
+| `Normalization.v`: `CB`, `CBmult`, `CBtoC`, `TTypeB`, `gMulTB` | `Stabilizer/Row.lean`; reuses existing word products and exact coefficients | [Phase-aware rows](contracts/Stabilizer.md#client-representations-and-ownership) | Project-local finite phase/word representation, with exact matrix and additive-assertion bridges. |
+| `Normalization.v`: elementary row products and `normalize_PauliMult_listT_chain_Permutation` | `Stabilizer/Tableau.lean`, `Stabilizer/Normalization.lean` | [Row operations](contracts/Stabilizer.md#row-operations-and-source-sweep) | Fixed row counts and valid row indices; direct preservation of the complete common +1 space. |
+| `loop_j_return_QPLB`, `loop_replaceTB_XY`, `loop_replaceTB_Z`, `loop_normalizationB`, `pivots_normalizeB`, `normalizeB` | `Stabilizer/Normalization.lean` | [Source sweep and output order](contracts/Stabilizer.md#row-operations-and-source-sweep) | Same pivot priority, left-product clearing and phase-ignoring word order; typed wire/row metadata replaces unchecked indices. |
+| `PivotRule.v`: `FirstColInv`, `FirstQubitNormalized_out`, `pivots_normalize_first_qubit_ok` | `Stabilizer/Certificate.lean` | [Accepted first-wire certificates](contracts/Stabilizer.md#checked-forms-client-bridges-and-contradictions) | Acceptance has a soundness theorem; universal checker success and complete source structural-rule parity are not claimed. |
+| `HoareHeisenbergLogic.v`: `normalization_admissible` and variants | `Stabilizer/Certificate.lean` | [Symbolic clients](contracts/Stabilizer.md#checked-forms-client-bridges-and-contradictions) | Checked phase-only monomial decoding and exact `TripleAll` postcondition transport. |
+| Bell/GHZ normalization clients | `Stabilizer/Examples.lean`; reuses actual `Symbolic.forward` and SQIR GHZ circuits | [Examples](contracts/Stabilizer.md#examples-and-independent-evidence) | Exact computed normalized generators and independent small-register checks. |
 
 `Pauli/*` denotes Lean implementation files under that directory, excluding documentation and
 the sibling facade. Physlib's gate matrices and the existing local-unitary infrastructure keep
@@ -25,10 +31,10 @@ their original maintenance homes. The upstream `QuantumLib-fork/` is not copied.
 The older `Automation.v` single-term helper's T branch is not used as a general transport
 rule: its nonadditive correctness domain excludes T. The supported T implementation corresponds
 to additive propagation. `Normalization.v` performs stabilizer-generator/pivot elimination;
-collecting additive terms does not implement that responsibility.
+collecting additive terms is separate from the generator-normalization layer above.
 
 Excluded are the complete Cap/Cup/Sep predicate language, reverse completeness, coefficient
-division, measurement and classical control, stabilizer-generator normalization, separability,
-pivot rules, the remaining source tactics, and graph-state, Toffoli and error-correction examples.
+division, measurement and classical control, separability, the remaining source pivot/structural
+theorems and tactics, and graph-state, Toffoli and error-correction examples.
 This responsibility map records mathematical correspondence; it is not a machine-checked
 Coq-to-Lean equivalence or a claim to reproduce every source theorem.

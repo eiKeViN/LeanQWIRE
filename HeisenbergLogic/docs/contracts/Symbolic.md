@@ -25,7 +25,8 @@ discards Pauli multiplication phases.
 
 `collectTerms` combines identical words and removes zero coefficients, with a denotation
 preservation theorem. This collection operation differs from the upstream
-`Normalization.v` stabilizer-generator elimination procedure, which remains separate work.
+`Normalization.v` stabilizer-generator elimination procedure, covered separately by
+[generator normalization](Stabilizer.md).
 
 ## Supported circuits and soundness
 
@@ -71,6 +72,7 @@ compares full operator intertwiners on small registers, including spectators and
 assertion coefficients. These finite numerical fixtures supplement the universal Lean proofs.
 See [validation](../Validation.md#independent-symbolic-output-checks) for commands and metrics.
 
-The source correspondence covers selected additive and reflexive-propagation responsibilities.
-It does not include the full source Cap/Cup/Sep language, reverse completeness, stabilizer
-elimination, measurement, separability or all source tactics and examples.
+This layer covers selected additive and reflexive-propagation responsibilities. Generator
+normalization has its own [contract](Stabilizer.md). The complete source Cap/Cup/Sep language,
+reverse completeness, measurement, separability and remaining tactics/examples are outside
+these symbolic-propagation contracts.

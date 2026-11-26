@@ -18,6 +18,7 @@ source modules are actually loaded and selected by the axiom audit. For commands
 | `sqir/ExportExampleFixtures.lean`, `sqir/check_examples.py` | [GHZ/Deutsch/BV/three-qubit codes](../SQIR/docs/Validation.md) |
 | `sqir/ExportRemainingFixtures.lean`, `sqir/check_remaining_examples.py` | [Other algorithm/QEC examples](../SQIR/docs/Validation.md) |
 | `heisenberg/ExportFixtures.lean`, `heisenberg/check_fixtures.py` | [Computed symbolic assertions and independent operator checks](../HeisenbergLogic/docs/Validation.md#independent-symbolic-output-checks) |
+| `heisenberg/ExportNormalizationFixtures.lean`, `heisenberg/check_normalization.py` | [Actual generator normalization and exact constraint-space checks](../HeisenbergLogic/docs/Validation.md#independent-generator-normalization-checks) |
 | `voqc/ExportCancellationFixtures.lean`, `voqc/check_cancellation.py` | [SQIR/VOQC cancellation](../VOQC/docs/Validation.md) |
 | `voqc/ExportVOQCFixtures.lean`, `voqc/check_voqc.py` | [Full optimizers, LCR and mapping](../VOQC/docs/Validation.md) |
 | `vqo/ExportFixtures.lean`, `vqo/check_fixtures.py` | [OQASM and classical oracle arithmetic](../VQO/docs/Validation.md#oqasm-and-classical-arithmetic) |
@@ -32,5 +33,5 @@ source modules are actually loaded and selected by the axiom audit. For commands
 `voqc/simulation.py` provides the local rational-gate interpreter. Shor's sparse simulator
 and QASM validation live in `shor/native.py` and `shor/qasm.py`, shared by its checker and backend.
 
-Other Python tools use the standard library. Numerical checking supplements exact proofs;
+Other Python tools use the standard library. Independent execution checks supplement Lean proofs;
 backend/randomness/parser assumptions and experiment-mode guarantees remain explicit.

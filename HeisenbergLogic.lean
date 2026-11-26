@@ -5,3 +5,4 @@ public import HeisenbergLogic.Conjugation
 public import HeisenbergLogic.Logic
 public import HeisenbergLogic.Examples
 public import HeisenbergLogic.Symbolic
+public import HeisenbergLogic.Stabilizer
