@@ -1,7 +1,8 @@
 # Heisenberg logic contracts
 
-This package provides exact Pauli operator semantics and sound rules for the existing SQIR
-unitary circuits. The [source map](SourceMap.md) owns the pinned upstream reference and scope.
+This package provides exact Pauli operator semantics, sound rules and executable additive
+assertion propagation for the existing SQIR unitary circuits. The [source map](SourceMap.md)
+owns the pinned upstream reference and scope.
 
 ## Operators and conventions
 
@@ -50,6 +51,14 @@ An arbitrary semantic triple does not imply intertwining. In particular, algebra
 cannot be inferred from arbitrary triples with an empty nonzero +1 eigenspace. The source's
 well-formed-type and reverse-completeness machinery is outside this package. The exact
 definitions, hypotheses and generic rules are in [Logic](../Logic.lean).
+
+## Executable symbolic assertions
+
+The [symbolic contract](contracts/Symbolic.md) describes exact four-rational coefficients,
+signed Pauli multiplication, finite sums, term collection and certified circuit propagation.
+Successful computation yields an `Intertwines` theorem and hence a Hoare triple. The runtime
+uses exact arithmetic and explicit failure for unsupported gates; complex matrices occur in
+the semantic interpretation and proof, not in the executable representation.
 
 ## Examples
 

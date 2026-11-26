@@ -1,3 +1,4 @@
 module
 
 public import Tests.HeisenbergLogic.Basic
+public import Tests.HeisenbergLogic.Symbolic
