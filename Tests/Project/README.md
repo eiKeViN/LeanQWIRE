@@ -4,9 +4,16 @@
 transitive axiom dependencies of their imported project and staging declarations.
 Only `propext`, `Classical.choice` and `Quot.sound` are allowed.
 
-The coverage reporter reruns the same audit after loading the full test aggregate.
-`AuditScope.lean` owns the shared module selector; `test_audit_coverage.py` exercises coverage
-failures and source discovery.
+The registered library roots in `lakefile.toml` determine audit selection. The shared
+source parser and [audit generator](../../scripts/sync_project_audit.py) derive
+`AuditScope.lean` and the generated import region in `Axioms.lean`. Implementation facades
+and independent regression facades supply the actual import graph; the audit's own ancestor
+facades are excluded to avoid an import cycle. Staging modules remain imported by consumers.
+
+The coverage reporter reruns the same audit after loading the full test aggregate, comparing
+actual loaded and selected modules with source discovery. Generation does not import every
+leaf, so a file omitted from its owning aggregate still fails coverage. Python regressions
+exercise both generation and fresh-coverage failures.
 
 For running the audit and its source-module coverage guard, read
 [Whole-project validation](../../docs/Validation.md).

@@ -3,6 +3,7 @@
 From the repository root, use the pinned toolchain and manifests:
 
 ```sh
+python -B -m scripts.sync_project_audit --check
 lake exe cache get  # setup or dependency-cache refresh
 lake build
 ```
@@ -23,9 +24,23 @@ The guard derives source modules from Lake library roots and project `.lean` fil
 reruns the same axiom audit on that environment, and emits loaded and selected module names.
 The guard rejects unregistered source modules, missing imports and selector omissions, including
 empty facade modules. Independent `scripts/` programs and hidden dependency/build trees are
-excluded. Library selection comes from `lakefile.toml`; audit selection is shared in
-[AuditScope.lean](../Tests/Project/AuditScope.lean). No extra component registry is maintained.
+excluded. The generator and guard share [source discovery](../scripts/project_sources.py).
+`lakefile.toml` owns library names, source directories and roots; the generated
+[AuditScope.lean](../Tests/Project/AuditScope.lean) selects those roots. The generated import
+region in `Axioms.lean` loads existing library facades and independent regression facades,
+excluding the audit's ancestor facades to avoid cycles. Staging libraries without a facade
+remain loaded through their consumers. No separate component list is maintained.
 Run `lake build` first so the reporter uses rebuilt project artifacts.
+
+After adding or changing library roots or regression facades, regenerate the audit wiring:
+
+```sh
+python -B -m scripts.sync_project_audit --write
+```
+
+Review and commit the generated changes, then run the checks above. `--check` reports stale
+generated files without modifying them. Generation maintains top-level audit entry points;
+component aggregates still own their leaf imports, which the fresh coverage guard verifies.
 
 Lean regression suites live under [Tests/](../Tests/README.md). Use `lake build Tests` for
 all suites. For one component, build its `Tests.<Component>` aggregate; for example,
@@ -54,8 +69,9 @@ entry points and optional dependencies, including Qiskit and NumPy for QWIRE's e
 
 ## CI coverage
 
-The [Lean workflow](../.github/workflows/lean.yml) runs `lake build` on pushes and pull requests.
-It also runs the audit coverage guard and its regression tests, then imports the
+The [Lean workflow](../.github/workflows/lean.yml) checks generated audit wiring before setup,
+then runs `lake build` on pushes and pull requests.
+It also runs the audit coverage guard and generation/coverage regression tests, then imports the
 standard-library Python entry points listed there as a smoke check.
 Importing those modules does not execute their fixture checks.
 
