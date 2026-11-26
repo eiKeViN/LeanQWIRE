@@ -5,8 +5,10 @@ checked Shor workflows. Use the component guides below for commands, input/outpu
 and interpretation of results; use [Whole-project validation](../docs/Validation.md) for build
 prerequisites and CI coverage.
 
-`check_audit_coverage.py` and `ReportAuditCoverage.lean` check that project source modules
-are loaded and selected by the axiom audit. For commands and scope, read
+`project_sources.py` reads registered Lake roots and discovers project source modules.
+`sync_project_audit.py` derives audit selection and entry imports from those roots and the
+available facades. `check_audit_coverage.py` and `ReportAuditCoverage.lean` check that project
+source modules are actually loaded and selected by the axiom audit. For commands and scope, read
 [Whole-project validation](../docs/Validation.md).
 
 | Tools (relative to `scripts/`) | Usage and contracts |

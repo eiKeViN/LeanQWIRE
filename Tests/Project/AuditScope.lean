@@ -6,12 +6,15 @@ module
 
 public import Lean
 
-/-! Module selection shared by the axiom audit and its coverage reporter. -/
+/-! Module selection shared by the axiom audit and its coverage reporter.
+
+Generated from lakefile.toml by scripts.sync_project_audit; do not edit manually.
+-/
 
 namespace Tests.Project
 
 public def isAuditedModule (moduleName : Lean.Name) : Bool :=
-  #[`QWIRE, `SQIR, `VOQC, `VQO, `HeisenbergLogic, `Tests, `ForMathlib, `ForPhyslib, `ForCSlib].any
+  #[`ForMathlib, `ForPhyslib, `HeisenbergLogic, `QWIRE, `SQIR, `Tests, `VOQC, `VQO].any
     (·.isPrefixOf moduleName)
 
 end Tests.Project

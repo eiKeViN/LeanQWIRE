@@ -6,46 +6,11 @@ import json
 from pathlib import Path
 import subprocess
 import sys
-import tomllib
+
+from scripts.project_sources import source_modules
 
 
 MARKER = "AUDIT_COVERAGE_JSON:"
-
-
-def source_modules(root: Path) -> tuple[set[str], list[str]]:
-    """Use Lake library roots; reject unregistered sources rather than overlooking them."""
-    config = tomllib.loads((root / "lakefile.toml").read_text())
-    libraries = config.get("lean_lib", [])
-    if not libraries:
-        raise ValueError("No project Lean libraries registered in lakefile.toml")
-    owners = []
-    for lib in libraries:
-        src = Path(lib.get("srcDir", config.get("srcDir", ".")))
-        if src.is_absolute() or ".." in src.parts:
-            raise ValueError(f"Unsupported source directory: {src}")
-        owners.append((src, lib.get("roots", [lib["name"]])))
-    expected: set[str] = set()
-    errors = []
-    for path in sorted(root.rglob("*.lean")):
-        relative = path.relative_to(root)
-        # Independent programs are not project libraries. Hidden trees include Lake/dependencies.
-        if relative.parts[0] == "scripts" or any(p.startswith(".") for p in relative.parts):
-            continue
-        names = set()
-        for src, roots in owners:
-            try:
-                module = ".".join(relative.relative_to(src).with_suffix("").parts)
-            except ValueError:
-                continue
-            if any(module == name or module.startswith(name + ".") for name in roots):
-                names.add(module)
-        if len(names) != 1:
-            errors.append(f"{relative}: source has no unique registered library module")
-        else:
-            expected.update(names)
-    if not expected:
-        errors.append("No project source modules found")
-    return expected, errors
 
 
 def coverage_errors(expected: set[str], report: dict) -> list[str]:
@@ -89,8 +54,13 @@ def check(root: Path) -> list[str]:
 
 
 def main() -> int:
+    from scripts.sync_project_audit import synchronize
+
+    root = Path(__file__).resolve().parents[1]
     try:
-        errors = check(Path(__file__).resolve().parents[1])
+        errors = synchronize(root)
+        if not errors:
+            errors = check(root)
     except (ValueError, OSError) as error:
         errors = [str(error)]
     for error in errors:
