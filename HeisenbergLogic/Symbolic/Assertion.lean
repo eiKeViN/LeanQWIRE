@@ -4,6 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import Init.Data.Vector.OfFn
+public import Std.Data.HashSet.Lemmas
+
 public import HeisenbergLogic.Pauli.Product
 public import HeisenbergLogic.Symbolic.Coefficient
 
@@ -51,10 +54,35 @@ def add (a b : Assertion n) : Assertion n := a ++ b
 def scale (c : Coeff) (a : Assertion n) : Assertion n :=
   a.map fun t => (c * t.1, t.2)
 
-/-- Distribute one coefficient-word term over the right operand. -/
+/-- Runtime label materialization for avoiding repeated evaluation of word functions. -/
+def materializeTermFast (t : Coeff × PauliString n) : Coeff × PauliString n :=
+  let labels : Vector Pauli n := Vector.ofFn t.2
+  (t.1, fun q => labels[q.val])
+
+/-- Stored labels retain the exact assertion term, including its coefficient. -/
+theorem materializeTermFast_eq (t : Coeff × PauliString n) : materializeTermFast t = t := by
+  rcases t with ⟨c, w⟩
+  apply Prod.ext
+  · rfl
+  · funext q
+    simp [materializeTermFast]
+
+/-- The proof view retains a term; compilation uses its proved equal stored representation. -/
+def materializeTerm (t : Coeff × PauliString n) : Coeff × PauliString n := t
+
+@[simp] theorem materializeTerm_eq (t : Coeff × PauliString n) : materializeTerm t = t := rfl
+
+/-- The compiler's materialization rewrite is justified by exact function equality. -/
+@[csimp] theorem materializeTerm_compile : @materializeTerm = @materializeTermFast := by
+  funext n t
+  exact (materializeTermFast_eq t).symm
+
+/-- Distribute one coefficient-word term over the right operand. Labels are materialized at
+the product-pair boundary so later products do not reevaluate accumulated word functions. -/
 def mulRow (c : Coeff) (w : PauliString n) (b : Assertion n) : Assertion n :=
   b.map fun t =>
-    (c * t.1 * Coeff.i ^ PauliString.productPhase w t.2, PauliString.product w t.2)
+    materializeTerm
+      (c * t.1 * Coeff.i ^ PauliString.productPhase w t.2, PauliString.product w t.2)
 
 /-- Ordered multiplication distributes over both term lists and retains every Pauli phase. -/
 def mul : Assertion n → Assertion n → Assertion n
@@ -124,10 +152,11 @@ private theorem denote_mulRow (c : Coeff) (w : PauliString n) (b : Assertion n) 
   | nil => simp [mulRow]
   | cons t b ih =>
     rcases t with ⟨d, v⟩
-    change Coeff.eval (c * d * Coeff.i ^ PauliString.productPhase w v) •
-        (PauliString.product w v).matrix + (mulRow c w b).denote =
-      (Coeff.eval c • w.matrix) * (Coeff.eval d • v.matrix + denote b)
-    rw [denote_productTerm, ih, mul_add]
+    calc
+      _ = Coeff.eval (c * d * Coeff.i ^ PauliString.productPhase w v) •
+          (PauliString.product w v).matrix + (mulRow c w b).denote := by
+        simp only [mulRow, List.map_cons, materializeTerm_eq, denote_cons]
+      _ = _ := by rw [denote_productTerm, ih, denote_cons, mul_add]
 
 @[simp] theorem denote_mul (a b : Assertion n) :
     (mul a b).denote = a.denote * b.denote := by
@@ -149,6 +178,113 @@ def insertTerm (c : Coeff) (w : PauliString n) : Assertion n → Assertion n
 Equal words are compared by the constructive finite-function `DecidableEq` instance. -/
 def collectTerms (a : Assertion n) : Assertion n :=
   a.foldl (fun acc t => insertTerm t.1 t.2 acc) []
+
+/-- Finite cache key for a word; scalar coefficients deliberately do not participate. -/
+def cacheWordKey (w : PauliString n) : List Nat := List.ofFn fun q =>
+  match w q with | .i => 0 | .x => 1 | .y => 2 | .z => 3
+
+/-- Cache key of an assertion term, ignoring its coefficient. -/
+def cacheTermKey (t : Coeff × PauliString n) : List Nat := cacheWordKey t.2
+
+/-- Check nonzero coefficients and fresh word keys against the accumulated hash set. -/
+def distinctNonzeroAux : Assertion n → Std.HashSet (List Nat) → Bool
+  | [], _ => true
+  | t :: ts, seen =>
+      if t.1 = 0 then false else
+        if seen.contains (cacheTermKey t) then false else distinctNonzeroAux ts (seen.insert (cacheTermKey t))
+
+private theorem distinctNonzeroAux_sound (a : Assertion n) (seen : Std.HashSet (List Nat))
+    (h : distinctNonzeroAux a seen = true) :
+    (∀ t ∈ a, t.1 ≠ 0) ∧ (a.map cacheTermKey).Nodup ∧ (∀ t ∈ a, cacheTermKey t ∉ seen) := by
+  induction a generalizing seen with
+  | nil => simp
+  | cons t ts ih =>
+    by_cases hc : t.1 = 0
+    · simp [distinctNonzeroAux, hc] at h
+    · by_cases hs : seen.contains (cacheTermKey t) = true
+      · simp [distinctNonzeroAux, hc, hs] at h
+      · have hs' : seen.contains (cacheTermKey t) = false := Bool.eq_false_iff.mpr hs
+        have hn : distinctNonzeroAux ts (seen.insert (cacheTermKey t)) = true := by
+          simpa only [distinctNonzeroAux, hc, ↓reduceIte, hs', Bool.false_eq_true] using h
+        obtain ⟨hcoeff, hnodup, hfresh⟩ := ih (seen.insert (cacheTermKey t)) hn
+        have htail : ∀ s ∈ ts, cacheTermKey s ≠ cacheTermKey t ∧ cacheTermKey s ∉ seen := by
+          intro s hs
+          have hm := hfresh s hs
+          have hp : cacheTermKey t ≠ cacheTermKey s ∧ cacheTermKey s ∉ seen := by
+            simpa only [Std.HashSet.mem_insert, beq_iff_eq, not_or] using hm
+          exact ⟨Ne.symm hp.1, hp.2⟩
+        refine ⟨?_, ?_, ?_⟩
+        · intro s hs
+          rcases List.mem_cons.mp hs with rfl | hs
+          · exact hc
+          · exact hcoeff s hs
+        · rw [List.map_cons, List.nodup_cons]
+          refine ⟨?_, hnodup⟩
+          intro hm
+          obtain ⟨s, hs, he⟩ := List.mem_map.mp hm
+          exact (htail s hs).1 he
+        · intro s hm
+          rcases List.mem_cons.mp hm with rfl | hm
+          · exact (Std.HashSet.contains_eq_false_iff_not_mem.mp hs')
+          · exact (htail s hm).2
+
+private theorem insertTerm_of_fresh (c : Coeff) (w : PauliString n) (a : Assertion n)
+    (hc : c ≠ 0) (hf : cacheTermKey (c, w) ∉ a.map cacheTermKey) :
+    insertTerm c w a = a ++ [(c, w)] := by
+  induction a with
+  | nil => simp [insertTerm, hc]
+  | cons t ts ih =>
+    rcases t with ⟨d, v⟩
+    have hw : w ≠ v := by
+      intro he
+      apply hf
+      exact List.mem_cons.mpr (Or.inl (congrArg cacheWordKey he))
+    have ht : cacheTermKey (c, w) ∉ ts.map cacheTermKey := by
+      intro hm
+      exact hf (List.mem_cons_of_mem _ hm)
+    simp only [insertTerm, hw, ↓reduceIte, List.cons_append, ih ht]
+
+private theorem collectFold_of_distinct (a acc : Assertion n)
+    (hc : ∀ t ∈ a, t.1 ≠ 0) (hn : ((acc ++ a).map cacheTermKey).Nodup) :
+    a.foldl (fun acc t => insertTerm t.1 t.2 acc) acc = acc ++ a := by
+  induction a generalizing acc with
+  | nil => simp
+  | cons t ts ih =>
+    have hparts : (acc.map cacheTermKey ++ (t :: ts).map cacheTermKey).Nodup := by simpa using hn
+    have hdisj := (List.nodup_append.mp hparts).2.2
+    have hf : cacheTermKey t ∉ acc.map cacheTermKey := by
+      intro hm
+      exact hdisj _ hm _ (by simp) rfl
+    have ht : ∀ s ∈ ts, s.1 ≠ 0 := fun s hs => hc s (List.mem_cons_of_mem _ hs)
+    have hn' : (((acc ++ [t]) ++ ts).map cacheTermKey).Nodup := by
+      simpa only [List.append_assoc, List.singleton_append] using hn
+    simp only [List.foldl_cons]
+    rw [insertTerm_of_fresh t.1 t.2 acc (hc t (by simp)) hf, ih _ ht hn']
+    simp only [List.append_assoc, List.singleton_append]
+
+/-- Avoid quadratic duplicate searches for already distinct nonzero terms. A checked finite
+word-key certificate selects the fast path; every other input uses the original collector. -/
+def collectFastImpl (a : Assertion n) : Assertion n :=
+  if distinctNonzeroAux a ∅ then a else collectTerms a
+
+/-- The optimization preserves the exact collected syntax, including term order. -/
+theorem collectFastImpl_eq_collectTerms (a : Assertion n) : collectFastImpl a = collectTerms a := by
+  unfold collectFastImpl
+  split
+  next h =>
+    obtain ⟨hc, hn, _⟩ := distinctNonzeroAux_sound a ∅ h
+    exact (collectFold_of_distinct a [] hc (by simpa using hn)).symm
+  next => rfl
+
+/-- Exact proof definition with a verified accelerated runtime implementation. -/
+def collectFast (a : Assertion n) : Assertion n := collectTerms a
+
+@[simp] theorem collectFast_eq_collectTerms (a : Assertion n) : collectFast a = collectTerms a := rfl
+
+/-- Compilation replaces collection only after proving exact output equality. -/
+@[csimp] theorem collectFast_compile : @collectFast = @collectFastImpl := by
+  funext n a
+  exact (collectFastImpl_eq_collectTerms a).symm
 
 /-- Insertion preserves exactly the represented operator, including cancelling coefficients. -/
 theorem denote_insertTerm (c : Coeff) (w : PauliString n) (a : Assertion n) :

@@ -16,8 +16,10 @@ import HeisenbergLogic
 - To normalize monomial generator families, read [Generator normalization](docs/contracts/Stabilizer.md).
 - To establish stabilizer dimensions and product-state separation, read [Stabilizer spaces](docs/contracts/StabilizerSpaces.md).
 - To reason about measurement and classical branches, read [Measurement](docs/contracts/Measurement.md).
+- To verify complete programs with exact symbolic certificates, read [Automation](docs/contracts/Automation.md).
+- To use graph, Toffoli, code and correction clients, read [Applications](docs/contracts/Applications.md).
 - To review the pinned upstream scope and adaptations, read [Source map](docs/SourceMap.md).
 - To select regressions, read [Test coverage](../Tests/HeisenbergLogic/docs/Coverage.md).
 - To run the package checks and project audit, read [Validation](docs/Validation.md).
 
-The remaining source automation and application corpus remain later work.
+Coq tactic syntax is served by typed Lean verification interfaces; the source map records adaptations.

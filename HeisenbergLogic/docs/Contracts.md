@@ -1,7 +1,8 @@
 # Heisenberg logic contracts
 
 This package provides exact Pauli operator semantics, sound rules, executable additive
-propagation, phase-aware generator normalization and measured classical-quantum programs. The [source map](SourceMap.md)
+propagation, phase-aware generator normalization, stabilizer spaces and certified verification
+of measured classical-quantum programs. The [source map](SourceMap.md)
 owns the pinned upstream reference and scope.
 
 ## Operators and conventions
@@ -81,15 +82,25 @@ unnormalized branch semantics, actual SQIR projectors, phase-aware generator upd
 sound measured-program Hoare rules. Executable paths have a checked semantic bridge to the
 complex-vector execution. Source result `true` denotes +Z, hence computational-basis bit zero.
 
-## Examples
+## Certified verification and applications
+
+The [automation contract](contracts/Automation.md) describes exact field arithmetic,
+order-independent assertion comparison, classical equivalence and certified whole-program
+verification. Both the Clifford and additive paths have soundness proofs for actual matrices.
+
+The [application contract](contracts/Applications.md) covers source graph states, separability,
+Toffoli images, Shor9/Steane7 encoders and the eight measured Steane correction cases. Source
+benchmark sizes have closed theorem coverage and an actual-output runtime runner.
+
+## Basic examples
 
 [Examples](../Examples.lean) uses the existing SQIR GHZ circuit for explicit two-qubit Bell
 and three-qubit GHZ stabilizer reasoning and includes a T-gate case. Bell transports the two
 input Z assertions to XX and ZZ; GHZ transports the three input Z assertions to XXX, ZZI
 and IZZ. The usual all-zero input and actual prepared states witness these assertions, and
 the prepared states are proved nonzero. The T case uses the actual one-qubit plus state and
-establishes the normalized X+Y output assertion on its nonzero output. These are selected
-examples, not a parameterized GHZ stabilizer theorem or a complete source example-suite port.
+establishes the normalized X+Y output assertion on its nonzero output. These basic examples
+precede the larger certified clients described above.
 
 ## Circuit domain and source boundaries
 

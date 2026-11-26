@@ -2,8 +2,8 @@
 
 The pinned reference is
 [`inQWIRE/Heisenberg-Logic@1eee6d7faa7b1d3363974850533998b19592b7e3`](https://github.com/inQWIRE/Heisenberg-Logic/tree/1eee6d7faa7b1d3363974850533998b19592b7e3).
-This map covers the semantic core, executable additive propagation and phase-aware generator
-normalization and measured classical-quantum programs, rather than the complete upstream library.
+This map covers the semantic core, executable verification, stabilizer spaces and the pinned
+source application and benchmark responsibilities.
 Lean paths below are relative to `HeisenbergLogic/` unless an owning component is named.
 
 | Upstream responsibility | Primary Lean home / explicit reuse | Contract | Adaptation |
@@ -12,7 +12,7 @@ Lean paths below are relative to `HeisenbergLogic/` unless an owning component i
 | `HoareHeisenbergLogic.v`: `prog` and `translate_prog`; `Preamble.v`: indexed gate placement | Reuses `SQIR/Syntax/Basic.lean` and `SQIR/UnitarySem/Basic.lean` | [Circuit domain](Contracts.md#circuit-domain-and-source-boundaries) | Bounded operands and distinct CNOT positions replace the source's identity fallback on invalid operands. |
 | `HoareHeisenbergLogic.v`: H/S/T/CNOT operator rules | `Conjugation.lean` | [Gate rules](Contracts.md#gate-rules) | Exact forward intertwining; T outputs linear combinations of Paulis. |
 | `HoareHeisenbergLogic.v`: satisfaction, triples and sound algebraic/composition rules | `Logic.lean` | [Logical guarantees](Contracts.md#logical-guarantees) | Algebraic rules use a stronger intertwining judgment; no unrestricted converse from eigenstate triples. |
-| `examples_and_benchmarks/Examples.v`, `Benchmark_GHZ.v`, `Benchmark_T_gate_repeat.v`: Bell/GHZ and T reasoning | `Examples.lean`; reuses `SQIR/Examples/GHZ.lean` | [Examples](Contracts.md#examples) | Selected explicit stabilizer examples, with existing actual SQIR circuit semantics; no benchmark or complete example-suite parity. |
+| `examples_and_benchmarks/Examples.v`: selected Bell/GHZ and T reasoning | `Examples.lean`, `Symbolic/Examples.lean`; reuses `SQIR/Examples/GHZ.lean` | [Basic examples](Contracts.md#basic-examples) | Explicit stabilizer examples use existing actual SQIR circuit semantics. |
 | `ReflexiveAutomation.v`: `QC`, `QC2C`, exact coefficient addition/multiplication/negation | `Symbolic/Coefficient.lean` | [Exact coefficients](contracts/Symbolic.md#exact-coefficients-and-assertions) | Reuses Mathlib quadratic algebras in a √2 basis; source coordinates use 1/√2. |
 | `Predicates.v`: `TType`, `AType`, `gMulT`, `gMulA`, `gScaleA`, `translateA`; `ReflexiveAutomation.v`: `QT_QA_plus`, `QA_plus`, `QA_reduce` | `Symbolic/Assertion.lean`; reuses `Pauli/Product.lean` | [Additive assertions](contracts/Symbolic.md#exact-coefficients-and-assertions) | Typed-width lists, exact coefficient arithmetic, signed products and denotation-preserving term collection. |
 | `ReflexiveAutomation.v`: `H_P/S_P/T_P/CNOT_P`, their additive lifts, `prog_A/prog_A_correct` and executable `*_PQ/*_AQ/prog_AQ/compute_PCQ` | `Symbolic/Propagation.lean` | [Supported propagation and checking](contracts/Symbolic.md#supported-circuits-and-soundness) | Uses actual SQIR syntax and returns failure on unsupported rational phases; successful results have an intertwining theorem. |
@@ -32,6 +32,17 @@ Lean paths below are relative to `HeisenbergLogic/` unless an owning component i
 | `Separability.v`: binary check matrices, symplectic commutation and independent families | `Stabilizer/Binary.lean`; reuses Mathlib `ZMod` and linear independence | [Binary coordinates](contracts/StabilizerSpaces.md#binary-coordinates-and-phases) | Intrinsic coordinate equivalence, exact matrix signs and finite independence/commutation certificates. |
 | `Separability.v`: `projectorListT`, `dimension_stabilizeByListT` | `Stabilizer/Dimension.lean` | [Actual fixed-space dimension](contracts/StabilizerSpaces.md#the-actual-common-fixed-space) | Product projector, trace expansion and Mathlib projection trace; binary independence discharges trace cancellation. |
 | `HoareHeisenbergLogic.v`: `separability_proof_n` and partitioned predicate semantics | `Separability/Product.lean`, `Predicate/Product.lean` | [Pure product characterization](contracts/StabilizerSpaces.md#actual-partitioned-product-vectors) | Per-block full independent real-sign commuting families replace the global padded-family premise packaging. |
+| `ReflexiveAutomation.v`: exact coefficient inversion/division and reflected equality | `Symbolic/Field.lean`, `Symbolic/Equality.lean` | [Arithmetic and comparison](contracts/Automation.md#exact-arithmetic-and-comparison) | Proved field premises and faithful evaluation; exact order-independent comparison is sufficient for operator equality. |
+| `ReflexiveAutomation.v`: `compute_PCQ`, placeholder and sorted validation responsibilities | `Automation/Predicate.lean`, `Symbolic/Equality.lean`; reuses `Symbolic/Propagation.lean` | [Structured verification](contracts/Automation.md#additive-structured-predicates) | Certified typed functions replace Ltac syntax. Exact additive atoms/intersections/disjunctions have semantic predicate bridges. |
+| `Measurement.v`: classical simplification and complete-program assertion automation | `Automation/Classical.lean`, `Automation/Generators.lean`, `Automation/Check.lean` | [Measured-program verification](contracts/Automation.md#classical-and-measured-program-verification) | Three-state lookup, overwrite forgetting, contradiction/row simplification and sufficient postcondition checks yield actual `MTriple` theorems. |
+| Clifford cases of `prog_AQ` used by source clients | `Automation/Clifford.lean` | [Measured-program verification](contracts/Automation.md#classical-and-measured-program-verification) | Proved finite phase/word transport accelerates exact Clifford circuits; the additive path handles other supported circuits. |
+| `Example_graph_states.v`: CZ rules and graph-state clients | `Applications/GraphStates.lean` | [Applications](contracts/Applications.md#closed-application-theorems) | All signed two-wire CZ images and concrete graphs retain spectator coordinates. |
+| `Example_Toffoli.v`: six generator images | `Applications/Toffoli.lean`, `Applications/SourceToffoli.lean`; reuses `SQIR/UnitaryOps/NativeToffoli.lean` | [Applications](contracts/Applications.md#closed-application-theorems) | Exact additive images; matrix bridges relate the literal source order and supported positive-phase decomposition to native Toffoli. |
+| `Example_error_correction_Shor9.v`, `Example_error_correction_Steane7.v`: encoding and code assertions | `Applications/EncodingCircuits.lean`, `Applications/Encoders.lean`, `Applications/CodeSpecifications.lean`, `Applications/SourceShor.lean`; reuses SQIR Shor9 encoding | [Applications](contracts/Applications.md#closed-application-theorems) | Logical X/Z input cases, computed generators and conventional source code specifications; disjoint-gate commutations connect the literal source Shor order. |
+| `Measurement.v`: eight measured Steane correction cases | `Applications/SteaneQEC/*`, `Applications/SteaneQEC.lean` | [Applications](contracts/Applications.md#closed-application-theorems) | Actual source encoding/error/syndrome/reset/feedback programs; closed whole-program certificates preserve all outcomes. |
+| `Example_separability.v`: four- and seven-wire partition examples | `Applications/Separation.lean` | [Applications](contracts/Applications.md#closed-application-theorems) | Actual circuit triples to separated local constraints and product-vector characterizations; intrinsic partitions and checked local families replace untyped separation-query/extraction helpers. |
+| `Benchmark_GHZ.v`, `Benchmark_T_gate_repeat.v`, `Benchmark_parallel_T_gates.v` | `Applications/Benchmarks.lean`, `scripts/heisenberg/RunBenchmarks.lean` | [Benchmark interpretation](contracts/Applications.md#benchmark-interpretation) | Universal successful-output existence theorems discharge source placeholder goals; the runtime runner additionally checks exact expected outputs at every source size. |
+| `Benchmark_vary_gates.v`, `Benchmark_vary_qubits.v` | `Applications/GraphBenchmarks.lean`, `Applications/GraphCertificates/*`, benchmark runner | [Benchmark interpretation](contracts/Applications.md#benchmark-interpretation) | Closed finite-family triples prove the explicit graph-generator postconditions; all source sizes also have exact runtime checks. |
 
 `Pauli/*` denotes Lean implementation files under that directory, excluding documentation and
 the sibling facade. Physlib's gate matrices and the existing local-unitary infrastructure keep
@@ -42,7 +53,18 @@ rule: its nonadditive correctness domain excludes T. The supported T implementat
 to additive propagation. `Normalization.v` performs stabilizer-generator/pivot elimination;
 collecting additive terms is separate from the generator-normalization layer above.
 
-Excluded are coefficient division, the remaining measurement automation and source tactics,
-and graph-state, Toffoli and error-correction examples.
 This responsibility map records mathematical correspondence; it is not a machine-checked
-Coq-to-Lean equivalence or a claim to reproduce every source theorem.
+Coq-to-Lean equivalence or a claim to reproduce every source theorem or tactic surface syntax.
+Contracts record the supported fragments and the premises of each guarantee.
+The aggregate `Examples.v` additionally repeats clients and contains composed multi-Toffoli
+and non-Clifford separation demonstrations; these are not individually reproduced. Their
+gate composition and additive assertion responsibilities use the certified interfaces above.
+The nine `Compute` fixtures in `Example_normalization_tests.v` are also not recreated
+individually; the normalizer has universal semantic-preservation theorems and separate exact
+phase-aware regressions.
+Encoder clients preserve the complete code assertions without reproducing each displayed
+normalized output list; the normalizer's universal equivalence supplies that representation
+transport. Graph clients use the nonempty simple graphs in the pinned examples. An empty
+edge list denotes the identity circuit here, whereas the source builder falls back to H₀.
+Neighbor labels count edge occurrences modulo two, so repeated CZ edges cancel; the source
+helper overwrites neighbor labels with Z and is used on simple graphs.

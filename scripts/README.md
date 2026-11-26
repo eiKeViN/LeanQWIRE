@@ -20,6 +20,7 @@ source modules are actually loaded and selected by the axiom audit. For commands
 | `heisenberg/ExportFixtures.lean`, `heisenberg/check_fixtures.py` | [Computed symbolic assertions and independent operator checks](../HeisenbergLogic/docs/Validation.md#independent-symbolic-output-checks) |
 | `heisenberg/ExportNormalizationFixtures.lean`, `heisenberg/check_normalization.py` | [Actual generator normalization and exact constraint-space checks](../HeisenbergLogic/docs/Validation.md#independent-generator-normalization-checks) |
 | `heisenberg/ExportMeasurementFixtures.lean`, `heisenberg/check_measurement.py` | [Actual measured paths, stores and generator updates](../HeisenbergLogic/docs/Validation.md#independent-measurement-checks) |
+| `heisenberg/RunBenchmarks.lean` | [Exact source-scale GHZ/T/graph workloads](../HeisenbergLogic/docs/Validation.md#source-scale-workloads) |
 | `voqc/ExportCancellationFixtures.lean`, `voqc/check_cancellation.py` | [SQIR/VOQC cancellation](../VOQC/docs/Validation.md) |
 | `voqc/ExportVOQCFixtures.lean`, `voqc/check_voqc.py` | [Full optimizers, LCR and mapping](../VOQC/docs/Validation.md) |
 | `vqo/ExportFixtures.lean`, `vqo/check_fixtures.py` | [OQASM and classical oracle arithmetic](../VQO/docs/Validation.md#oqasm-and-classical-arithmetic) |

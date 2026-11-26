@@ -59,8 +59,9 @@ measurement rule requires the written register to lie outside the old classical 
 support. Overwriting a mentioned register can invalidate that condition, so the premise is
 essential. Impossible outcomes are handled through their zero projected vectors.
 
-These are sound forward rules. They do not provide reverse completeness, probabilities,
-normalized postselection, separability or the source's full assertion automation.
+These are sound forward rules. Reverse completeness, probabilities and normalized postselection
+are outside this layer. [Automation](Automation.md) adds certified complete-program verification;
+[stabilizer spaces](StabilizerSpaces.md) supplies the separate product-state characterization.
 
 ## Clients and independent evidence
 
