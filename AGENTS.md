@@ -11,6 +11,12 @@
 
 ## Foundations
 
+Choose placement by intended generality and consumers. Mathematical types, representations
+and specialized bridges that serve this project's clients stay in the owning component when
+they do not fit an upstream library's abstraction level. Proofs using only `simp`, `rw` or
+`rfl` are still useful project APIs; proof length does not determine placement. Staging areas
+hold genuine upstream-facing gaps rather than all mathematical content.
+
 | Area | Intended upstream paths |
 | --- | --- |
 | `ForMathlib/` | `Mathlib/...` |

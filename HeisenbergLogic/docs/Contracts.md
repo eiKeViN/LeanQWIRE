@@ -1,7 +1,7 @@
 # Heisenberg logic contracts
 
-This package provides exact Pauli operator semantics, sound rules and executable additive
-assertion propagation for the existing SQIR unitary circuits. The [source map](SourceMap.md)
+This package provides exact Pauli operator semantics, sound rules, executable additive
+propagation and phase-aware generator normalization. The [source map](SourceMap.md)
 owns the pinned upstream reference and scope.
 
 ## Operators and conventions
@@ -59,6 +59,14 @@ signed Pauli multiplication, finite sums, term collection and certified circuit 
 Successful computation yields an `Intertwines` theorem and hence a Hoare triple. The runtime
 uses exact arithmetic and explicit failure for unsupported gates; complex matrices occur in
 the semantic interpretation and proof, not in the executable representation.
+
+## Generator normalization
+
+The [generator contract](contracts/Stabilizer.md) describes project-local four-phase rows,
+fixed-row tableaus and checked bridges from additive assertions. Source-style row operations
+and final row permutations preserve exactly the simultaneous +1 eigenspace. Every row,
+including signed identities and redundant constraints, is retained. Separate accepted
+first-wire certificates and scalar-contradiction diagnostics have their own precise guarantees.
 
 ## Examples
 

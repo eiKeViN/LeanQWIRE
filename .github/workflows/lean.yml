@@ -53,3 +53,7 @@ jobs:
         run: |
           lake env lean --run scripts/heisenberg/ExportFixtures.lean /tmp/heisenberg-fixtures.json
           python -B -m scripts.heisenberg.check_fixtures /tmp/heisenberg-fixtures.json --self-test
+      - name: Check phase-aware generator normalization
+        run: |
+          lake env lean --run scripts/heisenberg/ExportNormalizationFixtures.lean /tmp/heisenberg-normalization.json
+          python -B -m scripts.heisenberg.check_normalization /tmp/heisenberg-normalization.json --self-test
