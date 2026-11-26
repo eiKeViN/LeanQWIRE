@@ -17,6 +17,7 @@ source modules are actually loaded and selected by the axiom audit. For commands
 | `sqir/ExportDecompositionFixtures.lean`, `sqir/check_decompositions.py` | [Native decompositions](../SQIR/docs/Validation.md) |
 | `sqir/ExportExampleFixtures.lean`, `sqir/check_examples.py` | [GHZ/Deutsch/BV/three-qubit codes](../SQIR/docs/Validation.md) |
 | `sqir/ExportRemainingFixtures.lean`, `sqir/check_remaining_examples.py` | [Other algorithm/QEC examples](../SQIR/docs/Validation.md) |
+| `heisenberg/ExportFixtures.lean`, `heisenberg/check_fixtures.py` | [Computed symbolic assertions and independent operator checks](../HeisenbergLogic/docs/Validation.md#independent-symbolic-output-checks) |
 | `voqc/ExportCancellationFixtures.lean`, `voqc/check_cancellation.py` | [SQIR/VOQC cancellation](../VOQC/docs/Validation.md) |
 | `voqc/ExportVOQCFixtures.lean`, `voqc/check_voqc.py` | [Full optimizers, LCR and mapping](../VOQC/docs/Validation.md) |
 | `vqo/ExportFixtures.lean`, `vqo/check_fixtures.py` | [OQASM and classical oracle arithmetic](../VQO/docs/Validation.md#oqasm-and-classical-arithmetic) |
