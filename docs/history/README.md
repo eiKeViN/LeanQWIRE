@@ -10,3 +10,6 @@ regression investigation; use the component guides for current contracts and com
 
 - For VyZX V1/V2 implementation, interface feedback and independent acceptance, read
   [VyZX V1/V2 review](2026-11-29-VyZX-V1-V2.md).
+
+- For VyZX V3 compact duality, scalar synthesis, basis rules and independent acceptance,
+  read [VyZX V3 review](2026-11-29-VyZX-V3.md).
