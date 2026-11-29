@@ -31,6 +31,11 @@ open scoped BigOperators
 def basis (n value : Nat) : SQIR.Register n :=
   fun q => value.testBit (n - 1 - q.val)
 
+noncomputable def bialgebraZXFixture : ZX 2 2 :=
+  (((ZX.zSpider 1 2 0).stack (ZX.zSpider 1 2 0)).compose
+    ((ZX.wire.stack ZX.swap).stack ZX.wire)).compose
+      ((ZX.xSpider 2 1 0).stack (ZX.xSpider 2 1 0))
+
 @[simp] theorem sum_register_zero (f : SQIR.Register 0 → ℂ) :
     (∑ x, f x) = f (Fin.elim0) := by
   exact Fintype.sum_unique f
@@ -168,10 +173,11 @@ meta def exportEntry (e : Expr) : MetaM Json := do
       ``wirePermutationMatrix, ``wireEquivalenceMatrix, ``wireRegister,
       ``blockPermutation, ``ZX.blockSwap, ``ZX.gapSwap, ``ZX.middleSwap,
       ``ZX.nStack, ``ZX.nStack1, ``ZX.cast, ``registerCast,
-      ``ZX.nestedPairState, ``ZX.nestedPairEffect, ``ZX.stackedCups, ``ZX.stackedCaps] do
+      ``ZX.nestedPairState, ``ZX.nestedPairEffect, ``ZX.stackedCups, ``ZX.stackedCaps,
+      ``bialgebraZXFixture] do
     thms ← thms.addDeclToUnfold name
   for name in [``Matrix.unitaryPerm_apply, ``Matrix.mul_apply, ``Matrix.one_apply,
-      ``funext_iff, ``Fin.forall_fin_succ] do
+      ``funext_iff, ``Fin.forall_fin_succ, ``Fin.prod_univ_succ] do
     thms ← thms.addConst name
   for name in [``ZX.denote_ofPermutation,
       ``ZX.denote_transposition, ``ZX.denote_triangle, ``ZX.denote_triangleLeft,
@@ -341,3 +347,36 @@ open VyZX VyZXExport
   ((ZX.zSpider 0 1 0).compose (ZX.xSpider 1 1 (Real.pi / 7)))
 #zx_export "copy_red_state" 0 1
   ((ZX.xSpider 0 1 0).compose (ZX.zSpider 1 1 (Real.pi / 7)))
+
+-- V4 finite source diagrams: zero connecting wires deliberately remain separate.
+#zx_export "green_fusion_two_wires" 0 0
+  ((ZX.zSpider 0 2 (Real.pi / 3)).compose (ZX.zSpider 2 0 (-Real.pi / 5)))
+#zx_export "red_fusion_three_wires" 1 2
+  ((ZX.xSpider 1 3 (Real.pi / 3)).compose (ZX.xSpider 3 2 (-Real.pi / 5)))
+#zx_export "green_disconnected" 1 1
+  ((ZX.zSpider 1 0 (Real.pi / 3)).compose (ZX.zSpider 0 1 (-Real.pi / 5)))
+#zx_export "green_nullary_product" 0 0
+  ((ZX.zSpider 0 0 0).compose (ZX.zSpider 0 0 0))
+#zx_export "green_negative_period" 0 2 (ZX.zSpider 0 2 (Real.pi / 3 - 4 * Real.pi))
+#zx_export "raw_copy_even_fanout" 0 3
+  ((ZX.xSpider 0 1 0).compose (ZX.zSpider 1 3 (Real.pi / 3)))
+#zx_export "raw_copy_odd_fanout" 0 3
+  ((ZX.xSpider 0 1 Real.pi).compose (ZX.zSpider 1 3 (Real.pi / 3)))
+#zx_export "raw_copy_odd_zero_outputs" 0 0
+  ((ZX.xSpider 0 1 Real.pi).compose (ZX.zSpider 1 0 (Real.pi / 3)))
+#zx_export "pi_copy_green_state" 0 3
+  ((ZX.zSpider 0 3 (Real.pi / 3)).compose ((ZX.xSpider 1 1 Real.pi).nStack1 3))
+#zx_export "pi_copy_green_nullary" 0 0
+  ((ZX.zSpider 0 0 (Real.pi / 3)).compose ((ZX.xSpider 1 1 Real.pi).nStack1 0))
+
+#zx_export "bialgebra_zx_expanded" 2 2 bialgebraZXFixture
+#zx_export "bialgebra_phase_spectator" 3 3
+  (bialgebraZXFixture.stack (ZX.zSpider 1 1 (Real.pi / 3)))
+#zx_export "hopf_three_internal" 0 0
+  ((ZX.zSpider 0 3 (Real.pi / 3)).compose (ZX.xSpider 3 0 (-Real.pi / 5)))
+#zx_export "hopf_four_internal" 0 0
+  ((ZX.zSpider 0 4 (Real.pi / 3)).compose (ZX.xSpider 4 0 (-Real.pi / 5)))
+#zx_export "basis_one_green_fanout" 0 3
+  (ZX.state1.compose (ZX.zSpider 1 3 (Real.pi / 3)))
+#zx_export "triangle_spider_cancellation" 1 1
+  (((ZX.zSpider 1 2 0).compose (ZX.triangleLeft.stack ZX.triangle)).compose (ZX.zSpider 2 1 0))

@@ -5,7 +5,7 @@ This fixed tree has 56 Rocq/Coq `.v` files and 19,740 physical source lines.
 
 Current implementation work covers V1 (syntax and semantic foundations), V2
 (structural equations and finite-wire permutations) and V3 (compact duality, scalars
-and basis states). Source folders name maintenance
+and basis states), and V4 (general spider and mixed-color rules). Source folders name maintenance
 responsibility; their Coq aggregate-import graph is not copied into Lean. This map
 records semantic responsibility, not a machine-checked translation between languages.
 [Contracts](Contracts.md) owns representation and guarantee details.
@@ -54,13 +54,23 @@ records semantic responsibility, not a machine-checked translation between langu
 | `CoreRules/SemanticsComp.v`: small-generator matrix computations | `CoreRules/SemanticComputations.lean`; existing `CoreData/Triangle.lean` | [Generator computations](Contracts.md#generator-computations) | Entrywise formulas quantify over real angles; duplicated source facts share one Lean home. |
 | `CoreRules/ScalarSemanticsComp.v`: phase-general Hopf, copy and contraction identities | `CoreRules/SemanticComputations.lean` | [Generator computations](Contracts.md#generator-computations) | Exact amplitudes and arbitrary row operands are retained. These source-specific low-arity rules are included in V3. |
 
+## V4 responsibilities
+
+| Upstream responsibility | Primary Lean home / explicit reuse | Contract | Adaptation |
+| --- | --- | --- | --- |
+| `CoreRules/ZRules.v`: general green spider rules | `CoreRules/SpiderRules.lean`, `SpiderRulesDerived.lean`, `SpiderRulesCrossing.lean`, `SpiderGeometry.lean`, `SpiderBending.lean`, `SpiderCompact.lean`, `SpiderPush.lean` | [Spider rules](Contracts.md#spider-rules) | General sparse contractions retain positive-connection premises and exact vacuum contributions. One finite-equivalence theorem covers the source's many specific routing absorptions. |
+| `CoreRules/XRules.v`: general red spider rules | Same shared rule modules; Hadamard/color-swap bridges | [Spider rules](Contracts.md#spider-rules) | Color exchange and transpose derive the dual families without duplicating scalar reasoning. |
+| `CoreRules/ZXRules.v`: mixed copying and π-phase movement | `CoreRules/MixedCopy.lean`, `SpiderStateRepeats.lean` | [Mixed-color rules](Contracts.md#mixed-color-rules) | Arbitrary natural π-multipliers, real target phases and output arities retain source normalization factors, including the vacuum case. |
+| `CoreRules/ZXStateRules.v`: basis, NOT, H, uniform and triangle rules | `CoreRules/SpiderStatesBasic.lean`, `SpiderStatesDuality.lean`, `SpiderStatesAdvanced.lean`, `SpiderStateRepeats.lean` | [Mixed-color rules](Contracts.md#mixed-color-rules) | Boolean registers replace flat natural-bit encodings. Repeated merge and permutation contracts are universal in width and basis labels. |
+| `DiagramRules/Bialgebra.v`: bialgebra and general Hopf families | `DiagramRules/Bialgebra.lean`, `BialgebraHopf.lean`; `CoreRules/MixedMatrices.lean` | [Mixed-color rules](Contracts.md#mixed-color-rules) | Actual source graphs retain √2 and 1/√2 factors. Vertical Hopf keeps arbitrary bypass blocks; repeated contractions keep the 1/2 factor per pair of shared wires. |
+| `Examples/ZFusion.v`: general source fusion client | `Examples/ZFusion.lean` | [Spider rules](Contracts.md#spider-rules) | A genuine client of positive-width fusion, with all external widths allowed to vanish. |
+
 ## Later packages
 
-V4 covers remaining general spider/mixed-color
-and bialgebra rules. V5 covers gates, SQIR ingestion and source application examples.
+V5 covers gates, SQIR ingestion and source application examples.
 V6 covers controlizers, addition and arbitrary-matrix universality. V7 covers Euler
 and the five named rules in `Completeness.v`; V8 completes aggregate/source/client
-review. These packages are not covered by current V1–V3 status.
+review. These packages are not covered by current V1–V4 status.
 
 IDE visualization, separate ViCAR/TensorRocq projects, an e-graph engine and a
 PyZX-scale optimizer are separate scopes. A proof of the five completeness-named

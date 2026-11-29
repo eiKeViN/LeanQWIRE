@@ -116,6 +116,8 @@ def expected_matrices() -> dict[str, Matrix]:
     asymmetric = multiply(z_spider(1, 1, pi / 3), H)
     rectangular = multiply(H, z_spider(2, 1, pi / 3))
     state_rectangle = tensor(z_spider(0, 1, pi / 7), x_spider(0, 2, pi / 3))
+    bialgebra_zx = [[0.5, 0, 0, 0.5], [0, 0, 0, 0],
+                    [0, 0, 0, 0], [0, 0.5, 0.5, 0]]
     return {
         "empty": [[1]],
         "wire": identity(2),
@@ -197,6 +199,25 @@ def expected_matrices() -> dict[str, Matrix]:
         "red_pair_pi": [[0], [1], [1], [0]],
         "copy_green_state": [[1], [1]],
         "copy_red_state": [[math.sqrt(2)], [0]],
+        "green_fusion_two_wires": [[1 + cmath.exp(1j * (pi / 3 - pi / 5))]],
+        "red_fusion_three_wires": x_spider(1, 2, pi / 3 - pi / 5),
+        "green_disconnected": [[1, cmath.exp(1j * pi / 3)],
+                                [cmath.exp(-1j * pi / 5), cmath.exp(1j * (pi / 3 - pi / 5))]],
+        "green_nullary_product": [[4]],
+        "green_negative_period": z_spider(0, 2, pi / 3),
+        "raw_copy_even_fanout": [[math.sqrt(2) if i == 0 else 0] for i in range(8)],
+        "raw_copy_odd_fanout": [[math.sqrt(2) * cmath.exp(1j * pi / 3) if i == 7 else 0]
+                                for i in range(8)],
+        "raw_copy_odd_zero_outputs": [[math.sqrt(2) * cmath.exp(1j * pi / 3)]],
+        "pi_copy_green_state": [[cmath.exp(1j * pi / 3)] if i == 0 else [1 if i == 7 else 0]
+                                 for i in range(8)],
+        "pi_copy_green_nullary": [[1 + cmath.exp(1j * pi / 3)]],
+        "bialgebra_zx_expanded": bialgebra_zx,
+        "bialgebra_phase_spectator": tensor(bialgebra_zx, z_spider(1, 1, pi / 3)),
+        "hopf_three_internal": multiply(x_spider(3, 0, -pi / 5), z_spider(0, 3, pi / 3)),
+        "hopf_four_internal": multiply(x_spider(4, 0, -pi / 5), z_spider(0, 4, pi / 3)),
+        "basis_one_green_fanout": [[cmath.exp(1j * pi / 3) if i == 7 else 0] for i in range(8)],
+        "triangle_spider_cancellation": identity(2),
     }
 
 

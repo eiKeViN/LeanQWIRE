@@ -47,3 +47,8 @@ Compact fixtures distinguish same-order blocks, reversed blocks and adjacent pai
 Rectangular process/state conversions use independently reshaped input-first matrices;
 complex examples distinguish bilinear transpose from conjugation. Width-zero fixtures
 retain the one vacuum amplitude and compact closure retains the factor `2^n`.
+
+Spider fixtures distinguish positive-width fusion from disconnected tensor terms,
+include integer phase periods and zero-output copying, and retain bialgebra/Hopf
+normalization factors. General shared-width and spectator guarantees come from the
+universal Lean statements; the finite corpus does not establish unrestricted fusion.

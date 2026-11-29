@@ -28,6 +28,14 @@ matrix vectorization and Kronecker identity; `CoreRules/ChoiJamiolkowski` bridge
 those operations to graph semantics. Compact contraction, scalar algebra, basis
 extensionality and small-generator computations have separate rule modules.
 
+`SpiderRules` proves sparse contractions; `SpiderRulesDerived` and
+`SpiderRulesCrossing` expose typed graph clients. Routing and compact geometry live
+in `SpiderGeometry`, `SpiderBending`, `SpiderCompact` and `SpiderPush` so applications
+can use general boundary operations independently of phase-copying proofs.
+`MixedMatrices`, `MixedCopy` and `DiagramRules/Bialgebra*` retain scalar-sensitive
+mixed-color rules. `SpiderStateRepeats` supplies repeated-state entries independently
+of those copy rules; basis/NOT/H and advanced state clients build on that interface.
+
 The public `VyZX` facade exposes the implemented library. Test modules live under
 `Tests/VyZX`, and actual-output validation programs under `scripts/vyzx`.
 [Contracts](Contracts.md) owns conventions; [Source map](SourceMap.md) owns scope.

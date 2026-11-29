@@ -11,7 +11,9 @@ consume actual Lean denotations and use independently stated primitive matrices.
 | [Compact.lean](../Compact.lean) | Distinct parallel/nested/adjacent pair layouts, dimension factors, arbitrary rectangular process/state roundtrips, empty boundaries, equality/proportionality reflection, and bilinear bending versus conjugation. |
 | [States.lean](../States.lean) | Computational and Hadamard-basis amplitudes, vacuum/general bitstrings, a natural-number bit adapter, unit basis norm and explicitly unnormalized uniform states. |
 | [Routing.lean](../Routing.lean) | Fresh arbitrary-phase swap pullthrough, braid equality, routing transpose/growth at general and small/zero boundaries. |
-| [Export.lean](../../../scripts/vyzx/Export.lean) and [Python checker](../../../scripts/vyzx/check_semantics.py) | Every base generator; zero and rectangular arities; positive/negative phases; asymmetric stacking/composition; transpose, conjugate, adjoint and color exchange; triangles, repeats and permutation/block routing; concrete primitive scalar paths, all three pair layouts and process/state conversions. |
+| [Spiders.lean](../Spiders.lean) | General positive-width fusion, negative angle periods, empty external arities, scalar-sensitive adjoints with spectators, and a counterexample to zero-connection fusion. |
+| [Mixed.lean](../Mixed.lean) | Mixed contractions with arbitrary phases and arities, repeated Hopf factors, empty shared blocks and spectator/transpose clients. |
+| [Export.lean](../../../scripts/vyzx/Export.lean) and [Python checker](../../../scripts/vyzx/check_semantics.py) | Every base generator; zero and rectangular arities; positive/negative phases; asymmetric stacking/composition; transpose, conjugate, adjoint and color exchange; triangles, repeats and permutation/block routing; concrete primitive scalar paths, all three pair layouts and process/state conversions; connected/disconnected fusion, copying, periodicity, bialgebra and Hopf factors. |
 
 The numerical corpus is finite evidence for layout and normalization conventions. General
 correctness is supplied by implementation theorems and does not follow from enumeration.

@@ -117,11 +117,42 @@ phase-general Hopf and copy equations, and the π-red-state row-product contract
 These are exact complex-matrix identities. Finite numerical regressions supplement
 their universally quantified Lean proofs.
 
+## Spider rules
+
+Same-color fusion holds for arbitrary external arities and real phases when the
+connecting block has positive width. The zero-connection case retains the two
+independent rank-two terms; it cannot be rewritten to one fused spider. Growth,
+phase appendices, splitting, dominated and crossing fusion preserve spectator
+blocks and explicit arithmetic boundary transports. The red families follow from
+the exact Hadamard/color-swap bridge.
+
+Arbitrary wire-equivalence matrices and certified structural permutations are
+absorbed at either spider boundary. Compact wrapping, internal cup/cap absorption,
+single-wire bending and self-loop removal retain their exact unnormalized semantics.
+Arbitrary state/effect operands pass through spiders bilinearly, using transpose
+without complex conjugation. Angles are periodic under every integer multiple of
+2π, including negative multiples. All these interfaces include empty external blocks.
+
+## Mixed-color rules
+
+Copying a state with phase `r * π` retains the source's coefficient depending on
+the natural multiplier, output width and arbitrary target phase. `ZX.stateCopyFactor`
+names that specified coefficient, and its nonzero property is proved. Output width zero
+is included. π-phase movement negates the opposite spider's phase and exposes its
+specified nonzero scalar rather than dropping it.
+
+Bialgebra equations concern actual graphs and retain their √2 or inverse-√2 factors.
+Hopf contraction has a factor 1/2 for each pair of shared wires; general parity
+and vertical forms retain external arities, real phases and spectator bypasses.
+Basis-state actions, NOT/Hadamard duality, uniform-state splitting/permutation and
+triangle cancellation are exact matrix identities. Repeated merging includes the
+empty tensor product and arbitrary finite wire reorderings.
+
 ## Trust and current boundaries
 
 The full project axiom audit checks transitive dependencies and permits only the
 project's standard foundational axioms. There are no added proof holes or unproved
-rewrite rules. Remaining general spider rules, circuit ingestion and higher
+rewrite rules. Circuit ingestion and higher
 universality/completeness-rule packages follow
 according to the source map. Exact-real semantic definitions do not by themselves
 provide efficient numerical execution.
