@@ -32,3 +32,4 @@ public import VyZX.CoreRules.SpiderCompact
 public import VyZX.CoreRules.SpiderStatesAdvanced
 public import VyZX.CoreRules.SpiderStatesDuality
 public import VyZX.CoreRules.MixedCopy
+public import VyZX.CoreRules.RepeatRules

@@ -42,6 +42,31 @@ def conjugate(a: Matrix) -> Matrix:
     return [[value.conjugate() for value in row] for row in a]
 
 
+def scale(c: complex, a: Matrix) -> Matrix:
+    return [[c * value for value in row] for row in a]
+
+
+def local_gate(width: int, coordinate: int, gate: Matrix) -> Matrix:
+    """Explicit coordinate substitution, with every spectator bit unchanged."""
+    assert 0 <= coordinate < width and len(gate) == len(gate[0]) == 2
+    mask = 1 << (width - coordinate - 1)
+    return [[gate[int(bool(row & mask))][int(bool(column & mask))]
+             if (row & ~mask) == (column & ~mask) else 0j
+             for column in range(2 ** width)] for row in range(2 ** width)]
+
+
+def cnot(width: int, control: int, target: int) -> Matrix:
+    """Toggle precisely the target when the ordered control bit is one."""
+    assert 0 <= control < width and 0 <= target < width and control != target
+    result = [[0j] * (2 ** width) for _ in range(2 ** width)]
+    for column in range(2 ** width):
+        row = column
+        if (column >> (width - control - 1)) & 1:
+            row ^= 1 << (width - target - 1)
+        result[row][column] = 1
+    return result
+
+
 H = [[1 / math.sqrt(2), 1 / math.sqrt(2)],
      [1 / math.sqrt(2), -1 / math.sqrt(2)]]
 
@@ -118,6 +143,15 @@ def expected_matrices() -> dict[str, Matrix]:
     state_rectangle = tensor(z_spider(0, 1, pi / 7), x_spider(0, 2, pi / 3))
     bialgebra_zx = [[0.5, 0, 0, 0.5], [0, 0, 0, 0],
                     [0, 0, 0, 0], [0, 0.5, 0.5, 0]]
+    forward = cnot(2, 0, 1)
+    reverse = cnot(2, 1, 0)
+    inverse_root = 1 / math.sqrt(2)
+    phase_third = [[1, 0], [0, cmath.exp(1j * pi / 3)]]
+    # Execution order is explicit: H0; phase(π/3)2; CX02; CX20; CX02.
+    circuit = identity(8)
+    for gate in [local_gate(3, 0, H), local_gate(3, 2, phase_third),
+                 cnot(3, 0, 2), cnot(3, 2, 0), cnot(3, 0, 2)]:
+        circuit = multiply(gate, circuit)
     return {
         "empty": [[1]],
         "wire": identity(2),
@@ -218,6 +252,46 @@ def expected_matrices() -> dict[str, Matrix]:
         "hopf_four_internal": multiply(x_spider(4, 0, -pi / 5), z_spider(0, 4, pi / 3)),
         "basis_one_green_fanout": [[cmath.exp(1j * pi / 3) if i == 7 else 0] for i in range(8)],
         "triangle_spider_cancellation": identity(2),
+        "gate_z": [[1, 0], [0, -1]],
+        "gate_x": [[0, 1], [1, 0]],
+        "gate_rz": phase_third,
+        "source_hadamard_phase": scale(cmath.exp(1j * pi / 4), H),
+        "cnot_raw": scale(inverse_root, forward),
+        "cnot_r_raw": scale(inverse_root, forward),
+        "cnot_reverse_raw": scale(inverse_root, reverse),
+        "cnot_reverse_r_raw": scale(inverse_root, reverse),
+        "cnot_hadamard_reverse_raw": scale(inverse_root, reverse),
+        "cnot_normalized": forward,
+        "cnot_reverse_normalized": reverse,
+        "cnot_raw_double": scale(0.5, identity(4)),
+        "three_cnots_raw": scale(1 / (2 * math.sqrt(2)), wire_permutation([1, 0])),
+        "three_cnots_normalized": wire_permutation([1, 0]),
+        "ingest_cnot_01": cnot(3, 0, 1),
+        "ingest_cnot_02": cnot(3, 0, 2),
+        "ingest_cnot_10": cnot(3, 1, 0),
+        "ingest_cnot_12": cnot(3, 1, 2),
+        "ingest_cnot_20": cnot(3, 2, 0),
+        "ingest_cnot_21": cnot(3, 2, 1),
+        "ingest_cnot_02_raw": scale(inverse_root, cnot(3, 0, 2)),
+        "ingest_cnot_20_raw": scale(inverse_root, cnot(3, 2, 0)),
+        "ingest_rational_pi": local_gate(3, 2, phase_third),
+        "place_nonunitary_triangle": local_gate(3, 1, [[1, 0], [1, 1]]),
+        "ingest_multiple_cnots": circuit,
+        "ingest_multiple_cnots_raw": scale(inverse_root ** 3, circuit),
+        "ingest_empty_vacuum": [[1]],
+        "ingest_empty_two": identity(4),
+        "bell_preparation": [[1], [0], [0], [1]],
+        "bell_measurement_11": [[0, 1, -1, 0]],
+        "teleportation_00": identity(2),
+        "teleportation_01": identity(2),
+        "teleportation_10": identity(2),
+        "teleportation_11": identity(2),
+        "teleportation_23": identity(2),
+        "teleportation2_00": identity(2),
+        "teleportation2_01": identity(2),
+        "teleportation2_10": identity(2),
+        "teleportation2_11": identity(2),
+        "teleportation2_23": identity(2),
     }
 
 
@@ -296,6 +370,15 @@ def check(output: str) -> tuple[int, int, float]:
     assert abs(factor - 2) <= TOLERANCE and abs(abs(factor) - 1) > 0.5
     assert abs(arithmetic(actual["z00_pi"]["entries"][0])) <= TOLERANCE
     assert abs(actual_one) > 0.5
+    raw_cnot_factor = arithmetic(actual["cnot_raw"]["entries"][0])
+    assert abs(raw_cnot_factor - 1 / math.sqrt(2)) <= TOLERANCE
+    assert abs(abs(raw_cnot_factor) - 1) > 0.2
+    circuit_factor = (arithmetic(actual["ingest_multiple_cnots_raw"]["entries"][0]) /
+                      arithmetic(actual["ingest_multiple_cnots"]["entries"][0]))
+    assert abs(circuit_factor - raw_cnot_factor ** 3) <= TOLERANCE
+    assert expected["ingest_cnot_02"] != expected["ingest_cnot_20"]
+    # This rational parameter denotes π/3, so radians-only import would be detected.
+    assert abs(expected["ingest_rational_pi"][1][1] - cmath.exp(1j / 3)) > 0.5
     return len(actual), entries, maximum
 
 

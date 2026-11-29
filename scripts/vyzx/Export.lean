@@ -7,6 +7,11 @@ import VyZX.CoreRules.ChoiJamiolkowski
 import VyZX.Permutations.CertifiedSynthesis
 import VyZX.Permutations.Blocks
 import VyZX.Permutations.Boundary
+import VyZX.Gates.GateIdentities
+import VyZX.Ingest.Operands
+import VyZX.Examples.Bell
+import VyZX.Examples.Teleportation
+import VyZX.Examples.ThreeCNOTs
 import Mathlib.Tactic
 import Lean
 
@@ -35,6 +40,9 @@ noncomputable def bialgebraZXFixture : ZX 2 2 :=
   (((ZX.zSpider 1 2 0).stack (ZX.zSpider 1 2 0)).compose
     ((ZX.wire.stack ZX.swap).stack ZX.wire)).compose
       ((ZX.xSpider 2 1 0).stack (ZX.xSpider 2 1 0))
+
+def nonadjacentCircuitFixture : SQIR.Circuit 3 :=
+  [.h 0, .phase (1 / 3) 2, .cx 0 2 (by decide), .cx 2 0 (by decide), .cx 0 2 (by decide)]
 
 @[simp] theorem sum_register_zero (f : SQIR.Register 0 → ℂ) :
     (∑ x, f x) = f (Fin.elim0) := by
@@ -174,10 +182,19 @@ meta def exportEntry (e : Expr) : MetaM Json := do
       ``blockPermutation, ``ZX.blockSwap, ``ZX.gapSwap, ``ZX.middleSwap,
       ``ZX.nStack, ``ZX.nStack1, ``ZX.cast, ``registerCast,
       ``ZX.nestedPairState, ``ZX.nestedPairEffect, ``ZX.stackedCups, ``ZX.stackedCaps,
-      ``bialgebraZXFixture] do
+      ``bialgebraZXFixture, ``nonadjacentCircuitFixture,
+      ``ZX.zGate, ``ZX.xGate, ``ZX.rzGate, ``ZX.sourceHadamard,
+      ``ZX.cnotRRaw, ``ZX.cnotReverseRRaw, ``ZX.cnotHadamardReverseRaw,
+      ``ZX.threeCnotRaw, ``ZX.threeCnotNormalized,
+      ``cnotMatrix, ``cnotReverseMatrix, ``cnotBits, ``cnotReverseBits,
+      ``SQIR.Circuit.matrix, ``SQIR.Gate.matrix, ``SQIR.qubitUnitary,
+      ``SQIR.Register.cnot, ``Qubit.X, ``Qubit.Z,
+      ``ZX.bellStatePrep, ``ZX.bellMeasurement, ``ZX.teleportation, ``ZX.teleportation2,
+      ``VyZX.cnotCount, ``VyZX.gateCnotCount] do
     thms ← thms.addDeclToUnfold name
   for name in [``Matrix.unitaryPerm_apply, ``Matrix.mul_apply, ``Matrix.one_apply,
-      ``funext_iff, ``Fin.forall_fin_succ, ``Fin.prod_univ_succ] do
+      ``funext_iff, ``Fin.forall_fin_succ, ``Fin.prod_univ_succ,
+      ``Matrix.UnitaryGroup.mul_val, ``Matrix.unitaryAt_apply] do
     thms ← thms.addConst name
   for name in [``ZX.denote_ofPermutation,
       ``ZX.denote_transposition, ``ZX.denote_triangle, ``ZX.denote_triangleLeft,
@@ -190,6 +207,12 @@ meta def exportEntry (e : Expr) : MetaM Json := do
       ``ZX.denote_stackedCaps_apply, ``ZX.pair_loop_apply,
       ``ZX.denote_state0, ``ZX.denote_state1, ``ZX.denote_statePlus,
       ``ZX.denote_stateMinus, ``ZX.denote_basisState, ``ZX.denote_uniformState] do
+    thms ← thms.addConst name (post := false)
+  for name in [``ZX.denote_cnotRaw, ``ZX.denote_cnotReverseRaw,
+      ``ZX.denote_cnotNormalized, ``ZX.denote_cnotReverseNormalized,
+      ``ZX.denote_ingestGate, ``ZX.denote_ingestGateRaw,
+      ``ZX.denote_ingestCircuit, ``ZX.denote_ingestCircuitRaw,
+      ``ZX.denote_placeOne_apply] do
     thms ← thms.addConst name (post := false)
   let ctx ← Simp.mkContext { maxSteps := 1000000, unfoldPartialApp := true, decide := true }
     (simpTheorems := #[thms])
@@ -380,3 +403,47 @@ open VyZX VyZXExport
   (ZX.state1.compose (ZX.zSpider 1 3 (Real.pi / 3)))
 #zx_export "triangle_spider_cancellation" 1 1
   (((ZX.zSpider 1 2 0).compose (ZX.triangleLeft.stack ZX.triangle)).compose (ZX.zSpider 2 1 0))
+
+-- V5 actual gate graphs and the existing SQIR coordinate/circuit boundary.
+#zx_export "gate_z" 1 1 ZX.zGate
+#zx_export "gate_x" 1 1 ZX.xGate
+#zx_export "gate_rz" 1 1 (ZX.rzGate (Real.pi / 3))
+#zx_export "source_hadamard_phase" 1 1 ZX.sourceHadamard
+#zx_export "cnot_raw" 2 2 ZX.cnotRaw
+#zx_export "cnot_r_raw" 2 2 ZX.cnotRRaw
+#zx_export "cnot_reverse_raw" 2 2 ZX.cnotReverseRaw
+#zx_export "cnot_reverse_r_raw" 2 2 ZX.cnotReverseRRaw
+#zx_export "cnot_hadamard_reverse_raw" 2 2 ZX.cnotHadamardReverseRaw
+#zx_export "cnot_normalized" 2 2 ZX.cnotNormalized
+#zx_export "cnot_reverse_normalized" 2 2 ZX.cnotReverseNormalized
+#zx_export "cnot_raw_double" 2 2 (ZX.cnotRRaw.compose ZX.cnotRaw)
+#zx_export "three_cnots_raw" 2 2 ZX.threeCnotRaw
+#zx_export "three_cnots_normalized" 2 2 ZX.threeCnotNormalized
+
+#zx_export "ingest_cnot_01" 3 3 (ZX.ingestGate (SQIR.Gate.cx (0 : Fin 3) 1 (by decide)))
+#zx_export "ingest_cnot_02" 3 3 (ZX.ingestGate (SQIR.Gate.cx (0 : Fin 3) 2 (by decide)))
+#zx_export "ingest_cnot_10" 3 3 (ZX.ingestGate (SQIR.Gate.cx (1 : Fin 3) 0 (by decide)))
+#zx_export "ingest_cnot_12" 3 3 (ZX.ingestGate (SQIR.Gate.cx (1 : Fin 3) 2 (by decide)))
+#zx_export "ingest_cnot_20" 3 3 (ZX.ingestGate (SQIR.Gate.cx (2 : Fin 3) 0 (by decide)))
+#zx_export "ingest_cnot_21" 3 3 (ZX.ingestGate (SQIR.Gate.cx (2 : Fin 3) 1 (by decide)))
+#zx_export "ingest_cnot_02_raw" 3 3 (ZX.ingestGateRaw (SQIR.Gate.cx (0 : Fin 3) 2 (by decide)))
+#zx_export "ingest_cnot_20_raw" 3 3 (ZX.ingestGateRaw (SQIR.Gate.cx (2 : Fin 3) 0 (by decide)))
+#zx_export "ingest_rational_pi" 3 3 (ZX.ingestGate (SQIR.Gate.phase (1 / 3) (2 : Fin 3)))
+#zx_export "place_nonunitary_triangle" 3 3 (ZX.placeOne (1 : Fin 3) ZX.triangle)
+#zx_export "ingest_multiple_cnots" 3 3 (ZX.ingestCircuit nonadjacentCircuitFixture)
+#zx_export "ingest_multiple_cnots_raw" 3 3 (ZX.ingestCircuitRaw nonadjacentCircuitFixture)
+#zx_export "ingest_empty_vacuum" 0 0 (ZX.ingestCircuit ([] : SQIR.Circuit 0))
+#zx_export "ingest_empty_two" 2 2 (ZX.ingestCircuitRaw ([] : SQIR.Circuit 2))
+
+#zx_export "bell_preparation" 0 2 ZX.bellStatePrep
+#zx_export "bell_measurement_11" 2 0 (ZX.bellMeasurement 1 1)
+#zx_export "teleportation_00" 1 1 (ZX.teleportation 0 0)
+#zx_export "teleportation_01" 1 1 (ZX.teleportation 0 1)
+#zx_export "teleportation_10" 1 1 (ZX.teleportation 1 0)
+#zx_export "teleportation_11" 1 1 (ZX.teleportation 1 1)
+#zx_export "teleportation_23" 1 1 (ZX.teleportation 2 3)
+#zx_export "teleportation2_00" 1 1 (ZX.teleportation2 0 0)
+#zx_export "teleportation2_01" 1 1 (ZX.teleportation2 0 1)
+#zx_export "teleportation2_10" 1 1 (ZX.teleportation2 1 0)
+#zx_export "teleportation2_11" 1 1 (ZX.teleportation2 1 1)
+#zx_export "teleportation2_23" 1 1 (ZX.teleportation2 2 3)

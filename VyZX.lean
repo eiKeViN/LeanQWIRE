@@ -9,3 +9,5 @@ public import VyZX.CoreRules
 public import VyZX.Permutations
 public import VyZX.DiagramRules
 public import VyZX.Examples
+public import VyZX.Gates
+public import VyZX.Ingest

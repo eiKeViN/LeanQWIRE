@@ -12,3 +12,6 @@ public import Tests.VyZX.States
 public import Tests.VyZX.Routing
 public import Tests.VyZX.Spiders
 public import Tests.VyZX.Mixed
+public import Tests.VyZX.Gates
+public import Tests.VyZX.Ingest
+public import Tests.VyZX.Examples

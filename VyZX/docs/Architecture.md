@@ -36,6 +36,13 @@ can use general boundary operations independently of phase-copying proofs.
 mixed-color rules. `SpiderStateRepeats` supplies repeated-state entries independently
 of those copy rules; basis/NOT/H and advanced state clients build on that interface.
 
+`Gates` retains source graph definitions, exact matrix bridges and scalar-sensitive
+identities. `Ingest/Padding` handles contiguous blocks; `Placement` routes finite
+coordinates around a local graph; `Circuit` folds actual SQIR sequences and proves
+normalized/raw semantics; `Operands` supplies the checked source-style list boundary.
+`Examples/Bell`, `Teleportation` and `ThreeCNOTs` are actual downstream graph clients.
+`RepeatRules` gives the former provisional repetition and H-context helpers a formal home.
+
 The public `VyZX` facade exposes the implemented library. Test modules live under
 `Tests/VyZX`, and actual-output validation programs under `scripts/vyzx`.
 [Contracts](Contracts.md) owns conventions; [Source map](SourceMap.md) owns scope.

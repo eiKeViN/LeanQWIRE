@@ -148,11 +148,46 @@ Basis-state actions, NOT/Hadamard duality, uniform-state splitting/permutation a
 triangle cancellation are exact matrix identities. Repeated merging includes the
 empty tensor product and arbitrary finite wire reorderings.
 
+## Gate graphs
+
+`ZX.rzGate α` uses the source phase-shift convention `diag(1, exp(iα))`.
+The source ZXZ Hadamard has the specified factor `exp(iπ/4)` relative to the
+normalized H box. Raw forward/reverse CNOT graphs, including their source R forms,
+denote `1/√2` times the corresponding unitary matrices. `cnotNormalized` and its
+reverse form add an explicit finite √2 scalar graph and denote the exact SQIR CNOT.
+Control reversal, swap conjugation and basis-action laws retain these factors.
+
+## SQIR import
+
+`ZX.ingestGate` and `ingestCircuit` reuse actual `SQIR.Gate` and `SQIR.Circuit`.
+Their matrices equal the existing SQIR matrices exactly. Rational phase parameter
+`q` is converted to the real angle `q * π`. Local placement also accepts arbitrary
+one-wire graphs, including real-angle phase gates, nonunitary maps and zero maps.
+Generated finite wire permutations implement placement at actual coordinates;
+CNOT accepts any distinct finite control/target pair, in either direction, with
+arbitrary spectators. Empty circuits are identity maps, including width zero.
+
+`ingestGateRaw` and `ingestCircuitRaw` retain the source CNOT graph normalization.
+For any circuit the raw matrix is `(1/√2)^cnotCount` times its SQIR matrix. Append
+and dagger laws preserve that distinction. Checked raw circuits and opcode/operand
+lists accept exactly the required arity, in-range positions and distinct CNOT
+operands. Failure returns `none`; unlike the source natural-number fallback, an
+invalid operand is not silently interpreted as an identity gate.
+
+## Source examples
+
+The Bell resource is exactly the unnormalized cup. Both literal source teleportation
+graphs equal an identity wire for every natural outcome label, including the
+Boolean measurement labels. Bell-effect and general rectangular yanking equations
+are proved separately. These contracts concern selected linear branches and
+unnormalized resources; they do not assert measured-program probabilities or CPTP
+semantics. The raw three-CNOT graph is `1/(2√2)` times swap, while the composition
+of three normalized gates is exactly swap.
+
 ## Trust and current boundaries
 
 The full project axiom audit checks transitive dependencies and permits only the
 project's standard foundational axioms. There are no added proof holes or unproved
-rewrite rules. Circuit ingestion and higher
-universality/completeness-rule packages follow
+rewrite rules. Higher universality/completeness-rule packages follow
 according to the source map. Exact-real semantic definitions do not by themselves
 provide efficient numerical execution.

@@ -52,3 +52,9 @@ Spider fixtures distinguish positive-width fusion from disconnected tensor terms
 include integer phase periods and zero-output copying, and retain bialgebra/Hopf
 normalization factors. General shared-width and spectator guarantees come from the
 universal Lean statements; the finite corpus does not establish unrestricted fusion.
+
+Gate/import fixtures compare raw factors with separately normalized exact SQIR
+operators. Coordinate labels remain explicit, including both CNOT directions,
+nonadjacent operands and rational multiples of π. Circuit fixtures accumulate the
+factor for every raw CNOT. Bell/teleportation fixtures evaluate the literal selected
+linear branches; numerical identity does not establish a measured-program probability.

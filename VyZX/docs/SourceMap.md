@@ -5,7 +5,8 @@ This fixed tree has 56 Rocq/Coq `.v` files and 19,740 physical source lines.
 
 Current implementation work covers V1 (syntax and semantic foundations), V2
 (structural equations and finite-wire permutations) and V3 (compact duality, scalars
-and basis states), and V4 (general spider and mixed-color rules). Source folders name maintenance
+and basis states), V4 (general spider and mixed-color rules), and V5 (gates, SQIR
+import and circuit examples). Source folders name maintenance
 responsibility; their Coq aggregate-import graph is not copied into Lean. This map
 records semantic responsibility, not a machine-checked translation between languages.
 [Contracts](Contracts.md) owns representation and guarantee details.
@@ -58,19 +59,33 @@ records semantic responsibility, not a machine-checked translation between langu
 
 | Upstream responsibility | Primary Lean home / explicit reuse | Contract | Adaptation |
 | --- | --- | --- | --- |
-| `CoreRules/ZRules.v`: general green spider rules | `CoreRules/SpiderRules.lean`, `SpiderRulesDerived.lean`, `SpiderRulesCrossing.lean`, `SpiderGeometry.lean`, `SpiderBending.lean`, `SpiderCompact.lean`, `SpiderPush.lean` | [Spider rules](Contracts.md#spider-rules) | General sparse contractions retain positive-connection premises and exact vacuum contributions. One finite-equivalence theorem covers the source's many specific routing absorptions. |
+| `CoreRules/ZRules.v`: general green spider rules | `CoreRules/SpiderRules.lean`, `CoreRules/SpiderRulesDerived.lean`, `CoreRules/SpiderRulesCrossing.lean`, `CoreRules/SpiderGeometry.lean`, `CoreRules/SpiderBending.lean`, `CoreRules/SpiderCompact.lean`, `CoreRules/SpiderPush.lean` | [Spider rules](Contracts.md#spider-rules) | General sparse contractions retain positive-connection premises and exact vacuum contributions. One finite-equivalence theorem covers the source's many specific routing absorptions. |
 | `CoreRules/XRules.v`: general red spider rules | Same shared rule modules; Hadamard/color-swap bridges | [Spider rules](Contracts.md#spider-rules) | Color exchange and transpose derive the dual families without duplicating scalar reasoning. |
-| `CoreRules/ZXRules.v`: mixed copying and π-phase movement | `CoreRules/MixedCopy.lean`, `SpiderStateRepeats.lean` | [Mixed-color rules](Contracts.md#mixed-color-rules) | Arbitrary natural π-multipliers, real target phases and output arities retain source normalization factors, including the vacuum case. |
-| `CoreRules/ZXStateRules.v`: basis, NOT, H, uniform and triangle rules | `CoreRules/SpiderStatesBasic.lean`, `SpiderStatesDuality.lean`, `SpiderStatesAdvanced.lean`, `SpiderStateRepeats.lean` | [Mixed-color rules](Contracts.md#mixed-color-rules) | Boolean registers replace flat natural-bit encodings. Repeated merge and permutation contracts are universal in width and basis labels. |
-| `DiagramRules/Bialgebra.v`: bialgebra and general Hopf families | `DiagramRules/Bialgebra.lean`, `BialgebraHopf.lean`; `CoreRules/MixedMatrices.lean` | [Mixed-color rules](Contracts.md#mixed-color-rules) | Actual source graphs retain √2 and 1/√2 factors. Vertical Hopf keeps arbitrary bypass blocks; repeated contractions keep the 1/2 factor per pair of shared wires. |
+| `CoreRules/ZXRules.v`: mixed copying and π-phase movement | `CoreRules/MixedCopy.lean`, `CoreRules/SpiderStateRepeats.lean` | [Mixed-color rules](Contracts.md#mixed-color-rules) | Arbitrary natural π-multipliers, real target phases and output arities retain source normalization factors, including the vacuum case. |
+| `CoreRules/ZXStateRules.v`: basis, NOT, H, uniform and triangle rules | `CoreRules/SpiderStatesBasic.lean`, `CoreRules/SpiderStatesDuality.lean`, `CoreRules/SpiderStatesAdvanced.lean`, `CoreRules/SpiderStateRepeats.lean` | [Mixed-color rules](Contracts.md#mixed-color-rules) | Boolean registers replace flat natural-bit encodings. Repeated merge and permutation contracts are universal in width and basis labels. |
+| `DiagramRules/Bialgebra.v`: bialgebra and general Hopf families | `DiagramRules/Bialgebra.lean`, `DiagramRules/BialgebraHopf.lean`; `CoreRules/MixedMatrices.lean` | [Mixed-color rules](Contracts.md#mixed-color-rules) | Actual source graphs retain √2 and 1/√2 factors. Vertical Hopf keeps arbitrary bypass blocks; repeated contractions keep the 1/2 factor per pair of shared wires. |
 | `Examples/ZFusion.v`: general source fusion client | `Examples/ZFusion.lean` | [Spider rules](Contracts.md#spider-rules) | A genuine client of positive-width fusion, with all external widths allowed to vanish. |
+
+## V5 responsibilities
+
+| Upstream responsibility | Primary Lean home / explicit reuse | Contract | Adaptation |
+| --- | --- | --- | --- |
+| `Gates/GateDefinitions.v`: phase, Pauli, source H and controlled-NOT graphs | `Gates/GateDefinitions.lean` | [Gate graphs](Contracts.md#gate-graphs) | Literal source CNOT orientations/R forms remain base graphs; normalization explicitly adds the derived √2 scalar. |
+| `Gates/GateRules.v`: gate matrix bridges, directions and basis rules | `Gates/GateRules.lean`, `Gates/GateIdentities.lean` | [Gate graphs](Contracts.md#gate-graphs) | Raw CNOT is `1/√2` times the unitary; source ZXZ H is `exp(iπ/4)` times the standard box. Exact and specified-factor relations remain distinct. |
+| `Gates/Gates.v`: public gate entry | `Gates.lean` | [Gate graphs](Contracts.md#gate-graphs) | Lean public facade re-exports the owning modules. |
+| `Ingest/ZXPad.v`: rectangular padding and composition laws | `Ingest/Padding.lean`; existing `CoreRules/Structure.lean` | [SQIR import](Contracts.md#sqir-import) | Explicit finite-register transports replace flat-index dimension arithmetic. |
+| `Ingest/Ingest.v`: arbitrary coordinates, CNOT routing, gates, circuits and operand lists | `Ingest/Placement.lean`, `Ingest/Circuit.lean`, `Ingest/Operands.lean` | [SQIR import](Contracts.md#sqir-import) | Verified finite permutations replace min/max/subtraction routing. Actual `SQIR.Circuit` is reused. Invalid raw operands return `none`, replacing the source identity fallback. |
+| `Ingest/SQIRIngest.v`: SQIR-facing entry | `Ingest.lean`, `Ingest/Circuit.lean` | [SQIR import](Contracts.md#sqir-import) | The source aggregate is replaced by the public facade and native SQIR matrix bridge. |
+| `Examples/Bell.v`: Bell resource and first teleportation construction | `Examples/Bell.lean`, `Examples/FiniteSemantics.lean` | [Source examples](Contracts.md#source-examples) | Actual source graphs; teleportation is proved for all natural outcome labels. |
+| `Examples/Teleportation.v`: Bell effect, contextual yanking and second teleportation | `Examples/Teleportation.lean` | [Source examples](Contracts.md#source-examples) | Arbitrary rectangular yanking and a stronger all-natural-label theorem include the source Boolean cases. |
+| `Examples/ThreeCNOTs.v`: raw and normalized triple-CNOT swap | `Examples/ThreeCNOTs.lean` | [Source examples](Contracts.md#source-examples) | Raw amplitude `1/(2√2)` is explicit; separately normalized gates implement exact swap. |
+| `Quarantine.v`: sixteen provisional helper declarations | `CoreRules/RepeatRules.lean`; existing `CoreRules/Wires.lean`, `CoreRules/SwapRules.lean`, `CoreRules/CapCupRules.lean`, `CoreRules/SpiderRules.lean` | [Structural clients](Contracts.md#structural-clients), [spider rules](Contracts.md#spider-rules) | Repetition bridges/composition and H pullthrough have maintained rule homes. Compact, swap and integer-period helpers reuse stronger general APIs; no new quarantine module. |
 
 ## Later packages
 
-V5 covers gates, SQIR ingestion and source application examples.
 V6 covers controlizers, addition and arbitrary-matrix universality. V7 covers Euler
 and the five named rules in `Completeness.v`; V8 completes aggregate/source/client
-review. These packages are not covered by current V1–V4 status.
+review. These packages are not covered by current V1–V5 status.
 
 IDE visualization, separate ViCAR/TensorRocq projects, an e-graph engine and a
 PyZX-scale optimizer are separate scopes. A proof of the five completeness-named
