@@ -6,3 +6,5 @@ module
 
 public import VyZX.DiagramRules.Bialgebra
 public import VyZX.DiagramRules.Universality
+public import VyZX.DiagramRules.Euler
+public import VyZX.DiagramRules.Completeness

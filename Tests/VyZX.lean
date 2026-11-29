@@ -18,3 +18,5 @@ public import Tests.VyZX.Examples
 public import Tests.VyZX.Controlizers
 public import Tests.VyZX.Addition
 public import Tests.VyZX.Universality
+public import Tests.VyZX.Euler
+public import Tests.VyZX.Completeness
