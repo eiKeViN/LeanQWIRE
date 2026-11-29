@@ -63,11 +63,65 @@ Correctness is proved for arbitrary finite widths. Finite enumeration and indepe
 matrix checks supplement these theorems. They do not establish cross-language
 Coq-to-Lean equivalence.
 
+## Scalar graphs
+
+`ZX.ofConst c : ZX 0 0` represents every `c : ℂ`, with the unconditional theorem
+`denote_ofConst`; zero is included. Its graph uses a finite power of the derived
+√2 scalar, a nullary Z spider and a derived phase scalar. The magnitude bound is
+chosen classically, and the real angles use arccos and complex argument. This is
+an exact, noncomputable mathematical construction, not a numerical graph compiler.
+There is no added scalar constructor or assumed scalar-representability premise.
+
+Named graphs represent √2, 1/√2, 1/2, 2, arbitrary phases and natural √2 powers.
+`ZX.constValue` extracts the sole matrix entry of any closed scalar graph.
+`ZX.scale c d` stacks `ofConst c` with `d` and transports the empty boundary;
+its matrix is exactly `c • d.denote`. `ZX.zero n m` has the zero matrix at every
+rectangular arity. Scaling, tensor, composition and graph transformations obey
+complex scalar algebra. Adjoint conjugates the factor; transpose preserves it.
+Cancellation requires a nonzero factor. Semantic proportionality still excludes
+zero factors even though zero is a valid scalar graph.
+
+## Compact duality
+
+`ZX.pairState n : ZX 0 (n+n)` has amplitude one precisely when its two contiguous
+Boolean-register blocks are equal. `pairEffect` is its bilinear transpose.
+Their closed loop has value `2^n`; they are unnormalized. `nestedPairState/Effect`
+reverse one block. `stackedCups/Caps` use adjacent interleaved pairs. These three
+layouts differ already at width two and have distinct contracts.
+Pair splitting uses an actual four-block shuffle graph. Naturality holds for four
+independent rectangular maps; adjacent-pair recurrence and operator-level bending
+retain arbitrary widths and the empty product. Operator contraction laws do not
+assume that an arbitrary matrix already has a ZX representation.
+
+`ZX.procToState d` bends inputs into the state's first block; outputs occupy its
+second block. Its amplitude at `(x,y)` is `d.denote y x`, with no conjugation.
+`stateToProc` is the inverse bending operation. Both constructions are ordinary
+ZX graphs. Both semantic roundtrips hold for arbitrary rectangular arities,
+including zero. Exact equality, specified-factor proportionality and existential
+proportionality are preserved and reflected. Matrix vectorization is explicitly
+bridged to these graph constructions; it does not replace them with a primitive.
+
+## Basis states
+
+Computational basis states use Boolean-register labels. The one-wire states |0⟩,
+|1⟩, |+⟩ and |−⟩ have their exact standard amplitudes; normalization is supplied by
+the derived 1/√2 scalar where required. General basis and uniform states include
+width zero. Basis evaluation, splitting, merging and extensionality expose matrix
+entries to downstream graph proofs without changing the core representation.
+
+## Generator computations
+
+Small-generator formulas include arbitrary-phase nullary and one-output spiders,
+π two-output red spiders, green four-input spiders, parity merges, both colors of
+phase-general Hopf and copy equations, and the π-red-state row-product contraction.
+These are exact complex-matrix identities. Finite numerical regressions supplement
+their universally quantified Lean proofs.
+
 ## Trust and current boundaries
 
 The full project axiom audit checks transitive dependencies and permits only the
 project's standard foundational axioms. There are no added proof holes or unproved
-rewrite rules. General cup/cap reasoning, arbitrary scalar synthesis, general spider
-rules, circuit ingestion and higher universality/completeness-rule packages follow
+rewrite rules. Remaining general spider rules, circuit ingestion and higher
+universality/completeness-rule packages follow
 according to the source map. Exact-real semantic definitions do not by themselves
 provide efficient numerical execution.
