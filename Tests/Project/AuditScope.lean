@@ -14,7 +14,7 @@ Generated from lakefile.toml by scripts.sync_project_audit; do not edit manually
 namespace Tests.Project
 
 public def isAuditedModule (moduleName : Lean.Name) : Bool :=
-  #[`ForMathlib, `ForPhyslib, `HeisenbergLogic, `QWIRE, `SQIR, `Tests, `VOQC, `VQO].any
+  #[`ForMathlib, `ForPhyslib, `HeisenbergLogic, `QWIRE, `SQIR, `Tests, `VOQC, `VQO, `VyZX].any
     (·.isPrefixOf moduleName)
 
 end Tests.Project

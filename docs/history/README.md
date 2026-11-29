@@ -7,3 +7,6 @@ regression investigation; use the component guides for current contracts and com
 - For stage-specific builds, numerical checks and results, read [Validation stages](ValidationStages.md).
 - For the initial unitary/cancellation scope and acceptance criteria, read [Unitary/GateCancellation](UnitaryGateCancellation.md).
 - For the clean-context documentation migration and observed decisions, read the [standard migration trial](2026-11-24-Documentation-Migration.md).
+
+- For VyZX V1/V2 implementation, interface feedback and independent acceptance, read
+  [VyZX V1/V2 review](2026-11-29-VyZX-V1-V2.md).
