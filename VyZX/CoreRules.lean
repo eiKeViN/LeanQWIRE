@@ -33,3 +33,6 @@ public import VyZX.CoreRules.SpiderStatesAdvanced
 public import VyZX.CoreRules.SpiderStatesDuality
 public import VyZX.CoreRules.MixedCopy
 public import VyZX.CoreRules.RepeatRules
+public import VyZX.CoreRules.ControlizerRules
+public import VyZX.CoreRules.AdditionRules
+public import VyZX.CoreRules.AdditionDecompositions
