@@ -3,10 +3,12 @@
 Upstream: [inQWIRE/VyZX, 10f8c16741952dbaa2bb7a73e13767945e696b8f](https://github.com/inQWIRE/VyZX/tree/10f8c16741952dbaa2bb7a73e13767945e696b8f).
 This fixed tree has 56 Rocq/Coq `.v` files and 19,740 physical source lines.
 
-Current implementation work covers V1 (syntax and semantic foundations), V2
+The implementation covers V1 (syntax and semantic foundations), V2
 (structural equations and finite-wire permutations) and V3 (compact duality, scalars
 and basis states), V4 (general spider and mixed-color rules), and V5 (gates, SQIR
-import and circuit examples). Source folders name maintenance
+import and circuit examples), V6 (controlizers, addition and universality), V7
+(Euler decomposition and the five completeness-named rules), and V8 (public entries
+and joint acceptance). Source folders name maintenance
 responsibility; their Coq aggregate-import graph is not copied into Lean. This map
 records semantic responsibility, not a machine-checked translation between languages.
 [Contracts](Contracts.md) owns representation and guarantee details.
@@ -81,11 +83,42 @@ records semantic responsibility, not a machine-checked translation between langu
 | `Examples/ThreeCNOTs.v`: raw and normalized triple-CNOT swap | `Examples/ThreeCNOTs.lean` | [Source examples](Contracts.md#source-examples) | Raw amplitude `1/(2√2)` is explicit; separately normalized gates implement exact swap. |
 | `Quarantine.v`: sixteen provisional helper declarations | `CoreRules/RepeatRules.lean`; existing `CoreRules/Wires.lean`, `CoreRules/SwapRules.lean`, `CoreRules/CapCupRules.lean`, `CoreRules/SpiderRules.lean` | [Structural clients](Contracts.md#structural-clients), [spider rules](Contracts.md#spider-rules) | Repetition bridges/composition and H pullthrough have maintained rule homes. Compact, swap and integer-period helpers reuse stronger general APIs; no new quarantine module. |
 
-## Later packages
+## V6 responsibilities
 
-V6 covers controlizers, addition and arbitrary-matrix universality. V7 covers Euler
-and the five named rules in `Completeness.v`; V8 completes aggregate/source/client
-review. These packages are not covered by current V1–V5 status.
+| Upstream responsibility | Primary Lean home / explicit reuse | Contract | Adaptation |
+| --- | --- | --- | --- |
+| `CoreData/Controlizer.v`: controlled states, scalar seeds, recursive construction and controlled sums | `CoreData/Controlizer.lean`; `CoreData/AdditionControl.lean` for controlled sums | [Controlizers](Contracts.md#controlizers), [addition](Contracts.md#addition-and-universality) | Empty, wire, cup/cap and swap use simpler semantically checked seed adapters; box/X/half/two retain the source graph constructions. Controlled sums use a derived splitter and routed register merge. |
+| `CoreRules/ControlizerRules.v`: seed equations, recursive correctness and controlled-sum branches | `CoreRules/ControlizerContracts.lean`, `CoreRules/ControlizerSeeds.lean`, `CoreRules/ControlizerComposition.lean`, `CoreRules/ControlizerTransport.lean`, `CoreRules/ControlizerBase.lean`, `CoreRules/ControlizerRecursive.lean`, `CoreRules/ControlizerTransforms.lean`, `CoreRules/ControlizerRules.lean`; `CoreRules/AdditionControlRules.lean` for the source's controlled-sum tail | [Controlizers](Contracts.md#controlizers), [addition](Contracts.md#addition-and-universality) | Boolean register columns replace source flat-index arithmetic. The inverse-normalized source process contract is explicitly equivalent to the Choi-column contract. Controlled sums retain the uniform zero column and add only the one column. |
+| `CoreData/Addition.v`: diagram sums and matrix constructions | `CoreData/Addition.lean`; explicit reuse of `CoreData/AdditionControl.lean` | [Addition and universality](Contracts.md#addition-and-universality) | The independently constructed controlled sum avoids an addition primitive or cyclic dependence on matrix universality. Both matrix construction families are retained. |
+| `CoreRules/AdditionRules.v`: exact sums, matrix construction correctness and state decompositions | `CoreRules/AdditionRules.lean`, `CoreRules/AdditionDecompositions.lean`, `DiagramRules/Universality.lean`; reuse of `CoreRules/AdditionControlRules.lean` | [Addition and universality](Contracts.md#addition-and-universality) | Exact matrix addition includes empty and singleton sums. Vector/matrix representation proofs and the source state/spider decompositions use the maintained algebra interfaces. |
+| `DiagramRules/Universality.v`: arbitrary vectors and both arbitrary-matrix constructions | `DiagramRules/Universality.lean` | [Addition and universality](Contracts.md#addition-and-universality) | Unconditional exact representability includes zero, nonunitary and rectangular operators. Exact-real scalar synthesis is mathematical and noncomputable. |
+
+## V7 responsibilities
+
+| Upstream responsibility | Primary Lean home / explicit reuse | Contract | Adaptation |
+| --- | --- | --- | --- |
+| `DiagramRules/Euler.v`: general unitary helpers, 2×2 decomposition and color-exchanged Euler words | `CoreData/EulerDecomposition.lean`, `DiagramRules/Euler.lean`; pinned Mathlib unitary, determinant and inverse APIs below | [Euler decomposition](Contracts.md#euler-decomposition) | Determinant-phase normalization, complex argument and arccos produce a total construction, including diagonal and antidiagonal cases. Exact global phase is retained as a derived scalar graph. |
+| `DiagramRules/CompletenessComp.v`: nine C/N calculation helpers | `DiagramRules/CompletenessComputations.lean`, `DiagramRules/CompletenessCComputations.lean`, `DiagramRules/CompletenessNComputations.lean`, `DiagramRules/CompletenessCHelpers.lean`; actual graphs in `DiagramRules/CompletenessData.lean` | [Named completeness rules](Contracts.md#named-completeness-rules) | Sparse entry formulas retain all source angles and normalizations. C's addition helpers use the actual graph addition interface. |
+| `DiagramRules/Completeness.v`: SUP, E, C, BW and N | `DiagramRules/CompletenessBasic.lean`, `DiagramRules/CompletenessC.lean`, `DiagramRules/CompletenessN.lean`, `DiagramRules/Completeness.lean`; shared graph definitions and calculation helpers | [Named completeness rules](Contracts.md#named-completeness-rules) | Five semantic graph equations retain their source premises and specified factors. No independent inductive derivation system or general completeness metatheorem is asserted. |
+
+Euler's arbitrary-width inverse and determinant helpers reuse
+`Matrix.mem_unitaryGroup_iff'`, `Matrix.det_of_mem_unitary`,
+`CStarRing.norm_of_mem_unitary`, `Matrix.inv_eq_left_inv` and
+`Matrix.det_ne_zero_of_left_inverse` from the pinned Mathlib unitary-group,
+C*-algebra and nonsingular-inverse modules. The local matrix argument specializes
+these foundations to the 2×2 graph client.
+
+## V8 public entries
+
+| Upstream responsibility | Primary Lean home / explicit reuse | Contract | Adaptation |
+| --- | --- | --- | --- |
+| `CoreData/CoreData.v`: public data entry | `CoreData.lean` | [Architecture](Architecture.md) | Public Lean imports expose maintained concrete data modules. |
+| `CoreRules/CoreRules.v`: public core-rule entry | `CoreRules.lean` | [Architecture](Architecture.md) | Public Lean imports expose maintained core contracts and proved rule families. |
+| `DiagramRules/DiagramRules.v`: public diagram-rule entry | `DiagramRules.lean` | [Architecture](Architecture.md) | Public Lean imports expose universality, Euler and the named rules as well as bialgebra. |
+
+These rows account for all 56 pinned `.v` source paths, including aggregate entries.
+Shared implementations and upstream reuse are explicit; this is a responsibility
+ledger rather than a claim of identical declaration counts or cross-language proof.
 
 IDE visualization, separate ViCAR/TensorRocq projects, an e-graph engine and a
 PyZX-scale optimizer are separate scopes. A proof of the five completeness-named
