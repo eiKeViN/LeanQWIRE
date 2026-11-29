@@ -117,11 +117,77 @@ phase-general Hopf and copy equations, and the π-red-state row-product contract
 These are exact complex-matrix identities. Finite numerical regressions supplement
 their universally quantified Lean proofs.
 
+## Spider rules
+
+Same-color fusion holds for arbitrary external arities and real phases when the
+connecting block has positive width. The zero-connection case retains the two
+independent rank-two terms; it cannot be rewritten to one fused spider. Growth,
+phase appendices, splitting, dominated and crossing fusion preserve spectator
+blocks and explicit arithmetic boundary transports. The red families follow from
+the exact Hadamard/color-swap bridge.
+
+Arbitrary wire-equivalence matrices and certified structural permutations are
+absorbed at either spider boundary. Compact wrapping, internal cup/cap absorption,
+single-wire bending and self-loop removal retain their exact unnormalized semantics.
+Arbitrary state/effect operands pass through spiders bilinearly, using transpose
+without complex conjugation. Angles are periodic under every integer multiple of
+2π, including negative multiples. All these interfaces include empty external blocks.
+
+## Mixed-color rules
+
+Copying a state with phase `r * π` retains the source's coefficient depending on
+the natural multiplier, output width and arbitrary target phase. `ZX.stateCopyFactor`
+names that specified coefficient, and its nonzero property is proved. Output width zero
+is included. π-phase movement negates the opposite spider's phase and exposes its
+specified nonzero scalar rather than dropping it.
+
+Bialgebra equations concern actual graphs and retain their √2 or inverse-√2 factors.
+Hopf contraction has a factor 1/2 for each pair of shared wires; general parity
+and vertical forms retain external arities, real phases and spectator bypasses.
+Basis-state actions, NOT/Hadamard duality, uniform-state splitting/permutation and
+triangle cancellation are exact matrix identities. Repeated merging includes the
+empty tensor product and arbitrary finite wire reorderings.
+
+## Gate graphs
+
+`ZX.rzGate α` uses the source phase-shift convention `diag(1, exp(iα))`.
+The source ZXZ Hadamard has the specified factor `exp(iπ/4)` relative to the
+normalized H box. Raw forward/reverse CNOT graphs, including their source R forms,
+denote `1/√2` times the corresponding unitary matrices. `cnotNormalized` and its
+reverse form add an explicit finite √2 scalar graph and denote the exact SQIR CNOT.
+Control reversal, swap conjugation and basis-action laws retain these factors.
+
+## SQIR import
+
+`ZX.ingestGate` and `ingestCircuit` reuse actual `SQIR.Gate` and `SQIR.Circuit`.
+Their matrices equal the existing SQIR matrices exactly. Rational phase parameter
+`q` is converted to the real angle `q * π`. Local placement also accepts arbitrary
+one-wire graphs, including real-angle phase gates, nonunitary maps and zero maps.
+Generated finite wire permutations implement placement at actual coordinates;
+CNOT accepts any distinct finite control/target pair, in either direction, with
+arbitrary spectators. Empty circuits are identity maps, including width zero.
+
+`ingestGateRaw` and `ingestCircuitRaw` retain the source CNOT graph normalization.
+For any circuit the raw matrix is `(1/√2)^cnotCount` times its SQIR matrix. Append
+and dagger laws preserve that distinction. Checked raw circuits and opcode/operand
+lists accept exactly the required arity, in-range positions and distinct CNOT
+operands. Failure returns `none`; unlike the source natural-number fallback, an
+invalid operand is not silently interpreted as an identity gate.
+
+## Source examples
+
+The Bell resource is exactly the unnormalized cup. Both literal source teleportation
+graphs equal an identity wire for every natural outcome label, including the
+Boolean measurement labels. Bell-effect and general rectangular yanking equations
+are proved separately. These contracts concern selected linear branches and
+unnormalized resources; they do not assert measured-program probabilities or CPTP
+semantics. The raw three-CNOT graph is `1/(2√2)` times swap, while the composition
+of three normalized gates is exactly swap.
+
 ## Trust and current boundaries
 
 The full project axiom audit checks transitive dependencies and permits only the
 project's standard foundational axioms. There are no added proof holes or unproved
-rewrite rules. Remaining general spider rules, circuit ingestion and higher
-universality/completeness-rule packages follow
+rewrite rules. Higher universality/completeness-rule packages follow
 according to the source map. Exact-real semantic definitions do not by themselves
 provide efficient numerical execution.

@@ -24,3 +24,12 @@ public import VyZX.CoreRules.GadgetChoi
 public import VyZX.CoreRules.ScalarAutomation
 public import VyZX.CoreRules.SemanticComputations
 public import VyZX.CoreRules.StateRules
+public import VyZX.CoreRules.SpiderRulesCrossing
+public import VyZX.CoreRules.SpiderGeometry
+public import VyZX.CoreRules.SpiderBending
+public import VyZX.CoreRules.SpiderPush
+public import VyZX.CoreRules.SpiderCompact
+public import VyZX.CoreRules.SpiderStatesAdvanced
+public import VyZX.CoreRules.SpiderStatesDuality
+public import VyZX.CoreRules.MixedCopy
+public import VyZX.CoreRules.RepeatRules

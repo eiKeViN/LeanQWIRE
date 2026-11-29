@@ -13,3 +13,8 @@ regression investigation; use the component guides for current contracts and com
 
 - For VyZX V3 compact duality, scalar synthesis, basis rules and independent acceptance,
   read [VyZX V3 review](2026-11-29-VyZX-V3.md).
+
+- For general spider/mixed-color rules and their independent checkpoint, read
+  [VyZX V4 review](2026-11-29-VyZX-V4.md).
+- For gates, actual SQIR import, source examples and joint whole-project acceptance,
+  read [VyZX V5 review](2026-11-29-VyZX-V5.md).
