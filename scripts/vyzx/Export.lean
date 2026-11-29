@@ -1,6 +1,9 @@
 import VyZX.CoreData.ZXCore
 import VyZX.CoreData.Triangle
 import VyZX.CoreData.StackSemantics
+import VyZX.CoreData.Gadgets
+import VyZX.CoreData.States
+import VyZX.CoreRules.ChoiJamiolkowski
 import VyZX.Permutations.CertifiedSynthesis
 import VyZX.Permutations.Blocks
 import VyZX.Permutations.Boundary
@@ -65,6 +68,25 @@ theorem denote_middle (a b c d : Nat) :
     (ZX.middleSwap a b c d).denote = wireEquivalenceMatrix
       ((middleWitness a b c d).permutation.trans (finCongr (middleWitness a b c d).boundary)) :=
   (middleWitness a b c d).denote
+
+theorem scalarSqrt2_entry (y x : SQIR.Register 0) :
+    ZX.scalarSqrt2.denote y x = (Real.sqrt 2 : ℂ) := by
+  rw [ZX.scalar_entry, ZX.constValue_scalarSqrt2]
+
+theorem scalarHalf_entry (y x : SQIR.Register 0) :
+    ZX.scalarHalf.denote y x = (2 : ℂ)⁻¹ := by
+  rw [ZX.scalar_entry, ZX.constValue_scalarHalf]
+
+theorem scalarTwo_entry (y x : SQIR.Register 0) : ZX.scalarTwo.denote y x = 2 := by
+  rw [ZX.scalar_entry, ZX.constValue_scalarTwo]
+
+theorem scalarPhase_entry (α : ℝ) (y x : SQIR.Register 0) :
+    (ZX.scalarPhase α).denote y x = phase α := by
+  rw [ZX.scalar_entry, ZX.constValue_scalarPhase]
+
+theorem scalarSqrt2Pow_entry (n : Nat) (y x : SQIR.Register 0) :
+    (ZX.scalarSqrt2Pow n).denote y x = (Real.sqrt 2 : ℂ) ^ n := by
+  rw [ZX.scalar_entry, ZX.constValue_scalarSqrt2Pow]
 
 meta def arithmeticTree (e : Expr) : (fuel : Nat) → MetaM Json
   | 0 => throwError "arithmetic expression exceeded recursion budget"
@@ -145,14 +167,23 @@ meta def exportEntry (e : Expr) : MetaM Json := do
       ``Nat.testBit, ``Matrix.kroneckerMap, ``finSumFinEquiv,
       ``wirePermutationMatrix, ``wireEquivalenceMatrix, ``wireRegister,
       ``blockPermutation, ``ZX.blockSwap, ``ZX.gapSwap, ``ZX.middleSwap,
-      ``ZX.nStack, ``ZX.nStack1, ``ZX.cast, ``registerCast] do
+      ``ZX.nStack, ``ZX.nStack1, ``ZX.cast, ``registerCast,
+      ``ZX.nestedPairState, ``ZX.nestedPairEffect, ``ZX.stackedCups, ``ZX.stackedCaps] do
     thms ← thms.addDeclToUnfold name
   for name in [``Matrix.unitaryPerm_apply, ``Matrix.mul_apply, ``Matrix.one_apply,
       ``funext_iff, ``Fin.forall_fin_succ] do
     thms ← thms.addConst name
   for name in [``ZX.denote_ofPermutation,
       ``ZX.denote_transposition, ``ZX.denote_triangle, ``ZX.denote_triangleLeft,
-      ``denote_gap, ``denote_middle] do
+      ``denote_gap, ``denote_middle, ``scalarSqrt2_entry, ``scalarHalf_entry,
+      ``scalarTwo_entry, ``scalarPhase_entry, ``scalarSqrt2Pow_entry,
+      ``ZX.denote_scalarInvSqrt2, ``ZX.denote_pairState_apply,
+      ``ZX.denote_pairEffect_apply, ``ZX.denote_procToState_apply,
+      ``ZX.denote_stateToProc_apply, ``ZX.denote_nestedPairState_apply,
+      ``ZX.denote_nestedPairEffect_apply, ``ZX.denote_stackedCups_apply,
+      ``ZX.denote_stackedCaps_apply, ``ZX.pair_loop_apply,
+      ``ZX.denote_state0, ``ZX.denote_state1, ``ZX.denote_statePlus,
+      ``ZX.denote_stateMinus, ``ZX.denote_basisState, ``ZX.denote_uniformState] do
     thms ← thms.addConst name (post := false)
   let ctx ← Simp.mkContext { maxSteps := 1000000, unfoldPartialApp := true, decide := true }
     (simpTheorems := #[thms])
@@ -247,3 +278,66 @@ open VyZX VyZXExport
 #zx_export "block_empty_right" 3 3 (ZX.blockSwap 3 0)
 #zx_export "gap_unequal" 4 4 (ZX.gapSwap 1 1 2)
 #zx_export "middle_empty" 4 4 (ZX.middleSwap 1 1 2 0)
+
+-- These scalar fixtures use concrete primitive-generator paths. The general
+-- polar `ofConst` construction is covered by universal kernel clients separately.
+#zx_export "scalar_zero_primitive" 0 0 (ZX.zSpider 0 0 Real.pi)
+#zx_export "scalar_one_primitive" 0 0 ZX.empty
+#zx_export "scalar_minus_one_primitive" 0 0 (ZX.scalarPhase Real.pi)
+#zx_export "scalar_i_primitive" 0 0 (ZX.scalarPhase (Real.pi / 2))
+#zx_export "scalar_inverse_root" 0 0 ZX.scalarInvSqrt2
+#zx_export "scalar_two" 0 0 ZX.scalarTwo
+#zx_export "scalar_root" 0 0 ZX.scalarSqrt2
+#zx_export "scalar_half" 0 0 ZX.scalarHalf
+#zx_export "scalar_root_power_three" 0 0 (ZX.scalarSqrt2Pow 3)
+#zx_export "scalar_general_primitive" 0 0
+  ((ZX.xSpider 0 1 (Real.pi / 3)).compose (ZX.zSpider 1 0 (Real.pi / 5)))
+
+#zx_export "pair_state_zero" 0 0 (ZX.pairState 0)
+#zx_export "pair_effect_zero" 0 0 (ZX.pairEffect 0)
+#zx_export "pair_state_two" 0 4 (ZX.pairState 2)
+#zx_export "pair_effect_two" 4 0 (ZX.pairEffect 2)
+#zx_export "nested_pair_state_two" 0 4 (ZX.nestedPairState 2)
+#zx_export "nested_pair_effect_two" 4 0 (ZX.nestedPairEffect 2)
+#zx_export "stacked_cups_two" 0 4 (ZX.stackedCups 2)
+#zx_export "stacked_caps_two" 4 0 (ZX.stackedCaps 2)
+#zx_export "stacked_cups_three" 0 6 (ZX.stackedCups 3)
+#zx_export "pair_closure_two" 0 0 ((ZX.pairState 2).compose (ZX.pairEffect 2))
+#zx_export "pair_yank_two" 2 2
+  (((ZX.pairState 2).stack (ZX.wires 2)).compose ((ZX.wires 2).stack (ZX.pairEffect 2)))
+
+#zx_export "choi_rectangular" 0 3
+  (((ZX.zSpider 2 1 (Real.pi / 3)).compose ZX.box).procToState)
+#zx_export "choi_rectangular_roundtrip" 2 1
+  (((ZX.zSpider 2 1 (Real.pi / 3)).compose ZX.box).procToState.stateToProc)
+#zx_export "state_process_rectangular" 1 2
+  (ZX.stateToProc (n := 1) (m := 2)
+    ((ZX.zSpider 0 1 (Real.pi / 7)).stack (ZX.xSpider 0 2 (Real.pi / 3))))
+#zx_export "state_roundtrip_rectangular" 0 3
+  ((ZX.stateToProc (n := 1) (m := 2)
+    ((ZX.zSpider 0 1 (Real.pi / 7)).stack (ZX.xSpider 0 2 (Real.pi / 3)))).procToState)
+#zx_export "choi_effect_transpose" 0 1 ((ZX.zSpider 1 0 (Real.pi / 2)).procToState)
+#zx_export "choi_effect_conjugate" 0 1
+  ((ZX.zSpider 1 0 (Real.pi / 2)).conjugate.procToState)
+#zx_export "choi_zero_input" 0 2 ((ZX.zSpider 0 2 (Real.pi / 7)).procToState)
+#zx_export "choi_zero_output" 0 2 ((ZX.zSpider 2 0 (Real.pi / 7)).procToState)
+#zx_export "choi_vacuum" 0 0 ZX.empty.procToState
+
+#zx_export "state_zero" 0 1 ZX.state0
+#zx_export "state_one" 0 1 ZX.state1
+#zx_export "state_plus" 0 1 ZX.statePlus
+#zx_export "state_minus" 0 1 ZX.stateMinus
+#zx_export "state_basis_010" 0 3 (ZX.basisState ![false, true, false])
+#zx_export "state_basis_vacuum" 0 0 (ZX.basisState (fun q : Fin 0 => q.elim0))
+#zx_export "state_uniform_vacuum" 0 0 (ZX.uniformState 0)
+#zx_export "state_uniform_three" 0 3 (ZX.uniformState 3)
+
+#zx_export "hopf_zx_phased" 1 1
+  ((ZX.zSpider 1 2 (Real.pi / 3)).compose (ZX.xSpider 2 1 (-Real.pi / 5)))
+#zx_export "hopf_xz_phased" 1 1
+  ((ZX.xSpider 1 2 (Real.pi / 3)).compose (ZX.zSpider 2 1 (-Real.pi / 5)))
+#zx_export "red_pair_pi" 0 2 (ZX.xSpider 0 2 Real.pi)
+#zx_export "copy_green_state" 0 1
+  ((ZX.zSpider 0 1 0).compose (ZX.xSpider 1 1 (Real.pi / 7)))
+#zx_export "copy_red_state" 0 1
+  ((ZX.xSpider 0 1 0).compose (ZX.zSpider 1 1 (Real.pi / 7)))

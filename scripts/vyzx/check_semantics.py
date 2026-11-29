@@ -80,10 +80,42 @@ def wire_permutation(forward: list[int]) -> Matrix:
     return result
 
 
+def pair_state(width: int, layout: str = "parallel") -> Matrix:
+    """Independent pair matchings: block-parallel, nested, or adjacent pairs."""
+    result = [[0j] for _ in range(2 ** (2 * width))]
+    for word in range(2 ** width):
+        bits = [(word >> (width - q - 1)) & 1 for q in range(width)]
+        if layout == "parallel":
+            joined = bits + bits
+        elif layout == "nested":
+            joined = bits + list(reversed(bits))
+        elif layout == "adjacent":
+            joined = [bit for value in bits for bit in (value, value)]
+        else:
+            raise ValueError(f"unknown pair layout: {layout}")
+        row = 0
+        for value in joined:
+            row = 2 * row + value
+        result[row][0] = 1
+    return result
+
+
+def process_to_state(a: Matrix) -> Matrix:
+    """Input labels precede output labels; bending is bilinear, without conjugation."""
+    return [[a[row][column]] for column in range(len(a[0])) for row in range(len(a))]
+
+
+def state_to_process(state: Matrix, inputs: int, outputs: int) -> Matrix:
+    assert len(state) == 2 ** (inputs + outputs) and len(state[0]) == 1
+    return [[state[column * (2 ** outputs) + row][0]
+             for column in range(2 ** inputs)] for row in range(2 ** outputs)]
+
+
 def expected_matrices() -> dict[str, Matrix]:
     pi = math.pi
     asymmetric = multiply(z_spider(1, 1, pi / 3), H)
     rectangular = multiply(H, z_spider(2, 1, pi / 3))
+    state_rectangle = tensor(z_spider(0, 1, pi / 7), x_spider(0, 2, pi / 3))
     return {
         "empty": [[1]],
         "wire": identity(2),
@@ -119,6 +151,52 @@ def expected_matrices() -> dict[str, Matrix]:
         "block_empty_right": identity(8),
         "gap_unequal": wire_permutation([3, 2, 0, 1]),
         "middle_empty": wire_permutation([0, 3, 1, 2]),
+        "scalar_zero_primitive": [[0]],
+        "scalar_one_primitive": [[1]],
+        "scalar_minus_one_primitive": [[-1]],
+        "scalar_i_primitive": [[1j]],
+        "scalar_inverse_root": [[1 / math.sqrt(2)]],
+        "scalar_two": [[2]],
+        "scalar_root": [[math.sqrt(2)]],
+        "scalar_half": [[0.5]],
+        "scalar_root_power_three": [[math.sqrt(2) ** 3]],
+        "scalar_general_primitive": [[(1 + cmath.exp(1j * pi / 3) + cmath.exp(1j * pi / 5)
+                                        - cmath.exp(1j * (pi / 3 + pi / 5))) / math.sqrt(2)]],
+        "pair_state_zero": [[1]],
+        "pair_effect_zero": [[1]],
+        "pair_state_two": pair_state(2),
+        "pair_effect_two": transpose(pair_state(2)),
+        "nested_pair_state_two": pair_state(2, "nested"),
+        "nested_pair_effect_two": transpose(pair_state(2, "nested")),
+        "stacked_cups_two": pair_state(2, "adjacent"),
+        "stacked_caps_two": transpose(pair_state(2, "adjacent")),
+        "stacked_cups_three": pair_state(3, "adjacent"),
+        "pair_closure_two": [[4]],
+        "pair_yank_two": identity(4),
+        "choi_rectangular": process_to_state(rectangular),
+        "choi_rectangular_roundtrip": rectangular,
+        "state_process_rectangular": state_to_process(state_rectangle, 1, 2),
+        "state_roundtrip_rectangular": state_rectangle,
+        "choi_effect_transpose": [[1], [1j]],
+        "choi_effect_conjugate": [[1], [-1j]],
+        "choi_zero_input": z_spider(0, 2, pi / 7),
+        "choi_zero_output": transpose(z_spider(2, 0, pi / 7)),
+        "choi_vacuum": [[1]],
+        "state_zero": [[1], [0]],
+        "state_one": [[0], [1]],
+        "state_plus": [[1 / math.sqrt(2)], [1 / math.sqrt(2)]],
+        "state_minus": [[1 / math.sqrt(2)], [-1 / math.sqrt(2)]],
+        "state_basis_010": [[complex(index == 2)] for index in range(8)],
+        "state_basis_vacuum": [[1]],
+        "state_uniform_vacuum": [[1]],
+        "state_uniform_three": [[1]] * 8,
+        "hopf_zx_phased": [[value / 2 for value in row] for row in
+                            multiply(x_spider(0, 1, -pi / 5), z_spider(1, 0, pi / 3))],
+        "hopf_xz_phased": [[value / 2 for value in row] for row in
+                            multiply(z_spider(0, 1, -pi / 5), x_spider(1, 0, pi / 3))],
+        "red_pair_pi": [[0], [1], [1], [0]],
+        "copy_green_state": [[1], [1]],
+        "copy_red_state": [[math.sqrt(2)], [0]],
     }
 
 

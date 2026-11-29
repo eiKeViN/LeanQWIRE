@@ -36,3 +36,14 @@ entry count are printed by the checker; its maximum absolute entry error must be
 most `1e-10`. Wrong sequence order and nonunit scalar factors have explicit negative
 checks. This tolerance is finite evidence only; the universal statements are Lean
 matrix theorems. Optional `--output PATH` checks an already saved exporter transcript.
+
+The scalar fixtures use explicit primitive graphs for zero, one, negative one, i,
+1/√2, 2 and a mixed-angle complex scalar. Arbitrary `ZX.ofConst c` uses noncomputable
+exact-real choices; review its actual graph construction and universal semantic theorem,
+then check the named exact clients in `Tests.VyZX.Scalars`. The numerical checker does
+not provide an executable implementation of that mathematical choice.
+
+Compact fixtures distinguish same-order blocks, reversed blocks and adjacent pairs.
+Rectangular process/state conversions use independently reshaped input-first matrices;
+complex examples distinguish bilinear transpose from conjugation. Width-zero fixtures
+retain the one vacuum amplitude and compact closure retains the factor `2^n`.

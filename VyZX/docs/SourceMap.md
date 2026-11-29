@@ -3,8 +3,9 @@
 Upstream: [inQWIRE/VyZX, 10f8c16741952dbaa2bb7a73e13767945e696b8f](https://github.com/inQWIRE/VyZX/tree/10f8c16741952dbaa2bb7a73e13767945e696b8f).
 This fixed tree has 56 Rocq/Coq `.v` files and 19,740 physical source lines.
 
-Current implementation work covers V1 (syntax and semantic foundations) and V2
-(structural equations and finite-wire permutations). Source folders name maintenance
+Current implementation work covers V1 (syntax and semantic foundations), V2
+(structural equations and finite-wire permutations) and V3 (compact duality, scalars
+and basis states). Source folders name maintenance
 responsibility; their Coq aggregate-import graph is not copied into Lean. This map
 records semantic responsibility, not a machine-checked translation between languages.
 [Contracts](Contracts.md) owns representation and guarantee details.
@@ -38,14 +39,28 @@ records semantic responsibility, not a machine-checked translation between langu
 | `Permutations/ZXpermFacts.v`: inverse/composition/block/naturality families | `Permutations/Matrix.lean`, `Permutations/Extraction.lean`, `Permutations/Boundary.lean`, `Permutations/Synthesis.lean`, `Permutations/Blocks.lean`, `Permutations/Coherence.lean`, `Permutations/Faithfulness.lean` | [Structural clients](Contracts.md#structural-clients) | Generic finite-equivalence algebra absorbs source helper families. Applicable boundaries and source-specific convenience wrappers remain explicit. |
 | `Permutations/ZXpermAutomation.v`: certified permutation reasoning | `Permutations/Extraction.lean`, `CoreRules/Automation.lean` | [Structural clients](Contracts.md#structural-clients) | Finite permutation computation is reflected through proved matrix semantics. |
 
+## V3 responsibilities
+
+| Upstream responsibility | Primary Lean home / explicit reuse | Contract | Adaptation |
+| --- | --- | --- | --- |
+| `CoreData/CapCup.v`: generalized pair constructors | `CoreData/CapCup.lean` | [Compact duality](Contracts.md#compact-duality) | Pair two same-order contiguous blocks; retain separate reversed-block and adjacent-pair layouts. Source `n_cap` is the state and `n_cup` the effect, opposite its primitive naming. |
+| `CoreData/Gadgets.v`: scalar generators, arbitrary constants, scale and zero | `CoreData/ScalarGenerators.lean`, `CoreData/ScalarDecomposition.lean`, `CoreData/Gadgets.lean` | [Scalar graphs](Contracts.md#scalar-graphs) | Archimedean power bounds, arccos and complex polar decomposition replace log/floor. Every result is an ordinary ten-constructor graph, including zero. |
+| `CoreData/States.v`: process/state constructors, basis and uniform states | `CoreData/Choi.lean`, `CoreData/States.lean` | [Compact duality](Contracts.md#compact-duality), [basis states](Contracts.md#basis-states) | Boolean-register labels replace natural-number encodings and out-of-range cases. |
+| `CoreRules/SwapRules.v`: routing growth, transforms and swap pullthrough | `CoreRules/SwapRules.lean`, `CoreRules/RoutingGrowth.lean`; V2 permutation synthesis, coherence and block naturality | [Structural clients](Contracts.md#structural-clients) | Exact finite-map equations replace source pullback arithmetic and graph-shape identities. Generic naturality covers both spider colors at every phase. |
+| `CoreRules/CapCupRules.v`: generalized pair semantics, yanking and bending | `CoreRules/CapCupRules.lean`, `CoreRules/PairSplit.lean`, `CoreRules/PairNaturality.lean`, `CoreRules/StackedPairs.lean`, `CoreRules/NestedPairs.lean`, `CoreRules/PairContractions.lean`; `CoreRules/ChoiJamiolkowski.lean` for yanking | [Compact duality](Contracts.md#compact-duality) | Finite-register contraction replaces flat-index sum arithmetic; normalization and each wire layout remain explicit. Four-map naturality quantifies over independent rectangular diagrams. Direct transpose contractions also cover arbitrary matrices. |
+| `CoreRules/ChoiJamiolchosky.v`: reversible process/state conversion and context laws | `CoreData/Vectorization.lean`, `CoreRules/ChoiJamiolkowski.lean` | [Compact duality](Contracts.md#compact-duality) | Reuse Mathlib column vectorization and Kronecker/vector identities through register reindexing. Both roundtrips retain exact amplitudes. |
+| `CoreRules/GadgetRules.v`: scalar algebra and relation transport | `CoreRules/GadgetRules.lean`, `CoreRules/GadgetChoi.lean`, `CoreRules/ScalarAutomation.lean` | [Scalar graphs](Contracts.md#scalar-graphs) | General complex scaling laws; cancellation explicitly requires a nonzero scalar. Scalar proof helpers consume proved semantic equations. |
+| `CoreRules/StateRules.v`: basis amplitudes, split/merge and extensionality | `CoreRules/StateRules.lean` | [Basis states](Contracts.md#basis-states) | Arbitrary-width basis clients include the unique empty assignment. |
+| `CoreRules/SemanticsComp.v`: small-generator matrix computations | `CoreRules/SemanticComputations.lean`; existing `CoreData/Triangle.lean` | [Generator computations](Contracts.md#generator-computations) | Entrywise formulas quantify over real angles; duplicated source facts share one Lean home. |
+| `CoreRules/ScalarSemanticsComp.v`: phase-general Hopf, copy and contraction identities | `CoreRules/SemanticComputations.lean` | [Generator computations](Contracts.md#generator-computations) | Exact amplitudes and arbitrary row operands are retained. These source-specific low-arity rules are included in V3. |
+
 ## Later packages
 
-V3 covers the remaining `CoreData/CapCup.v`, `Gadgets.v`, `States.v` and corresponding
-cup/cap, scalar, state and Choi rules. V4 covers remaining general spider/mixed-color
+V4 covers remaining general spider/mixed-color
 and bialgebra rules. V5 covers gates, SQIR ingestion and source application examples.
 V6 covers controlizers, addition and arbitrary-matrix universality. V7 covers Euler
 and the five named rules in `Completeness.v`; V8 completes aggregate/source/client
-review. These packages are not covered by current V1/V2 status.
+review. These packages are not covered by current V1–V3 status.
 
 IDE visualization, separate ViCAR/TensorRocq projects, an e-graph engine and a
 PyZX-scale optimizer are separate scopes. A proof of the five completeness-named

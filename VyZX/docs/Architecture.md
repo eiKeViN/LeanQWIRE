@@ -17,6 +17,17 @@ use concrete leaves, keeping the mathematical basis usable without high-level ru
 structural permutation graphs and extracts their wire action. Coherence/naturality
 and proof-generating automation build on these bridges.
 
+`CoreData/ScalarGenerators` proves the small scalar graphs independently of
+arbitrary scalar synthesis. `ScalarDecomposition` contains the exact complex
+factorization; `Gadgets` combines them and derives scale/zero. This split lets
+basis states use explicit normalization without importing all scalar rule clients.
+
+`CoreData/CapCup` constructs the three compact layouts through verified wire
+synthesis. `Choi` defines actual bending graphs. `Vectorization` reuses Mathlib's
+matrix vectorization and Kronecker identity; `CoreRules/ChoiJamiolkowski` bridges
+those operations to graph semantics. Compact contraction, scalar algebra, basis
+extensionality and small-generator computations have separate rule modules.
+
 The public `VyZX` facade exposes the implemented library. Test modules live under
 `Tests/VyZX`, and actual-output validation programs under `scripts/vyzx`.
 [Contracts](Contracts.md) owns conventions; [Source map](SourceMap.md) owns scope.

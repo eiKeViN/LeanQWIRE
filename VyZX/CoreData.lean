@@ -8,3 +8,8 @@ public import VyZX.CoreData.XSpiderSemantics
 public import VyZX.CoreData.StackSemantics
 public import VyZX.CoreData.Triangle
 public import VyZX.CoreData.Transformations
+public import VyZX.CoreData.CapCup
+public import VyZX.CoreData.Choi
+public import VyZX.CoreData.Vectorization
+public import VyZX.CoreData.Gadgets
+public import VyZX.CoreData.States

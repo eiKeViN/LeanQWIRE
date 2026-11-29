@@ -10,3 +10,17 @@ public import VyZX.CoreRules.Wires
 public import VyZX.CoreRules.Automation
 
 public import VyZX.CoreRules.Associators
+public import VyZX.CoreRules.SwapRules
+public import VyZX.CoreRules.RoutingGrowth
+public import VyZX.CoreRules.CapCupRules
+public import VyZX.CoreRules.PairSplit
+public import VyZX.CoreRules.PairNaturality
+public import VyZX.CoreRules.StackedPairs
+public import VyZX.CoreRules.NestedPairs
+public import VyZX.CoreRules.PairContractions
+public import VyZX.CoreRules.ChoiJamiolkowski
+public import VyZX.CoreRules.GadgetRules
+public import VyZX.CoreRules.GadgetChoi
+public import VyZX.CoreRules.ScalarAutomation
+public import VyZX.CoreRules.SemanticComputations
+public import VyZX.CoreRules.StateRules

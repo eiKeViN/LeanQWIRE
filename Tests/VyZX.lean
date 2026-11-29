@@ -6,3 +6,7 @@ module
 
 public import Tests.VyZX.Semantics
 public import Tests.VyZX.Permutations
+public import Tests.VyZX.Scalars
+public import Tests.VyZX.Compact
+public import Tests.VyZX.States
+public import Tests.VyZX.Routing
