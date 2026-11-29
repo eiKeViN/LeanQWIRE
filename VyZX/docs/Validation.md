@@ -58,3 +58,14 @@ operators. Coordinate labels remain explicit, including both CNOT directions,
 nonadjacent operands and rational multiples of π. Circuit fixtures accumulate the
 factor for every raw CNOT. Bell/teleportation fixtures evaluate the literal selected
 linear branches; numerical identity does not establish a measured-program probability.
+
+Controlizer checks distinguish the prescribed all-ones zero-control column from
+the normalized Choi one-control column. Addition checks must also distinguish its
+zero-control column from the number two; a correct sum of one-control columns
+alone does not establish the controlled-state contract. Matrix synthesis and
+Euler angle selection use noncomputable exact-real choices, so their unrestricted
+guarantees are checked through the universal Lean theorems and public clients.
+Numerical fixtures use explicit finite graphs and angles and do not execute those
+mathematical choices. Completeness-named rule fixtures retain source scalar factors
+and N's complex premise; they supplement the semantic equations rather than a
+general derivability theorem.

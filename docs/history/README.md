@@ -18,3 +18,9 @@ regression investigation; use the component guides for current contracts and com
   [VyZX V4 review](2026-11-29-VyZX-V4.md).
 - For gates, actual SQIR import, source examples and joint whole-project acceptance,
   read [VyZX V5 review](2026-11-29-VyZX-V5.md).
+- For recursive controlizers, derived addition and both matrix constructions,
+  read [VyZX V6 review](2026-11-29-VyZX-V6.md).
+- For universal 2×2 Euler decomposition and the five named source rules,
+  read [VyZX V7 review](2026-11-29-VyZX-V7.md).
+- For the complete source ledger, public clients and joint final verification,
+  read [VyZX V8 acceptance](2026-11-29-VyZX-V8.md).

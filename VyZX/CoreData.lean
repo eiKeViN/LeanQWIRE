@@ -13,3 +13,6 @@ public import VyZX.CoreData.Choi
 public import VyZX.CoreData.Vectorization
 public import VyZX.CoreData.Gadgets
 public import VyZX.CoreData.States
+public import VyZX.CoreData.Controlizer
+public import VyZX.CoreData.Addition
+public import VyZX.CoreData.EulerDecomposition

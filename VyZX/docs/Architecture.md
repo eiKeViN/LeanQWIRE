@@ -43,6 +43,28 @@ normalized/raw semantics; `Operands` supplies the checked source-style list boun
 `Examples/Bell`, `Teleportation` and `ThreeCNOTs` are actual downstream graph clients.
 `RepeatRules` gives the former provisional repetition and H-context helpers a formal home.
 
+`Controlizer` constructs the recursive control graphs. `ControlizerContracts`
+exposes the two matrix columns; finite seeds and generic composition/stack
+contractions are proved separately before `ControlizerRules` closes recursion.
+`ControlizerTransport` handles casts, exact-process congruence and output routing;
+`ControlizerBase` and `ControlizerRecursive` separate primitive adapters from the
+arity and grammar inductions.
+`AdditionControl` supplies its own base-language splitter and register merge;
+`AdditionControlRules` proves both branches without importing matrix universality.
+`Addition` builds normalized graph addition and both matrix constructors, with
+exact algebra in `AdditionRules` and source state decompositions in
+`AdditionDecompositions`. `DiagramRules/Universality` closes their unconditional
+representation theorems.
+
+`EulerDecomposition` contains the 2×2 complex-matrix argument, using the pinned
+Mathlib determinant, unitary, argument and trigonometric APIs. This specialized
+bridge serves ZX clients in the owning component. `DiagramRules/Euler` connects
+the chosen angles to actual graph words. `CompletenessData` defines the source
+graphs independently of their sparse calculations; `CompletenessComputations`,
+`CompletenessCComputations` and `CompletenessNComputations` expose the sparse
+stages, while `CompletenessCHelpers` connects the C stages to graph addition.
+`Completeness` collects the five named equations.
+
 The public `VyZX` facade exposes the implemented library. Test modules live under
 `Tests/VyZX`, and actual-output validation programs under `scripts/vyzx`.
 [Contracts](Contracts.md) owns conventions; [Source map](SourceMap.md) owns scope.

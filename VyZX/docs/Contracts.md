@@ -184,10 +184,79 @@ unnormalized resources; they do not assert measured-program probabilities or CPT
 semantics. The raw three-CNOT graph is `1/(2√2)` times swap, while the composition
 of three normalized gates is exactly swap.
 
+## Controlizers
+
+`ZX.controlizer d` is a recursively constructed ordinary graph with one control input
+and `n+m` outputs for `d : ZX n m`. Its zero-control column is the uniform state
+with every amplitude equal to one. Its one-control column is exactly
+`(√2)^(n+m)` times the input-first Choi vector of `d`. `IsControlledState`,
+`IsControlledScalar` and `IsControlized` distinguish these contracts; neither
+branch is left implicit. `isControlized_iff_source` recovers the source's
+inverse-normalized process equation after unbending the one-control column.
+Exact equality of compiled controlizers is equivalent to exact equality of the
+original processes. Conjugation, transpose and adjoint have corresponding
+clients; transpose explicitly exchanges the Choi boundary blocks.
+
+Composition uses a factor `(1/2)^m` when contracting an internal width `m`;
+parallel composition routes the four input/output blocks explicitly. Seed graphs,
+arbitrary spider arities and phases, recursion, and width zero preserve both
+control branches. These contracts describe linear maps controlled in the source
+sense, rather than unitary controlled gates or measured-program branches.
+
+## Addition and universality
+
+`ZX.add d e` is an ordinary graph with matrix `d.denote + e.denote`. It selects
+the one-control column of `sumControlizer`, supplies the explicit inverse-√2
+normalization for each boundary wire, and unbends the resulting state. For
+controlled inputs, the sum constructor's zero-control column is still one,
+while its one-control column is the sum of the operands' one-control columns.
+The derived splitter and register merge are constructed independently of
+universality, so this construction does not assume its own matrix-representation
+theorem. Finite sums include empty and singleton cases and obey ordinary linear
+algebra under composition, stack and scalar multiplication.
+
+`stateOfVector` prepares every complex vector. `ofMatrix` bends such a vector
+into a process; `ofMatrixDirect` independently sums scaled rank-one basis maps.
+Both have unconditional exact matrix theorems for every `Operator n m`, including
+zero, nonunitary, rectangular and vacuum operators. No arbitrary-matrix constructor
+or representability premise is added to `ZX`. The scalar coefficients use the
+existing exact-real mathematical synthesis; these theorems do not provide an
+efficient executable numerical compiler.
+
+## Euler decomposition
+
+`eulerAngles` and `eulerGraph` decompose every complex 2×2 matrix satisfying
+`Aᴴ * A = 1`. `denote_ofUnitaryOne` exposes the same guarantee on Boolean-register
+operators. The construction removes half the argument of the determinant, recovers
+the SU(2) matrix from its first row, and uses complex argument and arccos to choose
+the angles. Complex argument is total, so diagonal and antidiagonal cases require
+no nonzero-entry premise. The final global phase is retained by a derived scalar
+graph. Color-exchanged ZXZ/XZX words have corresponding semantic conversion laws.
+
+This is a unitary decomposition contract, distinct from arbitrary-matrix
+universality. Its exact-real angle selection is noncomputable; finite matrix
+examples supplement the universally quantified proof.
+
+## Named completeness rules
+
+SUP, E, C, BW and N concern the actual parameterized source graphs. Their helper
+calculations retain the nine C/N source stages and exact scalar factors. C retains
+three independent real angles. N retains six independent real parameters and the
+premise
+`2 * phase θ₃ * cos γ = phase θ₁ * cos α + phase θ₂ * cos β`.
+In particular, N is not restricted to positive cosines, equal phases or a
+single-angle special case. The two reduced state vectors are respectively
+`phase (π/4) * [√2, phase θ₁*cos α + phase θ₂*cos β]` and
+`phase (π/4) * [√2, 2*phase θ₃*cos γ]`, making the role of that premise explicit.
+
+These are proved semantic equations. There is no defined inductive rule calculus
+whose derivations are shown complete, and no claim here that every semantically
+equal pair of diagrams is derivable using these five rules.
+
 ## Trust and current boundaries
 
 The full project axiom audit checks transitive dependencies and permits only the
 project's standard foundational axioms. There are no added proof holes or unproved
-rewrite rules. Higher universality/completeness-rule packages follow
-according to the source map. Exact-real semantic definitions do not by themselves
+rewrite rules. The source map distinguishes responsibility coverage from
+cross-language equivalence and a completeness metatheorem. Exact-real semantic definitions do not by themselves
 provide efficient numerical execution.

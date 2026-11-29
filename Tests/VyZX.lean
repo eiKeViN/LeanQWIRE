@@ -15,3 +15,9 @@ public import Tests.VyZX.Mixed
 public import Tests.VyZX.Gates
 public import Tests.VyZX.Ingest
 public import Tests.VyZX.Examples
+public import Tests.VyZX.Controlizers
+public import Tests.VyZX.Addition
+public import Tests.VyZX.Universality
+public import Tests.VyZX.Euler
+public import Tests.VyZX.Completeness
+public import Tests.VyZX.Acceptance

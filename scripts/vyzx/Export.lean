@@ -12,6 +12,11 @@ import VyZX.Ingest.Operands
 import VyZX.Examples.Bell
 import VyZX.Examples.Teleportation
 import VyZX.Examples.ThreeCNOTs
+import VyZX.CoreRules.ControlizerRules
+import VyZX.DiagramRules.Universality
+import VyZX.DiagramRules.Euler
+import VyZX.DiagramRules.CompletenessCComputations
+import VyZX.DiagramRules.CompletenessNComputations
 import Mathlib.Tactic
 import Lean
 
@@ -43,6 +48,49 @@ noncomputable def bialgebraZXFixture : ZX 2 2 :=
 
 def nonadjacentCircuitFixture : SQIR.Circuit 3 :=
   [.h 0, .phase (1 / 3) 2, .cx 0 2 (by decide), .cx 2 0 (by decide), .cx 0 2 (by decide)]
+
+-- V6 fixtures use literal complex coefficients; no noncomputable choices are evaluated.
+noncomputable def rectangularCoefficient (y : SQIR.Register 2) (x : SQIR.Register 1) : ℂ :=
+  if y 0 then
+    if y 1 then (if x 0 then 1 / 2 else 1 + Complex.I)
+    else (if x 0 then 0 else 2)
+  else if y 1 then (if x 0 then -1 else 0)
+  else (if x 0 then Complex.I else 1)
+
+def effectCoefficient (_ : SQIR.Register 0) (x : SQIR.Register 2) : ℂ :=
+  if x 0 then (if x 1 then 2 else -Complex.I) else (if x 1 then 1 else 0)
+
+def vectorCoefficient (y : SQIR.Register 2) : ℂ :=
+  if y 0 then (if y 1 then -1 else Complex.I) else (if y 1 then 0 else 1)
+
+noncomputable def prefixFixture (k : Nat) : ZX 1 1 :=
+  if k = 0 then ZX.box else if k = 1 then ZX.zSpider 1 1 (Real.pi / 3)
+  else ZX.xSpider 1 1 (-Real.pi / 5)
+
+theorem controlizer_entry {n m : Nat} (d : ZX n m)
+    (y : SQIR.Register (n+m)) (x : SQIR.Register 1) :
+    (ZX.controlizer d).denote y x = if x 0 then
+      (Real.sqrt 2 : ℂ)^(n+m) *
+        d.denote (SQIR.Register.splitAdd n m y).2 (SQIR.Register.splitAdd n m y).1 else 1 := by
+  have hx : x = constant 1 (x 0) := by
+    funext q
+    exact congrArg x (Subsingleton.elim q 0)
+  simpa only [← hx] using
+    (ZX.isControlized_iff_entries d _).mp (ZX.controlizer_correct d) y (x 0)
+
+theorem controlledHalf_export_entry (y : SQIR.Register 0) (x : SQIR.Register 1) :
+    ZX.controlledHalf.denote y x = if x 0 then 1 / 2 else 1 := by
+  have hx : x = constant 1 (x 0) := by
+    funext q
+    exact congrArg x (Subsingleton.elim q 0)
+  simpa only [← hx] using ZX.controlledHalf_entry y (x 0)
+
+theorem twoControlizer_export_entry (y : SQIR.Register 0) (x : SQIR.Register 1) :
+    ZX.twoControlizer.denote y x = if x 0 then 2 else 1 := by
+  have hx : x = constant 1 (x 0) := by
+    funext q
+    exact congrArg x (Subsingleton.elim q 0)
+  simpa only [← hx] using ZX.twoControlizer_entry y (x 0)
 
 @[simp] theorem sum_register_zero (f : SQIR.Register 0 → ℂ) :
     (∑ x, f x) = f (Fin.elim0) := by
@@ -123,7 +171,7 @@ meta def arithmeticTree (e : Expr) : (fuel : Nat) → MetaM Json
   | some ``HDiv.hDiv | some ``Div.div => if args.size <= 6 then return ← binary "div"
   | some ``Neg.neg => if args.size == 3 then return ← unary "neg"
   | some ``Inv.inv => if args.size == 3 then return ← unary "inv"
-  | some ``HPow.hPow | some ``Pow.pow => return ← binary "pow"
+  | some ``HPow.hPow | some ``Pow.pow => if args.size <= 6 then return ← binary "pow"
   | some ``Nat.cast | some ``NatCast.natCast => return ← recur args.back!
   | some ``Complex.ofReal => return ← recur args.back!
   | some ``Complex.I => return toJson "i"
@@ -135,7 +183,14 @@ meta def arithmeticTree (e : Expr) : (fuel : Nat) → MetaM Json
   | some ``Real.cos => return ← unary "cos"
   | some ``Real.exp => return ← unary "exp"
   | some ``Real.pi => return toJson "pi"
-  | some ``Star.star => return ← unary "conj"
+  | some ``Star.star => if args.size == 3 then return ← unary "conj"
+  | some ``DFunLike.coe =>
+    -- A bundled complex conjugation is the same scalar operation as `Star.star`.
+    -- Check the exact endomorphism and its input type; other bundled maps stay unsupported.
+    if args.size == 6 && args[4]!.getAppFn.constName? == some ``starRingEnd then
+      if ← isDefEq (← inferType args.back!) (mkConst ``Complex) then
+        let conjugation ← mkAppOptM ``starRingEnd #[some (mkConst ``Complex), none, none]
+        if ← isDefEq args[4]! conjugation then return ← unary "conj"
   | _ => pure ()
   if let some n := e.rawNatLit? then return toJson n
   let reduced ← withTransparency .reducible (whnf e)
@@ -174,7 +229,7 @@ meta def exportEntry (e : Expr) : MetaM Json := do
       ``hadamards, ``hadamard, ``Qubit.H, ``phase, ``cupMatrix, ``capMatrix,
       ``swapMatrix, ``swapWires, ``constant, ``basis, ``finTwoEquiv,
       ``ZX.transpose, ``ZX.conjugate, ``ZX.adjoint, ``ZX.colorSwap,
-      ``Matrix.transpose, ``Matrix.submatrix, ``SQIR.Register.splitAdd,
+      ``Matrix.transpose, ``Matrix.submatrix, ``Matrix.map, ``SQIR.Register.splitAdd,
       ``SQIR.Register.relabel, ``Matrix.instHMulOfFintypeOfMulOfAddCommMonoid,
       ``Matrix.instMulOfFintypeOfAddCommMonoid, ``dotProduct,
       ``Nat.testBit, ``Matrix.kroneckerMap, ``finSumFinEquiv,
@@ -190,13 +245,21 @@ meta def exportEntry (e : Expr) : MetaM Json := do
       ``SQIR.Circuit.matrix, ``SQIR.Gate.matrix, ``SQIR.qubitUnitary,
       ``SQIR.Register.cnot, ``Qubit.X, ``Qubit.Z,
       ``ZX.bellStatePrep, ``ZX.bellMeasurement, ``ZX.teleportation, ``ZX.teleportation2,
-      ``VyZX.cnotCount, ``VyZX.gateCnotCount] do
+      ``VyZX.cnotCount, ``VyZX.gateCnotCount,
+      ``rectangularCoefficient, ``effectCoefficient, ``vectorCoefficient, ``prefixFixture,
+      ``ZX.ofMatrixDirect, ``ZX.ofMatrix, ``ZX.stateOfVector, ``ZX.zxz, ``ZX.xzx,
+      ``ZX.completenessSupLeft, ``ZX.completenessSupRight, ``ZX.completenessELeft,
+      ``ZX.completenessCLeft, ``ZX.completenessCRight, ``ZX.completenessInject,
+      ``ZX.completenessCDuplicateMerge, ``ZX.completenessBWLeft, ``ZX.completenessBWRight,
+      ``ZX.completenessNLeft, ``ZX.completenessNRight, ``ZX.completenessCosState,
+      ``ZX.completenessQuarterState, ``VyZX.Completeness.redCoefficient] do
     thms ← thms.addDeclToUnfold name
   for name in [``Matrix.unitaryPerm_apply, ``Matrix.mul_apply, ``Matrix.one_apply,
       ``funext_iff, ``Fin.forall_fin_succ, ``Fin.prod_univ_succ,
-      ``Matrix.UnitaryGroup.mul_val, ``Matrix.unitaryAt_apply] do
+      ``Matrix.UnitaryGroup.mul_val, ``Matrix.unitaryAt_apply,
+      ``Finset.sum_range_succ, ``Finset.sum_apply] do
     thms ← thms.addConst name
-  for name in [``ZX.denote_ofPermutation,
+  for name in [``Matrix.add_apply, ``ZX.denote_ofPermutation,
       ``ZX.denote_transposition, ``ZX.denote_triangle, ``ZX.denote_triangleLeft,
       ``denote_gap, ``denote_middle, ``scalarSqrt2_entry, ``scalarHalf_entry,
       ``scalarTwo_entry, ``scalarPhase_entry, ``scalarSqrt2Pow_entry,
@@ -212,7 +275,14 @@ meta def exportEntry (e : Expr) : MetaM Json := do
       ``ZX.denote_cnotNormalized, ``ZX.denote_cnotReverseNormalized,
       ``ZX.denote_ingestGate, ``ZX.denote_ingestGateRaw,
       ``ZX.denote_ingestCircuit, ``ZX.denote_ingestCircuitRaw,
-      ``ZX.denote_placeOne_apply] do
+      ``ZX.denote_placeOne_apply, ``Matrix.unitaryPerm_mul_apply,
+      ``controlizer_entry, ``controlledHalf_export_entry, ``twoControlizer_export_entry,
+      ``ZX.denote_sumControlizer_apply, ``ZX.denote_add, ``ZX.denote_sum,
+      ``ZX.denote_finiteSum, ``ZX.denote_scale, ``ZX.denote_basisRankOne,
+      ``ZX.denote_transpose, ``ZX.denote_conjugate, ``ZX.denote_adjoint,
+      ``VyZX.Completeness.xMerge_entry, ``VyZX.Completeness.cMerge_entry,
+      ``VyZX.Completeness.cLeftFinish_entry, ``VyZX.Completeness.cRightFinish_entry,
+      ``VyZX.Completeness.NBridge_entry] do
     thms ← thms.addConst name (post := false)
   let ctx ← Simp.mkContext { maxSteps := 1000000, unfoldPartialApp := true, decide := true }
     (simpTheorems := #[thms])
@@ -256,7 +326,10 @@ elab "#zx_export " label:str n:num m:num diagram:term : command => do
         entries := entries.push (← exportEntry expr)
     let record := Json.mkObj [("name", toJson label.getString),
       ("inputs", toJson nVal), ("outputs", toJson mVal), ("entries", toJson entries)]
-    logInfo m!"ZXJSON {record.compress}"
+    liftM (m := IO) (n := TermElabM) do
+      let output ← IO.getStdout
+      output.putStrLn s!"ZXJSON {record.compress}"
+      output.flush
 
 end VyZXExport
 
@@ -447,3 +520,71 @@ open VyZX VyZXExport
 #zx_export "teleportation2_10" 1 1 (ZX.teleportation2 1 0)
 #zx_export "teleportation2_11" 1 1 (ZX.teleportation2 1 1)
 #zx_export "teleportation2_23" 1 1 (ZX.teleportation2 2 3)
+
+-- V6: both control columns, exact sums and the two ordinary-graph matrix constructions.
+#zx_export "control_empty" 1 0 (ZX.controlizer ZX.empty)
+#zx_export "control_nullary_zero" 1 0 (ZX.controlizer (ZX.zSpider 0 0 Real.pi))
+#zx_export "control_half" 1 0 ZX.controlledHalf
+#zx_export "control_two" 1 0 ZX.twoControlizer
+#zx_export "control_wire" 1 2 (ZX.controlizer ZX.wire)
+#zx_export "control_hadamard" 1 2 (ZX.controlizer ZX.box)
+#zx_export "control_cup" 1 2 (ZX.controlizer ZX.cup)
+#zx_export "control_cap" 1 2 (ZX.controlizer ZX.cap)
+#zx_export "control_swap" 1 4 (ZX.controlizer ZX.swap)
+#zx_export "control_green_rectangular" 1 3 (ZX.controlizer (ZX.zSpider 1 2 (Real.pi / 3)))
+#zx_export "control_compose_correction" 1 2
+  (ZX.controlizer (ZX.box.compose (ZX.zSpider 1 1 (Real.pi / 3))))
+#zx_export "control_stack_shuffle" 1 4
+  (ZX.controlizer ((ZX.zSpider 1 1 (Real.pi / 3)).stack (ZX.xSpider 1 1 (-Real.pi / 5))))
+#zx_export "controlled_sum_vacuum" 1 0 (ZX.sumControlizer ZX.controlledHalf ZX.twoControlizer)
+#zx_export "controlled_sum_hadamard" 1 2
+  (ZX.sumControlizer (ZX.controlizer ZX.box) (ZX.controlizer ZX.box))
+#zx_export "add_vacuum" 0 0 (ZX.add ZX.empty ZX.empty)
+#zx_export "add_hadamard_phase" 1 1 (ZX.add ZX.box (ZX.zSpider 1 1 (Real.pi / 3)))
+#zx_export "add_rectangular_states" 0 2
+  (ZX.add (ZX.zSpider 0 2 (Real.pi / 3)) (ZX.xSpider 0 2 (-Real.pi / 5)))
+#zx_export "sum_empty" 1 1 (ZX.sum prefixFixture 0)
+#zx_export "sum_singleton" 1 1 (ZX.sum prefixFixture 1)
+#zx_export "sum_three" 1 1 (ZX.sum prefixFixture 3)
+#zx_export "synthesize_rectangular_choi" 1 2 (ZX.ofMatrix rectangularCoefficient)
+#zx_export "synthesize_rectangular_direct" 1 2 (ZX.ofMatrixDirect rectangularCoefficient)
+#zx_export "synthesize_effect_direct" 2 0 (ZX.ofMatrixDirect effectCoefficient)
+#zx_export "synthesize_vector" 0 2 (ZX.stateOfVector vectorCoefficient)
+#zx_export "synthesize_vacuum" 0 0
+  (ZX.ofMatrixDirect (fun _ _ : SQIR.Register 0 => (1 : ℂ) + Complex.I / 2))
+#zx_export "synthesize_rectangular_zero" 1 2 (ZX.ofMatrixDirect (0 : Operator 1 2))
+
+-- V7 Euler: explicit finite real-angle words; canonical arg/acos synthesis stays in kernel clients.
+#zx_export "euler_word_identity" 1 1 (ZX.zxz 0 0 0)
+#zx_export "euler_word_diagonal" 1 1 (ZX.zxz (Real.pi / 3) 0 (-Real.pi / 7))
+#zx_export "euler_word_antidiagonal" 1 1 (ZX.zxz 0 Real.pi 0)
+#zx_export "euler_word_general" 1 1 (ZX.zxz (Real.pi / 7) (-Real.pi / 3) (Real.pi / 5))
+#zx_export "euler_word_global_phase" 1 1
+  ((ZX.scalarPhase (Real.pi / 4)).stack
+    (ZX.zxz (Real.pi / 7) (-Real.pi / 3) (Real.pi / 5)))
+#zx_export "euler_balanced_x_primitive" 1 1
+  ((ZX.scalarPhase (Real.pi / 7)).stack (ZX.xSpider 1 1 (-2 * (Real.pi / 7))))
+#zx_export "euler_balanced_z_primitive" 1 1
+  ((ZX.scalarPhase (-Real.pi / 5)).stack (ZX.zSpider 1 1 (-2 * (-Real.pi / 5))))
+
+-- V7's five named rule families: actual primitive paths, including zero/cancelling cases.
+#zx_export "completeness_sup_zero_left" 0 1 (ZX.completenessSupLeft 0)
+#zx_export "completeness_sup_zero_right" 0 1 (ZX.completenessSupRight 0)
+#zx_export "completeness_sup_phase_left" 0 1 (ZX.completenessSupLeft (Real.pi / 7))
+#zx_export "completeness_sup_phase_right" 0 1 (ZX.completenessSupRight (Real.pi / 7))
+#zx_export "completeness_e" 0 0 ZX.completenessELeft
+#zx_export "completeness_bw_left" 1 1 ZX.completenessBWLeft
+#zx_export "completeness_bw_right" 1 1 ZX.completenessBWRight
+#zx_export "completeness_c_zero_left" 1 3 (ZX.completenessCLeft 0 0 0)
+#zx_export "completeness_c_zero_right" 1 3 (ZX.completenessCRight 0 0 0)
+#zx_export "completeness_c_phase_left" 1 3
+  (ZX.completenessCLeft (Real.pi / 7) (-Real.pi / 3) (Real.pi / 5))
+#zx_export "completeness_c_phase_right" 1 3
+  (ZX.completenessCRight (Real.pi / 7) (-Real.pi / 3) (Real.pi / 5))
+#zx_export "completeness_n_phase_left" 0 1
+  (ZX.completenessNLeft (Real.pi / 3) (Real.pi / 3) (Real.pi / 7) (Real.pi / 7))
+#zx_export "completeness_n_phase_right" 0 1
+  (ZX.completenessNRight (Real.pi / 3) (Real.pi / 7))
+#zx_export "completeness_n_cancellation_left" 0 1 (ZX.completenessNLeft 0 0 0 Real.pi)
+#zx_export "completeness_n_cancellation_right" 0 1
+  (ZX.completenessNRight (Real.pi / 2) (Real.pi / 5))

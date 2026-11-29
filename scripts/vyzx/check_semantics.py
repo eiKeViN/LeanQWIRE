@@ -46,6 +46,18 @@ def scale(c: complex, a: Matrix) -> Matrix:
     return [[c * value for value in row] for row in a]
 
 
+def add(a: Matrix, b: Matrix) -> Matrix:
+    assert len(a) == len(b) and len(a[0]) == len(b[0])
+    return [[x + y for x, y in zip(ar, br)] for ar, br in zip(a, b)]
+
+
+def controlled(a: Matrix) -> Matrix:
+    """Uniform zero column; √2 per boundary wire in the input-first one column."""
+    factor = math.sqrt(len(a) * len(a[0]))
+    return [[1, factor * a[row][column]]
+            for column in range(len(a[0])) for row in range(len(a))]
+
+
 def local_gate(width: int, coordinate: int, gate: Matrix) -> Matrix:
     """Explicit coordinate substitution, with every spectator bit unchanged."""
     assert 0 <= coordinate < width and len(gate) == len(gate[0]) == 2
@@ -136,6 +148,48 @@ def state_to_process(state: Matrix, inputs: int, outputs: int) -> Matrix:
              for column in range(2 ** inputs)] for row in range(2 ** outputs)]
 
 
+def completeness_c(alpha: float, beta: float, gamma: float, right: bool) -> Matrix:
+    """The source's two explicit four-stage paths, built from primitive matrices."""
+    unit = identity(2)
+    copy = z_spider(1, 2, 0)
+
+    def inject(a: float, b: float) -> Matrix:
+        return multiply(x_spider(2, 1, b), tensor(z_spider(0, 1, a), unit))
+
+    if right:
+        first = tensor(inject(alpha, 0), inject(beta, math.pi))
+        duplicate = tensor(z_spider(1, 2, alpha), z_spider(1, 2, beta))
+        merge = tensor(tensor(unit, x_spider(2, 1, -gamma)), unit)
+        bend = multiply(tensor(unit, x_spider(2, 1, gamma)), tensor(copy, unit))
+        finish = tensor(unit, bend)
+    else:
+        first = tensor(inject(beta, math.pi), inject(alpha, 0))
+        duplicate = tensor(z_spider(1, 2, beta), z_spider(1, 2, alpha))
+        merge = tensor(tensor(unit, x_spider(2, 1, gamma)), unit)
+        bend = multiply(tensor(x_spider(2, 1, -gamma), unit), tensor(unit, copy))
+        finish = tensor(bend, unit)
+    return multiply(finish, multiply(merge, multiply(duplicate, multiply(first, copy))))
+
+
+def completeness_n_left(alpha: float, beta: float, theta1: float, theta2: float) -> Matrix:
+    unit = identity(2)
+    root = math.sqrt(2)
+    a = multiply(z_spider(1, 1, theta1), [[root], [root * math.cos(alpha)]])
+    b = multiply(z_spider(1, 1, theta2), [[root], [root * math.cos(beta)]])
+    auxiliary = multiply(z_spider(1, 2, 0), x_spider(0, 1, math.pi / 2))
+    bridge = multiply(tensor(x_spider(2, 1, 0), x_spider(2, 1, 0)),
+                      tensor(tensor(unit, auxiliary), unit))
+    phases = tensor(z_spider(1, 1, math.pi / 4), z_spider(1, 1, math.pi / 4))
+    return multiply(x_spider(2, 1, 0), multiply(phases, multiply(bridge, tensor(a, b))))
+
+
+def completeness_n_right(gamma: float, theta3: float) -> Matrix:
+    root = math.sqrt(2)
+    quarter = multiply(x_spider(2, 1, 0),
+                       tensor(z_spider(0, 1, math.pi / 4), z_spider(0, 1, math.pi / 4)))
+    return multiply(z_spider(2, 1, theta3), tensor([[root], [root * math.cos(gamma)]], quarter))
+
+
 def expected_matrices() -> dict[str, Matrix]:
     pi = math.pi
     asymmetric = multiply(z_spider(1, 1, pi / 3), H)
@@ -152,6 +206,11 @@ def expected_matrices() -> dict[str, Matrix]:
     for gate in [local_gate(3, 0, H), local_gate(3, 2, phase_third),
                  cnot(3, 0, 2), cnot(3, 2, 0), cnot(3, 0, 2)]:
         circuit = multiply(gate, circuit)
+    rectangular_complex = [[1, 1j], [0, -1], [2, 0], [1 + 1j, 0.5]]
+    ea, eb, eg = pi / 7, -pi / 3, pi / 5
+    es, et = (1 + cmath.exp(1j * eb)) / 2, (1 - cmath.exp(1j * eb)) / 2
+    euler_word = [[es, cmath.exp(1j * ea) * et],
+                  [cmath.exp(1j * eg) * et, cmath.exp(1j * (eg + ea)) * es]]
     return {
         "empty": [[1]],
         "wire": identity(2),
@@ -292,6 +351,58 @@ def expected_matrices() -> dict[str, Matrix]:
         "teleportation2_10": identity(2),
         "teleportation2_11": identity(2),
         "teleportation2_23": identity(2),
+        # V6: prescribed control branches and exact complex graph addition/synthesis.
+        "control_empty": [[1, 1]],
+        "control_nullary_zero": [[1, 0]],
+        "control_half": [[1, 0.5]],
+        "control_two": [[1, 2]],
+        "control_wire": controlled(identity(2)),
+        "control_hadamard": controlled(H),
+        "control_cup": controlled([[1], [0], [0], [1]]),
+        "control_cap": controlled([[1, 0, 0, 1]]),
+        "control_swap": controlled(wire_permutation([1, 0])),
+        "control_green_rectangular": controlled(z_spider(1, 2, pi / 3)),
+        "control_compose_correction": controlled(multiply(phase_third, H)),
+        "control_stack_shuffle": controlled(tensor(phase_third, x_spider(1, 1, -pi / 5))),
+        "controlled_sum_vacuum": [[1, 2.5]],
+        "controlled_sum_hadamard": controlled(scale(2, H)),
+        "add_vacuum": [[2]],
+        "add_hadamard_phase": add(H, phase_third),
+        "add_rectangular_states": add(z_spider(0, 2, pi / 3), x_spider(0, 2, -pi / 5)),
+        "sum_empty": [[0, 0], [0, 0]],
+        "sum_singleton": H,
+        "sum_three": add(add(H, phase_third), x_spider(1, 1, -pi / 5)),
+        "synthesize_rectangular_choi": rectangular_complex,
+        "synthesize_rectangular_direct": rectangular_complex,
+        "synthesize_effect_direct": [[0, 1, -1j, 2]],
+        "synthesize_vector": [[1], [0], [1j], [-1]],
+        "synthesize_vacuum": [[1 + 0.5j]],
+        "synthesize_rectangular_zero": [[0, 0] for _ in range(4)],
+        # V7: explicit Euler words and phase normalization, without evaluating arg/acos choices.
+        "euler_word_identity": identity(2),
+        "euler_word_diagonal": z_spider(1, 1, pi / 3 - pi / 7),
+        "euler_word_antidiagonal": [[0, 1], [1, 0]],
+        "euler_word_general": euler_word,
+        "euler_word_global_phase": scale(cmath.exp(1j * pi / 4), euler_word),
+        "euler_balanced_x_primitive": [[math.cos(pi / 7), 1j * math.sin(pi / 7)],
+                                       [1j * math.sin(pi / 7), math.cos(pi / 7)]],
+        "euler_balanced_z_primitive": [[cmath.exp(-1j * pi / 5), 0],
+                                       [0, cmath.exp(1j * pi / 5)]],
+        "completeness_sup_zero_left": [[0], [0]],
+        "completeness_sup_zero_right": [[0], [0]],
+        "completeness_sup_phase_left": [[(1 - cmath.exp(2j * pi / 7)) / math.sqrt(2)], [0]],
+        "completeness_sup_phase_right": [[(1 - cmath.exp(2j * pi / 7)) / math.sqrt(2)], [0]],
+        "completeness_e": [[1]],
+        "completeness_bw_left": [[1, 1], [1, 0]],
+        "completeness_bw_right": [[1, 1], [1, 0]],
+        "completeness_c_zero_left": completeness_c(0, 0, 0, False),
+        "completeness_c_zero_right": completeness_c(0, 0, 0, True),
+        "completeness_c_phase_left": completeness_c(pi / 7, -pi / 3, pi / 5, False),
+        "completeness_c_phase_right": completeness_c(pi / 7, -pi / 3, pi / 5, True),
+        "completeness_n_phase_left": completeness_n_left(pi / 3, pi / 3, pi / 7, pi / 7),
+        "completeness_n_phase_right": completeness_n_right(pi / 3, pi / 7),
+        "completeness_n_cancellation_left": completeness_n_left(0, 0, 0, pi),
+        "completeness_n_cancellation_right": completeness_n_right(pi / 2, pi / 5),
     }
 
 
@@ -379,6 +490,15 @@ def check(output: str) -> tuple[int, int, float]:
     assert expected["ingest_cnot_02"] != expected["ingest_cnot_20"]
     # This rational parameter denotes π/3, so radians-only import would be detected.
     assert abs(expected["ingest_rational_pi"][1][1] - cmath.exp(1j / 3)) > 0.5
+    assert abs(arithmetic(actual["controlled_sum_vacuum"]["entries"][0]) - 1) <= TOLERANCE
+    assert abs(arithmetic(actual["controlled_sum_vacuum"]["entries"][1]) - 2.5) <= TOLERANCE
+    # A missing composition correction would double the zero column.
+    assert abs(arithmetic(actual["control_compose_correction"]["entries"][0]) - 1) <= TOLERANCE
+    assert all(abs(arithmetic(v)) <= TOLERANCE
+               for v in actual["completeness_sup_zero_left"]["entries"])
+    cancellation = actual["completeness_n_cancellation_left"]["entries"]
+    assert abs(arithmetic(cancellation[0]) - (1 + 1j)) <= TOLERANCE
+    assert abs(arithmetic(cancellation[1])) <= TOLERANCE
     return len(actual), entries, maximum
 
 
