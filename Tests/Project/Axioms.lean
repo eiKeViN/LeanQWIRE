@@ -14,8 +14,10 @@ import Tests.QWIRE
 import Tests.SQIR
 import Tests.VOQC
 import Tests.VQO
+import Tests.VyZX
 import VOQC
 import VQO
+import VyZX
 -- END GENERATED AUDIT IMPORTS
 public meta import Tests.Project.AuditScope
 import Lean.Util.CollectAxioms
