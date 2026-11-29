@@ -13,6 +13,7 @@ source modules are actually loaded and selected by the axiom audit. For commands
 
 | Tools (relative to `scripts/`) | Usage and contracts |
 | --- | --- |
+| `vyzx/Export.lean`, `vyzx/check_semantics.py` | [Actual ZX diagram matrices](../VyZX/docs/Validation.md#independent-actual-output-matrix-checks) |
 | `qwire/ExportFixtures.lean`, `qwire/check_qasm.py` | [QWIRE export](../QWIRE/docs/Validation.md); requires Qiskit/NumPy |
 | `sqir/ExportDecompositionFixtures.lean`, `sqir/check_decompositions.py` | [Native decompositions](../SQIR/docs/Validation.md) |
 | `sqir/ExportExampleFixtures.lean`, `sqir/check_examples.py` | [GHZ/Deutsch/BV/three-qubit codes](../SQIR/docs/Validation.md) |
