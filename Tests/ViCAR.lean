@@ -7,5 +7,11 @@ module
 public import Tests.ViCAR.Category
 public import Tests.ViCAR.Monoidal
 public import Tests.ViCAR.Functor
+public import Tests.ViCAR.Types
+public import Tests.ViCAR.Relations
+public import Tests.ViCAR.RelationsSum
+public import Tests.ViCAR.Setoids
+public import Tests.ViCAR.Cat
+public import Tests.ViCAR.Constructions
 
 /-! # ViCAR semantic acceptance regressions -/

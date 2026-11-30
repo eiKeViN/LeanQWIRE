@@ -10,6 +10,8 @@ for existing Mathlib proofs and tactics.
 - `Classes/Functor.lean` owns the raw opposite, contravariant bridge, bifunctors
   and componentwise bi-natural transformations and isomorphisms.
 - `Models/` owns concrete consumers. Core classes do not import these consumers.
+- `Constructions.lean` owns native universal constructions and factorization
+  equations/uniqueness reflected back to raw representatives.
 - `ViCAR.lean` is the public facade. Internal implementation imports concrete leaves.
 
 The quotient has the same objects and precisely the supplied equivalence on morphisms.

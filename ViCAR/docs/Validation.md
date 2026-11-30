@@ -3,7 +3,7 @@
 Run commands from the repository root with its pinned dependencies. Setup and final
 whole-project checks follow [Whole-project validation](../../docs/Validation.md).
 
-For the foundational interfaces and semantic regressions:
+For the categorical interfaces, concrete consumers and semantic regressions:
 
 ```sh
 lake build ViCAR +Tests.ViCAR

@@ -5,6 +5,8 @@ regression investigation; use the component guides for current contracts and com
 
 - For raw categorical quotients, explicit monoidal structure selection and semantic
   regression evidence, read [ViCAR C1 acceptance](2026-11-30-ViCAR-C1.md).
+- For concrete models, source universal properties and independent semantic review,
+  read [ViCAR C2 acceptance](2026-11-30-ViCAR-C2.md).
 
 - For source correspondence, corrections and evidence boundaries, read [Source reviews](SourceReviews.md).
 - For stage-specific builds, numerical checks and results, read [Validation stages](ValidationStages.md).
