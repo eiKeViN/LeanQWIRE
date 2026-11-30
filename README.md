@@ -22,8 +22,9 @@ with staging areas in [ForMathlib](ForMathlib/), [ForPhyslib](ForPhyslib/) and [
 | [TensorRocq](https://github.com/inQWIRE/TensorRocq) | Diagrammatic reasoning and automation | Not implemented |
 
 Project status tracks the initial implementation stage: `Completed` marks finished initial
-implementation work; `In-progress` marks work underway. Code optimization will be considered
-in a future stage and is currently outside the project agenda.
+implementation work; `In-progress` marks work underway. Reusable foundations can develop beyond
+the source ports under [Foundation placement](docs/FoundationPlacement.md). Broader optimization
+of component implementations remains a later-stage goal.
 
 Language and ancilla references:
 [QWIRE Practice](https://arxiv.org/abs/1803.00699) and [ReQWIRE](https://arxiv.org/abs/1901.10118).

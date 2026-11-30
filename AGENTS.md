@@ -11,24 +11,10 @@
 
 ## Foundations
 
-Choose placement by intended generality and consumers. Mathematical types, representations
-and specialized bridges that serve this project's clients stay in the owning component when
-they do not fit an upstream library's abstraction level. Proofs using only `simp`, `rw` or
-`rfl` are still useful project APIs; proof length does not determine placement. Staging areas
-hold genuine upstream-facing gaps rather than all mathematical content.
-
-| Area | Intended upstream paths |
-| --- | --- |
-| `ForMathlib/` | `Mathlib/...` |
-| `ForPhyslib/` | Physlib / `QuantumInfo/...` |
-| `ForCSlib/` | `Cslib/...` |
-
-For each foundational addition, search the pinned upstream recursively through relevant subject
-directories and inspect candidate declarations. Reuse a suitable API; otherwise mirror the closest
-path, use upstream namespaces and record the genuine gap, searches, destination and consumer in
-that staging area's placement record (README while empty). Add only content needed by a proof.
-Staging modules never import implementations. `ForMathlib` imports only Mathlib;
-other staging areas use their intended upstream and appropriate `ForMathlib` additions.
+Before adding, generalizing or moving foundational content, read
+[Foundation placement](docs/FoundationPlacement.md). It owns placement principles, development
+standards and evolving examples for `ForMathlib`, `ForPhyslib`, `ForCSlib` and component-local
+foundations. Follow the destination area's reuse/placement record as well.
 
 ## Validation
 
