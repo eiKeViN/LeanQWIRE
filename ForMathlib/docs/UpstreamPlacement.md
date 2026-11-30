@@ -52,3 +52,38 @@ its value on a unitary equals `unitaryAt`.
 - `of_den_mono` concerns unreduced generalized-CF denominators. The normalized rational
   denominator monotonicity used for earliest/minimum selection is proved in the staged
   `RationalConvergents` module using upstream rational arithmetic.
+
+## Native relation-category structures
+
+Search baseline: Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, as pinned in the
+manifests. A recursive `RelCat` search through `Mathlib/` found references only in
+`CategoryTheory/Category/RelCat.lean`. That module supplies the category of relations,
+`graphFunctor`, its characterization of isomorphisms and `opEquivalence`. It does not
+supply the product, coproduct or monoidal structures used here.
+
+Inspected `CategoryTheory/Limits/Shapes/{Products,FiniteProducts,Terminal}`,
+`Limits/Shapes/BinaryProducts/BinaryFan`, `Monoidal/{Transport,Braided/Basic}` and
+`Monoidal/Cartesian/Basic`. Reuse their `Fan`/`Cofan`, `IsLimit`/`IsColimit`,
+`HasProducts`/`HasCoproducts`, chosen-finite-product construction and faithful monoidal
+transport. The graph of an equivalence reuses `graphFunctor.mapIso`.
+
+| Native module, namespace `CategoryTheory.RelCat` | Addition and consumers |
+| --- | --- |
+| [Category/RelCat/Products.lean](../CategoryTheory/Category/RelCat/Products.lean) | Binary products and coproducts on disjoint sums, terminal/initial empty object, and indexed products/coproducts on dependent sums. `I : Type u` and `F : I → RelCat.{u}` give `HasProducts.{u}` and `HasCoproducts.{u}`, with finite instances. ViCAR's sum-model projections and pairings reuse the native proofs through `toRelCat`. |
+| [Category/RelCat/Monoidal.lean](../CategoryTheory/Category/RelCat/Monoidal.lean) | Explicit symmetric structures for conjunction on carrier products and summand-preserving relations on disjoint sums. The sum structure derives from chosen categorical products. ViCAR's product coherence and symmetry derive by faithful transport; its concrete predicates and tensor tags remain component-owned. |
+
+These are general categorical constructions on arbitrary relations, including
+nondeterministic ones; their statements require no circuit or quantum object. The
+native indexed coproduct API extends the original ViCAR relational product scope.
+The object constructors `sumObj`, `indexedSumObj` and `productObj` keep `RelCat`
+visible to type inference in generic categorical composition and rewriting proofs.
+The [independent mathematical examples](../../Tests/ForMathlib/RelCat.lean) use only
+the shared foundations: they factor the order on naturals through an infinite dependent
+family of finite ranks, and distinguish Boolean correlations lost by ordinary coordinate
+projections. The [ViCAR models](../../ViCAR/Models/Relations.lean) and
+[sum-model bridge](../../ViCAR/Models/RelationsSum.lean) supply concrete consumers.
+
+The two native tensor structures are explicit values, selected locally. Disjoint sum
+is the categorical product in `RelCat`; the conjunction tensor on ordinary carrier
+products is a different structure. The indexed constructions prove products and
+coproducts over the stated universe, rather than arbitrary diagram limits or colimits.

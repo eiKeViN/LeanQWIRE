@@ -52,7 +52,7 @@ No unproved law, UIP postulate, native decision oracle or new axiom is added.
 | Model | Actual relation and tensor | Closed guarantees |
 | --- | --- | --- |
 | `ProductTypes` / `SumTypes` | Function equality, equivalent to pointwise equality; product / disjoint sum | Native Type product structure, explicit symmetric sum structure, distributivity/naturality and absorption |
-| `Relations .product` / `Relations .sum` | Pointwise logical equivalence, reflected as equality by propositional and function extensionality; conjunction / summand-preserving tensor | Both symmetric monoidal structures, exact tensor and braiding formulas, equivalence across tensor tags, faithful and morphism-surjective native RelCat bridge |
+| `Relations .product` / `Relations .sum` | Pointwise logical equivalence, reflected as equality by propositional and function extensionality; conjunction / summand-preserving tensor | Both symmetric monoidal structures, exact tensor and braiding formulas, equivalence across tensor tags and with native RelCat, strong monoidal and braided product-tensor interpretation |
 | `Setoids.data` / `Setoids.Cat` | Pointwise target equivalence of relation-respecting raw maps | Exact quotient reflection, verified finite products/coproducts and two explicit symmetric tensors, representative-level universal constructions |
 | `Models.catData` / `Models.CatModuloNatIso` | Functors related by existence of a natural isomorphism | Congruence and exact quotient reflection; native and raw functor categories, arbitrary indexed product categories |
 
@@ -62,6 +62,14 @@ The indexed carrier is a dependent sum, not a Cartesian product of carrier types
 Product tensor on Relations is a different operation and is not asserted to be its
 categorical product. Sum-tensor associators/unitors use the verified chosen products;
 `sum_tensorHom` and `sum_braiding` explicitly identify them with source operations.
+
+`toRelCat` and `fromRelCat` form `relCatEquivalence` for either tensor tag. Product-tensor
+coherence and symmetry derive from native `RelCat` through faithful transport;
+`toRelCatProductCoreMonoidal` uses identity tensor and unit comparison isomorphisms.
+The sum-model projection and pairing map lemmas identify the concrete operations with
+their native counterparts; their factorization and uniqueness proofs reuse that foundation.
+Native products and coproducts range over `I : Type u` for `RelCat.{u}`. The native
+coproduct API is separate from the source sum-model product API.
 
 Setoids retain representative functions and their respectfulness proofs. They supply
 indexed products/coproducts, exponentials with beta/eta and universal properties,

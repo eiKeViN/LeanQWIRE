@@ -7,6 +7,8 @@ module
 public import Mathlib.CategoryTheory.Category.RelCat
 public import Mathlib.CategoryTheory.Functor.FullyFaithful
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+public import Mathlib.CategoryTheory.Monoidal.Transport
+public import ForMathlib.CategoryTheory.Category.RelCat.Monoidal
 public import Mathlib.Logic.Equiv.Sum
 public import Mathlib.Logic.Equiv.Prod
 
@@ -136,6 +138,32 @@ theorem toRelCat_map_surjective (X Y : Relations.{u} t) :
   intro f
   exact ⟨⟨fun x y => (x, y) ∈ f.rel⟩, rfl⟩
 
+instance : (toRelCat (t := t)).Full where
+  map_surjective := toRelCat_map_surjective _ _
+
+/-- The native interpretation has an explicit inverse on each hom-set. -/
+def toRelCatFullyFaithful : (toRelCat (t := t)).FullyFaithful where
+  preimage f := ⟨fun x y => (x, y) ∈ f.rel⟩
+  map_preimage _ := rfl
+  preimage_map _ := rfl
+
+/-- Recover a source-curried relation on a selected tensor tag. -/
+def fromRelCat (t : RelationTensor) : RelCat.{u} ⥤ Relations.{u} t where
+  obj X := ⟨X⟩
+  map f := ⟨fun x y => (x, y) ∈ f.rel⟩
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Native relations and either source representation have equivalent categories. -/
+def relCatEquivalence : Relations.{u} t ≌ RelCat.{u} where
+  functor := toRelCat
+  inverse := fromRelCat t
+  unitIso := Iso.refl _
+  counitIso := Iso.refl _
+  functor_unitIso_comp X := by
+    ext p
+    change (∃ z : X.carrier, p.1 = z ∧ z = p.2) ↔ p.1 = p.2
+    simp
+
 
 /-- Change only the tensor tag, preserving every relation. -/
 def retag (t' : RelationTensor) : Relations.{u} t ⥤ Relations.{u} t' where
@@ -205,126 +233,157 @@ def sum {X X' Y Y' : Relations.{u} .sum} (f : X ⟶ X') (g : Y ⟶ Y') :
     (f : X ⟶ X') (g : Y ⟶ Y') (x y) :
     ¬ holds (sum f g) (.inr x) (.inl y) := id
 
+/-- The interpretation sends the source conjunction tensor to the native relation tensor. -/
+@[simp] theorem toRelCat_map_product {X X' Y Y' : Relations.{u} .product}
+    (f : X ⟶ X') (g : Y ⟶ Y') :
+    (toRelCat (t := .product)).map (product f g) =
+      RelCat.productHom ((toRelCat (t := .product)).map f)
+        ((toRelCat (t := .product)).map g) := rfl
 
-instance productMonoidal : MonoidalCategory (Relations.{u} .product) :=
-  letI : MonoidalCategoryStruct (Relations.{u} .product) := {
-    tensorObj X Y := ⟨X.carrier × Y.carrier⟩
-    tensorHom := product
-    whiskerLeft _ _ _ f := product (𝟙 _) f
-    whiskerRight {_ _} f _ := product f (𝟙 _)
-    tensorUnit := ⟨PUnit⟩
-    associator X Y Z := isoOfEquiv (Equiv.prodAssoc X.carrier Y.carrier Z.carrier)
-    leftUnitor X := isoOfEquiv (Equiv.punitProd X.carrier)
-    rightUnitor X := isoOfEquiv (Equiv.prodPUnit X.carrier)
-  }
-  .ofTensorHom
-    (id_tensorHom_id := by
-      intro X Y
-      ext x y
-      change (x.1 = y.1 ∧ x.2 = y.2) ↔ x = y
-      exact Prod.ext_iff.symm)
-    (id_tensorHom := by intros; rfl)
-    (tensorHom_id := by intros; rfl)
-    (tensorHom_comp_tensorHom := by
-      intro X Y Z X' Y' Z' f f' g g'
-      ext x y
-      change (∃ z : Y.carrier × Y'.carrier,
-        (f.rel x.1 z.1 ∧ f'.rel x.2 z.2) ∧ (g.rel z.1 y.1 ∧ g'.rel z.2 y.2)) ↔
-        (∃ z, f.rel x.1 z ∧ g.rel z y.1) ∧ (∃ z, f'.rel x.2 z ∧ g'.rel z y.2)
+/-- The interpretation sends the source sum operation to the native sum of relations. -/
+@[simp] theorem toRelCat_map_sum {X X' Y Y' : Relations.{u} .sum}
+    (f : X ⟶ X') (g : Y ⟶ Y') :
+    (toRelCat (t := .sum)).map (sum f g) =
+      RelCat.sumHom ((toRelCat (t := .sum)).map f)
+        ((toRelCat (t := .sum)).map g) := by
+  apply RelCat.Hom.ext
+  ext ⟨x, y⟩
+  cases x <;> cases y <;> rfl
+
+
+section ProductTensor
+
+set_option backward.isDefEq.respectTransparency false
+
+/-- The source tensor operations, before deriving their laws from native `RelCat`. -/
+@[instance_reducible] def productStruct : MonoidalCategoryStruct (Relations.{u} .product) where
+  tensorObj X Y := ⟨X.carrier × Y.carrier⟩
+  tensorHom := product
+  whiskerLeft _ _ _ f := product (𝟙 _) f
+  whiskerRight {_ _} f _ := product f (𝟙 _)
+  tensorUnit := ⟨PUnit⟩
+  associator X Y Z := isoOfEquiv (Equiv.prodAssoc X.carrier Y.carrier Z.carrier)
+  leftUnitor X := isoOfEquiv (Equiv.punitProd X.carrier)
+  rightUnitor X := isoOfEquiv (Equiv.prodPUnit X.carrier)
+
+/-- The native interpretation preserves the source product-tensor data exactly. -/
+def productInducingData :
+    letI := RelCat.productMonoidal.{u}
+    letI := productStruct.{u}
+    Monoidal.InducingFunctorData (toRelCat (t := .product)) := by
+  letI := RelCat.productMonoidal.{u}
+  letI := productStruct.{u}
+  exact {
+    μIso := fun X Y => Iso.refl (C := RelCat) (RelCat.productObj X.carrier Y.carrier)
+    εIso := Iso.refl (C := RelCat) _
+    whiskerLeft_eq := by
+      intro X Y₁ Y₂ f
+      apply RelCat.Hom.ext
+      ext ⟨x, y⟩
+      change (x.1 = y.1 ∧ f.rel x.2 y.2) ↔
+        ∃ a : X.carrier × Y₁.carrier, x = a ∧
+          ∃ b : X.carrier × Y₂.carrier, (a.1 = b.1 ∧ f.rel a.2 b.2) ∧ b = y
+      simp
+    whiskerRight_eq := by
+      intro X₁ X₂ f Y
+      apply RelCat.Hom.ext
+      ext ⟨x, y⟩
+      change (f.rel x.1 y.1 ∧ x.2 = y.2) ↔
+        ∃ a : X₁.carrier × Y.carrier, x = a ∧
+          ∃ b : X₂.carrier × Y.carrier, (f.rel a.1 b.1 ∧ a.2 = b.2) ∧ b = y
+      simp
+    tensorHom_eq := by
+      intro X₁ Y₁ X₂ Y₂ f g
+      apply RelCat.Hom.ext
+      ext ⟨x, y⟩
+      change (f.rel x.1 y.1 ∧ g.rel x.2 y.2) ↔
+        ∃ a : X₁.carrier × X₂.carrier, x = a ∧
+          ∃ b : Y₁.carrier × Y₂.carrier, (f.rel a.1 b.1 ∧ g.rel a.2 b.2) ∧ b = y
+      simp
+    associator_eq := by
+      intro X Y Z
+      apply RelCat.Hom.ext
+      ext ⟨x, y⟩
+      simp [toRelCat, SetRel.comp, SetRel.id]
+      change (x.1.1, x.1.2, x.2) = y ↔
+        ∃ a : (X.carrier × Y.carrier) × Z.carrier, x = a ∧
+          ∃ b : (X.carrier × Y.carrier) × Z.carrier,
+            (a.1 = b.1 ∧ a.2 = b.2) ∧ (b.1.1, b.1.2, b.2) = y
+      simp only [Prod.exists, Prod.mk.injEq]
+      aesop
+    leftUnitor_eq := by
+      intro X
+      apply RelCat.Hom.ext
+      ext ⟨x, y⟩
+      simp [toRelCat, SetRel.comp, SetRel.id]
+      change x.2 = y ↔ ∃ a : PUnit × X.carrier, x = a ∧
+        ∃ b : PUnit × X.carrier, (a.1 = b.1 ∧ a.2 = b.2) ∧ b.2 = y
       simp only [Prod.exists]
-      aesop)
-    (associator_naturality := by
-      intro X Y Z X' Y' Z' f g h
-      ext x y
-      change (∃ z : (X'.carrier × Y'.carrier) × Z'.carrier,
-        ((f.rel x.1.1 z.1.1 ∧ g.rel x.1.2 z.1.2) ∧ h.rel x.2 z.2) ∧
-          (z.1.1, z.1.2, z.2) = y) ↔
-        (∃ z : X.carrier × (Y.carrier × Z.carrier),
-          (x.1.1, x.1.2, x.2) = z ∧
-            (f.rel z.1 y.1 ∧ (g.rel z.2.1 y.2.1 ∧ h.rel z.2.2 y.2.2)))
-      simp only [Prod.exists, Prod.mk.injEq]
-      aesop)
-    (leftUnitor_naturality := by
-      intro X Y f
-      ext x y
-      change (∃ z : PUnit × Y.carrier, (x.1 = z.1 ∧ f.rel x.2 z.2) ∧ z.2 = y) ↔
-        (∃ z : X.carrier, x.2 = z ∧ f.rel z y)
-      simp)
-    (rightUnitor_naturality := by
-      intro X Y f
-      ext x y
-      change (∃ z : Y.carrier × PUnit, (f.rel x.1 z.1 ∧ x.2 = z.2) ∧ z.1 = y) ↔
-        (∃ z : X.carrier, x.1 = z ∧ f.rel z y)
-      simp)
-    (pentagon := by
-      intro W X Y Z
-      ext x y
-      change (∃ a : ((W.carrier × (X.carrier × Y.carrier)) × Z.carrier),
-        ((x.1.1.1, x.1.1.2, x.1.2) = a.1 ∧ x.2 = a.2) ∧
-        ∃ b : W.carrier × ((X.carrier × Y.carrier) × Z.carrier),
-          (a.1.1, a.1.2, a.2) = b ∧
-          (b.1 = y.1 ∧ (b.2.1.1, b.2.1.2, b.2.2) = y.2)) ↔
-        (∃ a : (W.carrier × X.carrier) × (Y.carrier × Z.carrier),
-          (x.1.1, x.1.2, x.2) = a ∧ (a.1.1, a.1.2, a.2) = y)
-      simp only [Prod.exists, Prod.mk.injEq]
-      aesop)
-    (triangle := by
+      aesop
+    rightUnitor_eq := by
+      intro X
+      apply RelCat.Hom.ext
+      ext ⟨x, y⟩
+      simp [toRelCat, SetRel.comp, SetRel.id]
+      change x.1 = y ↔ ∃ a : X.carrier × PUnit, x = a ∧
+        ∃ b : X.carrier × PUnit, (a.1 = b.1 ∧ a.2 = b.2) ∧ b.1 = y
+      simp only [Prod.exists]
+      aesop
+  }
+
+/-- Product coherence is inherited from native `RelCat` through the faithful interpretation. -/
+instance productMonoidal : MonoidalCategory (Relations.{u} .product) :=
+  letI := RelCat.productMonoidal.{u}
+  letI := productStruct.{u}
+  Monoidal.induced (toRelCat (t := .product)) productInducingData
+
+/-- The native interpretation is strong monoidal with identity comparison isomorphisms. -/
+def toRelCatProductCoreMonoidal :
+    letI := RelCat.productMonoidal.{u}
+    (toRelCat (t := .product)).CoreMonoidal :=
+  letI := RelCat.productMonoidal.{u}
+  letI := productStruct.{u}
+  Monoidal.fromInducedCoreMonoidal (toRelCat (t := .product)) productInducingData
+
+instance toRelCatProductMonoidal :
+    letI := RelCat.productMonoidal.{u}
+    (toRelCat (t := .product)).Monoidal :=
+  letI := RelCat.productMonoidal.{u}
+  toRelCatProductCoreMonoidal.toMonoidal
+
+/-- The source swap is transported from native relational symmetry. -/
+instance productBraided : BraidedCategory (Relations.{u} .product) := by
+  letI := RelCat.productMonoidal.{u}
+  letI := RelCat.productSymmetric.{u}
+  exact BraidedCategory.ofFaithful (toRelCat (t := .product))
+    (fun X Y => isoOfEquiv (Equiv.prodComm X.carrier Y.carrier)) (by
       intro X Y
-      ext x y
-      change (∃ z : X.carrier × (PUnit × Y.carrier),
-        (x.1.1, x.1.2, x.2) = z ∧ (z.1 = y.1 ∧ z.2.2 = y.2)) ↔
-        (x.1.1 = y.1 ∧ x.2 = y.2)
+      apply RelCat.Hom.ext
+      ext ⟨x, y⟩
+      change (∃ a : X.carrier × Y.carrier, x = a ∧ (a.2, a.1) = y) ↔
+        ∃ a : Y.carrier × X.carrier, (x.2, x.1) = a ∧ a = y
       simp)
 
-instance productSymmetric : SymmetricCategory (Relations.{u} .product) where
-  braiding X Y := isoOfEquiv (Equiv.prodComm X.carrier Y.carrier)
-  braiding_naturality_left := by
-    intro X Y f Z
-    ext x y
-    change (∃ a : Y.carrier × Z.carrier,
-      (f.rel x.1 a.1 ∧ x.2 = a.2) ∧ (a.2, a.1) = y) ↔
-      (∃ a : Z.carrier × X.carrier,
-        (x.2, x.1) = a ∧ (a.1 = y.1 ∧ f.rel a.2 y.2))
-    simp only [Prod.exists, Prod.mk.injEq]
-    aesop
-  braiding_naturality_right := by
-    intro X Y Z f
-    ext x y
-    change (∃ a : X.carrier × Z.carrier,
-      (x.1 = a.1 ∧ f.rel x.2 a.2) ∧ (a.2, a.1) = y) ↔
-      (∃ a : Y.carrier × X.carrier,
-        (x.2, x.1) = a ∧ (f.rel a.1 y.1 ∧ a.2 = y.2))
-    simp only [Prod.exists, Prod.mk.injEq]
-    aesop
-  hexagon_forward := by
-    intro X Y Z
-    ext x y
-    change (∃ a : X.carrier × (Y.carrier × Z.carrier),
-      (x.1.1, x.1.2, x.2) = a ∧ ∃ b : (Y.carrier × Z.carrier) × X.carrier,
-        (a.2, a.1) = b ∧ (b.1.1, b.1.2, b.2) = y) ↔
-      (∃ a : (Y.carrier × X.carrier) × Z.carrier,
-        ((x.1.2, x.1.1) = a.1 ∧ x.2 = a.2) ∧
-        ∃ b : Y.carrier × (X.carrier × Z.carrier),
-          (a.1.1, a.1.2, a.2) = b ∧ (b.1 = y.1 ∧ (b.2.2, b.2.1) = y.2))
-    simp only [Prod.exists, Prod.mk.injEq]
-    aesop
-  hexagon_reverse := by
-    intro X Y Z
-    ext x y
-    change (∃ a : (X.carrier × Y.carrier) × Z.carrier,
-      ((x.1, x.2.1), x.2.2) = a ∧ ∃ b : Z.carrier × (X.carrier × Y.carrier),
-        (a.2, a.1) = b ∧ ((b.1, b.2.1), b.2.2) = y) ↔
-      (∃ a : X.carrier × (Z.carrier × Y.carrier),
-        (x.1 = a.1 ∧ (x.2.2, x.2.1) = a.2) ∧
-        ∃ b : (X.carrier × Z.carrier) × Y.carrier,
-          ((a.1, a.2.1), a.2.2) = b ∧ ((b.1.2, b.1.1) = y.1 ∧ b.2 = y.2))
-    simp only [Prod.exists, Prod.mk.injEq]
-    aesop
-  symmetry := by
-    intro X Y
-    ext x y
-    change (∃ a : Y.carrier × X.carrier, (x.2, x.1) = a ∧ (a.2, a.1) = y) ↔ x = y
-    simp
+instance toRelCatProductBraided :
+    letI := RelCat.productMonoidal.{u}
+    letI := RelCat.productSymmetric.{u}
+    (toRelCat (t := .product)).Braided := by
+  letI := RelCat.productMonoidal.{u}
+  letI := RelCat.productSymmetric.{u}
+  refine { braided := ?_ }
+  intro X Y
+  apply RelCat.Hom.ext
+  ext ⟨x, y⟩
+  change (∃ a : X.carrier × Y.carrier, x = a ∧ (a.2, a.1) = y) ↔
+    ∃ a : Y.carrier × X.carrier, (x.2, x.1) = a ∧ a = y
+  simp
+
+instance productSymmetric : SymmetricCategory (Relations.{u} .product) := by
+  letI := RelCat.productMonoidal.{u}
+  letI := RelCat.productSymmetric.{u}
+  exact SymmetricCategory.ofFaithful (toRelCat (t := .product))
+
+end ProductTensor
 
 /-- Naturality of left distributivity for arbitrary, potentially nondeterministic relations. -/
 theorem leftDistrib_natural {A A' B B' C C' : Type u}

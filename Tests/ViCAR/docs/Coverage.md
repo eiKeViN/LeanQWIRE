@@ -13,3 +13,9 @@
 | Constructions | Closed product/sum/exponential/infinite examples and raw limit factorization in the original relation | [Concrete models](../../../ViCAR/docs/Contracts.md#concrete-models-and-universal-constructions) |
 
 The project-wide audit checks transitive axioms and source reachability separately.
+
+[Native relation-category examples](../../ForMathlib/RelCat.lean) exercise the shared
+mathematics without importing ViCAR. They cover dependent infinite and empty indexed
+products/coproducts, natural-number order factorization, both explicit tensor choices,
+and Boolean correlations showing why ordinary carrier products are not categorical
+products of relations.

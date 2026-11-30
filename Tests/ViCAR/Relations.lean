@@ -56,4 +56,27 @@ example (X Y : ViCAR.Relations .product) :
 
 example : (retag (t := .product) .sum).map step = step := rfl
 
+/-- The native bridge recovers every morphism, without choosing representatives. -/
+example (t : RelationTensor) : (toRelCat (t := t)).Full := inferInstance
+
+example (X Y : ViCAR.Relations .product) (f : X ⟶ Y) :
+    (fromRelCat .product).map ((toRelCat (t := .product)).map f) = f := rfl
+
+section NativeProduct
+
+local instance : MonoidalCategory RelCat := RelCat.productMonoidal
+local instance : SymmetricCategory RelCat := RelCat.productSymmetric
+
+/-- Native tensor coherence is available through the actual semantic interpretation. -/
+example : (toRelCat (t := .product)).Monoidal := inferInstance
+example : (toRelCat (t := .product)).Braided := inferInstance
+
+example {X X' Y Y' : ViCAR.Relations .product} (f : X ⟶ X') (g : Y ⟶ Y') :
+    (toRelCat (t := .product)).map (f ⊗ₘ g) =
+      MonoidalCategory.tensorHom (C := RelCat)
+        ((toRelCat (t := .product)).map f) ((toRelCat (t := .product)).map g) :=
+  toRelCat_map_product f g
+
+end NativeProduct
+
 end ViCAR.Tests.Relations

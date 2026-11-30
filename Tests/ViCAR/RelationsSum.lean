@@ -36,6 +36,14 @@ example : ¬ holds nondeterministic true 2 := by
 /-- The chosen sum really satisfies the categorical product property. -/
 example : IsLimit (sumProductFan boolObj natObj) := sumProductIsLimit _ _
 
+/-- The source operations retain the same native projections and arbitrary pairing. -/
+example : toRelCat.map (sumFst boolObj natObj) =
+    RelCat.sumFst Bool Nat := toRelCat_map_sumFst _ _
+
+example : toRelCat.map (sumPair nondeterministic falseOutput) =
+    RelCat.sumPair (toRelCat.map nondeterministic) (toRelCat.map falseOutput) :=
+  toRelCat_map_sumPair _ _
+
 example :
     sumPair (X := boolObj) (A := natObj) (B := boolObj) nondeterministic falseOutput ≫
       sumFst natObj boolObj = nondeterministic := sumPair_fst _ _

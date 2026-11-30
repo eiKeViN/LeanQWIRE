@@ -40,18 +40,18 @@ The placement records are [Mathlib](../ForMathlib/docs/UpstreamPlacement.md),
 [Physlib](../ForPhyslib/docs/UpstreamPlacement.md) and
 [CSlib](../ForCSlib/README.md).
 
-## Provisional examples
+## Examples
 
-These examples guide future development. They are candidates or hypothetical illustrations,
-not completed applications of this standard or decisions to move the current code.
+The developed case links to its implementation and uses. Other cases remain candidates
+or hypothetical illustrations.
 
-| Example | Possible placement or split | Work still needed |
+| Example | Placement or possible split | Evidence or next step |
 | --- | --- | --- |
-| **ViCAR candidate:** [relations and two tensors](../ViCAR/Models/Relations.lean), including [indexed products represented by disjoint sums](../ViCAR/Models/RelationsSum.lean) | Native Mathlib `RelCat` structures may fit `ForMathlib`; tensor tags and representation adapters stay in ViCAR. | Check native APIs, develop the useful supplement, and prove structure preservation through the ViCAR bridge. |
-| **ViCAR candidate:** [raw hom-setoid interfaces](../ViCAR/Classes/Category.lean) and [setoid constructions](../ViCAR/Models/Setoids.lean) | Reusable supplements may fit `ForMathlib`; source-facing raw data and representative operations may stay in ViCAR. | Compare hom relations, congruences and quotient interfaces; justify any additional abstraction. |
+| **Developed:** relation-category products, coproducts and two tensors | [Native `RelCat` structures](../ForMathlib/CategoryTheory/Category/RelCat/Products.lean) and [tensor structures](../ForMathlib/CategoryTheory/Category/RelCat/Monoidal.lean) live in `ForMathlib`: they concern arbitrary types and relations. ViCAR retains tensor tags, curried predicates and [representation bridges](../ViCAR/Models/Relations.lean). | [Independent mathematical uses](../Tests/ForMathlib/RelCat.lean) factor the natural-number order through dependent finite ranks and distinguish correlated Boolean relations. [Placement evidence](../ForMathlib/docs/UpstreamPlacement.md#native-relation-category-structures) records reuse and the extension beyond the port. |
+| **ViCAR candidate:** [raw hom-setoid interfaces](../ViCAR/Classes/Category.lean) and [setoid constructions](../ViCAR/Models/Setoids.lean) | Reusable supplements may fit `ForMathlib`; source-facing raw data and representative operations may stay in ViCAR. | Compare hom relations and quotient interfaces, including existing `Setoid.prod`, `prodQuotientEquiv` and `piQuotientEquiv` in `Order/Setoid/Basic`; justify any additional abstraction. |
 | **Hypothetical example:** representation transport for operators or channels | Linear algebra may fit `ForMathlib`; native quantum results may fit `ForPhyslib`; register-language conventions stay with the component. | Identify a concrete requirement and inspect existing APIs. No new gap is asserted. |
 | **Hypothetical example:** compositional preservation of program behavior | Shared transition-system or simulation results may fit `ForCSlib`; a circuit language's interpretation stays with its component. | Establish a useful result fitting existing semantic abstractions. No CSlib addition has been selected. |
 
-As a case is developed, replace the provisional account with links to the resulting API,
+As a candidate is developed, replace the provisional account with links to the resulting API,
 its placement rationale, representative uses and validation. Record changes of conclusion too.
 Keep the catalogue small and add cases when they clarify a real placement decision.

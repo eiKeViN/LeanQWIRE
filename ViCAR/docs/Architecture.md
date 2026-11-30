@@ -14,6 +14,13 @@ for existing Mathlib proofs and tactics.
   equations/uniqueness reflected back to raw representatives.
 - `ViCAR.lean` is the public facade. Internal implementation imports concrete leaves.
 
+The relation models consume the native mathematical structures in
+[ForMathlib/CategoryTheory/Category/RelCat](../../ForMathlib/CategoryTheory/Category/RelCat/).
+`Relations.lean` retains tensor tags and curried predicates, equips `toRelCat` with
+an inverse equivalence, and derives product-tensor coherence and symmetry by faithful
+transport. `RelationsSum.lean` preserves the source's concrete lifts while reusing native
+projection, factorization and uniqueness proofs. The foundation modules do not import ViCAR.
+
 The quotient has the same objects and precisely the supplied equivalence on morphisms.
 Its construction does not require strict syntactic associativity. Monoidal structures
 are explicit values indexed by raw tensor data; consumers select one with a local

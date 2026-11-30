@@ -9,6 +9,7 @@ module
 import HeisenbergLogic
 import QWIRE
 import SQIR
+import Tests.ForMathlib
 import Tests.HeisenbergLogic
 import Tests.QWIRE
 import Tests.SQIR

@@ -5,15 +5,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ViCAR.Models.Relations
+public import ForMathlib.CategoryTheory.Category.RelCat.Products
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
 /-! # Sum of relations as both tensor and categorical product
 
-The tagged sum is a categorical product in `Relations .sum`: its projections
-select a summand and its pairing combines the two relations. This differs from
-the conjunction tensor on `Relations .product`. Choosing these verified products
-supplies all monoidal, braided and symmetric coherence laws through Mathlib.
+The tagged sum is a categorical product in `Relations .sum`. Its projections,
+pairing and universal properties reuse the native `RelCat` foundation through
+`toRelCat`, retaining the source's curried predicates and concrete lifts.
+Choosing these products supplies the sum tensor's coherence through Mathlib.
 -/
 
 @[expose] public section
@@ -41,37 +42,47 @@ def sumPair {X A B : Relations.{u} .sum} (f : X ⟶ A) (g : X ⟶ B) :
     | .inl a => f.rel x a
     | .inr b => g.rel x b
 
+/-- The source projection is exactly the native relational projection. -/
+@[simp] theorem toRelCat_map_sumFst (X Y : Relations.{u} .sum) :
+    toRelCat.map (sumFst X Y) = RelCat.sumFst X.carrier Y.carrier := rfl
+
+/-- The second projection also preserves its native relation exactly. -/
+@[simp] theorem toRelCat_map_sumSnd (X Y : Relations.{u} .sum) :
+    toRelCat.map (sumSnd X Y) = RelCat.sumSnd X.carrier Y.carrier := rfl
+
+/-- The native interpretation preserves arbitrary relation pairing. -/
+@[simp] theorem toRelCat_map_sumPair {X A B : Relations.{u} .sum}
+    (f : X ⟶ A) (g : X ⟶ B) :
+    toRelCat.map (sumPair f g) = RelCat.sumPair (toRelCat.map f) (toRelCat.map g) := by
+  apply RelCat.Hom.ext
+  ext ⟨x, p⟩
+  cases p <;> rfl
+
 @[simp] theorem sumPair_fst {X A B : Relations.{u} .sum} (f : X ⟶ A) (g : X ⟶ B) :
     sumPair f g ≫ sumFst A B = f := by
-  ext x y
-  change (∃ p : A.carrier ⊕ B.carrier,
-    (match p with | .inl a => f.rel x a | .inr b => g.rel x b) ∧ p = .inl y) ↔ f.rel x y
-  simp
+  apply (toRelCat (t := .sum)).map_injective
+  rw [Functor.map_comp, toRelCat_map_sumPair, toRelCat_map_sumFst]
+  set_option backward.isDefEq.respectTransparency false in
+    set_option backward.isDefEq.respectTransparency.types false in
+      simpa only [toRelCat] using RelCat.sumPair_fst (toRelCat.map f) (toRelCat.map g)
 
 @[simp] theorem sumPair_snd {X A B : Relations.{u} .sum} (f : X ⟶ A) (g : X ⟶ B) :
     sumPair f g ≫ sumSnd A B = g := by
-  ext x y
-  change (∃ p : A.carrier ⊕ B.carrier,
-    (match p with | .inl a => f.rel x a | .inr b => g.rel x b) ∧ p = .inr y) ↔ g.rel x y
-  simp
+  apply (toRelCat (t := .sum)).map_injective
+  rw [Functor.map_comp, toRelCat_map_sumPair, toRelCat_map_sumSnd]
+  set_option backward.isDefEq.respectTransparency false in
+    set_option backward.isDefEq.respectTransparency.types false in
+      simpa only [toRelCat] using RelCat.sumPair_snd (toRelCat.map f) (toRelCat.map g)
 
 /-- Both projected relations determine a relation into the sum uniquely. -/
 theorem sumPair_unique {X A B : Relations.{u} .sum} (f : X ⟶ A) (g : X ⟶ B)
     (h : X ⟶ (⟨A.carrier ⊕ B.carrier⟩ : Relations .sum))
     (h₁ : h ≫ sumFst A B = f) (h₂ : h ≫ sumSnd A B = g) : h = sumPair f g := by
-  apply hom_ext
-  intro x y
-  cases y with
-  | inl a =>
-    have ha := congrArg (fun k : X ⟶ A => k.rel x a) h₁
-    change (∃ p : A.carrier ⊕ B.carrier, h.rel x p ∧ p = .inl a) = f.rel x a at ha
-    change h.rel x (.inl a) ↔ f.rel x a
-    simpa using ha
-  | inr b =>
-    have hb := congrArg (fun k : X ⟶ B => k.rel x b) h₂
-    change (∃ p : A.carrier ⊕ B.carrier, h.rel x p ∧ p = .inr b) = g.rel x b at hb
-    change h.rel x (.inr b) ↔ g.rel x b
-    simpa using hb
+  apply (toRelCat (t := .sum)).map_injective
+  rw [toRelCat_map_sumPair]
+  exact RelCat.sumPair_unique (toRelCat.map f) (toRelCat.map g) (toRelCat.map h)
+    (congrArg (fun k : X ⟶ A => toRelCat.map k) h₁)
+    (congrArg (fun k : X ⟶ B => toRelCat.map k) h₂)
 
 /-- The source's two projections form the chosen binary product cone. -/
 def sumProductFan (X Y : Relations.{u} .sum) : BinaryFan X Y :=
@@ -87,8 +98,8 @@ def sumProductIsLimit (X Y : Relations.{u} .sum) : IsLimit (sumProductFan X Y) :
 def sumTerminalIsTerminal : IsTerminal (⟨PEmpty⟩ : Relations.{u} .sum) :=
   IsTerminal.ofUniqueHom (fun _ => ofRel fun _ _ => False) (by
     intro X f
-    ext x y
-    exact PEmpty.elim y)
+    apply (toRelCat (t := .sum)).map_injective
+    exact RelCat.emptyIsTerminal.hom_ext _ _)
 
 /-- The source's sum tensor is Cartesian, using its actual tagged carrier. -/
 @[instance_reducible] def sumCartesian : CartesianMonoidalCategory (Relations.{u} .sum) :=
@@ -138,24 +149,32 @@ def indexedSumPair {I : Type u} {F : I → Relations.{u} .sum} {X : Relations.{u
     (f : ∀ i, X ⟶ F i) : X ⟶ (⟨(i : I) × (F i).carrier⟩ : Relations .sum) :=
   ofRel fun x p => (f p.1).rel x p.2
 
+/-- Native interpretation preserves every indexed projection. -/
+@[simp] theorem toRelCat_map_indexedSumProjection {I : Type u}
+    (F : I → Relations.{u} .sum) (i : I) :
+    toRelCat.map (indexedSumProjection F i) =
+      RelCat.indexedSumProjection (fun j => (F j).carrier) i := rfl
+
+/-- Indexed source assembly is exactly the native assembly of its components. -/
+@[simp] theorem toRelCat_map_indexedSumPair {I : Type u}
+    {F : I → Relations.{u} .sum} {X : Relations.{u} .sum} (f : ∀ i, X ⟶ F i) :
+    toRelCat.map (indexedSumPair f) = RelCat.indexedSumPair (fun i => toRelCat.map (f i)) :=
+  rfl
+
 @[simp] theorem indexedSumPair_projection {I : Type u} {F : I → Relations.{u} .sum}
     {X : Relations.{u} .sum} (f : ∀ i, X ⟶ F i) (i : I) :
     indexedSumPair f ≫ indexedSumProjection F i = f i := by
-  ext x a
-  change (∃ p : (j : I) × (F j).carrier, (f p.1).rel x p.2 ∧ p = ⟨i, a⟩) ↔ _
-  simp [holds]
+  apply (toRelCat (t := .sum)).map_injective
+  exact RelCat.indexedSumPair_projection (fun j => toRelCat.map (f j)) i
 
 /-- All projections determine a relation into an arbitrary tagged sum. -/
 theorem indexedSumPair_unique {I : Type u} {F : I → Relations.{u} .sum}
     {X : Relations.{u} .sum} (f : ∀ i, X ⟶ F i)
     (m : X ⟶ (⟨(i : I) × (F i).carrier⟩ : Relations .sum))
     (h : ∀ i, m ≫ indexedSumProjection F i = f i) : m = indexedSumPair f := by
-  apply hom_ext
-  rintro x ⟨i, a⟩
-  have hx := congrArg (fun k : X ⟶ F i => k.rel x a) (h i)
-  change (∃ p : (j : I) × (F j).carrier, m.rel x p ∧ p = ⟨i, a⟩) = (f i).rel x a at hx
-  change m.rel x ⟨i, a⟩ ↔ (f i).rel x a
-  simpa using hx
+  apply (toRelCat (t := .sum)).map_injective
+  exact RelCat.indexedSumPair_unique (fun i => toRelCat.map (f i)) (toRelCat.map m)
+    (fun i => congrArg (fun k : X ⟶ F i => toRelCat.map k) (h i))
 
 /-- The source's arbitrary categorical product has a dependent sum of carriers. -/
 def indexedSumFan {I : Type u} (F : I → Relations.{u} .sum) : Fan F :=
