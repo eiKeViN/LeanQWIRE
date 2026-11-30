@@ -1,6 +1,10 @@
 # Development
 
 - Reuse the pinned Mathlib, Physlib/QuantumInfo and CSlib facilities before adding infrastructure.
+- Develop toward a meaningful problem or example; coherent extensions, reusable constructions and
+  useful automation may go beyond a source port's immediate needs. Mark proposed uses as proposed.
+- Prefer native APIs, choose assumptions that support meaningful uses and provide lemmas for new
+  definitions. Justify additional parameters or parallel hierarchies.
 - Keep implementation syntax/contracts in the owning component directory; regressions in the matching directory under `Tests/`.
 - Read the touched component's README and task-linked local guidance. Keep current contracts near code;
   dated review/results belong in `docs/history/` and are not default context.
@@ -21,3 +25,5 @@ foundations. Follow the destination area's reuse/placement record as well.
 Keep toolchain/dependency pins stable. Before claiming success run `lake build`, including all
 configured default targets and the transitive axiom audit. See [validation](docs/Validation.md) for checks,
 local validation guides and cache setup; update the matching source contract when coverage changes.
+Validate existing consumers through their semantic bridges and exercise new APIs at their intended
+abstraction level. Measure claimed performance improvements.

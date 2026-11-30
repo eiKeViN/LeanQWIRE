@@ -3,19 +3,18 @@
 This guide defines LeanQWIRE's standard for developing and placing reusable foundations.
 The `ForMathlib`, `ForPhyslib` and `ForCSlib` directories develop against the corresponding
 libraries' objects, interfaces and subject areas. Submitting upstream PRs is not a current
-goal or a prerequisite for this work; these directories do not imply upstream acceptance.
-ViCAR is the first pilot for development beyond the source ports.
+goal or a prerequisite for this work.
 
 ## Placement principles
 
 Choose the home by the natural mathematical or domain meaning of the API and its intended
-uses. The library in which a proof's dependencies happen to live does not alone decide placement.
+uses. This includes supplements to existing theories and natural extensions built on them.
 
 | Home | Principle |
 | --- | --- |
-| `ForMathlib/` | General mathematics expressed through compatible mathematical objects and existing APIs, useful for mathematical development beyond the motivating quantum-information or program-semantics setting. Includes supplements to existing Mathlib theories and natural extensions built on them. |
+| `ForMathlib/` | General mathematics expressed through compatible mathematical objects and existing APIs, useful for mathematical development beyond the motivating quantum-information or program-semantics setting. |
 | `ForPhyslib/` | Reusable physics or quantum-information content expressed through native domain objects and interfaces. Serving many quantum projects can be the appropriate generality. Current quantum-information additions follow `QuantumInfo/...`. |
-| `ForCSlib/` | Shared computer-science foundations, including syntax, computational models, semantics, program equivalences and verification infrastructure, integrated with relevant CSlib abstractions. Mentioning programs or semantics alone does not establish this fit. |
+| `ForCSlib/` | Shared computer-science foundations, including syntax, computational models, semantics, program equivalences and verification infrastructure, integrated with relevant CSlib abstractions. |
 | Owning component | Concrete languages, source conventions, chosen representations, specialized constructions and their bridges at the component's level. They can remain shared across inQWIRE components without belonging in `For*`. |
 
 Apply these principles per capability; one may split into mathematics, domain results and
@@ -23,20 +22,10 @@ a component bridge. Explain ambiguous choices where subjects overlap. Mathematic
 proof length and consumer counts do not decide placement: a short `simp`, `rw` or `rfl`
 proof can provide a useful API. An empty `For*` directory is a valid outcome.
 
-## Development principles
+## Foundation development
 
 - **Reuse before extending.** Search the pinned dependencies recursively through relevant
   subject directories and inspect candidate declarations. Reuse suitable objects and APIs.
-- **Develop toward a concrete use.** Missing lemmas, coherent mathematical extensions,
-  reusable constructions and useful automation can motivate work beyond a ported proof's
-  immediate needs. Describe a meaningful problem or example; mark proposed uses as proposed.
-  External adoption is not required.
-- **Generalize at a useful level.** Choose assumptions and representations that support
-  meaningful uses. Prefer native APIs and provide lemmas for using new definitions.
-  Additional parameters or a parallel hierarchy need their own justification.
-- **Keep concrete access to the results.** Preserve component contracts and explicit
-  bridges. Validate existing consumers through those bridges and exercise new APIs at
-  their intended abstraction level. Measure claimed performance improvements.
 - **Preserve dependency direction.** Mirror the closest suitable upstream paths and use
   namespaces: `Mathlib/...`, Physlib / `QuantumInfo/...`, or `Cslib/...`.
   `For*` modules never import component implementations. `ForMathlib` imports only Mathlib
@@ -49,8 +38,7 @@ proof can provide a useful API. An empty `For*` directory is a valid outcome.
 
 The placement records are [Mathlib](../ForMathlib/docs/UpstreamPlacement.md),
 [Physlib](../ForPhyslib/docs/UpstreamPlacement.md) and
-[CSlib](../ForCSlib/README.md). Build, axiom and semantic checks follow
-[Validation](Validation.md) and the relevant component's validation guide.
+[CSlib](../ForCSlib/README.md).
 
 ## Provisional examples
 
