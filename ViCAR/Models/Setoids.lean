@@ -5,6 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ViCAR.Classes.Category
+public import ForMathlib.Order.Setoid.Map
+public import ForMathlib.Order.Setoid.Sum
 public import Mathlib.Logic.Relation
 public import Mathlib.CategoryTheory.Monoidal.OfHasFiniteProducts
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
@@ -38,30 +40,37 @@ def Rel (A : Obj) : A → A → Prop := A.setoid.r
 @[trans] theorem Rel.trans {A : Obj} {a b c : A} :
     Rel A a b → Rel A b c → Rel A a c := A.setoid.trans
 
-/-- A function that respects the selected equivalence relations. -/
-structure Map (A B : Obj.{u}) where
-  toFun : A → B
-  respects : ∀ {a b}, Rel A a b → Rel B (toFun a) (toFun b)
+/-- Representative maps reuse the general setoid morphism interface. -/
+abbrev Map (A B : Obj.{u}) := Setoid.Hom A.setoid B.setoid
 
-instance {A B : Obj} : CoeFun (Map A B) (fun _ => A → B) := ⟨Map.toFun⟩
+/-- Source-facing constructor for representative maps. -/
+abbrev Map.mk {A B : Obj} (f : A → B)
+    (h : ∀ {a b}, Rel A a b → Rel B (f a) (f b)) : Map A B := ⟨f, h⟩
+
+/-- The retained representative function. -/
+abbrev Map.toFun {A B : Obj} (f : Map A B) : A → B := Setoid.Hom.toFun f
+
+/-- Source-facing projection of the map's compatibility proof. -/
+abbrev Map.respects {A B : Obj} (f : Map A B) {a b : A}
+    (h : Rel A a b) : Rel B (f a) (f b) := Setoid.Hom.respects f h
 
 /-- Equality of morphisms in the source model: pointwise target equivalence. -/
-def Map.Rel {A B : Obj} (f g : Map A B) : Prop := ∀ a, Setoids.Rel B (f a) (g a)
+abbrev Map.Rel {A B : Obj} (f g : Map A B) : Prop := Setoid.Hom.Rel f g
 
 @[refl] theorem Map.Rel.refl {A B : Obj} (f : Map A B) : Map.Rel f f :=
-  fun a => Setoids.Rel.refl B (f a)
+  Setoid.Hom.Rel.refl f
 @[symm] theorem Map.Rel.symm {A B : Obj} {f g : Map A B} (h : Map.Rel f g) :
-    Map.Rel g f := fun a => Setoids.Rel.symm (h a)
+    Map.Rel g f := Setoid.Hom.Rel.symm h
 @[trans] theorem Map.Rel.trans {A B : Obj} {f g h : Map A B}
     (hfg : Map.Rel f g) (hgh : Map.Rel g h) : Map.Rel f h :=
-  fun a => Setoids.Rel.trans (hfg a) (hgh a)
+  Setoid.Hom.Rel.trans hfg hgh
 
 /-- Identity map on representatives. -/
-def Map.id (A : Obj) : Map A A := ⟨fun a => a, fun h => h⟩
+def Map.id (A : Obj) : Map A A := Setoid.Hom.id A.setoid
 
 /-- Composition executes its left operand first. -/
 def Map.comp {A B C : Obj} (f : Map A B) (g : Map B C) : Map A C :=
-  ⟨fun a => g (f a), fun h => g.respects (f.respects h)⟩
+  Setoid.Hom.comp f g
 
 @[simp] theorem Map.id_apply (A : Obj) (a : A) : Map.id A a = a := rfl
 @[simp] theorem Map.comp_apply {A B C : Obj} (f : Map A B) (g : Map B C) (a : A) :
@@ -70,7 +79,7 @@ def Map.comp {A B C : Obj} (f : Map A B) (g : Map B C) : Map A C :=
 theorem Map.comp_congr {A B C : Obj} {f f' : Map A B} {g g' : Map B C}
     (hf : Map.Rel f f') (hg : Map.Rel g g') :
     Map.Rel (Map.comp f g) (Map.comp f' g') :=
-  fun a => Setoids.Rel.trans (g.respects (hf a)) (hg (f' a))
+  Setoid.Hom.comp_congr hf hg
 
 /-- The discrete object on a type. -/
 def discrete (A : Type u) : Obj := ⟨A, ⟨Eq, ⟨Eq.refl, Eq.symm, Eq.trans⟩⟩⟩
@@ -78,10 +87,7 @@ def discrete (A : Type u) : Obj := ⟨A, ⟨Eq, ⟨Eq.refl, Eq.symm, Eq.trans⟩
 /-- The product object keeps both component relations. -/
 def prod (A B : Obj.{u}) : Obj.{u} where
   Carrier := A × B
-  setoid := ⟨fun x y => Rel A x.1 y.1 ∧ Rel B x.2 y.2,
-    ⟨fun x => ⟨Rel.refl A x.1, Rel.refl B x.2⟩,
-      fun h => ⟨Rel.symm h.1, Rel.symm h.2⟩,
-      fun h k => ⟨Rel.trans h.1 k.1, Rel.trans h.2 k.2⟩⟩⟩
+  setoid := A.setoid.prod B.setoid
 
 /-- First and second projections use the actual pair representatives. -/
 def fst (A B : Obj) : Map (prod A B) A := ⟨Prod.fst, fun h => h.1⟩
@@ -104,19 +110,12 @@ theorem pair_unique {X A B : Obj} (f : Map X A) (g : Map X B)
 
 /-- Tensor of maps for the product structure. -/
 def prodMap {A B C D : Obj} (f : Map A B) (g : Map C D) :
-    Map (prod A C) (prod B D) := pair (Map.comp (fst A C) f) (Map.comp (snd A C) g)
+    Map (prod A C) (prod B D) := Setoid.Hom.prodMap f g
 
 /-- The sum relation keeps its two summands disjoint. -/
 def sum (A B : Obj.{u}) : Obj.{u} where
   Carrier := A ⊕ B
-  setoid := ⟨fun x y => match x, y with
-    | .inl a, .inl a' => Rel A a a'
-    | .inr b, .inr b' => Rel B b b'
-    | _, _ => False,
-    ⟨by intro x; cases x <;> apply Rel.refl,
-      by intro x y h; cases x <;> cases y <;> first | exact Rel.symm h | exact False.elim h,
-      by intro x y z h k; cases x <;> cases y <;> cases z <;>
-           first | exact Rel.trans h k | exact False.elim h | exact False.elim k⟩⟩
+  setoid := A.setoid.sum B.setoid
 
 /-- The two coproduct injections. -/
 def inl (A B : Obj) : Map A (sum A B) := ⟨Sum.inl, fun h => h⟩
@@ -149,19 +148,17 @@ theorem copair_unique {A B X : Obj} (f : Map A X) (g : Map B X)
 
 /-- Tensor of maps for the sum structure. -/
 def sumMap {A B C D : Obj} (f : Map A B) (g : Map C D) :
-    Map (sum A C) (sum B D) := copair (Map.comp f (inl B D)) (Map.comp g (inr B D))
+    Map (sum A C) (sum B D) := Setoid.Hom.sumMap f g
 
 /-- An arbitrary dependent product, with pointwise equivalence. -/
 def pi {I : Type v} (F : I → Obj.{u}) : Obj.{max u v} where
   Carrier := (i : I) → F i
-  setoid := ⟨fun x y => ∀ i, Rel (F i) (x i) (y i),
-    ⟨fun x i => Rel.refl (F i) (x i), fun h i => Rel.symm (h i),
-      fun h k i => Rel.trans (h i) (k i)⟩⟩
+  setoid := @piSetoid _ _ (fun i => (F i).setoid)
 
 /-- The setoid of relation-respecting maps, used as the exponential. -/
 def exponential (A B : Obj.{u}) : Obj.{u} where
   Carrier := Map A B
-  setoid := ⟨Map.Rel, ⟨Map.Rel.refl, Map.Rel.symm, Map.Rel.trans⟩⟩
+  setoid := Setoid.Hom.setoid A.setoid B.setoid
 
 /-- Evaluation is jointly compatible with function and argument equivalence. -/
 def eval (A B : Obj) : Map (prod (exponential A B) A) B where
@@ -205,27 +202,25 @@ theorem piLift_unique {I : Type u} {F : I → Obj.{u}} {X : Obj.{u}}
     Map.Rel g (piLift f) := fun x i => h i x
 
 /-- Same-summand relations generate the source indexed coproduct relation. -/
-inductive SigmaStep {I : Type u} (F : I → Obj.{u}) :
-    ((i : I) × F i) → ((i : I) × F i) → Prop
-  | same (i : I) (a b : F i) (h : Rel (F i) a b) :
-      SigmaStep F ⟨i, a⟩ ⟨i, b⟩
+abbrev SigmaStep {I : Type u} (F : I → Obj.{u}) :=
+  Setoid.SigmaStep (fun i => (F i).setoid)
+
+abbrev SigmaStep.same {I : Type u} {F : I → Obj.{u}} (i : I)
+    (a b : F i) (h : Rel (F i) a b) : SigmaStep F ⟨i, a⟩ ⟨i, b⟩ :=
+  Setoid.SigmaStep.same (r := fun i => (F i).setoid) i a b h
 
 /-- An arbitrary coproduct retains its tagged representatives. -/
 def sigma {I : Type u} (F : I → Obj.{u}) : Obj.{u} :=
-  ⟨(i : I) × F i, Relation.EqvGen.setoid (SigmaStep F)⟩
+  ⟨(i : I) × F i, Setoid.sigma (fun i => (F i).setoid)⟩
 
 /-- Generated coproduct equivalence never identifies different summand tags. -/
 theorem sigma_rel_index {I : Type u} {F : I → Obj.{u}}
-    {x y : (i : I) × F i} (h : Rel (sigma F) x y) : x.1 = y.1 := by
-  induction h with
-  | rel a b hab => cases hab; rfl
-  | refl => rfl
-  | symm _ _ _ ih => exact ih.symm
-  | trans _ _ _ _ _ hab hbc => exact hab.trans hbc
+    {x y : (i : I) × F i} (h : Rel (sigma F) x y) : x.1 = y.1 :=
+  Setoid.sigma_rel_index h
 
 /-- Injection of one summand into the indexed coproduct. -/
 def sigmaIn {I : Type u} (F : I → Obj.{u}) (i : I) : Map (F i) (sigma F) :=
-  ⟨fun a => ⟨i, a⟩, fun {a b} h => Relation.EqvGen.rel _ _ (.same i a b h)⟩
+  ⟨fun a => ⟨i, a⟩, fun {a b} h => Relation.EqvGen.rel _ _ (SigmaStep.same (F := F) i a b h)⟩
 
 /-- The universal map out of an arbitrary coproduct. -/
 def sigmaDesc {I : Type u} {F : I → Obj.{u}} {X : Obj.{u}}

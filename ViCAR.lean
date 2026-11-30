@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ViCAR.Classes.Category
+public import ViCAR.Classes.Category.Native
 public import ViCAR.Classes.Monoidal
 public import ViCAR.Classes.Functor
 public import ViCAR.Constructions
@@ -12,6 +13,7 @@ public import ViCAR.Models.Types
 public import ViCAR.Models.Relations
 public import ViCAR.Models.RelationsSum
 public import ViCAR.Models.Setoids
+public import ViCAR.Models.Setoids.Quotient
 public import ViCAR.Models.Cat
 
 /-! # ViCAR categorical interfaces

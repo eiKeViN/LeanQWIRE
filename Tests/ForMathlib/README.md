@@ -5,6 +5,15 @@ importing ViCAR. It factors the natural-number order through an infinite depende
 family of finite ranks, tests empty products/coproducts and both explicit tensor choices,
 and distinguishes correlated Boolean relations with equal coordinate projections.
 
+Additional suites also import no ViCAR implementations:
+
+- [Setoid.lean](Setoid.lean): parity representatives, quotient function completeness,
+  disjoint tags, dependent finite families and naturality of product/sum/Pi comparisons.
+- [Exponential.lean](Exponential.lean): chosen exponentials in the category of infinite types,
+  its absence of a terminal object, and native representability and naturality.
+- [CatNatIso.lean](CatNatIso.lean): unequal naturally isomorphic functors share a class,
+  while nonisomorphic empty/unit functors remain distinct.
+
 For build, axiom-audit and source-coverage checks, read
 [Whole-project validation](../../docs/Validation.md). The
 [placement record](../../ForMathlib/docs/UpstreamPlacement.md#native-relation-category-structures)

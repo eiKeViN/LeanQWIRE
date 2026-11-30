@@ -8,7 +8,8 @@ public import Mathlib.CategoryTheory.Category.Cat
 public import Mathlib.CategoryTheory.Quotient
 public import Mathlib.CategoryTheory.Pi.Basic
 public import Mathlib.CategoryTheory.Whiskering
-public import ViCAR.Classes.Category
+public import ViCAR.Classes.Category.Native
+public import ForMathlib.CategoryTheory.Category.Cat.NatIso
 
 /-! # Categories and functors modulo natural isomorphism
 
@@ -27,35 +28,21 @@ open CategoryTheory
 universe v u v₁ v₂ u₁ u₂ w
 
 /-- The source relation on functors: there exists a natural isomorphism. -/
-def naturallyIsomorphic {C : Type u₁} [Category.{v₁} C]
-    {D : Type u₂} [Category.{v₂} D] (F G : C ⥤ D) : Prop := Nonempty (F ≅ G)
+abbrev naturallyIsomorphic {C : Type u₁} [Category.{v₁} C]
+    {D : Type u₂} [Category.{v₂} D] (F G : C ⥤ D) : Prop := IsIsomorphic F G
 
 /-- Natural isomorphism is an equivalence relation, with no choice of a witness required. -/
 theorem naturallyIsomorphic_equivalence {C : Type u₁} [Category.{v₁} C]
     {D : Type u₂} [Category.{v₂} D] :
-    Equivalence (naturallyIsomorphic (C := C) (D := D)) where
-  refl F := ⟨Iso.refl F⟩
-  symm := fun ⟨e⟩ => ⟨e.symm⟩
-  trans := fun ⟨e⟩ ⟨e'⟩ => ⟨e ≪≫ e'⟩
+    Equivalence (naturallyIsomorphic (C := C) (D := D)) :=
+  (isIsomorphicSetoid (C ⥤ D)).iseqv
 
 /-- The source relation, on the bundled functors used by Mathlib's `Cat`. -/
-def catNatIsoRel : HomRel Cat.{v, u} :=
-  fun _ _ F G => naturallyIsomorphic F.toFunctor G.toFunctor
+abbrev catNatIsoRel : HomRel Cat.{v, u} := Cat.natIsoRel
 
 /-- Natural isomorphism is stable under pre- and postcomposition of functors. -/
-instance catNatIsoRel_congruence : Congruence (catNatIsoRel.{v, u}) where
-  equivalence := {
-    refl := fun F => ⟨Iso.refl F.toFunctor⟩
-    symm := fun ⟨e⟩ => ⟨e.symm⟩
-    trans := fun ⟨e⟩ ⟨e'⟩ => ⟨e ≪≫ e'⟩ }
-  comp_left := by
-    intro X Y Z F G H h
-    obtain ⟨e⟩ := h
-    exact ⟨CategoryTheory.Functor.isoWhiskerLeft F.toFunctor e⟩
-  comp_right := by
-    intro X Y Z F G H h
-    obtain ⟨e⟩ := h
-    exact ⟨CategoryTheory.Functor.isoWhiskerRight e H.toFunctor⟩
+instance catNatIsoRel_congruence : Congruence (catNatIsoRel.{v, u}) :=
+  Cat.natIsoRel_congruence
 
 /-- The same source relation as raw ViCAR data, using Mathlib's proved congruence. -/
 def catData : CategoryData Cat.{v, u} :=
@@ -69,14 +56,19 @@ theorem catData_map_eq_iff {C D : Cat.{v, u}} (F G : C ⟶ D) :
     catData.quotientMap F = catData.quotientMap G ↔
       naturallyIsomorphic F.toFunctor G.toFunctor := catData.quotientMap_eq_iff F G
 
+/-- The source's raw congruence quotient agrees with the native quotient. -/
+noncomputable def catDataEquivalence :
+    catData.{v, u}.QuotientCat ≌ Cat.ModuloNatIso.{v, u} :=
+  CategoryData.congruenceEquivalence Cat catNatIsoRel
+
 set_option linter.checkUnivs false in
 /-- Categories with functors identified precisely up to natural isomorphism.
 The universe parameters deliberately match the two explicit universes of `Cat`. -/
-abbrev CatModuloNatIso := CategoryTheory.Quotient (catNatIsoRel.{v, u})
+abbrev CatModuloNatIso := Cat.ModuloNatIso.{v, u}
 
 /-- Map categories and functors to the source's natural-isomorphism quotient. -/
 def catProjection : Cat.{v, u} ⥤ CatModuloNatIso.{v, u} :=
-  CategoryTheory.Quotient.functor catNatIsoRel
+  Cat.natIsoProjection
 
 /-- The quotient makes exactly the identifications required by the source relation. -/
 theorem catProjection_map_eq_iff {C D : Cat.{v, u}} (F G : C ⟶ D) :

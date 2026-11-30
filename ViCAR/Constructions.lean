@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ViCAR.Classes.Category
+public import ForMathlib.CategoryTheory.Limits.Shapes.Exponential
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryProducts
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Monoidal.Closed.Cartesian
@@ -134,57 +135,16 @@ def colimitIso {c d : Cocone F} (hc : IsColimit c) (hd : IsColimit d) : c.pt ≅
 
 end Universal
 
-section PairSpecificExponential
-
-variable {C : Type u} [Category.{v} C]
-
-/-- A pair-specific exponential with the source's parameter-first convention.
-The product with the fixed input `A` is selected for each parameter object.
-There is no terminal-object, monoidal, or globally-closed-category premise. -/
-structure ExponentialWitness (A B E : C) where
-  /-- The selected product of the parameter object with the fixed input. -/
-  product (X : C) : BinaryFan X A
-  /-- These selected fans are actual categorical products. -/
-  productIsLimit (X : C) : IsLimit (product X)
-  /-- Evaluate a function represented by `E` at an input in `A`. -/
-  evaluation : (product E).pt ⟶ B
-  /-- Transpose a map on the selected product with parameter-first input order. -/
-  transpose {X : C} (f : (product X).pt ⟶ B) : X ⟶ E
-  /-- Evaluation of the transpose recovers the original map. -/
-  beta {X : C} (f : (product X).pt ⟶ B) :
-    binaryPair (productIsLimit E) ((product X).fst ≫ transpose f) (product X).snd ≫
-        evaluation = f
-  /-- Every factor through evaluation equals the selected transpose. -/
-  transpose_unique {X : C} (f : (product X).pt ⟶ B) (g : X ⟶ E)
-    (h : binaryPair (productIsLimit E) ((product X).fst ≫ g) (product X).snd ≫
-      evaluation = f) : g = transpose f
+export CategoryTheory.Limits (ExponentialWitness)
 
 namespace ExponentialWitness
 
-variable {A B E : C} (W : ExponentialWitness A B E)
-
-/-- Uncurrying uses the witness's selected product and its evaluation map. -/
-def uncurry {X : C} (g : X ⟶ E) : (W.product X).pt ⟶ B :=
-  binaryPair (W.productIsLimit E) ((W.product X).fst ≫ g) (W.product X).snd ≫ W.evaluation
-
-/-- The source universal property yields a hom equivalence for this one pair. -/
-def homEquiv {X : C} : ((W.product X).pt ⟶ B) ≃ (X ⟶ E) where
-  toFun := W.transpose
-  invFun := W.uncurry
-  left_inv := W.beta
-  right_inv g := (W.transpose_unique (W.uncurry g) g rfl).symm
-
-/-- Pair-specific exponential beta, with no stronger categorical assumptions. -/
-theorem uncurry_transpose {X : C} (f : (W.product X).pt ⟶ B) :
-    W.uncurry (W.transpose f) = f := W.beta f
-
-/-- Pair-specific exponential eta follows from uniqueness of the transpose. -/
-theorem transpose_uncurry {X : C} (g : X ⟶ E) :
-    W.transpose (W.uncurry g) = g := W.homEquiv.apply_symm_apply g
+export CategoryTheory.Limits.ExponentialWitness
+  (mk product productIsLimit evaluation transpose beta transpose_unique
+   uncurry homEquiv uncurry_transpose transpose_uncurry productMap evaluationPresheaf
+   toRepresentableBy transpose_naturality)
 
 end ExponentialWitness
-
-end PairSpecificExponential
 
 section Exponential
 

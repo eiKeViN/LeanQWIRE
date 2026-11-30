@@ -19,6 +19,9 @@ This is not a quotient by an unspecified generated closure.
 `ofCategory` automatically reuses a Mathlib category with equality as its relation.
 `ofCongruence` reuses a native congruence on an existing Mathlib category. Raw syntax
 whose laws hold only semantically uses `CategoryData` directly instead.
+`equalityFunctor` interprets `ofCategory` in the original category;
+`congruenceFunctor` interprets `ofCongruence` in Mathlib's quotient. Both are fully
+faithful equivalences, and their map-on-representative equations are explicit.
 
 `RawFunctor` includes relation compatibility and identity/composition preservation
 modulo the target relation. `RawNatTrans` states its naturality square in that relation.
@@ -53,8 +56,8 @@ No unproved law, UIP postulate, native decision oracle or new axiom is added.
 | --- | --- | --- |
 | `ProductTypes` / `SumTypes` | Function equality, equivalent to pointwise equality; product / disjoint sum | Native Type product structure, explicit symmetric sum structure, distributivity/naturality and absorption |
 | `Relations .product` / `Relations .sum` | Pointwise logical equivalence, reflected as equality by propositional and function extensionality; conjunction / summand-preserving tensor | Both symmetric monoidal structures, exact tensor and braiding formulas, equivalence across tensor tags and with native RelCat, strong monoidal and braided product-tensor interpretation |
-| `Setoids.data` / `Setoids.Cat` | Pointwise target equivalence of relation-respecting raw maps | Exact quotient reflection, verified finite products/coproducts and two explicit symmetric tensors, representative-level universal constructions |
-| `Models.catData` / `Models.CatModuloNatIso` | Functors related by existence of a natural isomorphism | Congruence and exact quotient reflection; native and raw functor categories, arbitrary indexed product categories |
+| `Setoids.data` / `Setoids.Cat` | Pointwise target equivalence of relation-respecting raw maps | Exact quotient reflection, two explicit symmetric tensors, representative constructions, equivalence with Type and small categorical limits/colimits |
+| `Models.catData` / `Models.CatModuloNatIso` | Functors related by existence of a natural isomorphism | Shared native congruence and exact quotient reflection; raw/native quotient equivalence, functor categories and indexed product categories |
 
 In Relations, disjoint sum is also the categorical product. `sumProductIsLimit`
 and `indexedSumIsLimit` prove the binary and arbitrary small indexed properties.
@@ -81,17 +84,25 @@ the exact original-arrow compatibility and generating-edge conditions are proved
 Native `Diagram` APIs delegate to this common implementation.
 `Diagram.ofQuotientRawFunctor` additionally handles lawful raw indices through
 their quotient, with representative-choice independence proved explicitly.
-These representative-level constructions do not assert blanket Mathlib HasLimits
-or HasColimits instances on the quotient. The quotient finite (co)limit structures
-used to construct the two symmetric monoidal tensors are supplied and proved.
+`Models/Setoids/Quotient.lean` separately provides `quotientFunctor` and
+`quotientEquivalence` from the morphism quotient to `Type u`. Its full interpretation
+uses representative choice to lift arbitrary quotient functions. It transfers
+`HasLimitsOfSize.{u,u}` and `HasColimitsOfSize.{u,u}` for ordinary small diagrams.
+The raw-index constructions still accept indices without category laws; the native
+instances concern genuine functors and do not replace these raw constructions.
+Product, Pi, sum, sigma and exponential comparison equivalences connect their
+representatives to ordinary quotient types. Products/Pi reuse existing Mathlib
+equivalences; the disjoint sums and map-class/function correspondence are shared additions.
 
 `Constructions` uses actual Mathlib BinaryFan/Fan/Cofan/Cone/Cocone universal
 properties for factorization, uniqueness and induced isomorphisms.
 `ExponentialWitness A B E` states the source's pair-specific exponential property
 using chosen binary products `X × A`, evaluation, transpose, beta and uniqueness.
 Its hom equivalence needs only the category and this witness, with no terminal,
-monoidal, symmetric or global closure assumption. Types has a closed function-space
-witness. Native Cartesian closed APIs remain separate conveniences:
+monoidal, symmetric or global closure assumption. The shared interface also derives
+parameter naturality and an ordinary Mathlib `Functor.RepresentableBy` witness.
+An independent example constructs it in the category of infinite types and proves
+that this category has no terminal object. Native Cartesian closed APIs remain separate conveniences:
 `exponentialHomEquiv` takes `A × X` input, whereas `sourceExponentialHomEquiv`
 explicitly braids `X × A` into that convention. Tests distinguish their argument order.
 Generic interfaces take universal-property hypotheses explicitly; Types and Setoids

@@ -87,3 +87,56 @@ The two native tensor structures are explicit values, selected locally. Disjoint
 is the categorical product in `RelCat`; the conjunction tensor on ordinary carrier
 products is a different structure. The indexed constructions prove products and
 coproducts over the stated universe, rather than arbitrary diagram limits or colimits.
+
+## Setoid maps and quotient constructions
+
+Inspected Mathlib `Order/Setoid/Basic`, `Logic/Relation`, `Basic/FunLike/Basic` and
+the category quotient APIs at the pinned revisions. Existing `Setoid.prod`,
+`piSetoid`, `prodQuotientEquiv`, `piQuotientEquiv` and `liftEquiv` already supply
+product/Pi constructions and quotient elimination. ViCAR now reuses these directly.
+A recursive search found no `Setoid.Hom`, `Setoid.sum` or `Setoid.sigma` API for the
+remaining constructions; `sigmaQuotientEquivOfLe` treats refinement of two setoids
+on one carrier, rather than an arbitrary tagged family.
+
+[Order/Setoid/Map.lean](../Order/Setoid/Map.lean) adds a `FunLike` bundle of
+relation-respecting representative maps, pointwise target equivalence, induced
+quotient functions and the equivalence between map classes and quotient functions.
+Its inverse chooses representatives; the forward interpretation is computable.
+Product, sum and Pi maps come with quotient-comparison naturality.
+[Order/Setoid/Sum.lean](../Order/Setoid/Sum.lean) supplies binary/dependent disjoint-sum
+setoids and their choice-free quotient equivalences, preserving tags.
+
+These constructions concern arbitrary equivalence relations and functions.
+[Arithmetic and dependent-family examples](../../Tests/ForMathlib/Setoid.lean)
+use parity, finite families and infinite sequences. ViCAR retains its bundled
+objects and raw diagrams; its [quotient interpretation](../../ViCAR/Models/Setoids/Quotient.lean)
+uses these foundations to construct an equivalence with Type and transfer small
+native categorical (co)limits. This does not require new category laws for raw indices.
+
+## Pair-specific exponentials
+
+Inspected `CategoryTheory/Monoidal/Closed/{Basic,Cartesian}`, the binary-product
+APIs and `CategoryTheory/Yoneda`. `Closed A` provides a right adjoint for all output
+objects in a chosen monoidal category. `Functor.RepresentableBy` already supplies
+the general representation API, but no selected-product interface for a single
+pair with the source's weaker assumptions was found.
+
+[Limits/Shapes/Exponential.lean](../CategoryTheory/Limits/Shapes/Exponential.lean)
+expresses that pair-specific universal property using `BinaryFan.IsLimit`. It
+derives product functoriality, parameter naturality and a `RepresentableBy` witness.
+ViCAR re-exports the interface and retains its argument-order conventions.
+The [independent example](../../Tests/ForMathlib/Exponential.lean) constructs
+exponentials in the full category of infinite types and proves that it has no
+terminal object. It directly exercises the weaker assumptions.
+
+## Cat modulo natural isomorphism
+
+Inspected `CategoryTheory/Category/Cat`, `IsomorphismClasses`, `Quotient` and
+`Whiskering`; a recursive category-theory search found no existing natural-isomorphism
+hom-congruence or its quotient on Cat. Reuse `isIsomorphicSetoid` on each functor
+category, whiskering of isomorphisms and the native category quotient.
+[Category/Cat/NatIso.lean](../CategoryTheory/Category/Cat/NatIso.lean) owns this
+congruence and exact-reflection projection. [Independent consumers](../../Tests/ForMathlib/CatNatIso.lean)
+check that unequal naturally isomorphic functors agree and that nonisomorphic
+empty/unit functors remain distinct. ViCAR supplies its raw adapters and their
+equivalence with the shared quotient; its raw functor and product constructions stay local.

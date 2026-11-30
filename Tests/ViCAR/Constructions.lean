@@ -64,6 +64,10 @@ theorem pair_specific_eta (g : ℕ ⟶ (ℕ → ℕ)) :
     (typeExponentialWitness ℕ ℕ).transpose ((typeExponentialWitness ℕ ℕ).uncurry g) = g :=
   (typeExponentialWitness ℕ ℕ).transpose_uncurry g
 
+/-- The retained source name exposes the native representability interface. -/
+example : (typeExponentialWitness ℕ ℕ).evaluationPresheaf.RepresentableBy (ℕ → ℕ) :=
+  (typeExponentialWitness ℕ ℕ).toRepresentableBy
+
 theorem infinite_pair :
     indexedPair (Types.productLimitCone (fun _ : ℕ => Bool)).isLimit
       (fun i => ↾fun n : ℕ => i == n) 3 3 = true := rfl

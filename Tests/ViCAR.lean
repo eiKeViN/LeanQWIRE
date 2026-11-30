@@ -13,5 +13,7 @@ public import Tests.ViCAR.RelationsSum
 public import Tests.ViCAR.Setoids
 public import Tests.ViCAR.Cat
 public import Tests.ViCAR.Constructions
+public import Tests.ViCAR.Native
+public import Tests.ViCAR.SetoidQuotient
 
 /-! # ViCAR semantic acceptance regressions -/
