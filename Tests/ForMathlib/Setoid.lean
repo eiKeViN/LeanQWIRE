@@ -6,6 +6,7 @@ module
 
 public import ForMathlib.Order.Setoid.Map
 public import Mathlib.Data.Nat.ModEq
+public meta import ForMathlib.Order.Setoid.Map
 
 /-!
 # Arithmetic and indexed uses of the shared setoid API
@@ -17,6 +18,16 @@ Disjoint sums retain tags even across infinite dependent families.
 @[expose] public section
 
 namespace Tests.ForMathlib.Setoids
+
+/-- Choosing the endpoint relations leaves application of a supplied function executable. -/
+noncomputable def chosenSetoid : Setoid Nat :=
+  Classical.choice (show Nonempty (Setoid Nat) from ⟨⊥⟩)
+
+def runChosen (f : Setoid.Hom chosenSetoid chosenSetoid) (n : Nat) : Nat := f n
+
+/-- info: 7 -/
+#guard_msgs in
+#eval runChosen ⟨fun n => n, fun h => h⟩ 7
 
 def parity : Setoid Nat := Setoid.ker (fun n : Nat => n % 2)
 
@@ -72,11 +83,27 @@ example : Quotient.mk (Setoid.Hom.setoid parity parity) shiftTwo =
     Quotient.mk _ (Setoid.Hom.id parity) :=
   Quotient.sound ((Setoid.Hom.quotientMap_eq_iff _ _).1 shift_has_identity_semantics)
 
+/-- Native kernel exactness identifies precisely the maps with the same quotient function. -/
+example (f g : Setoid.Hom parity parity) :
+    Quotient.mk (Setoid.Hom.setoid parity parity) f = Quotient.mk _ g ↔
+      f.quotientMap = g.quotientMap := by
+  rw [Setoid.Hom.setoid_eq_ker, Quotient.eq]
+  rfl
+
 /-- Every function of parity classes has a representative-preserving realization. -/
 example (f : Quotient parity → Quotient parity) :
     (Setoid.Hom.quotientHomEquiv parity parity)
       (Quotient.mk _ (Setoid.Hom.ofQuotient f)) = f :=
   Setoid.Hom.quotientMap_ofQuotient f
+
+/-- The first-isomorphism construction keeps forward computation on representatives. -/
+example (f : Setoid.Hom parity parity) :
+    Setoid.Hom.quotientHomEquiv parity parity (Quotient.mk _ f) = f.quotientMap := rfl
+
+/-- Its inverse still uses the supplied representative section, without choosing another one. -/
+example (f : Quotient parity → Quotient parity) :
+    (Setoid.Hom.quotientHomEquiv parity parity).symm f =
+      Quotient.mk _ (Setoid.Hom.ofQuotient f) := rfl
 
 /-- Map composition is tested at quotient level, not equality of representative functions. -/
 example : (Setoid.Hom.comp shiftTwo shiftTwo).quotientMap = _root_.id := by
@@ -94,6 +121,23 @@ def finiteParity (n : Nat) : Setoid (Fin (n + 2)) :=
 /-- Forget the varying finite bound while preserving parity. -/
 def finiteValue (n : Nat) : Setoid.Hom (finiteParity n) parity :=
   ⟨Fin.val, fun h => h⟩
+
+/-- The exact fiber relation retains parity as well as the tag. -/
+example (n : Nat) (a b : Fin (n + 2)) :
+    Setoid.sigma finiteParity ⟨n, a⟩ ⟨n, b⟩ ↔ a.val % 2 = b.val % 2 := by
+  simp only [Setoid.sigma_mk_rel_iff]
+  rfl
+
+example : Quotient.mk (Setoid.sigma finiteParity) ⟨2, (0 : Fin 4)⟩ =
+    Quotient.mk _ ⟨2, (2 : Fin 4)⟩ :=
+  Quotient.sound ((Setoid.sigma_mk_rel_iff _ _ _ _).2 rfl)
+
+example : Quotient.mk (Setoid.sigma finiteParity) ⟨2, (0 : Fin 4)⟩ ≠
+    Quotient.mk _ ⟨2, (1 : Fin 4)⟩ := by
+  intro h
+  have hrel := (Setoid.sigma_mk_rel_iff _ _ _ _).1 (Quotient.exact h)
+  change 0 % 2 = 1 % 2 at hrel
+  contradiction
 
 /-- Descending an infinite dependent family uses only the public morphism API. -/
 example (n : Nat) :

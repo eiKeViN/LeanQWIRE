@@ -64,33 +64,52 @@ variable {ι : Type*} {A : ι → Type*}
 inductive SigmaStep (r : ∀ i, Setoid (A i)) : (Σ i, A i) → (Σ i, A i) → Prop
   | same (i : ι) (a b : A i) (h : r i a b) : SigmaStep r ⟨i, a⟩ ⟨i, b⟩
 
+/-- Same-summand generators already form an equivalence relation, since each fiber does. -/
+theorem SigmaStep.equivalence (r : ∀ i, Setoid (A i)) : Equivalence (SigmaStep r) where
+  refl := by
+    rintro ⟨i, a⟩
+    exact .same i a a ((r i).refl a)
+  symm := by
+    rintro _ _ h
+    cases h with
+    | same i a b h => exact .same i b a ((r i).symm h)
+  trans := by
+    rintro _ _ _ h k
+    cases h with
+    | same i a b h =>
+      cases k with
+      | same _ _ c k => exact .same i a c ((r i).trans h k)
+
 /-- The disjoint sum of setoids, presented by same-summand generators. -/
 protected def sigma (r : ∀ i, Setoid (A i)) : Setoid (Σ i, A i) :=
   Relation.EqvGen.setoid (SigmaStep r)
 
+/-- The generator presentation adds no pairs beyond same-fiber equivalence. -/
+theorem sigma_rel_iff_step (r : ∀ i, Setoid (A i)) (x y : Σ i, A i) :
+    Setoid.sigma r x y ↔ SigmaStep r x y :=
+  (SigmaStep.equivalence r).eqvGen_iff
+
+/-- Within a fixed summand, the disjoint-sum relation is exactly the fiber relation. -/
+@[simp] theorem sigma_mk_rel_iff (r : ∀ i, Setoid (A i)) (i : ι) (a b : A i) :
+    Setoid.sigma r ⟨i, a⟩ ⟨i, b⟩ ↔ r i a b := by
+  rw [sigma_rel_iff_step]
+  exact ⟨fun h => by cases h; assumption, fun h => .same i a b h⟩
+
 /-- Equivalent tagged representatives always have the same tag. -/
 theorem sigma_rel_index {r : ∀ i, Setoid (A i)} {x y : Σ i, A i}
     (h : Setoid.sigma r x y) : x.1 = y.1 := by
-  induction h with
-  | rel a b hab => cases hab; rfl
-  | refl => rfl
-  | symm _ _ _ ih => exact ih.symm
-  | trans _ _ _ _ _ h₁ h₂ => exact h₁.trans h₂
+  cases (sigma_rel_iff_step r x y).1 h
+  rfl
 
 /-- Dependent disjoint sums also commute with quotienting, including empty and infinite indices. -/
 def sigmaQuotientEquiv (r : ∀ i, Setoid (A i)) :
     Quotient (Setoid.sigma r) ≃ Σ i, Quotient (r i) where
   toFun := Quotient.lift (fun x => ⟨x.1, Quotient.mk (r x.1) x.2⟩) (by
     intro a b h
-    induction h with
-    | rel a b hab =>
-      cases hab with
-      | same i a b hab => exact congrArg (Sigma.mk i) (Quotient.sound hab)
-    | refl => rfl
-    | symm _ _ _ ih => exact ih.symm
-    | trans _ _ _ _ _ h₁ h₂ => exact h₁.trans h₂)
+    cases (sigma_rel_iff_step r a b).1 h with
+    | same i a b hab => exact congrArg (Sigma.mk i) (Quotient.sound hab))
   invFun x := Quotient.map (Sigma.mk x.1)
-    (fun a b h => Relation.EqvGen.rel _ _ (.same x.1 a b h)) x.2
+    (fun a b h => (sigma_mk_rel_iff r x.1 a b).2 h) x.2
   left_inv q := by
     induction q using Quotient.inductionOn
     rfl

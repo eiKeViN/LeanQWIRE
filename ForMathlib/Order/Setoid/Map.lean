@@ -37,6 +37,7 @@ namespace Hom
 
 variable {r : Setoid α} {s : Setoid β} {t : Setoid γ}
 
+@[macro_inline]
 instance : FunLike (Hom r s) α β where
   coe := toFun
   coe_injective := by
@@ -139,6 +140,12 @@ theorem quotientMap_eq_iff (f g : Hom r s) : f.quotientMap = g.quotientMap ↔ R
 def setoid (r : Setoid α) (s : Setoid β) : Setoid (Hom r s) :=
   ⟨Rel, ⟨Rel.refl, Rel.symm, Rel.trans⟩⟩
 
+/-- Pointwise target equivalence is the kernel of the induced quotient function. -/
+theorem setoid_eq_ker (r : Setoid α) (s : Setoid β) :
+    setoid r s = Setoid.ker (quotientMap (r := r) (s := s)) := by
+  ext f g
+  exact (quotientMap_eq_iff f g).symm
+
 /-- Choose representatives for an arbitrary function between quotient types. -/
 noncomputable def ofQuotient (f : Quotient r → Quotient s) : Hom r s where
   toFun a := (f (Quotient.mk r a)).out
@@ -155,18 +162,15 @@ noncomputable def ofQuotient (f : Quotient r → Quotient s) : Hom r s where
 
 /-- Pointwise equivalence classes of maps are precisely functions between quotients. -/
 noncomputable def quotientHomEquiv (r : Setoid α) (s : Setoid β) :
-    Quotient (setoid r s) ≃ (Quotient r → Quotient s) where
-  toFun := Quotient.lift quotientMap (fun f g h => (quotientMap_eq_iff f g).2 h)
-  invFun f := Quotient.mk _ (ofQuotient f)
-  left_inv q := by
-    induction q using Quotient.inductionOn with
-    | h f =>
-      apply Quotient.sound
-      exact (quotientMap_eq_iff _ _).1 (quotientMap_ofQuotient f.quotientMap)
-  right_inv := quotientMap_ofQuotient
+    Quotient (setoid r s) ≃ (Quotient r → Quotient s) :=
+  (Quotient.congrRight (Setoid.ext_iff.1 (setoid_eq_ker r s))).trans
+    (Setoid.quotientKerEquivOfRightInverse quotientMap ofQuotient quotientMap_ofQuotient)
 
 @[simp] theorem quotientHomEquiv_mk (f : Hom r s) :
     quotientHomEquiv r s (Quotient.mk _ f) = f.quotientMap := rfl
+
+@[simp] theorem quotientHomEquiv_symm_apply (f : Quotient r → Quotient s) :
+    (quotientHomEquiv r s).symm f = Quotient.mk _ (ofQuotient f) := rfl
 
 section ProductAndSum
 
@@ -225,7 +229,7 @@ variable {ι : Type*} {A : ι → Type*} {r : ∀ i, Setoid (A i)}
 
 /-- Include a summand while retaining its representative and tag. -/
 def sigmaIn (r : ∀ i, Setoid (A i)) (i : ι) : Hom (r i) (Setoid.sigma r) :=
-  ⟨Sigma.mk i, fun h => Relation.EqvGen.rel _ _ (.same i _ _ h)⟩
+  ⟨Sigma.mk i, fun h => (Setoid.sigma_mk_rel_iff r i _ _).2 h⟩
 
 @[simp] theorem sigmaIn_apply (r : ∀ i, Setoid (A i)) (i : ι) (a : A i) :
     sigmaIn r i a = ⟨i, a⟩ := rfl
@@ -235,11 +239,8 @@ def sigmaDesc (f : ∀ i, Hom (r i) s) : Hom (Setoid.sigma r) s where
   toFun x := f x.1 x.2
   respects := by
     intro a b h
-    induction h with
-    | rel a b hab => cases hab with | same i a b hab => exact (f i).respects hab
-    | refl a => exact s.refl _
-    | symm a b _ ih => exact s.symm ih
-    | trans a b c _ _ hab hbc => exact s.trans hab hbc
+    cases (Setoid.sigma_rel_iff_step r a b).1 h with
+    | same i a b hab => exact (f i).respects hab
 
 @[simp] theorem sigmaDesc_apply (f : ∀ i, Hom (r i) s) (i : ι) (a : A i) :
     sigmaDesc f ⟨i, a⟩ = f i a := rfl
