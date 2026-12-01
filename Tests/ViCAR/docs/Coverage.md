@@ -1,0 +1,23 @@
+# ViCAR regression coverage
+
+| Regression module | Responsibility | Contract |
+| --- | --- | --- |
+| Category | Raw equality versus semantic equivalence, quotient reflection, native adapters, raw functor and natural-transformation descent, unavailable laws | [Category semantics](../../../ViCAR/docs/Contracts.md#operations-and-laws) |
+| Native | Equality and congruence adapter equivalences; naturally isomorphic functors across the raw/native quotient bridge | [Category semantics](../../../ViCAR/docs/Contracts.md#operations-and-laws) |
+| Monoidal | Raw structural data/laws and explicit quotient monoidal structures | [Tensor semantics](../../../ViCAR/docs/Contracts.md#tensor-and-structural-arrows) |
+| Functor | Raw opposite and native opposite comparison, bifunctor descent and componentwise bi-natural data | [Category semantics](../../../ViCAR/docs/Contracts.md#operations-and-laws) |
+| Types | Both function tensors, composition direction, distributivity and native infinite/closed universal constructions | [Concrete models](../../../ViCAR/docs/Contracts.md#concrete-models-and-universal-constructions) |
+| Relations | Product coherence, native RelCat bridge, tag equivalence, distributivity and absorption | [Concrete models](../../../ViCAR/docs/Contracts.md#concrete-models-and-universal-constructions) |
+| RelationsSum | Exact source sum tensor/braiding, binary and infinite/empty indexed categorical products | [Concrete models](../../../ViCAR/docs/Contracts.md#concrete-models-and-universal-constructions) |
+| Setoids | Non-equal representatives with equal quotient classes, finite and infinite universal constructions, arbitrary raw-index diagram transport | [Concrete models](../../../ViCAR/docs/Contracts.md#concrete-models-and-universal-constructions) |
+| SetoidQuotient | Interpretation into Type, product/Pi/sigma/exponential comparisons, empty products and native small (co)limits | [Concrete models](../../../ViCAR/docs/Contracts.md#concrete-models-and-universal-constructions) |
+| Cat | Unequal functors identified by natural isomorphism, raw functor-category relations and empty/infinite product categories | [Concrete models](../../../ViCAR/docs/Contracts.md#concrete-models-and-universal-constructions) |
+| Constructions | Closed product/sum/exponential/infinite examples and raw limit factorization in the original relation | [Concrete models](../../../ViCAR/docs/Contracts.md#concrete-models-and-universal-constructions) |
+
+The project-wide audit checks transitive axioms and source reachability separately.
+
+[Native relation-category examples](../../ForMathlib/RelCat.lean) exercise the shared
+mathematics without importing ViCAR. They cover dependent infinite and empty indexed
+products/coproducts, natural-number order factorization, both explicit tensor choices,
+and Boolean correlations showing why ordinary carrier products are not categorical
+products of relations.

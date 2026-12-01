@@ -9,14 +9,17 @@ module
 import HeisenbergLogic
 import QWIRE
 import SQIR
+import Tests.ForMathlib
 import Tests.HeisenbergLogic
 import Tests.QWIRE
 import Tests.SQIR
 import Tests.VOQC
 import Tests.VQO
+import Tests.ViCAR
 import Tests.VyZX
 import VOQC
 import VQO
+import ViCAR
 import VyZX
 -- END GENERATED AUDIT IMPORTS
 public meta import Tests.Project.AuditScope

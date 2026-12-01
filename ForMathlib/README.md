@@ -1,7 +1,8 @@
 # ForMathlib
 
-Project-independent additions intended for Mathlib, organized using upstream paths and namespaces.
+Reusable mathematical foundations developed against Mathlib's objects and interfaces,
+organized using upstream paths and namespaces.
 
-For reuse searches, demonstrated gaps and placement decisions, read
-[Upstream placement](docs/UpstreamPlacement.md). Before extending this directory, read
+For reuse searches, missing capabilities, extensions and placement decisions, read
+[Upstream placement](docs/UpstreamPlacement.md). Before extending or modifying this directory, read
 [Development](../AGENTS.md).
