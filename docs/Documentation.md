@@ -46,6 +46,7 @@ other source rows may explicitly identify it as reused infrastructure.
 | Location | Responsibility |
 | --- | --- |
 | Root `docs/Validation.md` | Whole-project setup, final build, axiom/coverage policy and relation to CI. Component guides add their specific procedures. |
+| Root `docs/LeanCodeQuality.md` | Shared Lean design, API and proof standards, with consumer-based review and examples. Placement and execution procedures stay in their respective guides. |
 | `Tests/<Component>/docs/Coverage.md` | Which regression module exercises which behavior; links to implementation contracts and validation procedures. A large nested suite may have a narrower local index. |
 | `Tests/<Component>/README.md` | Short entry into regression responsibilities and validation. |
 | `scripts/README.md` | Tool and shared-support navigation. Command usage lives in the matching Validation/how-to page; detailed flags belong to the actual CLI. |

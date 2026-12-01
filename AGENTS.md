@@ -3,8 +3,8 @@
 - Reuse the pinned Mathlib, Physlib/QuantumInfo and CSlib facilities before adding infrastructure.
 - Develop toward a meaningful problem or example; coherent extensions, reusable constructions and
   useful automation may go beyond a source port's immediate needs. Mark proposed uses as proposed.
-- Prefer native APIs, choose assumptions that support meaningful uses and provide lemmas for new
-  definitions. Justify additional parameters or parallel hierarchies.
+- For Lean design, public APIs, proofs and review, follow
+  [Lean code quality](docs/LeanCodeQuality.md).
 - Keep implementation syntax/contracts in the owning component directory; regressions in the matching directory under `Tests/`.
 - Read the touched component's README and task-linked local guidance. Keep current contracts near code;
   dated review/results belong in `docs/history/` and are not default context.
@@ -16,9 +16,9 @@
 ## Foundations
 
 Before adding, generalizing or moving foundational content, read
-[Foundation placement](docs/FoundationPlacement.md). It owns placement principles, development
-standards and evolving examples for `ForMathlib`, `ForPhyslib`, `ForCSlib` and component-local
-foundations. Follow the destination area's reuse/placement record as well.
+[Foundation placement](docs/FoundationPlacement.md). It owns placement principles, foundation
+dependency/reuse rules and evolving examples for `ForMathlib`, `ForPhyslib`, `ForCSlib` and
+component-local foundations. Follow the destination area's reuse/placement record as well.
 
 ## Validation
 
