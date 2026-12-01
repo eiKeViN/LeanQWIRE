@@ -100,4 +100,116 @@ example {X A B E : InfiniteTypes} (W : ExponentialWitness A B E)
     (g h : (W.product X).pt ⟶ B) (heq : W.transpose g = W.transpose h) : g = h := by
   simpa using congrArg W.uncurry heq
 
+/-- A second product choice stores the argument before the parameter. -/
+def reversedProductFan (X A : InfiniteTypes) : BinaryFan X A :=
+  BinaryFan.mk (P := product A X)
+    (ObjectProperty.homMk (↾Prod.snd)) (ObjectProperty.homMk (↾Prod.fst))
+
+def reversedProductIsLimit (X A : InfiniteTypes) : IsLimit (reversedProductFan X A) :=
+  BinaryFan.isLimitMk
+    (fun s => ObjectProperty.homMk (↾fun x => (s.snd.hom x, s.fst.hom x)))
+    (by intros; ext x; rfl) (by intros; ext x; rfl)
+    (by
+      intro s m h₁ h₂
+      apply ObjectProperty.hom_ext
+      apply ConcreteCategory.hom_ext
+      intro x
+      exact Prod.ext
+        (congrArg (fun f : s.pt ⟶ A => f.hom x) h₂)
+        (congrArg (fun f : s.pt ⟶ X => f.hom x) h₁))
+
+/-- Products and their presheaf are available before an exponential witness is supplied. -/
+def reversedProducts (A : InfiniteTypes) : ChosenProductsWith A :=
+  ⟨fun X => reversedProductFan X A, fun X => reversedProductIsLimit X A⟩
+
+/-- A different representing object also changes the carrier, by an explicit wrapper. -/
+def repackedFunctionObject (A B : InfiniteTypes) : InfiniteTypes :=
+  ⟨ULift (A.obj → B.obj), by
+    have : Infinite (A.obj → B.obj) := (functionObject A B).property
+    infer_instance⟩
+
+/-- This native representation is constructed without any complete exponential witness. -/
+def reversedRepresentation (A B : InfiniteTypes) :
+    ((reversedProducts A).evaluationPresheaf B).RepresentableBy
+      (repackedFunctionObject A B) where
+  homEquiv {X} := {
+    toFun := fun g => ObjectProperty.homMk (↾fun p => (g.hom p.2).down p.1)
+    invFun := fun f => ObjectProperty.homMk (↾fun x => ULift.up (fun a => f.hom (a, x)))
+    left_inv := by intro g; ext x; rfl
+    right_inv := by
+      intro f
+      change (ObjectProperty.homMk (↾fun p => f.hom (p.1, p.2)) : product A X ⟶ B) = f
+      ext x
+      rfl }
+  homEquiv_comp {X X'} f g := by
+    change (ObjectProperty.homMk (↾fun p => (g.hom (f.hom p.2)).down p.1) :
+      product A X ⟶ B) = _
+    ext x
+    rfl
+
+def repackedExponential (A B : InfiniteTypes) :
+    ExponentialWitness A B (repackedFunctionObject A B) :=
+  ExponentialWitness.ofRepresentableBy (reversedProducts A) (reversedRepresentation A B)
+
+/-- The reverse constructor preserves the supplied product carrier definitionally. -/
+example (X A B : InfiniteTypes) :
+    ((repackedExponential A B).product X).pt = product A X := rfl
+
+example (A B : InfiniteTypes) :
+    (repackedExponential A B).evaluationPresheaf.IsRepresentedBy
+      (repackedExponential A B).evaluation :=
+  (repackedExponential A B).isRepresentedBy_evaluation
+
+/-- The universal element is evaluation, through the ordinary native interface. -/
+example (A B : InfiniteTypes) :
+    (exponential A B).toRepresentableBy.homEquiv (𝟙 _) =
+      (exponential A B).evaluation :=
+  (exponential A B).toRepresentableBy_homEquiv_id
+
+example (X A B : InfiniteTypes) (a : A.obj) (x : X.obj) :
+    ((exponential A B).productComparison (repackedExponential A B) X).hom (a, x) =
+      (x, a) := rfl
+
+/-- Native uniqueness gives the expected carrier map across both choices. -/
+example (A B : InfiniteTypes) (f : A.obj → B.obj) :
+    ((exponential A B).uniqueUpToIso (repackedExponential A B)).hom.hom f =
+      ULift.up f := by
+  rw [(exponential A B).uniqueUpToIso_hom]
+  rfl
+
+example (A B : InfiniteTypes) (f : A.obj → B.obj) :
+    ((exponential A B).uniqueUpToIso (repackedExponential A B)).inv.hom (ULift.up f) =
+      f := by
+  rw [(exponential A B).uniqueUpToIso_inv]
+  rfl
+
+/-- Consumers compare transposes without unfolding the changed product implementation. -/
+example {X A B : InfiniteTypes} (f : product X A ⟶ B) :
+    (exponential A B).transpose f ≫
+        ((exponential A B).uniqueUpToIso (repackedExponential A B)).hom =
+      (repackedExponential A B).transpose
+        ((exponential A B).productComparison (repackedExponential A B) X ≫ f) :=
+  (exponential A B).transpose_comp_uniqueUpToIso_hom (repackedExponential A B) f
+
+example {X A B : InfiniteTypes} (f : product A X ⟶ B) :
+    (repackedExponential A B).transpose f ≫
+        ((exponential A B).uniqueUpToIso (repackedExponential A B)).inv =
+      (exponential A B).transpose
+        ((repackedExponential A B).productComparison (exponential A B) X ≫ f) :=
+  (exponential A B).transpose_comp_uniqueUpToIso_inv (repackedExponential A B) f
+
+example {X A B : InfiniteTypes} (g : X ⟶ functionObject A B) :
+    (repackedExponential A B).uncurry
+        (g ≫ ((exponential A B).uniqueUpToIso (repackedExponential A B)).hom) =
+      (exponential A B).productComparison (repackedExponential A B) X ≫
+        (exponential A B).uncurry g :=
+  (exponential A B).uncurry_comp_uniqueUpToIso_hom (repackedExponential A B) g
+
+example {X A B : InfiniteTypes} (g : X ⟶ repackedFunctionObject A B) :
+    (exponential A B).uncurry
+        (g ≫ ((exponential A B).uniqueUpToIso (repackedExponential A B)).inv) =
+      (repackedExponential A B).productComparison (exponential A B) X ≫
+        (repackedExponential A B).uncurry g :=
+  (exponential A B).uncurry_comp_uniqueUpToIso_inv (repackedExponential A B) g
+
 end Tests.ForMathlib.Exponentials
