@@ -3,6 +3,9 @@
 Completed work-package reviews and validation records. Consult these for provenance or
 regression investigation; use the component guides for current contracts and commands.
 
+- For open-ended Mathlib reading, historical design discussions and compiled improvement
+  candidates, read [ViCAR Mathlib study](2026-12-01-ViCAR-MathlibStudy.md).
+
 - For the three successive API, proof and convention reviews of ViCAR foundations, read
   [ViCAR code-quality experiment](2026-12-01-ViCAR-CodeQuality.md).
 
