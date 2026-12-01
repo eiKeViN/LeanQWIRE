@@ -7,7 +7,8 @@ module
 public import ForMathlib.Order.Setoid.Map
 public import Mathlib.Data.Nat.ModEq
 
-/-! # Arithmetic and indexed uses of the shared setoid API
+/-!
+# Arithmetic and indexed uses of the shared setoid API
 
 Parity supplies unequal representatives and maps with equal quotient semantics.
 Disjoint sums retain tags even across infinite dependent families.

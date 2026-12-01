@@ -5,11 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ViCAR.Classes.Monoidal
-public import Mathlib.CategoryTheory.Products.Basic
-public import Mathlib.CategoryTheory.Opposites
-public import Mathlib.CategoryTheory.Equivalence
 
-/-! # Opposite categories and bifunctors over raw relations
+/-!
+# Opposite categories and bifunctors over raw relations
 
 Opposite operations retain the original relation with arrow direction reversed.
 Raw bifunctors and their transformations descend to Mathlib functors from product

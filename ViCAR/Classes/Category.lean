@@ -6,7 +6,8 @@ module
 
 public import Mathlib.CategoryTheory.Quotient
 
-/-! # Raw categorical data and its lawful quotient
+/-!
+# Raw categorical data and its lawful quotient
 
 The source's morphism relation need not be Lean equality. Operations remain
 available without laws; only `CategoryLaws` permits forming a Mathlib category.

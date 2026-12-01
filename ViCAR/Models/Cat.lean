@@ -4,14 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib.CategoryTheory.Category.Cat
-public import Mathlib.CategoryTheory.Quotient
-public import Mathlib.CategoryTheory.Pi.Basic
-public import Mathlib.CategoryTheory.Whiskering
-public import ViCAR.Classes.Category.Native
 public import ForMathlib.CategoryTheory.Category.Cat.NatIso
+public import ViCAR.Classes.Category.Native
 
-/-! # Categories and functors modulo natural isomorphism
+/-!
+# Categories and functors modulo natural isomorphism
 
 The source's category of categories identifies functors when they are naturally
 isomorphic. This module uses Mathlib's category of categories and its congruence

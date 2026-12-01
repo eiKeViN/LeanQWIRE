@@ -4,11 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ViCAR.Classes.Category
 public import Mathlib.Algebra.BigOperators.Group.List.Basic
 public import Mathlib.CategoryTheory.Types.Basic
+public import ViCAR.Classes.Category
 
-/-! # Independent acceptance of raw categorical quotients
+/-!
+# Independent acceptance of raw categorical quotients
 
 Lists retain their concrete syntax, while the consumer identifies lists with
 the same sum. The normalizing functor deliberately fails to preserve raw

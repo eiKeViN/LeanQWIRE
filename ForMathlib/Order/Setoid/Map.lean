@@ -4,12 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib.Order.Setoid.Basic
-public import Mathlib.Basic.FunLike.Basic
 public import ForMathlib.Order.Setoid.Sum
 public import Mathlib.Order.RelIso.Basic
 
-/-! # Maps between setoids and functions between their quotients
+/-!
+# Maps between setoids and functions between their quotients
 
 `Setoid.Hom` retains a function on representatives. Its pointwise target relation
 is exactly equality of induced quotient functions. Quotienting these maps gives

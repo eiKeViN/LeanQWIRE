@@ -4,10 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ViCAR.Classes.Functor
 public import Tests.ViCAR.Category
+public import ViCAR.Classes.Functor
 
-/-! # Independent opposite and bifunctor consumers
+/-!
+# Independent opposite and bifunctor consumers
 
 The concrete list representation is retained while its relation identifies lists
 with equal sums. Interchange of arguments and inverse components therefore work

@@ -6,9 +6,9 @@ module
 
 public import Mathlib.CategoryTheory.IsomorphismClasses
 public import Mathlib.CategoryTheory.Quotient
-public import Mathlib.CategoryTheory.Whiskering
 
-/-! # Categories with functors identified up to natural isomorphism
+/-!
+# Categories with functors identified up to natural isomorphism
 
 The congruence quotients functors, while retaining the original category objects.
 It uses Mathlib's ordinary category quotient and isomorphism relation on each

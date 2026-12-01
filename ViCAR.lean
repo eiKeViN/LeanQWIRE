@@ -16,7 +16,8 @@ public import ViCAR.Models.Setoids
 public import ViCAR.Models.Setoids.Quotient
 public import ViCAR.Models.Cat
 
-/-! # ViCAR categorical interfaces
+/-!
+# ViCAR categorical interfaces
 
 Raw diagram operations, semantic relations and their lawful Mathlib quotients.
 See `ViCAR/docs/Contracts.md` for the maintained scope.

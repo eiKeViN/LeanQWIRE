@@ -4,11 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ViCAR.Models.Setoids
-public import Tests.ViCAR.Category
 public import Mathlib.CategoryTheory.Discrete.Basic
+public import Tests.ViCAR.Category
+public import ViCAR.Models.Setoids
 
-/-! # Setoid relation and universal-construction regressions
+/-!
+# Setoid relation and universal-construction regressions
 
 These consumers keep two unequal raw maps equivalent, exercise infinite indexed
 constructions and select both tensor structures in one import environment.
@@ -97,7 +98,8 @@ example (j : Discrete Nat) :
 
 /-- The product tensor retains the actual raw product carrier. -/
 example (A B : Obj) :
-    @MonoidalCategory.tensorObj ViCAR.Setoids.Cat _ productMonoidal.toMonoidalCategoryStruct (object A) (object B) =
+    @MonoidalCategory.tensorObj ViCAR.Setoids.Cat _ productMonoidal.toMonoidalCategoryStruct
+      (object A) (object B) =
       object (prod A B) := rfl
 
 /-- Both symmetric structures are independently selectable. -/
@@ -105,7 +107,8 @@ example : @SymmetricCategory ViCAR.Setoids.Cat _ productMonoidal := productSymme
 example : @SymmetricCategory ViCAR.Setoids.Cat _ sumMonoidal := sumSymmetric
 
 example (A B : ViCAR.Setoids.Cat) :
-    object (sum A.obj B.obj) ≅ @MonoidalCategory.tensorObj ViCAR.Setoids.Cat _ sumMonoidal.toMonoidalCategoryStruct A B :=
+    object (sum A.obj B.obj) ≅
+      @MonoidalCategory.tensorObj ViCAR.Setoids.Cat _ sumMonoidal.toMonoidalCategoryStruct A B :=
   sumTensorIso A B
 
 /-- Distributivity uses representatives and preserves their equivalence. -/

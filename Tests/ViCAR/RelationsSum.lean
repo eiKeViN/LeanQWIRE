@@ -6,7 +6,8 @@ module
 
 public import ViCAR.Models.RelationsSum
 
-/-! # Relational sum coherence and product regressions
+/-!
+# Relational sum coherence and product regressions
 
 These cases exercise the two simultaneous tensor choices, a nondeterministic
 relation, actual sum braiding, and products over infinite and empty index types.

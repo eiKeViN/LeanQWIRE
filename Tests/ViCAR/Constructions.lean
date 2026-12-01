@@ -4,13 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ViCAR.Constructions
-public import Tests.ViCAR.Cat
-public import Mathlib.CategoryTheory.Limits.Types.Products
 public import Mathlib.CategoryTheory.Limits.Types.Coproducts
+public import Mathlib.CategoryTheory.Limits.Types.Products
 public import Mathlib.CategoryTheory.Monoidal.Closed.Types
+public import Tests.ViCAR.Cat
+public import ViCAR.Constructions
 
-/-! # Universal-construction acceptance
+/-!
+# Universal-construction acceptance
 
 Explicit type-theoretic product and coproduct cones test the generic interface
 on closed witnesses. Currying checks argument order, and the raw limit test uses

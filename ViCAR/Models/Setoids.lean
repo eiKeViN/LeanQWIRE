@@ -4,19 +4,29 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ViCAR.Classes.Category
 public import ForMathlib.Order.Setoid.Map
-public import ForMathlib.Order.Setoid.Sum
-public import Mathlib.Logic.Relation
-public import Mathlib.CategoryTheory.Monoidal.OfHasFiniteProducts
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
+public import Mathlib.CategoryTheory.Monoidal.OfHasFiniteProducts
+public import ViCAR.Classes.Category
 
-/-! # Setoids and relation-respecting maps
+/-!
+# Setoids and relation-respecting maps
 
 The source's setoid model retains raw representatives. Maps are equivalent when
 all their values are related in the target; this is weaker than equality of maps.
 Products, coproducts, exponentials and diagram constructions below state their
 universal properties in precisely this relation.
+
+## Main definitions
+
+- `Obj` and `Map` retain carriers, chosen relations and functions on representatives.
+- `rawLimitObj` and `rawColimitObj` allow indexing by raw operations without category laws.
+- `Diagram.toRawFunctor` reuses those constructions for diagrams indexed by native categories.
+- `Cat` identifies representative maps by pointwise target equivalence.
+- `productMonoidal` and `sumMonoidal` select the two tensor structures explicitly.
+
+`ViCAR.Models.Setoids.Quotient` interprets these objects as quotient types and proves
+compatibility with the native universal constructions.
 -/
 
 @[expose] public section
@@ -89,8 +99,10 @@ def prod (A B : Obj.{u}) : Obj.{u} where
   Carrier := A × B
   setoid := A.setoid.prod B.setoid
 
-/-- First and second projections use the actual pair representatives. -/
+/-- First projection from the actual pair representatives. -/
 def fst (A B : Obj) : Map (prod A B) A := ⟨Prod.fst, fun h => h.1⟩
+
+/-- Second projection from the actual pair representatives. -/
 def snd (A B : Obj) : Map (prod A B) B := ⟨Prod.snd, fun h => h.2⟩
 
 /-- Pairing, including the source's universal product map. -/
@@ -117,8 +129,10 @@ def sum (A B : Obj.{u}) : Obj.{u} where
   Carrier := A ⊕ B
   setoid := A.setoid.sum B.setoid
 
-/-- The two coproduct injections. -/
+/-- Inject into the left summand, retaining its tag. -/
 def inl (A B : Obj) : Map A (sum A B) := ⟨Sum.inl, fun h => h⟩
+
+/-- Inject into the right summand, retaining its tag. -/
 def inr (A B : Obj) : Map B (sum A B) := ⟨Sum.inr, fun h => h⟩
 
 /-- Copairing. -/
@@ -300,7 +314,8 @@ def rawLimitCone (F : RawFunctor D data) : RawCone F (rawLimitObj F) where
   comm f x := x.property _ _ f
 
 /-- The universal map to compatible families. -/
-def rawLimitLift {F : RawFunctor D data} {X : Obj.{u}} (c : RawCone F X) : Map X (rawLimitObj F) where
+def rawLimitLift {F : RawFunctor D data} {X : Obj.{u}} (c : RawCone F X) :
+    Map X (rawLimitObj F) where
   toFun := fun x => ⟨fun j => c.leg j x, fun _ _ f => c.comm f x⟩
   respects := fun h j => (c.leg j).respects h
 
@@ -353,7 +368,8 @@ def rawColimitCocone (F : RawFunctor D data) : RawCocone F (rawColimitObj F) whe
     (Relation.EqvGen.rel _ _ (.edge f a (Map.toFun (F.map f) a) (Rel.refl _ _)))
 
 /-- The universal map out of the freely identified tagged elements. -/
-def rawColimitDesc {F : RawFunctor D data} {X : Obj.{u}} (c : RawCocone F X) : Map (rawColimitObj F) X where
+def rawColimitDesc {F : RawFunctor D data} {X : Obj.{u}} (c : RawCocone F X) :
+    Map (rawColimitObj F) X where
   toFun := fun x => c.leg x.1 x.2
   respects := by
     intro a b h
@@ -581,7 +597,8 @@ def terminalIsTerminal : IsTerminal (object (discrete PUnit.{u+1})) :=
     (fun A B => ⟨productFan A B, productIsLimit A B⟩)
 
 /-- The product tensor is a closed, lawful monoidal instance. -/
-@[instance_reducible] def productMonoidal : MonoidalCategory (Cat.{u}) := productCartesian.toMonoidalCategory
+@[instance_reducible] def productMonoidal : MonoidalCategory (Cat.{u}) :=
+  productCartesian.toMonoidalCategory
 
 /-- Product tensor symmetry follows from the verified chosen products. -/
 @[instance_reducible] def productSymmetric : @SymmetricCategory (Cat.{u}) _ productMonoidal := by
@@ -653,7 +670,8 @@ instance : HasInitial (Cat.{u}) := initialIsInitial.hasInitial
 
 /-- Identify the chosen abstract coproduct tensor with the source tagged sum. -/
 noncomputable def sumTensorIso (A B : Cat.{u}) :
-    object (sum A.obj B.obj) ≅ @MonoidalCategory.tensorObj Cat _ sumMonoidal.toMonoidalCategoryStruct A B :=
+    object (sum A.obj B.obj) ≅
+      @MonoidalCategory.tensorObj Cat _ sumMonoidal.toMonoidalCategoryStruct A B :=
   (sumIsColimit A B).coconePointUniqueUpToIso (colimit.isColimit (Limits.pair A B))
 
 /-- Distribute the raw product over a tagged sum. -/

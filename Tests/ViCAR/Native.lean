@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ViCAR.Classes.Category.Native
 public import Tests.ViCAR.Cat
+public import ViCAR.Classes.Category.Native
 
-/-! # Compatibility of the raw native-category adapters -/
+/-!
+# Compatibility of the raw native-category adapters
+-/
 
 @[expose] public section
 

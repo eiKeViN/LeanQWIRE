@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ViCAR.Models.Setoids.Quotient
 public import Tests.ViCAR.Setoids
+public import ViCAR.Models.Setoids.Quotient
 
-/-! # Native quotient interpretations of representative setoid constructions -/
+/-!
+# Native quotient interpretations of representative setoid constructions
+-/
 
 @[expose] public section
 noncomputable section

@@ -6,11 +6,13 @@ module
 
 public import ViCAR.Models.Relations
 
-/-! # Relations: product tensor and native semantic bridge
+/-!
+# Relations: product tensor and native semantic bridge
 
 Nondeterministic relations exercise existential composition. Structural laws
 are checked on arbitrary objects, with concrete evaluations checking orientation.
 -/
+
 @[expose] public section
 
 open CategoryTheory MonoidalCategory

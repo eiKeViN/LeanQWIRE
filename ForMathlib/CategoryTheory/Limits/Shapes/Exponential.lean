@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryProducts
-public import Mathlib.CategoryTheory.Yoneda
 
-/-! # An exponential for one pair of objects
+/-!
+# An exponential for one pair of objects
 
 An `ExponentialWitness A B E` chooses products `X × A` and represents the
 presheaf of maps from these products to `B`. It does not require a terminal

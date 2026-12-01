@@ -4,11 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ViCAR.Classes.Monoidal
-public import Tests.ViCAR.Category
 public import Mathlib.CategoryTheory.Monoidal.Types.Basic
+public import Tests.ViCAR.Category
+public import ViCAR.Classes.Monoidal
 
-/-! # Independent acceptance of monoidal semantic quotients
+/-!
+# Independent acceptance of monoidal semantic quotients
 
 A list-sum model has distinct raw syntax and semantic equivalence. The tensor,
 associator, unitors and symmetry lift to Mathlib only after their laws are

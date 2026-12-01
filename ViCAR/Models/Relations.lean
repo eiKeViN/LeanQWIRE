@@ -4,20 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib.CategoryTheory.Category.RelCat
-public import Mathlib.CategoryTheory.Functor.FullyFaithful
-public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
-public import Mathlib.CategoryTheory.Monoidal.Transport
 public import ForMathlib.CategoryTheory.Category.RelCat.Monoidal
-public import Mathlib.Logic.Equiv.Sum
-public import Mathlib.Logic.Equiv.Prod
+public import Mathlib.CategoryTheory.Monoidal.Transport
 
-/-! # Relations with two independent tensor structures
+/-!
+# Relations with two independent tensor structures
 
 Relations compose by existentially quantifying the intermediate value. The
 product tensor combines two relations conjunctively; the sum tensor preserves
 the summand. Separate tagged objects keep the two lawful structures unambiguous.
 -/
+
 @[expose] public section
 
 universe u

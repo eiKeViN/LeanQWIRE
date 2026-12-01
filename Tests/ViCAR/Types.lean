@@ -6,12 +6,14 @@ module
 
 public import ViCAR.Models.Types
 
-/-! # Function-model acceptance regressions
+/-!
+# Function-model acceptance regressions
 
 Both tensor choices coexist. The infinite product/coproduct and general-diagram
 checks consume Mathlib's actual universal constructions rather than assuming
 that an arbitrary finite collection of example values is a limit.
 -/
+
 @[expose] public section
 
 open CategoryTheory MonoidalCategory Limits
@@ -49,7 +51,8 @@ example (c : Cocone (Discrete.functor fun _ : ℕ => ℕ)) (i n : ℕ) :
       c.ι.app ⟨i⟩ n := rfl
 
 example (J : Type) [SmallCategory J] (F : J ⥤ Type) :
-    IsLimit (CategoryTheory.Limits.Types.limitCone F) := CategoryTheory.Limits.Types.limitConeIsLimit F
+    IsLimit (CategoryTheory.Limits.Types.limitCone F) :=
+  CategoryTheory.Limits.Types.limitConeIsLimit F
 
 example : ((fun x : Empty => x.elim) : Empty → Empty) = id := funext fun x => x.elim
 

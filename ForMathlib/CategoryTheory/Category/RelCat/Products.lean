@@ -7,13 +7,21 @@ module
 public import Mathlib.CategoryTheory.Category.RelCat
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 
-/-! # Products and coproducts of relations
+/-!
+# Products and coproducts of relations
 
 In the category of relations, disjoint sums are both categorical products and
 coproducts. The product projections select a summand; the coproduct inclusions
 insert its tag. Their universal maps admit arbitrary relations, including
 nondeterministic ones. Dependent sums give products and coproducts over every
 index type in the carrier universe, including infinite and empty ones.
+
+## Main definitions
+
+- `sumObj` and `indexedSumObj` name the binary and indexed disjoint-sum carriers.
+- `sumProductIsLimit` and `sumCoproductIsColimit` give the binary universal properties.
+- `indexedSumIsLimit` and `indexedSumIsColimit` give the corresponding indexed properties.
+- `emptyIsTerminal` and `emptyIsInitial` cover the empty carrier.
 -/
 
 @[expose] public section

@@ -8,7 +8,8 @@ public import ForMathlib.CategoryTheory.Limits.Shapes.Exponential
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.Data.Fintype.EquivFin
 
-/-! # Exponentials in the category of infinite types
+/-!
+# Exponentials in the category of infinite types
 
 All maps between infinite types are allowed. The category has no terminal
 object, but has the chosen products and pair-specific exponentials used here.

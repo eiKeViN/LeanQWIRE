@@ -5,11 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ViCAR.Models.Relations
-public import ForMathlib.CategoryTheory.Category.RelCat.Products
-public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
-public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
-/-! # Sum of relations as both tensor and categorical product
+/-!
+# Sum of relations as both tensor and categorical product
 
 The tagged sum is a categorical product in `Relations .sum`. Its projections,
 pairing and universal properties reuse the native `RelCat` foundation through

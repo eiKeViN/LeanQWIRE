@@ -4,19 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib.CategoryTheory.Monoidal.Types.Basic
-public import Mathlib.CategoryTheory.Monoidal.Closed.Types
-public import Mathlib.CategoryTheory.Limits.Types.Limits
-public import Mathlib.CategoryTheory.Limits.Types.Colimits
 public import Mathlib.CategoryTheory.Limits.Types.Coproducts
-public import Mathlib.Logic.Equiv.Sum
+public import Mathlib.CategoryTheory.Monoidal.Closed.Types
 
-/-! # Functions with product and sum tensors
+/-!
+# Functions with product and sum tensors
 
 The product model reuses Mathlib's category of types and its Cartesian monoidal
 structure. `SumTypes` is a separate object wrapper so both tensor structures can
 be used in one environment without selecting a structure by instance priority.
 -/
+
 @[expose] public section
 
 universe u

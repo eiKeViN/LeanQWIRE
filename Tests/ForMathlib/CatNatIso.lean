@@ -7,7 +7,9 @@ module
 public import ForMathlib.CategoryTheory.Category.Cat.NatIso
 public import Mathlib.CategoryTheory.CodiscreteCategory
 
-/-! # Natural-isomorphism classes without a ViCAR dependency -/
+/-!
+# Natural-isomorphism classes without a ViCAR dependency
+-/
 
 @[expose] public section
 

@@ -4,18 +4,21 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib.CategoryTheory.Category.RelCat
-public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
-public import Mathlib.Logic.Equiv.Prod
-public import Mathlib.Logic.Equiv.Sum
-public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 public import ForMathlib.CategoryTheory.Category.RelCat.Products
+public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 
-/-! # Two symmetric monoidal structures on the category of relations
+/-!
+# Two symmetric monoidal structures on the category of relations
 
 Cartesian products of carriers, with conjunction of relations, supply one tensor.
 Disjoint sums supply a second tensor, induced by categorical products in `RelCat`.
 Both structures are explicit values so applications select one locally.
+
+## Main definitions
+
+- `productMonoidal` and `productSymmetric` use Cartesian products of carriers.
+- `sumCartesian`, `sumMonoidal` and `sumSymmetric` use disjoint-sum categorical products.
+- `product_tensorHom`, `sum_tensorHom` and the braiding lemmas describe the selected operations.
 -/
 
 @[expose] public section

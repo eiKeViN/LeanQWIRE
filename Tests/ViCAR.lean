@@ -16,4 +16,6 @@ public import Tests.ViCAR.Constructions
 public import Tests.ViCAR.Native
 public import Tests.ViCAR.SetoidQuotient
 
-/-! # ViCAR semantic acceptance regressions -/
+/-!
+# ViCAR semantic acceptance regressions
+-/

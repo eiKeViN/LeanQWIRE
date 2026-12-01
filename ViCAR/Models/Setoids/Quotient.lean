@@ -4,13 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ViCAR.Models.Setoids
-public import Mathlib.CategoryTheory.Equivalence
 public import Mathlib.CategoryTheory.Adjunction.Limits
-public import Mathlib.CategoryTheory.Limits.Types.Limits
-public import Mathlib.CategoryTheory.Limits.Types.Colimits
+public import ViCAR.Models.Setoids
 
-/-! # Interpreting representative setoids as ordinary quotient types
+/-!
+# Interpreting representative setoids as ordinary quotient types
 
 The raw model keeps representatives and lawless indexing data. Its morphism
 quotient nevertheless has a fully faithful interpretation into `Type`, with an

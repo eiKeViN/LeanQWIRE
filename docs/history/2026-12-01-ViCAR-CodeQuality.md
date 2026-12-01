@@ -49,3 +49,32 @@ also pass independently. An additional consumer, importing only `ForMathlib.Orde
 proved postcomposition naturality of `sigmaDesc` using public uniqueness, associativity and
 beta rules, then instantiated `Fin (n + 1) → Nat → Int`. It needed no implementation unfolding
 and compiled without warnings. This was a new downstream check, not a controlled benchmark.
+
+## Mathlib conventions
+
+- Removed 36 redundant public imports across 14 leaves, after isolated compilation probes;
+  retained facade exports and checked actual public consumers after the removals.
+- Sorted leaf imports, normalized module-doc delimiters and spacing, and wrapped the eight
+  remaining code lines exceeding 100 columns in the reviewed scope.
+- Added separate hover documentation for the second product projection and right sum
+  injection. Added short declaration navigation to the setoid model and both relation-category
+  foundation modules. Existing names and explicit signatures did not need a broad migration.
+
+Validation: `lake build ViCAR +Tests.ViCAR +Tests.ForMathlib` passes without warnings;
+the scoped import/header/line-width checks and `git diff --check` pass. These are structural
+and usability improvements, without a measured compilation-speed claim.
+
+An independent static comparison found identical code after stripping imports, comments and
+whitespace in all 34 touched Lean files. Facade export order and each touched module's transitive
+public import closure are unchanged. Targeted `simpNF` linting also passes for the setoid-map and
+pair-specific exponential modules, including their generated declarations; this is a check of
+that linter on those modules, not a claim that every Mathlib linter was run across the project.
+
+## Whole-project validation context
+
+The initial concurrent default build exited with code 137 in two unchanged HeisenbergLogic
+modules (`Symbolic.Examples` and `Applications.Toffoli`). Both compiled successfully when an
+external `flock` wrapper serialized invocation of the original pinned Lean binary. The wrapper
+does not change source, compiler arguments or dependency pins. Subsequent graph-certificate
+checks use the same arrangement. See [PR #20](https://github.com/eiKeViN/LeanQWIRE/pull/20) for
+the whole-project validation status at the final commit.

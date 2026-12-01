@@ -4,13 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ViCAR.Classes.Category
 public import ForMathlib.CategoryTheory.Limits.Shapes.Exponential
-public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryProducts
-public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Monoidal.Closed.Cartesian
+public import ViCAR.Classes.Category
 
-/-! # Universal constructions and their source relation
+/-!
+# Universal constructions and their source relation
 
 Products, coproducts, exponentials and general (co)limits use Mathlib's actual
 universal properties. These constructors take a proved limiting cone or

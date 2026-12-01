@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib.Order.Setoid.Basic
-public import Mathlib.Logic.Relation
 
-/-! # Disjoint sums of setoids and their quotients
+/-!
+# Disjoint sums of setoids and their quotients
 
 Both the binary sum and dependent sum preserve the summand tag. Quotienting
 commutes with these disjoint sums, without choosing representatives.

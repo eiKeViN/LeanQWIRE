@@ -4,10 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ViCAR.Classes.Category
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+public import ViCAR.Classes.Category
 
-/-! # Monoidal structures on raw morphisms
+/-!
+# Monoidal structures on raw morphisms
 
 The raw operations and their laws are separate. Once the laws have been supplied,
 `MonoidalData.monoidalCategory` equips the hom-setoid quotient with Mathlib's
@@ -200,7 +201,8 @@ variable {Obj : Type u} {D : CategoryData.{u,v} Obj} [CategoryLaws D]
   {M : MonoidalData D} [MonoidalLaws M] (B : BraidedData M) [BraidedLaws B]
 
 /-- Descend the specified raw braiding to the monoidal quotient. -/
-@[instance_reducible] def braidedCategory : letI := M.monoidalCategory; BraidedCategory D.QuotientCat := by
+@[instance_reducible] def braidedCategory :
+    letI := M.monoidalCategory; BraidedCategory D.QuotientCat := by
   letI := M.monoidalCategory
   refine { braiding := ?_
            braiding_naturality_right := ?_

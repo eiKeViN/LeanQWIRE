@@ -4,10 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ForMathlib.CategoryTheory.Category.RelCat.Products
 public import ForMathlib.CategoryTheory.Category.RelCat.Monoidal
+public import ForMathlib.CategoryTheory.Category.RelCat.Products
 
-/-! # Native relation-category mathematical examples
+/-!
+# Native relation-category mathematical examples
 
 These examples use only the shared mathematical API. A dependent family of
 finite orders factors the infinite natural-number order through a relation

@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ViCAR.Classes.Category
-public import Mathlib.CategoryTheory.Equivalence
 
-/-! # Native categorical interpretations of the raw adapters
+/-!
+# Native categorical interpretations of the raw adapters
 
 Raw operations whose laws hold only semantically retain their own interface.
 For the adapters from ordinary categories and congruences, the resulting quotient

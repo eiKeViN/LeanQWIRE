@@ -4,10 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ViCAR.Models.Cat
 public import Mathlib.CategoryTheory.CodiscreteCategory
+public import ViCAR.Models.Cat
 
-/-! # Category-of-categories and indexed-family acceptance
+/-!
+# Category-of-categories and indexed-family acceptance
 
 The two explicit functors below disagree on objects, but become equal precisely
 in the source natural-isomorphism quotient. Empty and infinite products exercise
