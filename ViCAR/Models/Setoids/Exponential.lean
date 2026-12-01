@@ -72,15 +72,24 @@ def exponentialWitness (A B : Cat.{u}) :
     curryHom ((exponentialWitness A B).uncurry g) = g :=
   (exponentialWitness A B).transpose_uncurry g
 
-/-- Evaluation becomes evaluation of quotient functions after the product comparison. -/
-@[simp] theorem quotient_evaluation (A B : Cat.{u})
+/-- Raw evaluation becomes evaluation of quotient functions after the product comparison. -/
+@[simp] theorem quotient_eval (A B : Obj.{u})
+    (p : quotientType (prod (exponential A B) A)) :
+    (eval A B).quotientMap p =
+      quotientExponentialEquiv A B
+        ((quotientProdEquiv (exponential A B) A p).1)
+        ((quotientProdEquiv (exponential A B) A p).2) := by
+  induction p using Quotient.inductionOn
+  rfl
+
+/-- The native witness's evaluation has the same quotient interpretation. -/
+theorem quotient_evaluation (A B : Cat.{u})
     (p : quotientType (prod (exponential A.obj B.obj) A.obj)) :
     quotientFunctor.map (exponentialWitness A B).evaluation p =
       quotientExponentialEquiv A.obj B.obj
         ((quotientProdEquiv (exponential A.obj B.obj) A.obj p).1)
-        ((quotientProdEquiv (exponential A.obj B.obj) A.obj p).2) := by
-  induction p using Quotient.inductionOn
-  rfl
+        ((quotientProdEquiv (exponential A.obj B.obj) A.obj p).2) :=
+  quotient_eval A.obj B.obj p
 
 /-- Currying is ordinary currying after both existing quotient comparisons. -/
 @[simp] theorem quotient_curryHom_apply {X A B : Cat.{u}}
@@ -94,7 +103,7 @@ def exponentialWitness (A B : Cat.{u}) :
   rfl
 
 /-- The same compatibility is exposed directly at the general witness interface. -/
-@[simp] theorem quotient_transpose_apply {X A B : Cat.{u}}
+theorem quotient_transpose_apply {X A B : Cat.{u}}
     (f : object (prod X.obj A.obj) ⟶ B)
     (x : quotientType X.obj) (a : quotientType A.obj) :
     quotientExponentialEquiv A.obj B.obj
@@ -106,7 +115,8 @@ def exponentialWitness (A B : Cat.{u}) :
 @[simp] theorem quotient_uncurry_apply {X A B : Cat.{u}}
     (g : X ⟶ object (exponential A.obj B.obj))
     (p : quotientType (prod X.obj A.obj)) :
-    quotientFunctor.map ((exponentialWitness A B).uncurry g) p =
+    quotientFunctor.map (X := (productFan X A).pt) (Y := B)
+        ((exponentialWitness A B).uncurry g) p =
       quotientExponentialEquiv A.obj B.obj
         (quotientFunctor.map g ((quotientProdEquiv X.obj A.obj p).1))
         ((quotientProdEquiv X.obj A.obj p).2) := by
@@ -118,7 +128,8 @@ def exponentialWitness (A B : Cat.{u}) :
 @[simp] theorem quotient_productMap {X Y A B : Cat.{u}} (f : X ⟶ Y)
     (p : quotientType (prod X.obj A.obj)) :
     quotientProdEquiv Y.obj A.obj
-        (quotientFunctor.map ((exponentialWitness A B).productMap f) p) =
+        (quotientFunctor.map (X := (productFan X A).pt)
+          (Y := (productFan Y A).pt) ((exponentialWitness A B).productMap f) p) =
       (quotientFunctor.map f ((quotientProdEquiv X.obj A.obj p).1),
         (quotientProdEquiv X.obj A.obj p).2) := by
   induction f using Quotient.inductionOn

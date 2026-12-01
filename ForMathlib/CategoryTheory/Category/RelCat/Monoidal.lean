@@ -44,7 +44,7 @@ def isoOfEquiv {X Y : RelCat.{u}} (e : X ≃ Y) : X ≅ Y :=
     (y, x) ∈ (isoOfEquiv e).inv.rel ↔ e.symm y = x := .rfl
 
 /-- A graph before an arbitrary relation evaluates the function, eliminating its witness. -/
-@[simp] theorem graph_comp_rel {X Y Z : RelCat.{u}} (f : X → Y) (r : Y ⟶ Z)
+theorem graph_comp_rel {X Y Z : RelCat.{u}} (f : X → Y) (r : Y ⟶ Z)
     (x : X) (z : Z) :
     (x, z) ∈ (graphFunctor.map (↾f) ≫ r).rel ↔ (f x, z) ∈ r.rel := by
   change (∃ y, f x = y ∧ (y, z) ∈ r.rel) ↔ _

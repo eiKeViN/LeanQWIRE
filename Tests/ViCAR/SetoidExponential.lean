@@ -75,7 +75,8 @@ example {X A B : _root_.ViCAR.Setoids.Cat}
     quotientExponentialEquiv A.obj B.obj
         (quotientFunctor.map ((exponentialWitness A B).transpose f) x) a =
       quotientFunctor.map f ((quotientProdEquiv X.obj A.obj).symm (x, a)) := by
-  rw [quotient_transpose_apply]
+  simp only [exponentialWitness_transpose, quotient_curryHom_apply]
+  rfl
 
 /-- Parity addition computes after descending both the parameter and argument. -/
 example :
@@ -94,7 +95,8 @@ example :
 example {X A B : _root_.ViCAR.Setoids.Cat}
     (g : X ⟶ object (exponential A.obj B.obj))
     (x : quotientType X.obj) (a : quotientType A.obj) :
-    quotientFunctor.map ((exponentialWitness A B).uncurry g)
+    quotientFunctor.map (X := (productFan X A).pt) (Y := B)
+        ((exponentialWitness A B).uncurry g)
         ((quotientProdEquiv X.obj A.obj).symm (x, a)) =
       quotientExponentialEquiv A.obj B.obj (quotientFunctor.map g x) a := by
   simp only [quotient_uncurry_apply, Equiv.apply_symm_apply]
@@ -106,6 +108,24 @@ example (A B : _root_.ViCAR.Setoids.Cat)
         ((quotientProdEquiv (exponential A.obj B.obj) A.obj).symm (f, a)) =
       quotientExponentialEquiv A.obj B.obj f a := by
   simp only [quotient_evaluation, Equiv.apply_symm_apply]
+  rfl
+
+/-- Normalized raw evaluation is itself a simplification rule. -/
+example (A B : Obj)
+    (f : quotientType (exponential A B)) (a : quotientType A) :
+    (eval A B).quotientMap ((quotientProdEquiv (exponential A B) A).symm (f, a)) =
+      quotientExponentialEquiv A B f a := by
+  simp only [quotient_eval, Equiv.apply_symm_apply]
+
+/-- Parameter-map simplification uses the normalized, explicit product endpoints. -/
+example {X Y A B : _root_.ViCAR.Setoids.Cat} (f : X ⟶ Y)
+    (x : quotientType X.obj) (a : quotientType A.obj) :
+    quotientProdEquiv Y.obj A.obj
+        (quotientFunctor.map (X := (productFan X A).pt) (Y := (productFan Y A).pt)
+          ((exponentialWitness A B).productMap f)
+          ((quotientProdEquiv X.obj A.obj).symm (x, a))) =
+      (quotientFunctor.map f x, a) := by
+  simp only [quotient_productMap, Equiv.apply_symm_apply]
   rfl
 
 /-- Native parameter naturality remains compatible with quotient currying. -/

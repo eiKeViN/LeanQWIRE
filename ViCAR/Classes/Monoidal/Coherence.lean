@@ -38,10 +38,11 @@ def structuralObj (X : FreeMonoidalCategory Obj) : Obj := (M.structuralFunctor.o
 
 @[simp] theorem structuralObj_of (A : Obj) : M.structuralObj (.of A) = A := rfl
 
-@[simp] theorem structuralObj_unit : M.structuralObj .unit = M.tensorUnit := rfl
+@[simp] theorem structuralObj_unit :
+    M.structuralObj (𝟙_ (FreeMonoidalCategory Obj)) = M.tensorUnit := rfl
 
 @[simp] theorem structuralObj_tensor (X Y : FreeMonoidalCategory Obj) :
-    M.structuralObj (.tensor X Y) = M.tensorObj (M.structuralObj X) (M.structuralObj Y) := rfl
+    M.structuralObj (X ⊗ Y) = M.tensorObj (M.structuralObj X) (M.structuralObj Y) := rfl
 
 /-- Evaluate structural syntax on raw representatives, retaining source operations. -/
 def structuralMap : {X Y : FreeMonoidalCategory Obj} →
