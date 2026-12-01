@@ -26,9 +26,7 @@ instance neutralDecidable (e : Expr sizes) : Decidable e.Neutral :=
 instance wellFormedDecidable : (e : Expr sizes) → Decidable e.WellFormed
   | .cu _ body => wellFormedDecidable body
   | .seq a b =>
-    haveI := wellFormedDecidable a
-    haveI := wellFormedDecidable b
-    inferInstanceAs (Decidable (a.WellFormed ∧ b.WellFormed))
+    @instDecidableAnd _ _ (wellFormedDecidable a) (wellFormedDecidable b)
   | .skip | .x _ | .rz _ _ | .rrz _ _ => isTrue trivial
   | .sr q reg | .srr q reg => inferInstanceAs (Decidable (q < sizes reg))
   | .lshift reg | .rshift reg | .rev reg => inferInstanceAs (Decidable (0 < sizes reg))
@@ -38,9 +36,7 @@ instance wellFormedDecidable : (e : Expr sizes) → Decidable e.WellFormed
 instance preciseDecidable (k : Nat) : (e : Expr sizes) → Decidable (e.Precise k)
   | .cu _ body => preciseDecidable k body
   | .seq a b =>
-    haveI := preciseDecidable k a
-    haveI := preciseDecidable k b
-    inferInstanceAs (Decidable (a.Precise k ∧ b.Precise k))
+    @instDecidableAnd _ _ (preciseDecidable k a) (preciseDecidable k b)
   | .skip | .x _ | .lshift _ | .rshift _ | .rev _ => isTrue trivial
   | .rz q _ | .rrz q _ => inferInstanceAs (Decidable (q < k))
   | .sr q _ | .srr q _ => inferInstanceAs (Decidable (q + 1 < k))

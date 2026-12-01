@@ -32,18 +32,14 @@ instance Wire.basisFintype : (w : Wire) → Fintype w.Basis
   | .bit => inferInstance
   | .qubit => inferInstance
   | .tensor a b =>
-    letI := basisFintype a
-    letI := basisFintype b
-    inferInstance
+    @instFintypeProd _ _ (basisFintype a) (basisFintype b)
 
 instance Wire.basisDecidableEq : (w : Wire) → DecidableEq w.Basis
   | .unit => inferInstance
   | .bit => inferInstance
   | .qubit => inferInstance
   | .tensor a b =>
-    letI := basisDecidableEq a
-    letI := basisDecidableEq b
-    inferInstance
+    @instDecidableEqProd _ _ (basisDecidableEq a) (basisDecidableEq b)
 
 /-- Only purely quantum shapes admit unrestricted unitary gates. -/
 def Wire.IsQuantum : Wire → Prop

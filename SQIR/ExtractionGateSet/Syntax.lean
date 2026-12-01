@@ -110,18 +110,14 @@ def Source.WellTyped (n : Nat) : Source → Prop
 @[instance_reducible] def Source.decWellFormed : (s : Source) → Decidable s.WellFormed
   | .skip => isTrue trivial
   | .seq a b =>
-    letI := a.decWellFormed
-    letI := b.decWellFormed
-    inferInstanceAs (Decidable (a.WellFormed ∧ b.WellFormed))
+    @instDecidableAnd _ _ a.decWellFormed b.decWellFormed
   | .app (arity := k) _ qs => inferInstanceAs (Decidable (qs.length = k))
 attribute [instance] Source.decWellFormed
 
 @[instance_reducible] def Source.decWellTyped (n : Nat) : (s : Source) → Decidable (s.WellTyped n)
   | .skip => isTrue trivial
   | .seq a b =>
-    letI := decWellTyped n a
-    letI := decWellTyped n b
-    inferInstanceAs (Decidable (a.WellTyped n ∧ b.WellTyped n))
+    @instDecidableAnd _ _ (decWellTyped n a) (decWellTyped n b)
   | .app (arity := k) _ qs =>
     inferInstanceAs (Decidable (qs.length = k ∧ (∀ q ∈ qs,q < n) ∧ qs.Nodup))
 attribute [instance] Source.decWellTyped
