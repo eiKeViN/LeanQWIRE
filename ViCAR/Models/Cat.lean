@@ -6,6 +6,8 @@ module
 
 public import ForMathlib.CategoryTheory.Category.Cat.NatIso
 public import ViCAR.Classes.Category.Native
+public import ViCAR.Classes.Category.Pi
+public import ViCAR.Classes.Functor.Quotient
 
 /-!
 # Categories and functors modulo natural isomorphism
@@ -67,6 +69,18 @@ abbrev CatModuloNatIso := Cat.ModuloNatIso.{v, u}
 def catProjection : Cat.{v, u} ⥤ CatModuloNatIso.{v, u} :=
   Cat.natIsoProjection
 
+instance : catProjection.{v, u}.Full := inferInstanceAs Cat.natIsoProjection.Full
+
+instance : catProjection.{v, u}.EssSurj := inferInstanceAs Cat.natIsoProjection.EssSurj
+
+/-- Source-facing object semantics: quotient isomorphism is category equivalence. -/
+theorem nonempty_catProjection_obj_iso_iff (C D : Cat.{v, u}) :
+    Nonempty (catProjection.obj C ≅ catProjection.obj D) ↔ Nonempty (C ≌ D) :=
+  Cat.nonempty_natIsoProjection_obj_iso_iff C D
+
+/-- Send category equivalences to source quotient isomorphisms. -/
+abbrev equivalenceToCatQuotientIso := @Cat.equivalenceToNatIsoQuotientIso
+
 /-- The quotient makes exactly the identifications required by the source relation. -/
 theorem catProjection_map_eq_iff {C D : Cat.{v, u}} (F G : C ⟶ D) :
     catProjection.map F = catProjection.map G ↔ naturallyIsomorphic F.toFunctor G.toFunctor :=
@@ -119,101 +133,16 @@ def productFunctorComponent {I : Type w} {C : I → Type u} [∀ i, Category.{v}
 def productIso {I : Type w} {C : I → Type u} [∀ i, Category.{v} (C i)]
     {X Y : ∀ i, C i} (e : ∀ i, X i ≅ Y i) : X ≅ Y := CategoryTheory.Pi.isoMk e
 
-section RawFunctorCategory
-
-variable {C : Type u₁} {D : Type u₂}
-  (cC : CategoryData.{u₁,v₁} C) (cD : CategoryData.{u₂,v₂} D)
-  [CategoryLaws cC] [CategoryLaws cD]
-
-/-- Identity raw transformation; naturality uses only the proved unit laws. -/
-def rawNatIdentity (F : RawFunctor cC cD) : RawNatTrans F F where
-  app X := cD.id (F.obj X)
-  naturality f := (CategoryLaws.equiv _ _).trans
-    (CategoryLaws.comp_id (F.map f))
-    ((CategoryLaws.equiv _ _).symm (CategoryLaws.id_comp (F.map f)))
-
-/-- Vertical composition of raw natural transformations in the target relation. -/
-def rawNatCompose {F G H : RawFunctor cC cD} (α : RawNatTrans F G)
-    (β : RawNatTrans G H) : RawNatTrans F H where
-  app X := cD.comp (α.app X) (β.app X)
-  naturality {A B} f := by
-    apply (cD.quotientMap_eq_iff _ _).1
-    change F.toQuotient.map (cC.quotientMap f) ≫
-        ((α.toQuotient ≫ β.toQuotient).app ⟨B⟩) =
-      (α.toQuotient ≫ β.toQuotient).app ⟨A⟩ ≫
-        H.toQuotient.map (cC.quotientMap f)
-    exact (α.toQuotient ≫ β.toQuotient).naturality _
-
-/-- The source's functor category retains componentwise target equivalence,
-even when that target relation differs from equality of raw representatives. -/
-def rawFunctorCategory : CategoryData (RawFunctor cC cD) where
-  Hom F G := RawNatTrans F G
-  Rel α β := ∀ X, cD.Rel (α.app X) (β.app X)
-  id F := rawNatIdentity cC cD F
-  comp α β := rawNatCompose cC cD α β
-
-/-- All functor-category laws follow pointwise from the actual target laws. -/
-instance rawFunctorCategory_laws : CategoryLaws (rawFunctorCategory cC cD) where
-  equiv _ _ := {
-    refl := fun α X => (CategoryLaws.equiv _ _).refl (α.app X)
-    symm := fun h X => (CategoryLaws.equiv _ _).symm (h X)
-    trans := fun h h' X => (CategoryLaws.equiv _ _).trans (h X) (h' X) }
-  comp_congr h h' X := CategoryLaws.comp_congr (h X) (h' X)
-  id_comp α X := CategoryLaws.id_comp (α.app X)
-  comp_id α X := CategoryLaws.comp_id (α.app X)
-  assoc α β γ X := CategoryLaws.assoc (α.app X) (β.app X) (γ.app X)
-
-/-- Equality in the source functor category reflects its component relation. -/
-theorem rawFunctorCategory_map_eq_iff {F G : RawFunctor cC cD} (α β : RawNatTrans F G) :
-    (rawFunctorCategory cC cD).quotientMap α =
-        (rawFunctorCategory cC cD).quotientMap β ↔
-      ∀ X, cD.Rel (α.app X) (β.app X) :=
-  (rawFunctorCategory cC cD).quotientMap_eq_iff α β
-
-end RawFunctorCategory
-
-section RawProducts
-
-variable {I : Type w} {C : I → Type u} (cC : ∀ i, CategoryData.{u,v} (C i))
-
-/-- Products of raw categories preserve the individual source relations. -/
-def rawProductCategory : CategoryData (∀ i, C i) where
-  Hom X Y := ∀ i, (cC i).Hom (X i) (Y i)
-  Rel f g := ∀ i, (cC i).Rel (f i) (g i)
-  id X i := (cC i).id (X i)
-  comp f g i := (cC i).comp (f i) (g i)
-
-/-- The component category laws prove the product category laws for all indices. -/
-instance rawProductCategory_laws [∀ i, CategoryLaws (cC i)] :
-    CategoryLaws (rawProductCategory cC) where
-  equiv _ _ := {
-    refl := fun f i => (CategoryLaws.equiv _ _).refl (f i)
-    symm := fun h i => (CategoryLaws.equiv _ _).symm (h i)
-    trans := fun h h' i => (CategoryLaws.equiv _ _).trans (h i) (h' i) }
-  comp_congr h h' i := CategoryLaws.comp_congr (h i) (h' i)
-  id_comp f i := CategoryLaws.id_comp (f i)
-  comp_id f i := CategoryLaws.comp_id (f i)
-  assoc f g h i := CategoryLaws.assoc (f i) (g i) (h i)
-
-/-- Evaluation is the source component functor, without quotienting its output early. -/
-def rawProductComponent [∀ i, CategoryLaws (cC i)] (i : I) :
-    RawFunctor (rawProductCategory cC) (cC i) where
-  obj X := X i
-  map f := f i
-  map_rel h := h i
-  map_id _ := (CategoryLaws.equiv _ _).refl _
-  map_comp _ _ := (CategoryLaws.equiv _ _).refl _
-
-/-- Assemble a family of raw functors; each target retains its own semantic relation. -/
-def rawProductFunctor [∀ i, CategoryLaws (cC i)] {A : Type u₁}
-    (cA : CategoryData.{u₁,v₁} A) (F : ∀ i, RawFunctor cA (cC i)) :
-    RawFunctor cA (rawProductCategory cC) where
-  obj X i := (F i).obj X
-  map f i := (F i).map f
-  map_rel h i := (F i).map_rel h
-  map_id X i := (F i).map_id X
-  map_comp f g i := (F i).map_comp f g
-
-end RawProducts
+/- The source-facing names remain available here for the Cat port. Their
+implementations belong to the generic raw category interfaces. -/
+abbrev rawNatIdentity := @ViCAR.rawNatIdentity
+abbrev rawNatCompose := @ViCAR.rawNatCompose
+abbrev rawFunctorCategory := @ViCAR.rawFunctorCategory
+abbrev rawFunctorCategory_laws := @ViCAR.rawFunctorCategory_laws
+abbrev rawFunctorCategory_map_eq_iff := @ViCAR.rawFunctorCategory_map_eq_iff
+abbrev rawProductCategory := @ViCAR.rawProductCategory
+abbrev rawProductCategory_laws := @ViCAR.rawProductCategory_laws
+abbrev rawProductComponent := @ViCAR.rawProductComponent
+abbrev rawProductFunctor := @ViCAR.rawProductFunctor
 
 end ViCAR.Models
