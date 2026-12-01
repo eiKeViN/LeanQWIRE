@@ -71,6 +71,8 @@ transport. The graph of an equivalence reuses `graphFunctor.mapIso`.
 | --- | --- |
 | [Category/RelCat/Products.lean](../CategoryTheory/Category/RelCat/Products.lean) | Binary products and coproducts on disjoint sums, terminal/initial empty object, and indexed products/coproducts on dependent sums. `I : Type u` and `F : I → RelCat.{u}` give `HasProducts.{u}` and `HasCoproducts.{u}`, with finite instances. ViCAR's sum-model projections and pairings reuse the native proofs through `toRelCat`. |
 | [Category/RelCat/Monoidal.lean](../CategoryTheory/Category/RelCat/Monoidal.lean) | Explicit symmetric structures for conjunction on carrier products and summand-preserving relations on disjoint sums. The sum structure derives from chosen categorical products. ViCAR's product coherence and symmetry derive by faithful transport; its concrete predicates and tensor tags remain component-owned. |
+| [Category/RelCat/Biproducts.lean](../CategoryTheory/Category/RelCat/Biproducts.lean) | Reuses the two sum universal properties as `BinaryBicone.IsBilimit` and `Bicone.IsBilimit`, with empty-relation zero morphisms. Native binary/finite/indexed biproduct interfaces support generic relational block composition and infinite routing; no preadditive instance is asserted. |
+| [Category/RelCat/Distributive.lean](../CategoryTheory/Category/RelCat/Distributive.lean) | Uses `Monoidal.Distributive` and preservation of coproducts to equip the existing carrier-product tensor with `IsMonoidalDistrib`. Explicit carrier isomorphisms compare with native chosen maps. Tests distinguish this from the sum tensor, whose corresponding distribution would require a one-point/two-point isomorphism. |
 
 These are general categorical constructions on arbitrary relations, including
 nondeterministic ones; their statements require no circuit or quantum object. The
@@ -112,6 +114,11 @@ wrapper is retained for that explicit compatibility contract, rather than as a
 new morphism hierarchy. The added mathematics is pointwise target equivalence,
 induced quotient functions and the equivalence between map classes and quotient functions.
 Its inverse chooses representatives; the forward interpretation is computable.
+`Hom.setoid_eq_ker` exposes the standard kernel of that forward interpretation.
+`quotientHomEquiv` uses Mathlib's explicit-right-inverse kernel equivalence, retaining
+representative computations in both directions. The function-like instance is
+`macro_inline`, matching native `RelHom` and allowing executable application even
+when endpoint setoids are noncomputable choices.
 Product, sum and Pi maps come with quotient-comparison naturality.
 `Hom.comp g f` follows function-composition order and exposes identity/associativity
 laws. Dependent-sum injections and descent retain the actual tagged representatives,
@@ -119,6 +126,10 @@ with both equality and pointwise-relation uniqueness. ViCAR's wrappers keep its
 source-first composition convention and reuse this shared descent construction.
 [Order/Setoid/Sum.lean](../Order/Setoid/Sum.lean) supplies binary/dependent disjoint-sum
 setoids and their choice-free quotient equivalences, preserving tags.
+`SigmaStep.equivalence` and `sigma_rel_iff_step` identify the existing generated
+presentation with its exact fiber relation; `sigma_mk_rel_iff` exposes same-fiber
+compatibility. This simplification applies to sums of setoids, whereas a diagram
+colimit's generating-edge relation still needs its equivalence closure.
 
 These constructions concern arbitrary equivalence relations and functions.
 [Arithmetic and dependent-family examples](../../Tests/ForMathlib/Setoid.lean)
@@ -138,10 +149,20 @@ pair with the source's weaker assumptions was found.
 [Limits/Shapes/Exponential.lean](../CategoryTheory/Limits/Shapes/Exponential.lean)
 expresses that pair-specific universal property using `BinaryFan.IsLimit`. It
 derives product functoriality, parameter naturality and a `RepresentableBy` witness.
+`ChosenProductsWith` independently exposes the product family and evaluation presheaf;
+`ExponentialWitness.ofRepresentableBy` reverses the bridge. Native representation
+uniqueness compares representing objects across different product choices, with explicit
+evaluation/transpose/uncurry equations. This adds chosen-product mathematics without
+requiring a new global closedness class.
 ViCAR re-exports the interface and retains its argument-order conventions.
 The [independent example](../../Tests/ForMathlib/Exponential.lean) constructs
 exponentials in the full category of infinite types and proves that it has no
 terminal object. It directly exercises the weaker assumptions.
+The companion diamond-lattice example separates a single exponential pair from all
+outputs for a fixed input. A native `Functor.HomObj` walking-arrow example demonstrates
+why an internal hom of functors cannot generally use pointwise function spaces. The
+diamond lattice was not found by a recursive search of the pinned order/lattice files;
+its small construction remains test-owned, rather than being staged without a consumer.
 
 ## Cat modulo natural isomorphism
 
@@ -154,3 +175,19 @@ congruence and exact-reflection projection. [Independent consumers](../../Tests/
 check that unequal naturally isomorphic functors agree and that nonisomorphic
 empty/unit functors remain distinct. ViCAR supplies its raw adapters and their
 equivalence with the shared quotient; its raw functor and product constructions stay local.
+The projection's public `Full` and `EssSurj` instances expose existing quotient
+capabilities at the named API. Quotient objects are isomorphic exactly when their
+categories are equivalent. The existing native `isomorphismClasses` functor descends
+by `Quotient.lift`, with an explicit comparison on representatives.
+
+## Free-path cones and cocones
+
+Inspected `CategoryTheory/PathCategory/Basic`, `Combinatorics/Quiver/Prefunctor`
+and `Limits/Cones`. `Paths.lift`, induction and uniqueness already construct free-category
+interpretations. No generator-equation characterization for both cone/cocone directions
+was found in these files. [PathCategory/Cones.lean](../CategoryTheory/PathCategory/Cones.lean)
+supplies those equivalences and constructors on arbitrary quivers and ordinary categories.
+[Independent consumers](../../Tests/ForMathlib/Paths.lean) extend generator equations to
+composite paths. ViCAR's raw diagrams and their representative setoid limits/colimits
+consume this API through separate component-owned adapters. The native foundation
+does not depend on raw syntax, quantum objects or program semantics.

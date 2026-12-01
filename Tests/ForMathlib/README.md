@@ -10,10 +10,24 @@ Additional suites also import no ViCAR implementations:
 - [Setoid.lean](Setoid.lean): parity representatives, quotient function completeness,
   order-sensitive and heterogeneous composition, disjoint tags, dependent-family descent
   and naturality of product/sum/Pi comparisons.
+  It also checks executable application with a chosen noncomputable setoid, kernel
+  semantics, explicit-right-inverse computation and the exact dependent-sum relation.
 - [Exponential.lean](Exponential.lean): chosen exponentials in the category of infinite types,
-  its absence of a terminal object, and native representability and naturality.
+  its absence of a terminal object, reverse representability and compatibility across
+  different product/representing-object choices.
+- [Exponential/PairOnly.lean](Exponential/PairOnly.lean): the five-element diamond has
+  one exponential pair while a second output admits no representing object.
+- [Exponential/FunctorHom.lean](Exponential/FunctorHom.lean): the actual native internal
+  Hom of walking-arrow diagrams is not the pointwise function space.
 - [CatNatIso.lean](CatNatIso.lean): unequal naturally isomorphic functors share a class,
-  while nonisomorphic empty/unit functors remain distinct.
+  nonisomorphic empty/unit functors remain distinct, quotient-object isomorphism means
+  category equivalence, and isomorphism classes descend.
+- [RelCat/Biproducts.lean](RelCat/Biproducts.lean): generic relational block composition,
+  disjunction of paths and finite/infinite biproduct routing.
+- [RelCat/Distributive.lean](RelCat/Distributive.lean): native product-tensor
+  distributivity, zero absorption and the sum-tensor counterexample.
+- [Paths.lean](Paths.lean): native cones/cocones built from generator equations and
+  compatibility with composite paths.
 
 For build, axiom-audit and source-coverage checks, read
 [Whole-project validation](../../docs/Validation.md). The

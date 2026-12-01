@@ -39,6 +39,18 @@ its explicit inverse components to a Mathlib natural isomorphism.
 Its forward transformation needs no category laws; inverse naturality needs only
 target laws. Native whole-functor descent requires lawful source and target.
 
+`RawFunctor.quotientUniversalEquiv` packages lift and restriction into an ordinary
+target category, with both round trips and uniqueness; natural transformations and
+natural isomorphisms have corresponding equivalences. `RawFunctor.toPaths` instead
+interprets the underlying raw quiver in a lawful target without source laws. This
+free-path interpretation and the exact semantic quotient have separate roles.
+
+The generic raw functor category requires only target laws. Its quotient is equivalent
+to the native functor category when both endpoints have laws; the comparison is fully
+faithful and essentially surjective. Lifting native arrows/functors explicitly chooses
+representatives, so the resulting equivalence is noncomputable. Generic indexed raw
+product assembly requires no laws; a component projection needs laws only at its target.
+
 ## Tensor and structural arrows
 
 `IsoData`, `MonoidalData` and `BraidedData` contain operations without asserting
@@ -49,6 +61,11 @@ tensor operations on one object carrier do not compete as global instances.
 The constructors are conditional reusable interfaces. A concrete model must actually
 prove its law instances before a downstream goal can use Mathlib categorical reasoning.
 No unproved law, UIP postulate, native decision oracle or new axiom is added.
+
+`MonoidalData.structuralMap_rel` compares parallel expressions in Mathlib's free
+monoidal syntax and reflects their native coherence to the selected raw relation.
+Formal tensor words retain the parenthesization needed by coherence. This supplies
+structural proof support; arbitrary morphisms and braidings are outside that syntax.
 
 ## Concrete models and universal constructions
 
@@ -74,6 +91,14 @@ their native counterparts; their factorization and uniqueness proofs reuse that 
 Native products and coproducts range over `I : Type u` for `RelCat.{u}`. The native
 coproduct API is separate from the source sum-model product API.
 
+The tagged sum model exposes its selected Cartesian structure. Native RelCat also has
+empty-relation zero morphisms and disjoint-sum biproducts, including indexed biproducts
+over `I : Type u`. Generic block composition has disjunction of relational paths as its
+entry formula. These interfaces require no preadditive structure. The carrier-product
+tensor preserves finite coproducts and supplies `IsMonoidalDistrib`; its chosen
+distributivity maps agree with the explicit carrier maps. The sum tensor does not have
+that distributivity property, as the one-point/two-point counterexample demonstrates.
+
 Setoids retain representative functions and their respectfulness proofs. They supply
 indexed products/coproducts, exponentials with beta/eta and universal properties,
 and compatible-family/generated-edge constructions for diagram limits/colimits.
@@ -90,6 +115,12 @@ uses representative choice to lift arbitrary quotient functions. It transfers
 `HasLimitsOfSize.{u,u}` and `HasColimitsOfSize.{u,u}` for ordinary small diagrams.
 The raw-index constructions still accept indices without category laws; the native
 instances concern genuine functors and do not replace these raw constructions.
+The separate free-path bridge identifies raw cones/cocones modulo pointwise leg
+equivalence with native cones/cocones at the same vertex. Compatibility on raw arrows
+is equivalent to compatibility on all paths. `rawLimitPathIsLimit` and
+`rawColimitPathIsColimit` prove the existing representative constructions satisfy the
+native universal properties, and their Type interpretations preserve them. Choosing
+representative legs does not change the resulting native cone/cocone.
 Product, Pi, sum, sigma and exponential comparison equivalences connect their
 representatives to ordinary quotient types. Products/Pi reuse existing Mathlib
 equivalences; the disjoint sums and map-class/function correspondence are shared additions.
@@ -101,8 +132,18 @@ using chosen binary products `X × A`, evaluation, transpose, beta and uniquenes
 Its hom equivalence needs only the category and this witness, with no terminal,
 monoidal, symmetric or global closure assumption. The shared interface also derives
 parameter naturality and an ordinary Mathlib `Functor.RepresentableBy` witness.
+`ChosenProductsWith` makes the product family and evaluation presheaf independently
+available; `ExponentialWitness.ofRepresentableBy` supplies the reverse constructor.
+Evaluation is the universal element, and `uniqueUpToIso` compares witnesses even when
+their product choices differ, with evaluation/transpose compatibility in both directions.
 An independent example constructs it in the category of infinite types and proves
-that this category has no terminal object. Native Cartesian closed APIs remain separate conveniences:
+that this category has no terminal object. A five-element diamond example has the
+atom/atom exponential but excludes the atom/bottom exponential for every representing
+object and every product choice. A native walking-arrow internal-Hom example also
+excludes identification with the pointwise function space.
+`Models/Setoids/Exponential.lean` realizes the witness on the existing raw exponential
+carrier and proves evaluation/currying compatibility with the quotient comparisons.
+Native Cartesian closed APIs remain separate conveniences:
 `exponentialHomEquiv` takes `A × X` input, whereas `sourceExponentialHomEquiv`
 explicitly braids `X × A` into that convention. Tests distinguish their argument order.
 Generic interfaces take universal-property hypotheses explicitly; Types and Setoids

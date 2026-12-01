@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public meta import ForMathlib.Order.Setoid.Map
 public import ForMathlib.Order.Setoid.Map
 public import Mathlib.Data.Nat.ModEq
-public meta import ForMathlib.Order.Setoid.Map
 
 /-!
 # Arithmetic and indexed uses of the shared setoid API
