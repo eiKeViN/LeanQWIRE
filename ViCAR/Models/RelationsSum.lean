@@ -109,10 +109,9 @@ instance sumCartesian : CartesianMonoidalCategory (Relations.{u} .sum) :=
 @[instance_reducible] def sumMonoidal : MonoidalCategory (Relations.{u} .sum) :=
   inferInstance
 
-instance sumSymmetric : SymmetricCategory (Relations.{u} .sum) := by
-  letI := sumCartesian.{u}
-  letI := BraidedCategory.ofCartesianMonoidalCategory (C := Relations.{u} .sum)
-  exact CartesianMonoidalCategory.toSymmetricCategory
+instance sumSymmetric : SymmetricCategory (Relations.{u} .sum) :=
+  @CartesianMonoidalCategory.toSymmetricCategory _ _ sumCartesian
+    BraidedCategory.ofCartesianMonoidalCategory
 
 /-- The categorical tensor uses exactly the source sum carrier. -/
 @[simp] theorem sum_tensorObj (X Y : Relations.{u} .sum) :

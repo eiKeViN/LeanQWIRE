@@ -116,7 +116,7 @@ theorem sumHom_graph {X X' Y Y' : Type u} (f : X → X') (g : Y → Y') :
 set_option backward.isDefEq.respectTransparency false in
 /-- The conjunction tensor with unit the singleton carrier. -/
 @[instance_reducible] def productMonoidal : MonoidalCategory RelCat.{u} :=
-  letI : MonoidalCategoryStruct RelCat.{u} := {
+  @MonoidalCategory.ofTensorHom RelCat.{u} _ {
     tensorObj := productObj
     tensorHom := productHom
     whiskerLeft _ _ _ f := productHom (𝟙 _) f
@@ -126,7 +126,6 @@ set_option backward.isDefEq.respectTransparency false in
     leftUnitor X := isoOfEquiv (Equiv.punitProd X)
     rightUnitor X := isoOfEquiv (Equiv.prodPUnit X)
   }
-  .ofTensorHom
     (id_tensorHom_id := by
       intro X Y
       apply Hom.ext
@@ -281,10 +280,9 @@ section Sum
 attribute [local instance] sumMonoidal
 
 /-- The symmetry induced by disjoint-sum categorical products. -/
-@[instance_reducible] def sumSymmetric : SymmetricCategory RelCat.{u} := by
-  letI := sumCartesian.{u}
-  letI := BraidedCategory.ofCartesianMonoidalCategory (C := RelCat.{u})
-  exact CartesianMonoidalCategory.toSymmetricCategory
+@[instance_reducible] def sumSymmetric : SymmetricCategory RelCat.{u} :=
+  @CartesianMonoidalCategory.toSymmetricCategory RelCat.{u} _ sumCartesian
+    (@BraidedCategory.ofCartesianMonoidalCategory RelCat.{u} _ sumCartesian)
 
 attribute [local instance] sumSymmetric
 

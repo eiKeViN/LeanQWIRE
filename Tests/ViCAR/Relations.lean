@@ -66,8 +66,7 @@ example (X Y : ViCAR.Relations .product) (f : X ⟶ Y) :
 
 section NativeProduct
 
-local instance : MonoidalCategory RelCat := RelCat.productMonoidal
-local instance : SymmetricCategory RelCat := RelCat.productSymmetric
+attribute [local instance] RelCat.productMonoidal RelCat.productSymmetric
 
 /-- Native tensor coherence is available through the actual semantic interpretation. -/
 example : (toRelCat (t := .product)).Monoidal := inferInstance
@@ -102,7 +101,7 @@ example (A : Type) :
     (toRelCat (t := .product)).mapIso (rightAbsorption A) =
       RelCat.productRightAbsorption A := by simp; rfl
 
-local instance : IsMonoidalDistrib RelCat := RelCat.productMonoidalDistrib
+attribute [local instance] RelCat.productMonoidalDistrib
 
 /-- Comparison includes the generic chosen coproducts, rather than only carrier cardinalities. -/
 example (A B C : Type) :
@@ -113,5 +112,21 @@ example (A B C : Type) :
   toRelCat_leftDistrib_comparison A B C
 
 end NativeProduct
+
+/-- Native tensors remain an explicit choice after the product-comparison scope closes. -/
+example : True := by
+  fail_if_success let _ : MonoidalCategory RelCat := inferInstance
+  trivial
+
+section NativeSum
+
+attribute [local instance] RelCat.sumCartesian
+
+/-- The product interpretation cannot silently use the other native tensor. -/
+example : True := by
+  fail_if_success let _ : (toRelCat (t := .product)).Monoidal := inferInstance
+  trivial
+
+end NativeSum
 
 end ViCAR.Tests.Relations

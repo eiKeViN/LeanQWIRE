@@ -52,7 +52,7 @@ def tensor {X X' Y Y' : SumTypes.{u}} (f : X ⟶ X') (g : Y ⟶ Y') :
     (⟨X.carrier ⊕ Y.carrier⟩ : SumTypes) ⟶ ⟨X'.carrier ⊕ Y'.carrier⟩ := Sum.map f g
 
 instance : MonoidalCategory SumTypes.{u} :=
-  letI : MonoidalCategoryStruct SumTypes.{u} := {
+  @MonoidalCategory.ofTensorHom SumTypes.{u} inferInstance {
     tensorObj X Y := ⟨X.carrier ⊕ Y.carrier⟩
     tensorHom := tensor
     whiskerLeft _ _ _ f := tensor id f
@@ -62,7 +62,6 @@ instance : MonoidalCategory SumTypes.{u} :=
     leftUnitor X := isoOfEquiv (Equiv.emptySum PEmpty X.carrier)
     rightUnitor X := isoOfEquiv (Equiv.sumEmpty X.carrier PEmpty)
   }
-  .ofTensorHom
     (id_tensorHom_id := by intros; funext x; cases x <;> rfl)
     (id_tensorHom := by intros; rfl)
     (tensorHom_id := by intros; rfl)

@@ -45,8 +45,9 @@ The [placement record](../../ForMathlib/docs/UpstreamPlacement.md) owns detailed
 
 The quotient has the same objects and precisely the supplied equivalence on morphisms.
 Its construction does not require strict syntactic associativity. Monoidal structures
-are explicit values indexed by raw tensor data; consumers select one with a local
-instance instead of relying on competing global priorities.
+are explicit values indexed by raw tensor data; constructors pass the selected value
+explicitly, and related consumers can share a narrow section-local instance. Native
+tensor choices do not compete through global priorities.
 
 The [Contracts](Contracts.md) page owns the semantic guarantees; the
 [Source map](SourceMap.md) owns source versions and adaptation responsibilities.

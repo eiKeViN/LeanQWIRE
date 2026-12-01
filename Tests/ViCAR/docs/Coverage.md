@@ -6,6 +6,7 @@
 | Native | Equality and congruence adapter equivalences; naturally isomorphic functors across the raw/native quotient bridge | [Category semantics](../../../ViCAR/docs/Contracts.md#operations-and-laws) |
 | Monoidal | Raw structural data/laws and explicit quotient monoidal structures | [Tensor semantics](../../../ViCAR/docs/Contracts.md#tensor-and-structural-arrows) |
 | Coherence | Free monoidal structural expressions, reflection into the original relation and exclusion of arbitrary-gate equality | [Tensor semantics](../../../ViCAR/docs/Contracts.md#tensor-and-structural-arrows) |
+| InstanceSelection | Distinct product/sum tensor carriers and units; structural interpretation retains its selected tensor under the other ambient instance | [Tensor semantics](../../../ViCAR/docs/Contracts.md#tensor-and-structural-arrows) |
 | Functor | Raw opposite and native opposite comparison, bifunctor descent and componentwise bi-natural data | [Category semantics](../../../ViCAR/docs/Contracts.md#operations-and-laws) |
 | Types | Both function tensors, composition direction, distributivity and native infinite/closed universal constructions | [Concrete models](../../../ViCAR/docs/Contracts.md#concrete-models-and-universal-constructions) |
 | Relations | Product coherence, native RelCat bridge, tag equivalence, distributivity and absorption | [Concrete models](../../../ViCAR/docs/Contracts.md#concrete-models-and-universal-constructions) |

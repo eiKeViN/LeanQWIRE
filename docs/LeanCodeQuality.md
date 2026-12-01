@@ -89,6 +89,15 @@ to every consumer. Stop adding machinery when it has no clear mathematical or co
   permits. Diagnose expensive inference or simplification before raising budgets or disabling
   transparency checks. Explain necessary exceptions; do not treat them as a substitute for
   fixing a shared interface problem.
+- Before introducing a local instance, check whether existing inference or an explicit
+  argument already supplies it. Use `have` for proposition-valued evidence and `let` for
+  data when a local binding is needed: both participate in Lean 4 instance synthesis.
+  `haveI`/`letI` additionally inline the value; do not use them merely to register an
+  instance. Reserve that inlining for a demonstrated data/definitional requirement.
+  Several declarations using one selected structure can share a narrow section-local
+  instance. Preserve explicit choices when different tensors or other structures coexist;
+  replacing `letI` by `let` alone does not remove an instance or reduce its scope.
+  See the pinned [Mathlib linter](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Tactic/Linter/HaveILetI.lean).
 - For changes affecting imports, instances, simplification or tactics, check the relevant
   consumers and likely failure paths. Measure suspected regressions and claimed speedups
   under stated versions, workloads and cache conditions. Proof length is not a performance metric.

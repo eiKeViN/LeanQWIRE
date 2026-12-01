@@ -87,29 +87,37 @@ theorem raw_tensor_not_commutative :
 private def q (f : List ℕ) : (⟨()⟩ : sumData.QuotientCat) ⟶ ⟨()⟩ :=
   sumData.quotientMap (A := ()) (B := ()) f
 
+section ListQuotient
+
+local instance : MonoidalCategory sumData.QuotientCat := listTensor.monoidalCategory
+
 /-- The explicit adapter equips the actual quotient with the selected tensor. -/
 theorem tensor_quotient_compute :
-    letI := listTensor.monoidalCategory
     q [1] ⊗ₘ q [2] = q [1, 2] := rfl
 
 /-- The lifted tensor respects the original non-syntactic relation. -/
 theorem tensor_quotient_ignores_decomposition :
-    letI := listTensor.monoidalCategory
     q [1, 1] ⊗ₘ q [3] = q [2] ⊗ₘ q [3] := by
   change sumData.quotientMap (A := ()) (B := ()) [1, 1, 3] =
     sumData.quotientMap (A := ()) (B := ()) [2, 3]
   exact (sumData.quotientMap_eq_iff _ _).2 (by decide)
 
 /-- A real Mathlib symmetric instance is obtained after proving the raw laws. -/
-example : letI := listTensor.monoidalCategory; SymmetricCategory sumData.QuotientCat :=
+example : SymmetricCategory sumData.QuotientCat :=
   listBraiding.symmetricCategory
+
+section
+
+local instance : SymmetricCategory sumData.QuotientCat := listBraiding.symmetricCategory
 
 /-- The lifted braiding can be used by Mathlib's actual symmetry theorem. -/
 theorem lifted_symmetry :
-    letI := listTensor.monoidalCategory
-    letI := listBraiding.symmetricCategory
     (β_ (⟨()⟩ : sumData.QuotientCat) ⟨()⟩).hom ≫ (β_ _ _).hom = 𝟙 _ :=
-  @SymmetricCategory.symmetry _ _ _ listBraiding.symmetricCategory _ _
+  SymmetricCategory.symmetry _ _
+
+end
+
+end ListQuotient
 
 /-- Data with a tensor that does not preserve the unit has no monoidal laws. -/
 def badTensor : MonoidalData sumData :=
@@ -141,8 +149,8 @@ example (C : Type*) [Category C] [MonoidalCategory C] [SymmetricCategory C] :
 example : MonoidalLaws (MonoidalData.ofCategory (Type)) := inferInstance
 
 example :
-    letI := (MonoidalData.ofCategory (Type)).monoidalCategory
-    SymmetricCategory (CategoryData.ofCategory (Type)).QuotientCat :=
+    @SymmetricCategory (CategoryData.ofCategory (Type)).QuotientCat _
+      (MonoidalData.ofCategory (Type)).monoidalCategory :=
   (BraidedData.ofCategory (Type)).symmetricCategory
 
 end Tests.ViCAR.Monoidal

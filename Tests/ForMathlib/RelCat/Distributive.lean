@@ -59,11 +59,11 @@ example (X Y Z : RelCat.{u}) :
 
 /-- A finite family in a lower universe uses the preservation interface directly. -/
 example (X : RelCat.{u}) : PreservesColimitsOfShape (Discrete (Fin 3)) (tensorLeft X) := by
-  let := productTensorLeftPreservesFiniteCoproducts X
+  have := productTensorLeftPreservesFiniteCoproducts X
   infer_instance
 
 example (X : RelCat.{u}) : PreservesColimitsOfShape (Discrete (Fin 3)) (tensorRight X) := by
-  let := productTensorRightPreservesFiniteCoproducts X
+  have := productTensorRightPreservesFiniteCoproducts X
   infer_instance
 
 noncomputable example (X : RelCat.{u}) : X ⊗ (0 : RelCat.{u}) ≅ 0 := productTensorZeroIso X

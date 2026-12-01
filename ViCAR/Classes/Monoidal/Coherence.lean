@@ -30,8 +30,8 @@ variable {Obj : Type u} {D : CategoryData.{u, v} Obj} [CategoryLaws D]
 
 /-- Interpret formal tensor words using the chosen quotient tensor. -/
 def structuralFunctor : FreeMonoidalCategory Obj ⥤ D.QuotientCat :=
-  letI := M.monoidalCategory
-  FreeMonoidalCategory.project (fun A => (⟨A⟩ : D.QuotientCat))
+  @FreeMonoidalCategory.project Obj D.QuotientCat _ M.monoidalCategory
+    (fun A => (⟨A⟩ : D.QuotientCat))
 
 /-- The actual raw object underlying a formal tensor word. -/
 def structuralObj (X : FreeMonoidalCategory Obj) : Obj := (M.structuralFunctor.obj X).obj

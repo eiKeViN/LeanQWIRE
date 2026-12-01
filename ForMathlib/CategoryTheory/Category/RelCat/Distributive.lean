@@ -120,7 +120,7 @@ theorem productTensorLeftPreservesBinaryCoproducts (X : RelCat.{u}) :
 
 /-- Distributivity belongs to the carrier-product monoidal structure. -/
 theorem productMonoidalDistrib : IsMonoidalDistrib RelCat.{u} := by
-  let : IsMonoidalLeftDistrib RelCat.{u} :=
+  have : IsMonoidalLeftDistrib RelCat.{u} :=
     ⟨productTensorLeftPreservesBinaryCoproducts⟩
   exact SymmetricCategory.isMonoidalDistrib_of_isMonoidalLeftDistrib
 
@@ -217,14 +217,14 @@ theorem productTensorLeftPreservesInitial (X : RelCat.{u}) :
 /-- Left tensoring by a carrier preserves all finite coproducts. -/
 theorem productTensorLeftPreservesFiniteCoproducts (X : RelCat.{u}) :
     PreservesFiniteCoproducts (tensorLeft X) := by
-  let := productTensorLeftPreservesInitial X
-  let := preservesColimitsOfShape_pempty_of_preservesInitial (tensorLeft X)
+  have := productTensorLeftPreservesInitial X
+  have := preservesColimitsOfShape_pempty_of_preservesInitial (tensorLeft X)
   exact ⟨fun _ => PreservesFiniteCoproducts.of_preserves_binary_and_initial _ _⟩
 
 /-- Right tensoring preserves finite coproducts by the relational symmetry. -/
 theorem productTensorRightPreservesFiniteCoproducts (X : RelCat.{u}) :
     PreservesFiniteCoproducts (tensorRight X) := by
-  let := productTensorLeftPreservesFiniteCoproducts X
+  have := productTensorLeftPreservesFiniteCoproducts X
   exact ⟨fun _ => preservesColimitsOfShape_of_natIso
     (BraidedCategory.tensorLeftIsoTensorRight X)⟩
 
@@ -245,7 +245,7 @@ theorem productTensorRightPreservesFiniteCoproducts (X : RelCat.{u}) :
 
 /-- The selected categorical zero object is absorbed by the product tensor as well. -/
 noncomputable def productTensorZeroIso (X : RelCat.{u}) : X ⊗ (0 : RelCat.{u}) ≅ 0 := by
-  letI := productTensorLeftPreservesInitial X
+  have := productTensorLeftPreservesInitial X
   let e : (0 : RelCat.{u}) ≅ ⊥_ RelCat.{u} :=
     (isZero_zero RelCat).isoIsInitial initialIsInitial
   exact (tensorLeft X).mapIso e ≪≫ PreservesInitial.iso (tensorLeft X) ≪≫ e.symm
@@ -282,16 +282,19 @@ theorem not_sum_distrib_iso :
     exact Sum.inl_ne_inr
   exact hne this
 
+section Sum
+
+attribute [local instance] sumCartesian
+
 /-- The categorical-product (sum) tensor is not Cartesian distributive. -/
-theorem not_sumCartesianDistributive :
-    letI := sumCartesian.{u}
-    ¬ IsCartesianDistributive RelCat.{u} := by
-  let := sumCartesian.{u}
+theorem not_sumCartesianDistributive : ¬ IsCartesianDistributive RelCat.{u} := by
   intro h
-  let := h
+  have := h
   apply not_sum_distrib_iso
   exact ⟨(Iso.refl (C := RelCat) (PUnit : RelCat.{u}) ⊗ᵢ sumCoprodIso PEmpty PEmpty).symm ≪≫
     (CategoryTheory.leftDistrib (C := RelCat) (PUnit : RelCat.{u}) PEmpty PEmpty).symm ≪≫
       sumCoprodIso (sumObj PUnit PEmpty) (sumObj PUnit PEmpty)⟩
+
+end Sum
 
 end CategoryTheory.RelCat
