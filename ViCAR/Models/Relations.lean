@@ -276,29 +276,21 @@ def productInducingData :
   exact {
     μIso := fun X Y => Iso.refl (C := RelCat) (RelCat.productObj X.carrier Y.carrier)
     εIso := Iso.refl (C := RelCat) _
+    -- Normalize the representation boundary, then use native identity laws.
     whiskerLeft_eq := by
       intro X Y₁ Y₂ f
-      apply RelCat.Hom.ext
-      ext ⟨x, y⟩
-      change (x.1 = y.1 ∧ f.rel x.2 y.2) ↔
-        ∃ a : X.carrier × Y₁.carrier, x = a ∧
-          ∃ b : X.carrier × Y₂.carrier, (a.1 = b.1 ∧ f.rel a.2 b.2) ∧ b = y
+      change RelCat.productHom (𝟙 (toRelCat.obj X)) (toRelCat.map f) =
+        𝟙 _ ≫ RelCat.productHom (𝟙 (toRelCat.obj X)) (toRelCat.map f) ≫ 𝟙 _
       simp
     whiskerRight_eq := by
       intro X₁ X₂ f Y
-      apply RelCat.Hom.ext
-      ext ⟨x, y⟩
-      change (f.rel x.1 y.1 ∧ x.2 = y.2) ↔
-        ∃ a : X₁.carrier × Y.carrier, x = a ∧
-          ∃ b : X₂.carrier × Y.carrier, (f.rel a.1 b.1 ∧ a.2 = b.2) ∧ b = y
+      change RelCat.productHom (toRelCat.map f) (𝟙 (toRelCat.obj Y)) =
+        𝟙 _ ≫ RelCat.productHom (toRelCat.map f) (𝟙 (toRelCat.obj Y)) ≫ 𝟙 _
       simp
     tensorHom_eq := by
       intro X₁ Y₁ X₂ Y₂ f g
-      apply RelCat.Hom.ext
-      ext ⟨x, y⟩
-      change (f.rel x.1 y.1 ∧ g.rel x.2 y.2) ↔
-        ∃ a : X₁.carrier × X₂.carrier, x = a ∧
-          ∃ b : Y₁.carrier × Y₂.carrier, (f.rel a.1 b.1 ∧ g.rel a.2 b.2) ∧ b = y
+      change RelCat.productHom (toRelCat.map f) (toRelCat.map g) =
+        𝟙 _ ≫ RelCat.productHom (toRelCat.map f) (toRelCat.map g) ≫ 𝟙 _
       simp
     associator_eq := by
       intro X Y Z
@@ -313,22 +305,12 @@ def productInducingData :
       aesop
     leftUnitor_eq := by
       intro X
-      apply RelCat.Hom.ext
-      ext ⟨x, y⟩
-      simp [toRelCat, SetRel.comp, SetRel.id]
-      change x.2 = y ↔ ∃ a : PUnit × X.carrier, x = a ∧
-        ∃ b : PUnit × X.carrier, (a.1 = b.1 ∧ a.2 = b.2) ∧ b.2 = y
-      simp only [Prod.exists]
-      aesop
+      change (λ_ (toRelCat.obj X)).hom = (𝟙 _ ≫ (𝟙 _ ⊗ₘ 𝟙 _)) ≫ (λ_ (toRelCat.obj X)).hom
+      simp
     rightUnitor_eq := by
       intro X
-      apply RelCat.Hom.ext
-      ext ⟨x, y⟩
-      simp [toRelCat, SetRel.comp, SetRel.id]
-      change x.1 = y ↔ ∃ a : X.carrier × PUnit, x = a ∧
-        ∃ b : X.carrier × PUnit, (a.1 = b.1 ∧ a.2 = b.2) ∧ b.1 = y
-      simp only [Prod.exists]
-      aesop
+      change (ρ_ (toRelCat.obj X)).hom = (𝟙 _ ≫ (𝟙 _ ⊗ₘ 𝟙 _)) ≫ (ρ_ (toRelCat.obj X)).hom
+      simp
   }
 
 /-- Product coherence is inherited from native `RelCat` through the faithful interpretation. -/

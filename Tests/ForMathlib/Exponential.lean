@@ -89,4 +89,14 @@ example {X Y A B : InfiniteTypes} (f : X ⟶ Y) (g : (product Y A) ⟶ B) :
       f ≫ (exponential A B).transpose g :=
   (exponential A B).transpose_naturality f g
 
+/-- Uncurrying detects equality using public cancellation simp lemmas. -/
+example {X A B : InfiniteTypes} (g h : X ⟶ functionObject A B)
+    (heq : (exponential A B).uncurry g = (exponential A B).uncurry h) : g = h := by
+  simpa using congrArg (exponential A B).transpose heq
+
+/-- The opposite cancellation direction supports equality of product-domain maps. -/
+example {X A B E : InfiniteTypes} (W : ExponentialWitness A B E)
+    (g h : (W.product X).pt ⟶ B) (heq : W.transpose g = W.transpose h) : g = h := by
+  simpa using congrArg W.uncurry heq
+
 end Tests.ForMathlib.Exponentials

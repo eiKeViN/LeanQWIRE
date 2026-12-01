@@ -57,10 +57,10 @@ def homEquiv {X : C} : ((W.product X).pt ⟶ B) ≃ (X ⟶ E) where
   left_inv := W.beta
   right_inv g := (W.transpose_unique (W.uncurry g) g rfl).symm
 
-theorem uncurry_transpose {X : C} (f : (W.product X).pt ⟶ B) :
+@[simp] theorem uncurry_transpose {X : C} (f : (W.product X).pt ⟶ B) :
     W.uncurry (W.transpose f) = f := W.beta f
 
-theorem transpose_uncurry {X : C} (g : X ⟶ E) :
+@[simp] theorem transpose_uncurry {X : C} (g : X ⟶ E) :
     W.transpose (W.uncurry g) = g := W.homEquiv.apply_symm_apply g
 
 /-- The map on products induced by a map of parameter objects. -/

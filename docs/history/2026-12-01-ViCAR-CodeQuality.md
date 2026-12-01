@@ -29,3 +29,23 @@ Validation: `lake build +Tests.ForMathlib.Setoid +Tests.ViCAR`, generated-audit 
 check and `git diff --check` pass. The new consumers are development/regression examples,
 not a held-out comparison with TauCeti. No speedup or general review-effectiveness claim
 is made from these checks.
+
+## Proofs and automation
+
+- Reused `DFunLike.ext` for setoid-map extensionality instead of destructing structures
+  and simplifying their generated equality theorem.
+- Marked exponential transpose/uncurry cancellation as simp rules. Two equality-detection
+  consumers now use `simpa` after applying the opposite operation to an equality.
+- Removed the full-file transparency escape in raw monoidal classes. Explicitly normalizing
+  four native-adapter arrow types lets existing Mathlib proofs apply at the intended boundary.
+- Narrowed the native relation-tensor file's global exception to carrier-type transparency.
+  Five declarations still need local full exceptions because `RelCat` is a type synonym;
+  blanket removal failed elaboration probes and was not retained.
+- Replaced five source/native tensor compatibility proofs with native identity/tensor laws
+  after explicit boundary normalization, avoiding repeated existential relation calculations.
+
+Validation: the ViCAR and ForMathlib regression aggregates pass. The focused tensor suites
+also pass independently. An additional consumer, importing only `ForMathlib.Order.Setoid.Map`,
+proved postcomposition naturality of `sigmaDesc` using public uniqueness, associativity and
+beta rules, then instantiated `Fin (n + 1) → Nat → Int`. It needed no implementation unfolding
+and compiled without warnings. This was a new downstream check, not a controlled benchmark.

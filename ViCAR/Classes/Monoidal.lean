@@ -15,8 +15,6 @@ monoidal structure. It is an explicit value, rather than a global instance:
 clients can choose distinct tensor products on the same category.
 -/
 
-set_option backward.isDefEq.respectTransparency false
-
 @[expose] public section
 
 universe u v
@@ -270,10 +268,12 @@ instance ofCategory_laws (C : Type u) [Category.{v} C] [MonoidalCategory C] :
   tensor_comp f g f' g' := MonoidalCategory.tensorHom_comp_tensorHom f f' g g'
   associator_naturality := MonoidalCategory.associator_naturality
   leftUnitor_naturality {A B} f := by
+    change A ⟶ B at f
     change (𝟙 (𝟙_ C) ⊗ₘ f) ≫ (λ_ B).hom = (λ_ A).hom ≫ f
     rw [MonoidalCategory.id_tensorHom]
     exact MonoidalCategory.leftUnitor_naturality f
   rightUnitor_naturality {A B} f := by
+    change A ⟶ B at f
     change (f ⊗ₘ 𝟙 (𝟙_ C)) ≫ (ρ_ B).hom = (ρ_ A).hom ≫ f
     rw [MonoidalCategory.tensorHom_id]
     exact MonoidalCategory.rightUnitor_naturality f
@@ -301,10 +301,12 @@ instance ofCategory_laws (C : Type u) [Category.{v} C] [MonoidalCategory C]
     [BraidedCategory C] : BraidedLaws (ofCategory C) where
   braiding_iso A B := IsoData.ofIso_laws (β_ A B)
   naturality_right A {E F} f := by
+    change E ⟶ F at f
     change (𝟙 A ⊗ₘ f) ≫ (β_ A _).hom = (β_ A _).hom ≫ (f ⊗ₘ 𝟙 A)
     rw [MonoidalCategory.id_tensorHom, MonoidalCategory.tensorHom_id]
     exact BraidedCategory.braiding_naturality_right A f
   naturality_left {A E} f B := by
+    change A ⟶ E at f
     change (f ⊗ₘ 𝟙 B) ≫ (β_ _ B).hom = (β_ _ B).hom ≫ (𝟙 B ⊗ₘ f)
     rw [MonoidalCategory.id_tensorHom, MonoidalCategory.tensorHom_id]
     exact BraidedCategory.braiding_naturality_left f B

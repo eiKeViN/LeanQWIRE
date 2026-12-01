@@ -48,10 +48,8 @@ instance : FunLike (Hom r s) α β where
 instance : RelHomClass (Hom r s) r.r s.r where
   map_rel f := f.respects
 
-@[ext] theorem ext {f g : Hom r s} (h : ∀ a, f a = g a) : f = g := by
-  cases f; cases g
-  simp_all only [mk.injEq]
-  exact funext h
+@[ext] theorem ext {f g : Hom r s} (h : ∀ a, f a = g a) : f = g :=
+  DFunLike.ext f g h
 
 /-- Forget the bundled setoid endpoints without changing representatives. -/
 def toRelHom (f : Hom r s) : RelHom r.r s.r := ⟨f, map_rel f⟩

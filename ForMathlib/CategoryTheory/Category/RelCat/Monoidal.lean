@@ -20,7 +20,9 @@ Both structures are explicit values so applications select one locally.
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
+-- `RelCat` is a type synonym for `Type`; unfold it when checking carrier types.
+-- Value-level transparency exceptions are confined to the structural declarations below.
+set_option backward.isDefEq.respectTransparency.types false
 
 universe u
 
@@ -88,6 +90,7 @@ theorem productHom_graph {X X' Y Y' : Type u} (f : X → X') (g : Y → Y') :
     cases h
     exact ⟨rfl, rfl⟩
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Graphs preserve the summand-preserving tensor on relations. -/
 theorem sumHom_graph {X X' Y Y' : Type u} (f : X → X') (g : Y → Y') :
     sumHom (graphFunctor.map (↾f)) (graphFunctor.map (↾g)) =
@@ -100,6 +103,7 @@ theorem sumHom_graph {X X' Y Y' : Type u} (f : X → X') (g : Y → Y') :
     | _, _ => False) ↔ Sum.map f g x = y
   cases x <;> cases y <;> simp
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The conjunction tensor with unit the singleton carrier. -/
 @[instance_reducible] def productMonoidal : MonoidalCategory RelCat.{u} :=
   letI : MonoidalCategoryStruct RelCat.{u} := {
@@ -182,6 +186,7 @@ section Product
 
 attribute [local instance] productMonoidal
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Symmetry for the conjunction tensor. -/
 @[instance_reducible] def productSymmetric : SymmetricCategory RelCat.{u} where
   braiding X Y := isoOfEquiv (Equiv.prodComm X Y)
@@ -276,6 +281,7 @@ attribute [local instance] sumSymmetric
 
 @[simp] theorem sum_tensorObj (X Y : RelCat.{u}) : X ⊗ Y = sumObj X Y := rfl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The derived categorical tensor preserves the summand and applies the corresponding relation. -/
 theorem sum_tensorHom {X X' Y Y' : RelCat.{u}} (f : X ⟶ X') (g : Y ⟶ Y') :
     f ⊗ₘ g = sumHom f g := by
@@ -290,6 +296,7 @@ theorem sum_tensorHom {X X' Y Y' : RelCat.{u}} (f : X ⟶ X') (g : Y ⟶ Y') :
     change (∃ z : Y, x = .inr z ∧ (z, b) ∈ g.rel) ↔ _
     cases x <;> simp [sumHom, sumObj]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Sum symmetry is the graph of swapping the two summands. -/
 theorem sum_braiding (X Y : RelCat.{u}) :
     (β_ X Y).hom = (isoOfEquiv (Equiv.sumComm X Y)).hom := by
