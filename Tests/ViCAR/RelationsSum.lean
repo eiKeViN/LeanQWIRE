@@ -15,10 +15,31 @@ relation, actual sum braiding, and products over infinite and empty index types.
 
 @[expose] public section
 
+universe u
+
 namespace Tests.ViCAR.RelationsSum
 
 open CategoryTheory CategoryTheory.Limits _root_.ViCAR _root_.ViCAR.Relations
 open scoped MonoidalCategory
+
+/-- Cartesian capability is available by ordinary instance search on the sum tag. -/
+example : CartesianMonoidalCategory (Relations.{u} .sum) := inferInstance
+example : HasFiniteProducts (Relations.{u} .sum) := inferInstance
+
+/-- The public monoidal name denotes the structure inherited from the Cartesian instance. -/
+example : (inferInstance : MonoidalCategory (Relations.{u} .sum)) = sumMonoidal := rfl
+
+example (X Y : Relations.{u} .sum) : CartesianMonoidalCategory.fst X Y = sumFst X Y := rfl
+example (X Y : Relations.{u} .sum) : CartesianMonoidalCategory.snd X Y = sumSnd X Y := rfl
+example {X Y Z : Relations.{u} .sum} (f : X ⟶ Y) (g : X ⟶ Z) :
+    CartesianMonoidalCategory.lift f g = sumPair f g := rfl
+
+example {V X Y Z : Relations.{u} .sum} (h : V ⟶ X) (f : X ⟶ Y) (g : X ⟶ Z) :
+    h ≫ sumPair f g = sumPair (h ≫ f) (h ≫ g) :=
+  CartesianMonoidalCategory.comp_lift h f g
+
+example (X : Relations.{u} .sum) :
+    CartesianMonoidalCategory.toUnit X = ofRel (fun _ _ => False) := rfl
 
 abbrev boolObj : Relations .sum := ⟨Bool⟩
 abbrev natObj : Relations .sum := ⟨Nat⟩

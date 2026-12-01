@@ -267,4 +267,26 @@ instance : HasFiniteProducts RelCat.{u} := hasFiniteProducts_of_hasProducts _
 
 instance : HasFiniteCoproducts RelCat.{u} := hasFiniteCoproducts_of_hasCoproducts _
 
+/-- Compare the native chosen binary coproduct with the explicit sum carrier. -/
+noncomputable def sumCoprodIso (X Y : RelCat.{u}) : X ⨿ Y ≅ sumObj X Y :=
+  (coprodIsCoprod X Y).coconePointUniqueUpToIso (sumCoproductIsColimit X Y)
+
+@[reassoc (attr := simp)] theorem coprod_inl_sumCoprodIso_hom (X Y : RelCat.{u}) :
+    coprod.inl ≫ (sumCoprodIso X Y).hom = sumInl X Y :=
+  (coprodIsCoprod X Y).comp_coconePointUniqueUpToIso_hom _ ⟨WalkingPair.left⟩
+
+@[reassoc (attr := simp)] theorem coprod_inr_sumCoprodIso_hom (X Y : RelCat.{u}) :
+    coprod.inr ≫ (sumCoprodIso X Y).hom = sumInr X Y :=
+  (coprodIsCoprod X Y).comp_coconePointUniqueUpToIso_hom _ ⟨WalkingPair.right⟩
+
+@[reassoc (attr := simp)] theorem sumInl_sumCoprodIso_inv (X Y : RelCat.{u}) :
+    sumInl X Y ≫ (sumCoprodIso X Y).inv = coprod.inl :=
+  (coprodIsCoprod X Y).comp_coconePointUniqueUpToIso_inv
+    (sumCoproductIsColimit X Y) ⟨WalkingPair.left⟩
+
+@[reassoc (attr := simp)] theorem sumInr_sumCoprodIso_inv (X Y : RelCat.{u}) :
+    sumInr X Y ≫ (sumCoprodIso X Y).inv = coprod.inr :=
+  (coprodIsCoprod X Y).comp_coconePointUniqueUpToIso_inv
+    (sumCoproductIsColimit X Y) ⟨WalkingPair.right⟩
+
 end CategoryTheory.RelCat

@@ -79,6 +79,39 @@ example {X X' Y Y' : ViCAR.Relations .product} (f : X ⟶ X') (g : Y ⟶ Y') :
         ((toRelCat (t := .product)).map f) ((toRelCat (t := .product)).map g) :=
   toRelCat_map_product f g
 
+/-- The graph and graph-isomorphism boundaries normalize using the public bridge API. -/
+example {X Y : ViCAR.Relations .product} (f : X.carrier → Y.carrier) :
+    toRelCat.map (Hom.graph f : X ⟶ Y) = RelCat.graphFunctor.map (↾f) := by simp; rfl
+
+example {X Y : ViCAR.Relations .product} (e : X.carrier ≃ Y.carrier) :
+    toRelCat.mapIso (isoOfEquiv e) = RelCat.isoOfEquiv e := by simp; rfl
+
+example (A B C : Type) :
+    (toRelCat (t := .product)).mapIso (leftDistrib A B C) =
+      RelCat.productLeftDistrib A B C := by simp; rfl
+
+example (A B C : Type) :
+    (toRelCat (t := .product)).mapIso (rightDistrib A B C) =
+      RelCat.productRightDistrib A B C := by simp; rfl
+
+example (A : Type) :
+    (toRelCat (t := .product)).mapIso (leftAbsorption A) =
+      RelCat.productLeftAbsorption A := by simp; rfl
+
+example (A : Type) :
+    (toRelCat (t := .product)).mapIso (rightAbsorption A) =
+      RelCat.productRightAbsorption A := by simp; rfl
+
+local instance : IsMonoidalDistrib RelCat := RelCat.productMonoidalDistrib
+
+/-- Comparison includes the generic chosen coproducts, rather than only carrier cardinalities. -/
+example (A B C : Type) :
+    (RelCat.sumCoprodIso (RelCat.productObj A B) (RelCat.productObj A C)).hom ≫
+        (toRelCat (t := .product)).map (leftDistrib A B C).inv =
+      (CategoryTheory.leftDistrib (C := RelCat) A B C).hom ≫
+        MonoidalCategory.whiskerLeft (C := RelCat) A (RelCat.sumCoprodIso B C).hom :=
+  toRelCat_leftDistrib_comparison A B C
+
 end NativeProduct
 
 end ViCAR.Tests.Relations

@@ -100,12 +100,14 @@ def sumTerminalIsTerminal : IsTerminal (⟨PEmpty⟩ : Relations.{u} .sum) :=
     exact RelCat.emptyIsTerminal.hom_ext _ _)
 
 /-- The source's sum tensor is Cartesian, using its actual tagged carrier. -/
-@[instance_reducible] def sumCartesian : CartesianMonoidalCategory (Relations.{u} .sum) :=
+instance sumCartesian : CartesianMonoidalCategory (Relations.{u} .sum) :=
   CartesianMonoidalCategory.ofChosenFiniteProducts
     ⟨asEmptyCone (⟨PEmpty⟩ : Relations .sum), sumTerminalIsTerminal⟩
     (fun X Y => ⟨sumProductFan X Y, sumProductIsLimit X Y⟩)
 
-instance sumMonoidal : MonoidalCategory (Relations.{u} .sum) := sumCartesian.toMonoidalCategory
+/-- Source-facing name for the monoidal structure supplied by `sumCartesian`. -/
+@[instance_reducible] def sumMonoidal : MonoidalCategory (Relations.{u} .sum) :=
+  inferInstance
 
 instance sumSymmetric : SymmetricCategory (Relations.{u} .sum) := by
   letI := sumCartesian.{u}
