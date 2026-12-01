@@ -27,6 +27,20 @@ def shiftTwo : Setoid.Hom parity parity where
     change (a + 2) % 2 = (b + 2) % 2
     simpa [Nat.add_mod] using h
 
+/-- Native relation-homomorphism results apply directly through the shared class. -/
+example {a b : Nat} (h : parity a b) : parity (shiftTwo a) (shiftTwo b) :=
+  map_rel shiftTwo h
+
+/-- A native refinement map supplies the quotient map without a new preservation proof. -/
+def forgetParity : Setoid.Hom parity (⊤ : Setoid Nat) :=
+  Setoid.Hom.ofRelHom (RelHom.ofLE le_top)
+
+example (n : Nat) : forgetParity.quotientMap (Quotient.mk parity n) =
+    Quotient.mk (⊤ : Setoid Nat) n := rfl
+
+example (a b : Nat) : forgetParity.quotientMap (Quotient.mk parity a) =
+    forgetParity.quotientMap (Quotient.mk parity b) := Quotient.sound trivial
+
 theorem shift_is_not_identity : shiftTwo ≠ Setoid.Hom.id parity := by
   intro h
   have := congrArg (fun f : Setoid.Hom parity parity => f 0) h
@@ -37,6 +51,21 @@ theorem shift_has_identity_semantics : shiftTwo.quotientMap = (Setoid.Hom.id par
     intro n
     change (n + 2) % 2 = n % 2
     simp)
+
+/-- A second parity-preserving map makes composition order observable. -/
+def double : Setoid.Hom parity parity where
+  toFun n := 2 * n
+  respects := by
+    intro a b _
+    change (2 * a) % 2 = (2 * b) % 2
+    simp
+
+example : Setoid.Hom.comp double shiftTwo 0 = 4 := rfl
+example : Setoid.Hom.comp shiftTwo double 0 = 2 := rfl
+
+/-- Different carriers check composition inference independently of endomorphisms. -/
+example (r : Setoid Int) (f : Setoid.Hom (⊥ : Setoid Bool) parity)
+    (g : Setoid.Hom parity r) : ⇑(g.comp f) = g ∘ f := by simp
 
 example : Quotient.mk (Setoid.Hom.setoid parity parity) shiftTwo =
     Quotient.mk _ (Setoid.Hom.id parity) :=
@@ -60,6 +89,19 @@ example : Setoid.sumQuotientEquiv parity parity
 
 def finiteParity (n : Nat) : Setoid (Fin (n + 2)) :=
   Setoid.ker (fun x => x.val % 2)
+
+/-- Forget the varying finite bound while preserving parity. -/
+def finiteValue (n : Nat) : Setoid.Hom (finiteParity n) parity :=
+  ⟨Fin.val, fun h => h⟩
+
+/-- Descending an infinite dependent family uses only the public morphism API. -/
+example (n : Nat) :
+    (Setoid.Hom.sigmaDesc finiteValue).comp (Setoid.Hom.sigmaIn finiteParity n) =
+      finiteValue n := by simp
+
+example (g : Setoid.Hom (Setoid.sigma finiteParity) parity)
+    (h : ∀ n, g.comp (Setoid.Hom.sigmaIn finiteParity n) = finiteValue n) :
+    g = Setoid.Hom.sigmaDesc finiteValue := Setoid.Hom.sigmaDesc_unique _ _ h
 
 /-- The dependent family has infinitely many components of different finite sizes. -/
 example (n : Nat) (a : Fin (n + 2)) :

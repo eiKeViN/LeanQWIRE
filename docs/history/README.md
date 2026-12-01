@@ -3,6 +3,9 @@
 Completed work-package reviews and validation records. Consult these for provenance or
 regression investigation; use the component guides for current contracts and commands.
 
+- For the three successive API, proof and convention reviews of ViCAR foundations, read
+  [ViCAR code-quality experiment](2026-12-01-ViCAR-CodeQuality.md).
+
 - For raw categorical quotients, explicit monoidal structure selection and semantic
   regression evidence, read [ViCAR C1 acceptance](2026-11-30-ViCAR-C1.md).
 - For concrete models, source universal properties and independent semantic review,

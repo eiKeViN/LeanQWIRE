@@ -70,7 +70,7 @@ def Map.id (A : Obj) : Map A A := Setoid.Hom.id A.setoid
 
 /-- Composition executes its left operand first. -/
 def Map.comp {A B C : Obj} (f : Map A B) (g : Map B C) : Map A C :=
-  Setoid.Hom.comp f g
+  Setoid.Hom.comp g f
 
 @[simp] theorem Map.id_apply (A : Obj) (a : A) : Map.id A a = a := rfl
 @[simp] theorem Map.comp_apply {A B C : Obj} (f : Map A B) (g : Map B C) (a : A) :
@@ -79,7 +79,7 @@ def Map.comp {A B C : Obj} (f : Map A B) (g : Map B C) : Map A C :=
 theorem Map.comp_congr {A B C : Obj} {f f' : Map A B} {g g' : Map B C}
     (hf : Map.Rel f f') (hg : Map.Rel g g') :
     Map.Rel (Map.comp f g) (Map.comp f' g') :=
-  Setoid.Hom.comp_congr hf hg
+  Setoid.Hom.comp_congr hg hf
 
 /-- The discrete object on a type. -/
 def discrete (A : Type u) : Obj := ⟨A, ⟨Eq, ⟨Eq.refl, Eq.symm, Eq.trans⟩⟩⟩
@@ -220,19 +220,11 @@ theorem sigma_rel_index {I : Type u} {F : I → Obj.{u}}
 
 /-- Injection of one summand into the indexed coproduct. -/
 def sigmaIn {I : Type u} (F : I → Obj.{u}) (i : I) : Map (F i) (sigma F) :=
-  ⟨fun a => ⟨i, a⟩, fun {a b} h => Relation.EqvGen.rel _ _ (SigmaStep.same (F := F) i a b h)⟩
+  Setoid.Hom.sigmaIn (fun i => (F i).setoid) i
 
 /-- The universal map out of an arbitrary coproduct. -/
 def sigmaDesc {I : Type u} {F : I → Obj.{u}} {X : Obj.{u}}
-    (f : (i : I) → Map (F i) X) : Map (sigma F) X where
-  toFun := fun x => f x.1 x.2
-  respects := by
-    intro a b h
-    induction h with
-    | rel a b hab => cases hab with | same i a b hab => exact (f i).respects hab
-    | refl a => exact Rel.refl X _
-    | symm a b _ ih => exact Rel.symm ih
-    | trans a b c _ _ hab hbc => exact Rel.trans hab hbc
+    (f : (i : I) → Map (F i) X) : Map (sigma F) X := Setoid.Hom.sigmaDesc f
 
 theorem sigmaIn_desc {I : Type u} {F : I → Obj.{u}} {X : Obj.{u}}
     (f : (i : I) → Map (F i) X) (i : I) :
@@ -241,7 +233,7 @@ theorem sigmaIn_desc {I : Type u} {F : I → Obj.{u}} {X : Obj.{u}}
 theorem sigmaDesc_unique {I : Type u} {F : I → Obj.{u}} {X : Obj.{u}}
     (f : (i : I) → Map (F i) X) (g : Map (sigma F) X)
     (h : ∀ i, Map.Rel (Map.comp (sigmaIn F i) g) (f i)) :
-    Map.Rel g (sigmaDesc f) := fun x => h x.1 x.2
+    Map.Rel g (sigmaDesc f) := Setoid.Hom.sigmaDesc_unique_rel f g h
 
 /-- The source setoid model as raw categorical data. -/
 def data : CategoryData (Obj.{u}) where

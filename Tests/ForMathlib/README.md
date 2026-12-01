@@ -8,7 +8,8 @@ and distinguishes correlated Boolean relations with equal coordinate projections
 Additional suites also import no ViCAR implementations:
 
 - [Setoid.lean](Setoid.lean): parity representatives, quotient function completeness,
-  disjoint tags, dependent finite families and naturality of product/sum/Pi comparisons.
+  order-sensitive and heterogeneous composition, disjoint tags, dependent-family descent
+  and naturality of product/sum/Pi comparisons.
 - [Exponential.lean](Exponential.lean): chosen exponentials in the category of infinite types,
   its absence of a terminal object, and native representability and naturality.
 - [CatNatIso.lean](CatNatIso.lean): unequal naturally isomorphic functors share a class,

@@ -90,19 +90,33 @@ coproducts over the stated universe, rather than arbitrary diagram limits or col
 
 ## Setoid maps and quotient constructions
 
-Inspected Mathlib `Order/Setoid/Basic`, `Logic/Relation`, `Basic/FunLike/Basic` and
-the category quotient APIs at the pinned revisions. Existing `Setoid.prod`,
+Inspected Mathlib `Order/Setoid/Basic`, `Order/RelIso/Basic`, `Logic/Relation`,
+`Basic/FunLike/Basic` and the category quotient APIs at the pinned revisions.
+`RelHom` already bundles a relation-preserving function, and `RelHomClass` supplies
+its shared interface. The initial narrower search missed this native API; absence
+of the particular name `Setoid.Hom` was not evidence of a missing morphism concept.
+Existing `Setoid.prod`,
 `piSetoid`, `prodQuotientEquiv`, `piQuotientEquiv` and `liftEquiv` already supply
 product/Pi constructions and quotient elimination. ViCAR now reuses these directly.
-A recursive search found no `Setoid.Hom`, `Setoid.sum` or `Setoid.sigma` API for the
+A recursive search found no disjoint-sum `Setoid.sum` or `Setoid.sigma` API for the
 remaining constructions; `sigmaQuotientEquivOfLe` treats refinement of two setoids
 on one carrier, rather than an arbitrary tagged family.
 
-[Order/Setoid/Map.lean](../Order/Setoid/Map.lean) adds a `FunLike` bundle of
-relation-respecting representative maps, pointwise target equivalence, induced
-quotient functions and the equivalence between map classes and quotient functions.
+[Order/Setoid/Map.lean](../Order/Setoid/Map.lean) retains a setoid-indexed wrapper
+with the existing `toFun`/`respects` constructor interface. It implements native
+`RelHomClass`; its conversions to/from `RelHom` retain exactly the representative
+function and reuse native identity/composition. The parity-refinement consumer
+uses native `RelHom.ofLE` to construct its quotient map. A direct alias would
+replace the existing named `respects` constructor field with `map_rel'`, so the
+wrapper is retained for that explicit compatibility contract, rather than as a
+new morphism hierarchy. The added mathematics is pointwise target equivalence,
+induced quotient functions and the equivalence between map classes and quotient functions.
 Its inverse chooses representatives; the forward interpretation is computable.
 Product, sum and Pi maps come with quotient-comparison naturality.
+`Hom.comp g f` follows function-composition order and exposes identity/associativity
+laws. Dependent-sum injections and descent retain the actual tagged representatives,
+with both equality and pointwise-relation uniqueness. ViCAR's wrappers keep its
+source-first composition convention and reuse this shared descent construction.
 [Order/Setoid/Sum.lean](../Order/Setoid/Sum.lean) supplies binary/dependent disjoint-sum
 setoids and their choice-free quotient equivalences, preserving tags.
 
