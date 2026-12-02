@@ -67,6 +67,13 @@ theorem assembled_projection (F : ℕ → (Codiscrete Bool ⥤ Codiscrete Bool))
     (productFunctor F ⋙ productComponent (fun _ : ℕ => Codiscrete Bool) i).obj X =
       (F i).obj X := rfl
 
+example : catProjection.Full := inferInstance
+example : catProjection.EssSurj := inferInstance
+
+example (C D : Cat) :
+    Nonempty (catProjection.obj C ≅ catProjection.obj D) ↔ Nonempty (C ≌ D) :=
+  nonempty_catProjection_obj_iso_iff C D
+
 section RawRelation
 
 /-- The first counter is semantic; the second records irrelevant raw history. -/
@@ -118,6 +125,71 @@ theorem raw_infinite_family_sameArrow :
       (rawProductCategory (fun _ : ℕ => counters)).quotientMap
         (A := fun _ => PUnit.unit) (B := fun _ => PUnit.unit) (fun i => (0, i + 1)) :=
   (ViCAR.CategoryData.quotientMap_eq_iff _ _ _).2 (fun _ => rfl)
+
+/-- Comparison retains the native transformation represented by a raw history. -/
+example :
+    (ViCAR.rawFunctorCategoryComparison counters counters).map
+      ((rawFunctorCategory counters counters).quotientMap (history 7)) =
+      (history 7).toQuotient := rfl
+
+example : (ViCAR.rawFunctorCategoryComparison counters counters).Faithful := inferInstance
+example : (ViCAR.rawFunctorCategoryComparison counters counters).Full := inferInstance
+example : (ViCAR.rawFunctorCategoryComparison counters counters).EssSurj := inferInstance
+
+noncomputable example : (rawFunctorCategory counters counters).QuotientCat ≌
+    (counters.QuotientCat ⥤ counters.QuotientCat) :=
+  ViCAR.rawFunctorCategoryEquivalence counters counters
+
+/-- Native transformation lifting chooses a history but recovers its actual semantics. -/
+example :
+    (ViCAR.RawNatTrans.ofQuotient counters counters (history 7).toQuotient).toQuotient =
+      (history 7).toQuotient := by simp
+
+example (F : counters.QuotientCat ⥤ counters.QuotientCat) :
+    (ViCAR.RawFunctor.ofQuotient counters counters F).toQuotient = F := by simp
+
+example (f : counters.Hom PUnit.unit PUnit.unit) :
+    counters.Rel
+      ((ViCAR.RawFunctor.ofQuotient counters counters identityRaw.toQuotient).map f) f :=
+  ViCAR.RawFunctor.ofQuotient_toQuotient_map_rel counters counters identityRaw f
+
+/-- This source deliberately has no reflexive relation. -/
+def lawlessSource : ViCAR.CategoryData PUnit where
+  Hom _ _ := PUnit
+  Rel _ _ := False
+  id _ := PUnit.unit
+  comp _ _ := PUnit.unit
+
+theorem lawlessSource_has_no_laws : ¬ ViCAR.CategoryLaws lawlessSource := by
+  intro h
+  exact (h.equiv PUnit.unit PUnit.unit).refl PUnit.unit
+
+/-- A constant interpretation still exists from that lawless source. -/
+def lawlessInterpretation : ViCAR.RawFunctor lawlessSource counters where
+  obj _ := PUnit.unit
+  map _ := (0, 0)
+  map_rel h := False.elim h
+  map_id _ := rfl
+  map_comp _ _ := rfl
+
+/-- The raw functor category needs only target laws, even for this impossible source. -/
+example : ViCAR.CategoryLaws (ViCAR.rawFunctorCategory lawlessSource counters) :=
+  inferInstance
+
+example : ViCAR.RawNatTrans lawlessInterpretation lawlessInterpretation :=
+  rawNatCompose lawlessSource counters
+    (rawNatIdentity lawlessSource counters lawlessInterpretation)
+    (rawNatIdentity lawlessSource counters lawlessInterpretation)
+
+example {I : Type} {C : I → Type}
+    (cC : ∀ i, ViCAR.CategoryData (C i)) (i : I) [ViCAR.CategoryLaws (cC i)] :
+    ViCAR.RawFunctor (ViCAR.rawProductCategory cC) (cC i) := rawProductComponent cC i
+
+/-- Assembly uses the supplied functor laws, requiring no laws on any raw category. -/
+example {I : Type} {A : Type} {C : I → Type}
+    (cA : ViCAR.CategoryData A) (cC : ∀ i, ViCAR.CategoryData (C i))
+    (F : ∀ i, ViCAR.RawFunctor cA (cC i)) :
+    ViCAR.RawFunctor cA (ViCAR.rawProductCategory cC) := rawProductFunctor cC cA F
 
 end RawRelation
 

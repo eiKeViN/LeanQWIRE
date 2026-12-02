@@ -6,14 +6,22 @@ module
 
 public import ViCAR.Classes.Category
 public import ViCAR.Classes.Category.Native
+public import ViCAR.Classes.Category.Paths
+public import ViCAR.Classes.Category.Pi
 public import ViCAR.Classes.Monoidal
+public import ViCAR.Classes.Monoidal.Coherence
 public import ViCAR.Classes.Functor
+public import ViCAR.Classes.Functor.Category
+public import ViCAR.Classes.Functor.Native
+public import ViCAR.Classes.Functor.Quotient
 public import ViCAR.Constructions
 public import ViCAR.Models.Types
 public import ViCAR.Models.Relations
 public import ViCAR.Models.RelationsSum
 public import ViCAR.Models.Setoids
 public import ViCAR.Models.Setoids.Quotient
+public import ViCAR.Models.Setoids.Exponential
+public import ViCAR.Models.Setoids.PathLimits
 public import ViCAR.Models.Cat
 
 /-!

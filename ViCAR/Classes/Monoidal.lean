@@ -169,8 +169,7 @@ def quotientTensor {A B A' B' : D.QuotientCat} (f : A ⟶ B) (g : A' ⟶ B') :
 The choice is explicit so that two different tensors can coexist on the same carrier.
 -/
 @[instance_reducible] def monoidalCategory : MonoidalCategory D.QuotientCat := by
-  letI := M.quotientMonoidalStruct
-  apply MonoidalCategory.ofTensorHom
+  apply @MonoidalCategory.ofTensorHom D.QuotientCat _ M.quotientMonoidalStruct
   · rintro ⟨A⟩ ⟨B⟩
     exact (D.quotientMap_eq_iff _ _).2 (MonoidalLaws.tensor_id A B)
   · exact fun _ {_ _} _ => rfl
@@ -202,13 +201,8 @@ variable {Obj : Type u} {D : CategoryData.{u,v} Obj} [CategoryLaws D]
 
 /-- Descend the specified raw braiding to the monoidal quotient. -/
 @[instance_reducible] def braidedCategory :
-    letI := M.monoidalCategory; BraidedCategory D.QuotientCat := by
-  letI := M.monoidalCategory
-  refine { braiding := ?_
-           braiding_naturality_right := ?_
-           braiding_naturality_left := ?_
-           hexagon_forward := ?_
-           hexagon_reverse := ?_ }
+    @BraidedCategory D.QuotientCat _ M.monoidalCategory := by
+  refine @BraidedCategory.mk D.QuotientCat _ M.monoidalCategory ?_ ?_ ?_ ?_ ?_
   · exact fun A E => (B.braiding A.obj E.obj).toQuotientIso (BraidedLaws.braiding_iso _ _)
   · intro A E F f
     refine Quotient.inductionOn f (fun f => ?_)
@@ -223,10 +217,8 @@ variable {Obj : Type u} {D : CategoryData.{u,v} Obj} [CategoryLaws D]
 
 /-- The symmetry law descends without introducing any stronger raw equality. -/
 @[instance_reducible] def symmetricCategory [SymmetricLaws B] :
-    letI := M.monoidalCategory; SymmetricCategory D.QuotientCat := by
-  letI := M.monoidalCategory
-  letI := B.braidedCategory
-  refine { symmetry := ?_ }
+    @SymmetricCategory D.QuotientCat _ M.monoidalCategory := by
+  refine @SymmetricCategory.mk D.QuotientCat _ M.monoidalCategory B.braidedCategory ?_
   rintro ⟨A⟩ ⟨E⟩
   exact (D.quotientMap_eq_iff _ _).2 (SymmetricLaws.symmetry A E)
 

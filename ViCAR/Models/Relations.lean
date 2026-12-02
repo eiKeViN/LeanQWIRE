@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ForMathlib.CategoryTheory.Category.RelCat.Monoidal
+public import ForMathlib.CategoryTheory.Category.RelCat.Distributive
 public import Mathlib.CategoryTheory.Monoidal.Transport
 
 /-!
@@ -123,6 +123,26 @@ def toRelCat : Relations.{u} t ⥤ RelCat.{u} where
   obj X := X.carrier
   map f := RelCat.Hom.ofRel {p | f.rel p.1 p.2}
 
+/-- Interpretation sends a deterministic source relation to its native graph. -/
+@[simp] theorem toRelCat_map_graph {X Y : Relations.{u} t} (f : X.carrier → Y.carrier) :
+    (toRelCat (t := t)).map (Hom.graph f : X ⟶ Y) = RelCat.graphFunctor.map (↾f) := rfl
+
+/-- Interpretation preserves the graph isomorphism associated to a carrier equivalence. -/
+@[simp] theorem toRelCat_map_isoOfEquiv_hom {X Y : Relations.{u} t}
+    (e : X.carrier ≃ Y.carrier) :
+    (toRelCat (t := t)).map (isoOfEquiv e).hom = (RelCat.isoOfEquiv e).hom := rfl
+
+@[simp] theorem toRelCat_map_isoOfEquiv_inv {X Y : Relations.{u} t}
+    (e : X.carrier ≃ Y.carrier) :
+    (toRelCat (t := t)).map (isoOfEquiv e).inv = (RelCat.isoOfEquiv e).inv := rfl
+
+/-- The entire equivalence-induced isomorphism agrees across the representation boundary. -/
+@[simp] theorem toRelCat_mapIso_isoOfEquiv {X Y : Relations.{u} t}
+    (e : X.carrier ≃ Y.carrier) :
+    (toRelCat (t := t)).mapIso (isoOfEquiv e) = RelCat.isoOfEquiv e := by
+  ext
+  rfl
+
 instance : (toRelCat (t := t)).Faithful where
   map_injective {X Y} {f g} h := by
     apply Hom.ext
@@ -197,6 +217,54 @@ def leftAbsorption (A : Type u) :
 def rightAbsorption (A : Type u) :
     (⟨A × PEmpty⟩ : Relations t) ≅ ⟨PEmpty⟩ := isoOfEquiv (Equiv.prodPEmpty A)
 
+/-- The source carrier distributivity is exactly the native graph isomorphism. -/
+@[simp] theorem toRelCat_mapIso_leftDistrib (A B C : Type u) :
+    (toRelCat (t := t)).mapIso (leftDistrib (t := t) A B C) =
+      RelCat.productLeftDistrib A B C := by
+  ext
+  rfl
+
+@[simp] theorem toRelCat_mapIso_rightDistrib (A B C : Type u) :
+    (toRelCat (t := t)).mapIso (rightDistrib (t := t) A B C) =
+      RelCat.productRightDistrib A B C := by
+  ext
+  rfl
+
+section NativeProductDistributivity
+
+attribute [local instance] RelCat.productMonoidal RelCat.productMonoidalDistrib
+
+/-- The source carrier map agrees with the canonical distributor of the native product tensor.
+The tensor tag on the source does not enter this underlying-category comparison. -/
+theorem toRelCat_leftDistrib_comparison (A B C : Type u) :
+    (RelCat.sumCoprodIso (RelCat.productObj A B) (RelCat.productObj A C)).hom ≫
+        (toRelCat (t := t)).map (leftDistrib (t := t) A B C).inv =
+      (CategoryTheory.leftDistrib (C := RelCat) A B C).hom ≫
+        MonoidalCategory.whiskerLeft (C := RelCat) A (RelCat.sumCoprodIso B C).hom :=
+  RelCat.leftDistrib_comparison (A : RelCat) B C
+
+/-- The source right distributor has the same compatibility with native coproduct preservation. -/
+theorem toRelCat_rightDistrib_comparison (A B C : Type u) :
+    (RelCat.sumCoprodIso (RelCat.productObj A C) (RelCat.productObj B C)).hom ≫
+        (toRelCat (t := t)).map (rightDistrib (t := t) A B C).inv =
+      (CategoryTheory.rightDistrib (C := RelCat) C A B).hom ≫
+        MonoidalCategory.whiskerRight (C := RelCat) (RelCat.sumCoprodIso A B).hom C :=
+  RelCat.rightDistrib_comparison (A : RelCat) B C
+
+end NativeProductDistributivity
+
+/-- The source absorption maps agree with native empty-carrier absorption. -/
+@[simp] theorem toRelCat_mapIso_leftAbsorption (A : Type u) :
+    (toRelCat (t := t)).mapIso (leftAbsorption (t := t) A) =
+      RelCat.productLeftAbsorption A := by
+  ext
+  rfl
+
+@[simp] theorem toRelCat_mapIso_rightAbsorption (A : Type u) :
+    (toRelCat (t := t)).mapIso (rightAbsorption (t := t) A) =
+      RelCat.productRightAbsorption A := by
+  ext
+  rfl
 
 end Raw
 
@@ -252,6 +320,8 @@ section ProductTensor
 
 set_option backward.isDefEq.respectTransparency false
 
+attribute [local instance] RelCat.productMonoidal
+
 /-- The source tensor operations, before deriving their laws from native `RelCat`. -/
 @[instance_reducible] def productStruct : MonoidalCategoryStruct (Relations.{u} .product) where
   tensorObj X Y := ⟨X.carrier × Y.carrier⟩
@@ -263,104 +333,95 @@ set_option backward.isDefEq.respectTransparency false
   leftUnitor X := isoOfEquiv (Equiv.punitProd X.carrier)
   rightUnitor X := isoOfEquiv (Equiv.prodPUnit X.carrier)
 
+section InducedProduct
+
+attribute [local instance] productStruct
+
 /-- The native interpretation preserves the source product-tensor data exactly. -/
-def productInducingData :
-    letI := RelCat.productMonoidal.{u}
-    letI := productStruct.{u}
-    Monoidal.InducingFunctorData (toRelCat (t := .product)) := by
-  letI := RelCat.productMonoidal.{u}
-  letI := productStruct.{u}
-  exact {
-    μIso := fun X Y => Iso.refl (C := RelCat) (RelCat.productObj X.carrier Y.carrier)
-    εIso := Iso.refl (C := RelCat) _
-    -- Normalize the representation boundary, then use native identity laws.
-    whiskerLeft_eq := by
-      intro X Y₁ Y₂ f
-      change RelCat.productHom (𝟙 (toRelCat.obj X)) (toRelCat.map f) =
-        𝟙 _ ≫ RelCat.productHom (𝟙 (toRelCat.obj X)) (toRelCat.map f) ≫ 𝟙 _
-      simp
-    whiskerRight_eq := by
-      intro X₁ X₂ f Y
-      change RelCat.productHom (toRelCat.map f) (𝟙 (toRelCat.obj Y)) =
-        𝟙 _ ≫ RelCat.productHom (toRelCat.map f) (𝟙 (toRelCat.obj Y)) ≫ 𝟙 _
-      simp
-    tensorHom_eq := by
-      intro X₁ Y₁ X₂ Y₂ f g
-      change RelCat.productHom (toRelCat.map f) (toRelCat.map g) =
-        𝟙 _ ≫ RelCat.productHom (toRelCat.map f) (toRelCat.map g) ≫ 𝟙 _
-      simp
-    associator_eq := by
-      intro X Y Z
-      apply RelCat.Hom.ext
-      ext ⟨x, y⟩
-      simp [toRelCat, SetRel.comp, SetRel.id]
-      change (x.1.1, x.1.2, x.2) = y ↔
-        ∃ a : (X.carrier × Y.carrier) × Z.carrier, x = a ∧
-          ∃ b : (X.carrier × Y.carrier) × Z.carrier,
-            (a.1 = b.1 ∧ a.2 = b.2) ∧ (b.1.1, b.1.2, b.2) = y
-      simp only [Prod.exists, Prod.mk.injEq]
-      aesop
-    leftUnitor_eq := by
-      intro X
-      change (λ_ (toRelCat.obj X)).hom = (𝟙 _ ≫ (𝟙 _ ⊗ₘ 𝟙 _)) ≫ (λ_ (toRelCat.obj X)).hom
-      simp
-    rightUnitor_eq := by
-      intro X
-      change (ρ_ (toRelCat.obj X)).hom = (𝟙 _ ≫ (𝟙 _ ⊗ₘ 𝟙 _)) ≫ (ρ_ (toRelCat.obj X)).hom
-      simp
-  }
+def productInducingData : Monoidal.InducingFunctorData (toRelCat (t := .product)) where
+  μIso := fun X Y => Iso.refl (C := RelCat) (RelCat.productObj X.carrier Y.carrier)
+  εIso := Iso.refl (C := RelCat) _
+  -- Normalize the representation boundary, then use native identity laws.
+  whiskerLeft_eq := by
+    intro X Y₁ Y₂ f
+    change RelCat.productHom (𝟙 (toRelCat.obj X)) (toRelCat.map f) =
+      𝟙 _ ≫ RelCat.productHom (𝟙 (toRelCat.obj X)) (toRelCat.map f) ≫ 𝟙 _
+    simp
+  whiskerRight_eq := by
+    intro X₁ X₂ f Y
+    change RelCat.productHom (toRelCat.map f) (𝟙 (toRelCat.obj Y)) =
+      𝟙 _ ≫ RelCat.productHom (toRelCat.map f) (𝟙 (toRelCat.obj Y)) ≫ 𝟙 _
+    simp
+  tensorHom_eq := by
+    intro X₁ Y₁ X₂ Y₂ f g
+    change RelCat.productHom (toRelCat.map f) (toRelCat.map g) =
+      𝟙 _ ≫ RelCat.productHom (toRelCat.map f) (toRelCat.map g) ≫ 𝟙 _
+    simp
+  associator_eq := by
+    intro X Y Z
+    change toRelCat.map
+      (isoOfEquiv (Equiv.prodAssoc X.carrier Y.carrier Z.carrier)).hom = _
+    rw [toRelCat_map_isoOfEquiv_hom]
+    simp only [Iso.trans_hom, Iso.symm_hom, Iso.refl_hom, Iso.refl_inv, tensorIso_hom]
+    change (α_ (toRelCat.obj X) (toRelCat.obj Y) (toRelCat.obj Z)).hom =
+      (𝟙 ((toRelCat.obj X ⊗ toRelCat.obj Y) ⊗ toRelCat.obj Z) ≫
+        (𝟙 (toRelCat.obj X ⊗ toRelCat.obj Y) ⊗ₘ 𝟙 (toRelCat.obj Z))) ≫
+          (α_ (toRelCat.obj X) (toRelCat.obj Y) (toRelCat.obj Z)).hom ≫
+            (𝟙 (toRelCat.obj X) ⊗ₘ 𝟙 (toRelCat.obj Y ⊗ toRelCat.obj Z)) ≫
+              𝟙 (toRelCat.obj X ⊗ (toRelCat.obj Y ⊗ toRelCat.obj Z))
+    simp
+  leftUnitor_eq := by
+    intro X
+    change (λ_ (toRelCat.obj X)).hom = (𝟙 _ ≫ (𝟙 _ ⊗ₘ 𝟙 _)) ≫ (λ_ (toRelCat.obj X)).hom
+    simp
+  rightUnitor_eq := by
+    intro X
+    change (ρ_ (toRelCat.obj X)).hom = (𝟙 _ ≫ (𝟙 _ ⊗ₘ 𝟙 _)) ≫ (ρ_ (toRelCat.obj X)).hom
+    simp
 
 /-- Product coherence is inherited from native `RelCat` through the faithful interpretation. -/
 instance productMonoidal : MonoidalCategory (Relations.{u} .product) :=
-  letI := RelCat.productMonoidal.{u}
-  letI := productStruct.{u}
   Monoidal.induced (toRelCat (t := .product)) productInducingData
 
 /-- The native interpretation is strong monoidal with identity comparison isomorphisms. -/
-def toRelCatProductCoreMonoidal :
-    letI := RelCat.productMonoidal.{u}
-    (toRelCat (t := .product)).CoreMonoidal :=
-  letI := RelCat.productMonoidal.{u}
-  letI := productStruct.{u}
+def toRelCatProductCoreMonoidal : (toRelCat (t := .product)).CoreMonoidal :=
   Monoidal.fromInducedCoreMonoidal (toRelCat (t := .product)) productInducingData
 
-instance toRelCatProductMonoidal :
-    letI := RelCat.productMonoidal.{u}
-    (toRelCat (t := .product)).Monoidal :=
-  letI := RelCat.productMonoidal.{u}
+end InducedProduct
+
+instance toRelCatProductMonoidal : (toRelCat (t := .product)).Monoidal :=
   toRelCatProductCoreMonoidal.toMonoidal
 
+section BraidedProduct
+
+attribute [local instance] RelCat.productSymmetric
+
 /-- The source swap is transported from native relational symmetry. -/
-instance productBraided : BraidedCategory (Relations.{u} .product) := by
-  letI := RelCat.productMonoidal.{u}
-  letI := RelCat.productSymmetric.{u}
-  exact BraidedCategory.ofFaithful (toRelCat (t := .product))
+instance productBraided : BraidedCategory (Relations.{u} .product) :=
+  BraidedCategory.ofFaithful (toRelCat (t := .product))
     (fun X Y => isoOfEquiv (Equiv.prodComm X.carrier Y.carrier)) (by
       intro X Y
-      apply RelCat.Hom.ext
-      ext ⟨x, y⟩
-      change (∃ a : X.carrier × Y.carrier, x = a ∧ (a.2, a.1) = y) ↔
-        ∃ a : Y.carrier × X.carrier, (x.2, x.1) = a ∧ a = y
-      simp)
+      change 𝟙 (RelCat.productObj X.carrier Y.carrier) ≫
+        toRelCat.map (isoOfEquiv (Equiv.prodComm X.carrier Y.carrier)).hom =
+          (RelCat.isoOfEquiv (Equiv.prodComm X.carrier Y.carrier)).hom ≫
+            𝟙 (RelCat.productObj Y.carrier X.carrier)
+      simp only [toRelCat_map_isoOfEquiv_hom, Category.id_comp]
+      exact (Category.comp_id _).symm)
 
-instance toRelCatProductBraided :
-    letI := RelCat.productMonoidal.{u}
-    letI := RelCat.productSymmetric.{u}
-    (toRelCat (t := .product)).Braided := by
-  letI := RelCat.productMonoidal.{u}
-  letI := RelCat.productSymmetric.{u}
+instance toRelCatProductBraided : (toRelCat (t := .product)).Braided := by
   refine { braided := ?_ }
   intro X Y
-  apply RelCat.Hom.ext
-  ext ⟨x, y⟩
-  change (∃ a : X.carrier × Y.carrier, x = a ∧ (a.2, a.1) = y) ↔
-    ∃ a : Y.carrier × X.carrier, (x.2, x.1) = a ∧ a = y
-  simp
+  change 𝟙 (RelCat.productObj X.carrier Y.carrier) ≫
+    toRelCat.map (isoOfEquiv (Equiv.prodComm X.carrier Y.carrier)).hom =
+      (RelCat.isoOfEquiv (Equiv.prodComm X.carrier Y.carrier)).hom ≫
+        𝟙 (RelCat.productObj Y.carrier X.carrier)
+  simp only [toRelCat_map_isoOfEquiv_hom, Category.id_comp]
+  exact (Category.comp_id _).symm
 
-instance productSymmetric : SymmetricCategory (Relations.{u} .product) := by
-  letI := RelCat.productMonoidal.{u}
-  letI := RelCat.productSymmetric.{u}
-  exact SymmetricCategory.ofFaithful (toRelCat (t := .product))
+instance productSymmetric : SymmetricCategory (Relations.{u} .product) :=
+  SymmetricCategory.ofFaithful (toRelCat (t := .product))
+
+end BraidedProduct
 
 end ProductTensor
 

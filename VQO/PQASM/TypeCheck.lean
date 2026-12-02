@@ -246,17 +246,13 @@ instance wellFormedDecidable : (e : Expr sizes) → Decidable e.WellFormed
   | .oqasm e => inferInstanceAs (Decidable e.WellFormed)
   | .h _ => isTrue trivial
   | .seq a b =>
-    haveI := wellFormedDecidable a
-    haveI := wellFormedDecidable b
-    inferInstanceAs (Decidable (a.WellFormed ∧ b.WellFormed))
+    @instDecidableAnd _ _ (wellFormedDecidable a) (wellFormedDecidable b)
 
 instance preciseDecidable (k : Nat) : (e : Expr sizes) → Decidable (e.Precise k)
   | .oqasm e => inferInstanceAs (Decidable (e.Precise k))
   | .h _ => inferInstanceAs (Decidable (0 < k))
   | .seq a b =>
-    haveI := preciseDecidable k a
-    haveI := preciseDecidable k b
-    inferInstanceAs (Decidable (a.Precise k ∧ b.Precise k))
+    @instDecidableAnd _ _ (preciseDecidable k a) (preciseDecidable k b)
 
 end Expr
 end VQO.PQASM

@@ -3,6 +3,12 @@
 Completed work-package reviews and validation records. Consult these for provenance or
 regression investigation; use the component guides for current contracts and commands.
 
+- For explicit structure arguments, reduced local instance registration and tensor-choice
+  regressions, read [ViCAR local-instance cleanup](2026-12-01-ViCAR-LocalInstances.md).
+
+- For implementation of the complete Mathlib-study recommendation set and its consumer
+  evidence, read [ViCAR study implementation](2026-12-01-ViCAR-StudyImplementation.md).
+
 - For open-ended Mathlib reading, historical design discussions and compiled improvement
   candidates, read [ViCAR Mathlib study](2026-12-01-ViCAR-MathlibStudy.md).
 

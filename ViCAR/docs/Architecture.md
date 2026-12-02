@@ -7,8 +7,14 @@ for existing Mathlib proofs and tactics.
   native adapters, raw functors and raw natural transformations.
 - `Classes/Category/Native.lean` compares the ordinary-category adapters with their
   original categories and native congruence quotients.
+- `Classes/Category/{Paths,Pi}.lean` supplies the underlying quiver/free-path interpretation
+  and generic indexed raw products. `Classes/Functor/{Category,Quotient,Native}.lean`
+  owns raw transformation categories, their native comparison, and the exact quotient's
+  interpretation universal property.
 - `Classes/Monoidal.lean` owns raw structural isomorphisms, monoidal/braided/symmetric
   data and laws, and explicit Mathlib structure values on the quotient.
+- `Classes/Monoidal/Coherence.lean` interprets formal structural expressions and reflects
+  Mathlib's monoidal coherence into the original raw relation.
 - `Classes/Functor.lean` owns the raw opposite, contravariant bridge, bifunctors
   and componentwise bi-natural transformations and isomorphisms.
 - `Models/` owns concrete consumers. Core classes do not import these consumers.
@@ -27,9 +33,10 @@ projection, factorization and uniqueness proofs. The foundation modules do not i
 
 | Capability | Shared foundation and retained component responsibility |
 | --- | --- |
-| Setoids | `ForMathlib/Order/Setoid/{Map,Sum}.lean` owns representative maps, their quotient semantics and disjoint-sum setoids. Existing Mathlib product/Pi setoids and quotient equivalences are reused. `Models/Setoids.lean` keeps bundled objects, raw diagrams and selected tensors; `Models/Setoids/Quotient.lean` supplies the interpretation into types. |
-| Pair-specific exponentials | `ForMathlib/CategoryTheory/Limits/Shapes/Exponential.lean` owns the universal property, parameter naturality and `RepresentableBy` bridge. `Constructions.lean` retains its source names and argument-order conveniences. |
-| Functors modulo natural isomorphism | `ForMathlib/CategoryTheory/Category/Cat/NatIso.lean` owns the native congruence and quotient. `Models/Cat.lean` supplies raw adapters, raw functor categories and source conventions. |
+| Setoids | `ForMathlib/Order/Setoid/{Map,Sum}.lean` owns representative maps, kernel semantics and exact disjoint-sum relations. Existing Mathlib product/Pi setoids and quotient equivalences are reused. `Models/Setoids.lean` keeps bundled objects, raw diagrams and selected tensors; its `Quotient`, `Exponential` and `PathLimits` leaves supply native interpretations. |
+| Pair-specific exponentials | `ForMathlib/CategoryTheory/Limits/Shapes/Exponential.lean` owns chosen product families, the universal property, both directions of the `RepresentableBy` bridge and comparison across choices. `Constructions.lean` retains source names and argument-order conveniences. |
+| Functors modulo natural isomorphism | `ForMathlib/CategoryTheory/Category/Cat/NatIso.lean` owns the native congruence, quotient, object-isomorphism characterization and isomorphism-class descent. `Models/Cat.lean` supplies raw adapters and source aliases for generic constructions in `Classes/`. |
+| Free-diagram cones | `ForMathlib/CategoryTheory/PathCategory/Cones.lean` equates compatibility on generators and paths using ordinary quivers/categories. `Models/Setoids/PathLimits.lean` interprets the retained raw constructions, including lawless indices, as native universal properties. |
 | Raw category, functor and tensor data | Remain in `Classes/`: laws are stated in a selected morphism relation and operations remain available without those laws. Mathlib's native category quotient instead starts with a lawful category. The ordinary-category cases have explicit equivalence bridges. |
 | Types and generic limit conveniences | `Models/Types.lean` retains the selected sum representation and uses native Type products/closed structure. `Constructions.lean` keeps source-facing names for existing Mathlib universal-property APIs. |
 
@@ -38,8 +45,9 @@ The [placement record](../../ForMathlib/docs/UpstreamPlacement.md) owns detailed
 
 The quotient has the same objects and precisely the supplied equivalence on morphisms.
 Its construction does not require strict syntactic associativity. Monoidal structures
-are explicit values indexed by raw tensor data; consumers select one with a local
-instance instead of relying on competing global priorities.
+are explicit values indexed by raw tensor data; constructors pass the selected value
+explicitly, and related consumers can share a narrow section-local instance. Native
+tensor choices do not compete through global priorities.
 
 The [Contracts](Contracts.md) page owns the semantic guarantees; the
 [Source map](SourceMap.md) owns source versions and adaptation responsibilities.

@@ -18,13 +18,20 @@ These are distinct scopes; main does not contain the extension's MonoidalCoheren
 | examples/TypesExample.v | Models/Types.lean; native Mathlib Monoidal.Types.Basic, Monoidal.Closed.Types, Limits.Types.Limits/Colimits | [Concrete models](Contracts.md#concrete-models-and-universal-constructions) | Native product and separate sum model; source pointwise equality, distributivity and absorption |
 | examples/RelationsExample.v | Models/Relations.lean; Models/RelationsSum.lean; ForMathlib/CategoryTheory/Category/RelCat/Products.lean; ForMathlib/CategoryTheory/Category/RelCat/Monoidal.lean | [Concrete models](Contracts.md#concrete-models-and-universal-constructions) | Source predicates and tags bridge to native relation structures; native proofs supply product coherence, symmetry and indexed categorical products. Native coproducts extend the source scope. |
 | examples/TypoidExample.v | Models/Setoids.lean; Models/Setoids/Quotient.lean; ForMathlib/Order/Setoid/Map.lean; ForMathlib/Order/Setoid/Sum.lean | [Concrete models](Contracts.md#concrete-models-and-universal-constructions) | Shared representative maps and setoid constructions; retained raw-index (co)limits; quotient interpretation and native small (co)limits extend the port |
-| examples/CatExample.v | Models/Cat.lean; ForMathlib/CategoryTheory/Category/Cat/NatIso.lean; native functor/Pi categories | [Concrete models](Contracts.md#concrete-models-and-universal-constructions) | Shared natural-isomorphism quotient, raw/native quotient bridge, raw functor category and arbitrary product categories |
+| examples/CatExample.v | Models/Cat.lean; Classes/Category/Pi.lean; Classes/Functor/{Category,Quotient}.lean; ForMathlib/CategoryTheory/Category/Cat/NatIso.lean | [Concrete models](Contracts.md#concrete-models-and-universal-constructions) | Shared natural-isomorphism quotient and object-equivalence semantics; generic target-law-only raw functor categories, native functor-category equivalence and indexed raw products; source aliases retained |
 | examples/CategoryConstructions.v | Constructions.lean; ForMathlib/CategoryTheory/Limits/Shapes/Exponential.lean; native Mathlib (co)limits | [Concrete models](Contracts.md#concrete-models-and-universal-constructions) | Pair-specific exponentials with representability/naturality; source input order and raw factorization remain explicit |
 | examples/MatrixExampleBase.v, MatrixPermBase.v, KronComm.v, KronMatrixExample.v, ZXExample.v | C3, pending | [Scope](Contracts.md#scope-and-source-interpretation) | General finite dimensions; Exact and Projective ZX kept distinct |
 | ViCaR/GeneralLemmas.v, ViCaR/CategoryAutomation.v, examples/ExamplesAutomation.v | C4/C5, pending | [Scope](Contracts.md#scope-and-source-interpretation) | Proof-producing Lean automation by responsibility, not Ltac text translation |
 | ViCaR/MonoidalCoherence/MCDefinitions, MCmonarrlist, MCproperop, MCprocessing | C5, pending | [Scope](Contracts.md#scope-and-source-interpretation) | Typed syntax, foliation and its correctness |
 | ViCaR/MonoidalCoherence/MCbw, MCconsequences, MCTheory, MCautomation, UIP_facts, CatCategory | C6, pending; Mathlib Free.Coherence and monoidal tactics; C1/C2 reuse | [Scope](Contracts.md#scope-and-source-interpretation) | Reuse coherence; no UIP axiom or duplicated Cat model |
 | VizCaR parsing, layouts, rendering and editor integration | C7, pending | [Scope](Contracts.md#scope-and-source-interpretation) | Elaborated Lean structures and actual goal updates |
+
+The Mathlib-study extensions develop the foundation beyond this source ledger:
+`Classes/Monoidal/Coherence.lean` reflects pure structural coherence;
+`Classes/Functor/Native.lean` packages exact quotient interpretations;
+`Classes/Category/Paths.lean` and `Models/Setoids/PathLimits.lean` connect lawless
+raw diagrams to native free-diagram universal properties. These additions do not
+complete the pending reifier, foliation or tactic packages.
 
 The source's commented experiments and feature/rig-category are outside this scope.
 The older monoidal-coherence branch's extra braided-coherence experiments and TensorRocq

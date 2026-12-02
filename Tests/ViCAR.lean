@@ -15,6 +15,11 @@ public import Tests.ViCAR.Cat
 public import Tests.ViCAR.Constructions
 public import Tests.ViCAR.Native
 public import Tests.ViCAR.SetoidQuotient
+public import Tests.ViCAR.SetoidExponential
+public import Tests.ViCAR.RawInterpretation
+public import Tests.ViCAR.RawInterpretation.Closure
+public import Tests.ViCAR.Coherence
+public import Tests.ViCAR.InstanceSelection
 
 /-!
 # ViCAR semantic acceptance regressions

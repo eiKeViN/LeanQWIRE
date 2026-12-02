@@ -66,8 +66,7 @@ example (X Y : ViCAR.Relations .product) (f : X ⟶ Y) :
 
 section NativeProduct
 
-local instance : MonoidalCategory RelCat := RelCat.productMonoidal
-local instance : SymmetricCategory RelCat := RelCat.productSymmetric
+attribute [local instance] RelCat.productMonoidal RelCat.productSymmetric
 
 /-- Native tensor coherence is available through the actual semantic interpretation. -/
 example : (toRelCat (t := .product)).Monoidal := inferInstance
@@ -79,6 +78,55 @@ example {X X' Y Y' : ViCAR.Relations .product} (f : X ⟶ X') (g : Y ⟶ Y') :
         ((toRelCat (t := .product)).map f) ((toRelCat (t := .product)).map g) :=
   toRelCat_map_product f g
 
+/-- The graph and graph-isomorphism boundaries normalize using the public bridge API. -/
+example {X Y : ViCAR.Relations .product} (f : X.carrier → Y.carrier) :
+    toRelCat.map (Hom.graph f : X ⟶ Y) = RelCat.graphFunctor.map (↾f) := by simp; rfl
+
+example {X Y : ViCAR.Relations .product} (e : X.carrier ≃ Y.carrier) :
+    toRelCat.mapIso (isoOfEquiv e) = RelCat.isoOfEquiv e := by simp; rfl
+
+example (A B C : Type) :
+    (toRelCat (t := .product)).mapIso (leftDistrib A B C) =
+      RelCat.productLeftDistrib A B C := by simp; rfl
+
+example (A B C : Type) :
+    (toRelCat (t := .product)).mapIso (rightDistrib A B C) =
+      RelCat.productRightDistrib A B C := by simp; rfl
+
+example (A : Type) :
+    (toRelCat (t := .product)).mapIso (leftAbsorption A) =
+      RelCat.productLeftAbsorption A := by simp; rfl
+
+example (A : Type) :
+    (toRelCat (t := .product)).mapIso (rightAbsorption A) =
+      RelCat.productRightAbsorption A := by simp; rfl
+
+attribute [local instance] RelCat.productMonoidalDistrib
+
+/-- Comparison includes the generic chosen coproducts, rather than only carrier cardinalities. -/
+example (A B C : Type) :
+    (RelCat.sumCoprodIso (RelCat.productObj A B) (RelCat.productObj A C)).hom ≫
+        (toRelCat (t := .product)).map (leftDistrib A B C).inv =
+      (CategoryTheory.leftDistrib (C := RelCat) A B C).hom ≫
+        MonoidalCategory.whiskerLeft (C := RelCat) A (RelCat.sumCoprodIso B C).hom :=
+  toRelCat_leftDistrib_comparison A B C
+
 end NativeProduct
+
+/-- Native tensors remain an explicit choice after the product-comparison scope closes. -/
+example : True := by
+  fail_if_success let _ : MonoidalCategory RelCat := inferInstance
+  trivial
+
+section NativeSum
+
+attribute [local instance] RelCat.sumCartesian
+
+/-- The product interpretation cannot silently use the other native tensor. -/
+example : True := by
+  fail_if_success let _ : (toRelCat (t := .product)).Monoidal := inferInstance
+  trivial
+
+end NativeSum
 
 end ViCAR.Tests.Relations

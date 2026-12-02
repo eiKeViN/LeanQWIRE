@@ -601,10 +601,9 @@ def terminalIsTerminal : IsTerminal (object (discrete PUnit.{u+1})) :=
   productCartesian.toMonoidalCategory
 
 /-- Product tensor symmetry follows from the verified chosen products. -/
-@[instance_reducible] def productSymmetric : @SymmetricCategory (Cat.{u}) _ productMonoidal := by
-  letI := productCartesian.{u}
-  letI := BraidedCategory.ofCartesianMonoidalCategory (C := Cat.{u})
-  exact CartesianMonoidalCategory.toSymmetricCategory
+@[instance_reducible] def productSymmetric : @SymmetricCategory (Cat.{u}) _ productMonoidal :=
+  @CartesianMonoidalCategory.toSymmetricCategory Cat _ productCartesian
+    (@BraidedCategory.ofCartesianMonoidalCategory Cat _ productCartesian)
 
 /-- Copairing descends through pointwise morphism equivalence. -/
 def copairHom {A B X : Cat.{u}} (f : A ⟶ X) (g : B ⟶ X) :

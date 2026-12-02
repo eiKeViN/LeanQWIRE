@@ -62,7 +62,7 @@ noncomputable def sqrtEval : SqrtCoeff →+* ℂ :=
 
 /-- Exact interpretation of the inherited coefficient ring in the complex numbers. -/
 noncomputable def eval : Coeff →+* ℂ := by
-  letI : Algebra SqrtCoeff ℂ := sqrtEval.toAlgebra
+  let : Algebra SqrtCoeff ℂ := sqrtEval.toAlgebra
   exact (QuadraticAlgebra.lift (R := SqrtCoeff) (a := -1) (b := 0)
     ⟨Complex.I, by
       change Complex.I * Complex.I = sqrtEval (-1) * 1 + sqrtEval 0 * Complex.I

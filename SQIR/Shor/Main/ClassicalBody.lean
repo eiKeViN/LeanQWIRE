@@ -57,7 +57,7 @@ open scoped BigOperators Classical
 
 /-- The exact uniform source base distribution, on a type with no invalid entries. -/
 def baseSampler (N : Nat) (hN : 1 < N) : PMF (Fin (N-1)) :=
-  letI : NeZero (N-1) := ⟨by omega⟩
+  have : NeZero (N-1) := ⟨by omega⟩
   (ProbDistribution.uniform : ProbDistribution (Fin (N-1))).toPMF
 
 @[simp] theorem baseSampler_apply_toReal {N : Nat} (hN : 1 < N) (i : Fin (N-1)) :

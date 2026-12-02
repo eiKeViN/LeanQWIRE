@@ -43,6 +43,13 @@ def isoOfEquiv {X Y : RelCat.{u}} (e : X ≃ Y) : X ≅ Y :=
 @[simp] theorem isoOfEquiv_inv_rel {X Y : RelCat.{u}} (e : X ≃ Y) (y : Y) (x : X) :
     (y, x) ∈ (isoOfEquiv e).inv.rel ↔ e.symm y = x := .rfl
 
+/-- A graph before an arbitrary relation evaluates the function, eliminating its witness. -/
+theorem graph_comp_rel {X Y Z : RelCat.{u}} (f : X → Y) (r : Y ⟶ Z)
+    (x : X) (z : Z) :
+    (x, z) ∈ (graphFunctor.map (↾f) ≫ r).rel ↔ (f x, z) ∈ r.rel := by
+  change (∃ y, f x = y ∧ (y, z) ∈ r.rel) ↔ _
+  simp
+
 /-- The product carrier, kept in `RelCat` for ordinary categorical notation. -/
 def productObj (X Y : RelCat.{u}) : RelCat.{u} := X × Y
 
@@ -109,7 +116,7 @@ theorem sumHom_graph {X X' Y Y' : Type u} (f : X → X') (g : Y → Y') :
 set_option backward.isDefEq.respectTransparency false in
 /-- The conjunction tensor with unit the singleton carrier. -/
 @[instance_reducible] def productMonoidal : MonoidalCategory RelCat.{u} :=
-  letI : MonoidalCategoryStruct RelCat.{u} := {
+  @MonoidalCategory.ofTensorHom RelCat.{u} _ {
     tensorObj := productObj
     tensorHom := productHom
     whiskerLeft _ _ _ f := productHom (𝟙 _) f
@@ -119,7 +126,6 @@ set_option backward.isDefEq.respectTransparency false in
     leftUnitor X := isoOfEquiv (Equiv.punitProd X)
     rightUnitor X := isoOfEquiv (Equiv.prodPUnit X)
   }
-  .ofTensorHom
     (id_tensorHom_id := by
       intro X Y
       apply Hom.ext
@@ -241,11 +247,10 @@ set_option backward.isDefEq.respectTransparency false in
     aesop
   symmetry := by
     intro X Y
-    apply Hom.ext
-    ext ⟨x, y⟩
-    change (∃ a : Y × X, (x.2, x.1) = a ∧ (a.2, a.1) = y) ↔ x = y
-    simp
-
+    change graphFunctor.map (↾(Equiv.prodComm X Y)) ≫
+      graphFunctor.map (↾(Equiv.prodComm Y X)) = graphFunctor.map (𝟙 (X × Y))
+    rw [← Functor.map_comp]
+    congr 1
 
 attribute [local instance] productSymmetric
 
@@ -275,10 +280,9 @@ section Sum
 attribute [local instance] sumMonoidal
 
 /-- The symmetry induced by disjoint-sum categorical products. -/
-@[instance_reducible] def sumSymmetric : SymmetricCategory RelCat.{u} := by
-  letI := sumCartesian.{u}
-  letI := BraidedCategory.ofCartesianMonoidalCategory (C := RelCat.{u})
-  exact CartesianMonoidalCategory.toSymmetricCategory
+@[instance_reducible] def sumSymmetric : SymmetricCategory RelCat.{u} :=
+  @CartesianMonoidalCategory.toSymmetricCategory RelCat.{u} _ sumCartesian
+    (@BraidedCategory.ofCartesianMonoidalCategory RelCat.{u} _ sumCartesian)
 
 attribute [local instance] sumSymmetric
 
