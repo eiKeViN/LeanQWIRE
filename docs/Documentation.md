@@ -131,10 +131,11 @@ text. Split mixed pages by responsibility and consolidate duplicate full descrip
 inbound links, including relevant Lean module-doc references, when a document moves.
 
 Check local paths and heading anchors, README entry reachability, moved contract coverage,
-documented command entry points and `git diff --check`. Match execution checks to change risk;
-follow the root development requirement for the final full build. Do not add a manual second
-component/module registry solely for documentation checks. Structural automation cannot
-establish semantic accuracy or useful content ownership.
+documented command entry points and `git diff --check`. Follow the
+[completion requirements](Validation.md#completion-requirements) for documentation-only and
+implementation changes. Do not add a manual second component/module registry solely for
+documentation checks. Structural automation cannot establish semantic accuracy or useful
+content ownership.
 
 ## References and rationale
 
