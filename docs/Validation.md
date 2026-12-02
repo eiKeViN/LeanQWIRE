@@ -66,6 +66,11 @@ that those leaves are actually loaded.
 
 ## Final whole-project checks
 
+For a cold build with limited memory, after the wiring check and before the full build, run
+`lake build +HeisenbergLogic.Applications.SteaneQEC`, followed by
+`lake build +HeisenbergLogic.Applications.GraphBenchmarks`. This checks the larger kernel
+certificates in sequence; CI follows that ordering.
+
 Run these commands in order on the final implementation:
 
 ```sh
