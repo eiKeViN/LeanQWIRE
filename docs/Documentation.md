@@ -29,7 +29,7 @@ A local task need not load the entire source map or historical record first.
 | `docs/howto/<Task>.md` | An operational task for an experienced user. | General reference or a guided learning course. |
 | `docs/explanations/<Topic>.md` | Background, rationale and connections needed for understanding. | Sole definitions of public guarantees. |
 | `docs/tutorials/<Lesson>.md` | A guided, runnable learning experience. | Mere circuit examples or regression catalogs. |
-| `AGENTS.md` | Work constraints and links needed to follow them. Local files add relevant rules beyond inherited guidance. | A second component overview or a copy of the standard. |
+| `AGENTS.md` | Repository-wide work constraints and task-reading links. Local files are optional and contain only additional work constraints. | Duplicate README navigation, semantic contracts or inherited rules. |
 
 README, SourceMap, Contracts and Validation are the core entry points. Architecture and topic
 directories appear when their content warrants separate reading. A short nested group's sole

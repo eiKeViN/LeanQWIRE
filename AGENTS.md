@@ -2,12 +2,17 @@
 
 ## Read for your task
 
-Start with the affected component's README and task-linked local guidance. Local `AGENTS.md`
-files add scope-specific requirements; dated material in `docs/history/` is not default context.
+Start with the nearest relevant README and follow its task links. Read the relevant existing
+contracts for implementation work and the source map when changing source correspondence.
+Use architecture and validation guides for module ownership and checks; dated material in
+`docs/history/` is not default context.
+
+For regression work, also read [Tests guidance](Tests/README.md); for executable checks,
+read [tool guidance](scripts/README.md).
 
 - For Lean design, APIs, proofs and review, follow [Lean code quality](docs/LeanCodeQuality.md).
-- Before adding, generalizing or moving foundations, read
-  [Foundation placement](docs/FoundationPlacement.md) and the destination's reuse/placement record.
+- For foundation work, follow [Foundation placement](docs/FoundationPlacement.md) and the
+  area's reuse/placement record.
 - For documentation, follow [the documentation standard](docs/Documentation.md). Keep README/AGENTS
   entry points short and link to canonical guidance.
 

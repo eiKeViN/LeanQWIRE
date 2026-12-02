@@ -3,7 +3,7 @@
 Tools for exporting actual implementation outputs, independently checking them and running
 checked Shor workflows. Use the component guides below for commands, input/output conventions
 and interpretation of results; use [Whole-project validation](../docs/Validation.md) for build
-prerequisites and CI coverage.
+prerequisites, Python invocation and CI coverage.
 
 `project_sources.py` reads registered Lake roots and discovers project source modules.
 `sync_project_audit.py` derives audit selection and entry imports from those roots and the
@@ -35,6 +35,8 @@ source modules are actually loaded and selected by the axiom audit. For commands
 `native_simulation.py` provides dense U3/CNOT interpretation shared by SQIR and VOQC.
 `voqc/simulation.py` provides the local rational-gate interpreter. Shor's sparse simulator
 and QASM validation live in `shor/native.py` and `shor/qasm.py`, shared by its checker and backend.
+Keep shared simulation support outside command entry points.
 
 Other Python tools use the standard library. Independent execution checks supplement Lean proofs;
 backend/randomness/parser assumptions and experiment-mode guarantees remain explicit.
+Preserve the numerical budgets and external-execution boundaries stated in the component guides.
