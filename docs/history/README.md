@@ -3,6 +3,9 @@
 Completed work-package reviews and validation records. Consult these for provenance or
 regression investigation; use the component guides for current contracts and commands.
 
+- For selected raw/native monoidal consumer automation and source-coherence reuse,
+  read [ViCAR C6 acceptance](2026-12-02-ViCAR-C6.md).
+
 - For typed foliation, retained metadata and certified kernel-computation performance,
   read [ViCAR C5 acceptance](2026-12-02-ViCAR-C5.md).
 
