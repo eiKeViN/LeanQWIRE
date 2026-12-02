@@ -39,5 +39,17 @@ Source block-sum boundary cases have kernel-checked regressions. The matrix
 interpretation checks include operation preservation and reflection back to the
 original ZX relations; they do not require an external numerical oracle.
 
-The later C4–C7 packages add tactic/display-specific procedures when implemented.
-Model compilation does not establish their pending automation or editor behavior.
+Core automation checks can be selected directly:
+
+```sh
+lake build +Tests.ViCAR.Automation
+```
+
+The [automation suite](../../Tests/ViCAR/Automation.lean) invokes the actual tactics
+on native categories, generic raw relations, setoid maps and Exact/Projective ZX.
+It checks repeated occurrence selection, reversed rules, local equations, retained
+conditional obligations and rejection of invalid intervals, mismatched relations
+and unavailable laws. These are kernel-checked proof consumers and guarded failures;
+successful model imports alone do not establish tactic behavior.
+
+Foliation, monoidal consumer automation and editor display have separate pending procedures.

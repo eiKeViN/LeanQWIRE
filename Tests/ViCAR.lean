@@ -25,6 +25,7 @@ public import Tests.ViCAR.MatrixProjective
 public import Tests.ViCAR.ZX
 public import Tests.ViCAR.ZXSemanticAcceptance
 public import Tests.ViCAR.ZXInterpretation
+public import Tests.ViCAR.Automation
 
 /-!
 # ViCAR semantic acceptance regressions
