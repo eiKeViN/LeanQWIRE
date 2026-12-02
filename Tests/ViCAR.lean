@@ -20,6 +20,8 @@ public import Tests.ViCAR.RawInterpretation
 public import Tests.ViCAR.RawInterpretation.Closure
 public import Tests.ViCAR.Coherence
 public import Tests.ViCAR.InstanceSelection
+public import Tests.ViCAR.Matrix
+public import Tests.ViCAR.MatrixProjective
 
 /-!
 # ViCAR semantic acceptance regressions

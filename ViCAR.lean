@@ -23,6 +23,8 @@ public import ViCAR.Models.Setoids.Quotient
 public import ViCAR.Models.Setoids.Exponential
 public import ViCAR.Models.Setoids.PathLimits
 public import ViCAR.Models.Cat
+public import ViCAR.Models.Matrix
+public import ViCAR.Models.MatrixProjective
 
 /-!
 # ViCAR categorical interfaces
