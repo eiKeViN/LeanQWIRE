@@ -29,6 +29,14 @@ an inverse equivalence, and derives product-tensor coherence and symmetry by fai
 transport. `RelationsSum.lean` preserves the source's concrete lifts while reusing native
 projection, factorization and uniqueness proofs. The foundation modules do not import ViCAR.
 
+`Models/Matrix.lean` reuses native `Mat` and its staged Kronecker symmetric structure.
+`Models/ZX/*` is the consumer layer importing existing VyZX syntax and semantic rules;
+the core classes and mathematical staging do not depend on VyZX. `Interpretation`
+transposes the existing denotation into native matrix morphisms, and
+`ProjectiveInterpretation` targets the scalar-orbit matrix quotient owned by
+`Models/MatrixProjective.lean`. The scalar policy is separate from the syntax and
+from the general Kronecker mathematics.
+
 ## Foundation ownership
 
 | Capability | Shared foundation and retained component responsibility |
@@ -39,6 +47,8 @@ projection, factorization and uniqueness proofs. The foundation modules do not i
 | Free-diagram cones | `ForMathlib/CategoryTheory/PathCategory/Cones.lean` equates compatibility on generators and paths using ordinary quivers/categories. `Models/Setoids/PathLimits.lean` interprets the retained raw constructions, including lawless indices, as native universal properties. |
 | Raw category, functor and tensor data | Remain in `Classes/`: laws are stated in a selected morphism relation and operations remain available without those laws. Mathlib's native category quotient instead starts with a lawful category. The ordinary-category cases have explicit equivalence bridges. |
 | Types and generic limit conveniences | `Models/Types.lean` retains the selected sum representation and uses native Type products/closed structure. `Constructions.lean` keeps source-facing names for existing Mathlib universal-property APIs. |
+| Kronecker matrices | `ForMathlib/CategoryTheory/Monoidal/Mat.lean` supplies the native finite-matrix tensor; `ForMathlib/LinearAlgebra/Matrix/Kronecker.lean` supplies swap and trace formulas. `Models/Matrix.lean` keeps source-facing choices. |
+| ZX and scalar policy | `Models/ZX/*` keeps the original diagram relations, wire conventions and semantic bridges. `MatrixProjective` reuses native unit scalar orbits while retaining zero morphisms. |
 
 The [placement record](../../ForMathlib/docs/UpstreamPlacement.md) owns detailed reuse searches;
 [shared examples](../../Tests/ForMathlib/README.md) exercise the mathematical APIs independently.
