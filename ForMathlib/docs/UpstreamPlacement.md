@@ -191,3 +191,35 @@ supplies those equivalences and constructors on arbitrary quivers and ordinary c
 composite paths. ViCAR's raw diagrams and their representative setoid limits/colimits
 consume this API through separate component-owned adapters. The native foundation
 does not depend on raw syntax, quantum objects or program semantics.
+
+## Kronecker finite matrices
+
+Inspected the pinned `CategoryTheory/Preadditive/Mat`, `CategoryTheory/Monoidal`,
+`Data/Matrix/{Basis,PEquiv,Kronecker}` and `LinearAlgebra/Matrix/{Kronecker,Vec,Trace}`
+recursively. Native `Mat R` already supplies the finite-matrix category, and
+`Matrix` supplies arithmetic, basis reconstruction, permutation multiplication,
+column vectorization and trace identities. Reuse those interfaces directly.
+No native Kronecker monoidal structure on `Mat R` was found.
+
+[Monoidal/Mat.lean](../CategoryTheory/Monoidal/Mat.lean) adds that structure using
+product index types and the graph matrices of ordinary equivalences. It proves
+the monoidal, braided and symmetric laws over arbitrary commutative semirings.
+The choices remain explicit values. Native `FintypeCat` uses a chosen finite
+enumeration, while concrete products may have a different enumeration; the proofs
+compare the resulting sums rather than relying on definitional equality.
+
+[Matrix/Kronecker.lean](../LinearAlgebra/Matrix/Kronecker.lean) adds rectangular
+swap naturality and trace contractions with the product-swap matrix. These are
+general linear algebra over arbitrary finite index types, including empty types.
+They depend only on Mathlib. Existing native `Matrix.vec` and trace/basis lemmas
+need no parallel local implementation.
+
+[Independent matrix consumers](../../Tests/ForMathlib/Matrix.lean) distinguish
+forward/inverse permutation actions and bilinear/Hermitian contractions, and
+exercise non-square matrix vectorization. The separate
+[bilinear-response example](../../Tests/ForMathlib/MatrixFiniteSupport.lean)
+reconstructs arbitrary rectangular operators, including empty-index cases.
+ViCAR's concrete matrix adapters and ZX register/scalar conventions remain in
+their component. `MatrixProjective` selects the native units-orbit relation to
+serve that scalar policy while retaining zero morphisms; it is not a replacement
+for native projective space, whose carrier excludes zero.

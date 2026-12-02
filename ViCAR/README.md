@@ -4,9 +4,10 @@ Categorical interfaces for raw diagram syntax, semantic equivalence and proof-pr
 rewriting. Raw operations and their laws are separate; lawful hom-setoid quotients
 reuse Mathlib categories and monoidal structures.
 
-The public entry point is `import ViCAR`. C1 foundations and C2 Types, Relations,
-Setoids and Cat models are implemented, including two tensor choices and universal
-constructions. Automation, matrix/ZX integration and display remain in progress;
+The public entry point is `import ViCAR`. Foundations, Types, Relations,
+Setoids, Cat, finite matrices and Exact/Projective ZX models are implemented,
+including explicit tensor choices and semantic interpretations.
+Automation and display remain in progress;
 the [Source map](docs/SourceMap.md) records their separate responsibilities.
 
 ViCAR is the first pilot for developing reusable foundations beyond the source ports.

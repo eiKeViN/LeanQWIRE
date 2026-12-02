@@ -22,6 +22,9 @@ public import Tests.ViCAR.Coherence
 public import Tests.ViCAR.InstanceSelection
 public import Tests.ViCAR.Matrix
 public import Tests.ViCAR.MatrixProjective
+public import Tests.ViCAR.ZX
+public import Tests.ViCAR.ZXSemanticAcceptance
+public import Tests.ViCAR.ZXInterpretation
 
 /-!
 # ViCAR semantic acceptance regressions

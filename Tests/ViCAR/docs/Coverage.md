@@ -18,6 +18,11 @@
 | RawInterpretation.Closure | Nonempty lawless shift diagram with empty limit; a missing reverse generator edge present in the colimit equivalence closure; native universal-property and Type consumers | [Concrete models](../../../ViCAR/docs/Contracts.md#concrete-models-and-universal-constructions) |
 | Cat | Unequal functors identified by natural isomorphism, lawless-source functor categories, raw/native functor-category equivalence and indexed products | [Concrete models](../../../ViCAR/docs/Contracts.md#concrete-models-and-universal-constructions) |
 | Constructions | Closed product/sum/exponential/infinite examples and raw limit factorization in the original relation | [Concrete models](../../../ViCAR/docs/Contracts.md#concrete-models-and-universal-constructions) |
+| Matrix | Natural dimensions, zero/empty and rectangular morphisms, native Kronecker structural reasoning | [Matrix indices](../../../ViCAR/docs/contracts/MatrixZX.md#matrix-indices-and-structural-maps) |
+| MatrixProjective | Distinct scalar representatives, retained zero orbit, zero/nonzero exclusion, rectangular transpose and tensor; source block-sum boundary convention | [Scalar policy and block sums](../../../ViCAR/docs/contracts/MatrixZX.md#source-block-sum-convention) |
+| ZX | Native categorical laws reflected to Exact/Projective diagram goals, arbitrary widths and casts, nonunit scalars and zero diagrams | [ZX relations](../../../ViCAR/docs/contracts/MatrixZX.md#zx-relations-and-boundary-transports) |
+| ZXInterpretation | Exact matrix tensor interpretation through contiguous register comparisons | [Matrix interpretation](../../../ViCAR/docs/contracts/MatrixZX.md#matrix-interpretation) |
+| ZXSemanticAcceptance | Non-real amplitude distinguishes transpose from adjoint; unequal block widths distinguish forward from inverse permutation; closed laws and faithful interpretations | [Matrix interpretation](../../../ViCAR/docs/contracts/MatrixZX.md#matrix-interpretation) |
 
 The project-wide audit checks transitive axioms and source reachability separately.
 

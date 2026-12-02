@@ -25,5 +25,19 @@ The default project targets include ViCAR and the regression aggregate. After ch
 roots or regression facades, regenerate the audit wiring and then run the full build,
 audit coverage guard and project Python regressions described in the root guide.
 
-The later C3–C7 packages add model/tactic/display-specific procedures when implemented.
-A successful foundation build does not establish their pending behavior.
+Matrix and ZX consumer checks can be selected directly:
+
+```sh
+lake build +Tests.ForMathlib.Matrix +Tests.ForMathlib.MatrixFiniteSupport
+lake build +Tests.ViCAR.Matrix +Tests.ViCAR.MatrixProjective +Tests.ViCAR.ZX
+lake build +Tests.ViCAR.ZXInterpretation +Tests.ViCAR.ZXSemanticAcceptance
+```
+
+These checks exercise arbitrary finite matrix laws, independent mathematical
+consumers, actual ZX quotient reasoning, casts and scalar-policy distinctions.
+Source block-sum boundary cases have kernel-checked regressions. The matrix
+interpretation checks include operation preservation and reflection back to the
+original ZX relations; they do not require an external numerical oracle.
+
+The later C4–C7 packages add tactic/display-specific procedures when implemented.
+Model compilation does not establish their pending automation or editor behavior.

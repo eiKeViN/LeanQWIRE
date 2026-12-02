@@ -75,6 +75,8 @@ structural proof support; arbitrary morphisms and braidings are outside that syn
 | `Relations .product` / `Relations .sum` | Pointwise logical equivalence, reflected as equality by propositional and function extensionality; conjunction / summand-preserving tensor | Both symmetric monoidal structures, exact tensor and braiding formulas, equivalence across tensor tags and with native RelCat, strong monoidal and braided product-tensor interpretation |
 | `Setoids.data` / `Setoids.Cat` | Pointwise target equivalence of relation-respecting raw maps | Exact quotient reflection, two explicit symmetric tensors, representative constructions, equivalence with Type and small categorical limits/colimits |
 | `Models.catData` / `Models.CatModuloNatIso` | Functors related by existence of a natural isomorphism | Shared native congruence and exact quotient reflection; raw/native quotient equivalence, functor categories and indexed product categories |
+| Finite matrices | Native `Mat R` morphism equality; Kronecker tensor on product indices | Closed symmetric monoidal structure on arbitrary finite index types, including empty and rectangular matrices |
+| `ZXModel.data .exact` / `.projective` | Existing `ZX.Exact` / `ZX.Proportional`; stack tensor | Closed raw and quotient symmetric monoidal structures at arbitrary wire widths; semantic relation reflection |
 
 In Relations, disjoint sum is also the categorical product. `sumProductIsLimit`
 and `indexedSumIsLimit` prove the binary and arbitrary small indexed properties.
@@ -154,11 +156,19 @@ Raw functor-category morphisms are `RawNatTrans` modulo component target relatio
 Cat's functor relation remains natural isomorphism. Their different meanings are
 not conflated. Empty and infinite indexed constructions are covered by regressions.
 
+## Matrix and ZX semantics
+
+The [matrix and ZX contract](contracts/MatrixZX.md) specifies index conventions,
+interpretation, scalar policy and source index conventions. Matrix
+infrastructure uses native finite index types rather than requiring positive
+dimensions or restricting morphisms to unitaries. ZX models retain the existing
+syntax; their structural laws include arithmetic boundary transports.
+
 ## Scope and source interpretation
 
-General tactics, foliation, coherence consumer automation, matrix/ZX models and editor
-visualization belong to later packages. The future ZX source adapter must distinguish
-exact amplitudes from equivalence up to a nonzero scalar. The Cat source relation is
+General tactics, foliation, coherence consumer automation and editor visualization
+belong to later packages. The ZX source adapter distinguishes exact amplitudes from
+equivalence up to a nonzero scalar. The Cat source relation is
 existence of a natural isomorphism, rather than equality of functors.
 
 Source correspondence is an explicit implementation review, not a machine-checked

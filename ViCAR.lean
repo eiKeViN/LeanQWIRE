@@ -25,6 +25,7 @@ public import ViCAR.Models.Setoids.PathLimits
 public import ViCAR.Models.Cat
 public import ViCAR.Models.Matrix
 public import ViCAR.Models.MatrixProjective
+public import ViCAR.Models.ZX
 
 /-!
 # ViCAR categorical interfaces

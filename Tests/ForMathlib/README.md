@@ -28,6 +28,10 @@ Additional suites also import no ViCAR implementations:
   distributivity, zero absorption and the sum-tensor counterexample.
 - [Paths.lean](Paths.lean): native cones/cocones built from generator equations and
   compatibility with composite paths.
+- [Matrix.lean](Matrix.lean): native Kronecker symmetry, rectangular swap naturality,
+  empty dimensions and trace contractions.
+- [MatrixFiniteSupport.lean](MatrixFiniteSupport.lean): arbitrary rectangular matrices
+  are determined by their bilinear response, including empty index types.
 
 For build, axiom-audit and source-coverage checks, read
 [Whole-project validation](../../docs/Validation.md). The
