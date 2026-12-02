@@ -1,0 +1,155 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "native-equation",
+      "status": "passed",
+      "lhs": {
+        "inputs": 1,
+        "outputs": 1,
+        "width": 1062,
+        "nodes": 2,
+        "wires": 15,
+        "bundled_wires": 0
+      },
+      "rhs": {
+        "inputs": 1,
+        "outputs": 1,
+        "width": 638,
+        "nodes": 2,
+        "wires": 7,
+        "bundled_wires": 0
+      }
+    },
+    {
+      "name": "pause-at-new-cursor",
+      "status": "passed",
+      "scene_unchanged": true
+    },
+    {
+      "name": "resume-after-rewrite",
+      "status": "passed",
+      "before": {
+        "inputs": 1,
+        "outputs": 1,
+        "width": 1062,
+        "nodes": 2,
+        "wires": 15,
+        "bundled_wires": 0
+      },
+      "after": {
+        "inputs": 1,
+        "outputs": 1,
+        "width": 850,
+        "nodes": 2,
+        "wires": 11,
+        "bundled_wires": 0
+      }
+    },
+    {
+      "name": "types-product-crossing",
+      "status": "passed",
+      "lhs": {
+        "inputs": 2,
+        "outputs": 2,
+        "width": 716,
+        "nodes": 2,
+        "wires": 10,
+        "bundled_wires": 0
+      },
+      "rhs": {
+        "inputs": 2,
+        "outputs": 2,
+        "width": 426,
+        "nodes": 0,
+        "wires": 2,
+        "bundled_wires": 0
+      }
+    },
+    {
+      "name": "zx-unequal-blocks",
+      "status": "passed",
+      "output_to_input": [
+        1,
+        2,
+        0
+      ],
+      "inputs": 3,
+      "outputs": 3,
+      "width": 472,
+      "nodes": 1,
+      "wires": 3,
+      "bundled_wires": 0,
+      "panel_screenshot": "2026-12-02-ViCAR-C7-ZX.png"
+    },
+    {
+      "name": "zx-symbolic-bundles",
+      "status": "passed",
+      "lhs": {
+        "inputs": 3,
+        "outputs": 3,
+        "width": 793,
+        "nodes": 2,
+        "wires": 15,
+        "bundled_wires": 5
+      },
+      "rhs": {
+        "inputs": 3,
+        "outputs": 3,
+        "width": 426,
+        "nodes": 0,
+        "wires": 3,
+        "bundled_wires": 1
+      }
+    },
+    {
+      "name": "zx-zero-wire-scalar",
+      "status": "passed",
+      "lhs": {
+        "inputs": 0,
+        "outputs": 0,
+        "width": 472,
+        "nodes": 1,
+        "wires": 0,
+        "bundled_wires": 0
+      },
+      "rhs": {
+        "inputs": 0,
+        "outputs": 0,
+        "width": 472,
+        "nodes": 1,
+        "wires": 0,
+        "bundled_wires": 0
+      }
+    },
+    {
+      "name": "actual-expression-selection",
+      "status": "passed",
+      "inputs": 1,
+      "outputs": 1,
+      "width": 426,
+      "nodes": 1,
+      "wires": 2,
+      "bundled_wires": 0
+    }
+  ],
+  "example": "Tests/ViCAR/DisplayExamples.lean",
+  "transport": "real VS Code + Lean LSP + Infoview",
+  "workspace": "isolated temporary workspace; actual project file opened by absolute path",
+  "screenshots_requested": true,
+  "example_sha256": "8cdef2a8133e38dc07fdf0c3401e04dd61188ca26826056665c772113c11915d",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "lean_extensions": [
+    {
+      "version": "0.0.244"
+    }
+  ],
+  "browser_version": "158.0.8127.91",
+  "browser_errors": [],
+  "driver_sha256": "d63e8280fd43b968d5c1cca546b657a8ca573823c26629a854c3dd0a500e7fd1",
+  "widget_sha256": "7b7cfff9d01b46f6456b6f86be54674847af8e4412a689c312503df9c0bdf410",
+  "driver_default_server_threads": 4,
+  "code_server_version": "4.146.0",
+  "vscode_version": "1.146.0",
+  "playwright_version": "1.62.0"
+}
