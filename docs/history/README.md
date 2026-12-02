@@ -3,6 +3,9 @@
 Completed work-package reviews and validation records. Consult these for provenance or
 regression investigation; use the component guides for current contracts and commands.
 
+- For categorical rewriting, selected intervals and cross-model tactic acceptance,
+  read [ViCAR C4 acceptance](2026-12-02-ViCAR-C4.md).
+
 - For explicit structure arguments, reduced local instance registration and tensor-choice
   regressions, read [ViCAR local-instance cleanup](2026-12-01-ViCAR-LocalInstances.md).
 
