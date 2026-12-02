@@ -56,7 +56,7 @@ and universal weak/strong/identity-trim correctness and shape theorems.
 `Tactic/Diagram/*` owns shared recognition and elaborated metadata;
 `Tactic/Foliation.lean` materializes normalized arrows and invokes those theorems.
 Structural and unknown atoms retain their original expressions and boundaries.
-This representation serves raw syntax and future diagram display, so remains in
+This representation serves raw syntax and live diagram display, so remains in
 ViCAR rather than duplicating native mathematical categories in staging.
 
 Kernel reduction of the indexed diagram normalizers uses primitive recursors to
@@ -71,6 +71,13 @@ Mathlib coherence. `Models/ZX/Coherence.lean` supplies proved source aliases.
 `Classes/Functor/Curried.lean` retains lawless-index uncurrying and compares its
 lawful descent with native `Functor.uncurry`. The shared metadata and selected
 operation matcher remain independent of concrete ZX syntax.
+
+`Display/Protocol.lean` owns the presentation schema; `Display/Extract.lean` reads
+typed metadata and selected tensor boundaries. The display widget exposes a Lean
+RPC in the saved goal context and a local `with_vicar_diagrams` proof wrapper.
+`widget/` owns the pure port layout and React Infoview panel, built as an ES module
+against the already pinned ProofWidgets/Infoview interfaces. The checked-in bundle
+lets ordinary Lean builds work without Node; frontend changes rebuild that bundle.
 
 ## Foundation ownership
 

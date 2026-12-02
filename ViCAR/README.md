@@ -9,8 +9,9 @@ Setoids, Cat, finite matrices and Exact/Projective ZX models are implemented,
 including explicit tensor choices and semantic interpretations.
 Core proof-producing automation supports categorical simplification and rewriting
 selected composition intervals. Typed weak/strong foliation and syntactic identity
-trimming and monoidal consumer automation are implemented. Editor display remains
-in progress; the [Source map](docs/SourceMap.md) records their separate responsibilities.
+trimming and monoidal consumer automation are implemented. Live Infoview diagrams
+show current equations and selected morphisms; the
+[Source map](docs/SourceMap.md) records the source adaptations.
 
 ViCAR is the first pilot for developing reusable foundations beyond the source ports.
 
@@ -19,4 +20,6 @@ for interfaces and dependencies, and [Validation](docs/Validation.md) for checks
 The [automation contract](docs/contracts/Automation.md),
 [foliation contract](docs/contracts/Foliation.md) and
 [monoidal contract](docs/contracts/Monoidal.md) give tactic syntax and examples.
+The [display guide](docs/contracts/Display.md) explains `with_vicar_diagrams` and
+interactive examples.
 Regressions live in [Tests/ViCAR](../Tests/ViCAR/).
