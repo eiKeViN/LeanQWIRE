@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ViCAR.Classes.Functor
+public import ViCAR.Classes.Category.Rewrite
 
 /-!
 # Interpretation of the exact raw hom quotient
@@ -26,16 +27,6 @@ open CategoryTheory
 namespace CategoryData
 
 variable {Obj : Type u} (D : CategoryData.{u,v} Obj) [CategoryLaws D]
-
-/-- Composing a semantic equality with a fixed arrow on its left preserves it. -/
-theorem rel_comp_left {A B C : Obj} (f : D.Hom A B) {g h : D.Hom B C}
-    (hgh : D.Rel g h) : D.Rel (D.comp f g) (D.comp f h) :=
-  CategoryLaws.comp_congr ((CategoryLaws.equiv A B).refl f) hgh
-
-/-- Composing a semantic equality with a fixed arrow on its right preserves it. -/
-theorem rel_comp_right {A B C : Obj} {f g : D.Hom A B} (hfg : D.Rel f g)
-    (h : D.Hom B C) : D.Rel (D.comp f h) (D.comp g h) :=
-  CategoryLaws.comp_congr hfg ((CategoryLaws.equiv B C).refl h)
 
 /-- Eliminate a quotient morphism by checking its actual raw representatives. -/
 @[elab_as_elim] theorem quotientHom_induction {A B : D.QuotientCat}

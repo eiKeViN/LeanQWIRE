@@ -15,11 +15,23 @@ for existing Mathlib proofs and tactics.
   data and laws, and explicit Mathlib structure values on the quotient.
 - `Classes/Monoidal/Coherence.lean` interprets formal structural expressions and reflects
   Mathlib's monoidal coherence into the original raw relation.
+- `Classes/Category/Rewrite.lean` owns semantic relation transport through composition;
+  `Classes/Monoidal/Rewrite.lean` owns tensor pushout/interchange formulas and cancellation
+  supported by explicit inverse laws. These interfaces operate on raw representatives.
 - `Classes/Functor.lean` owns the raw opposite, contravariant bridge, bifunctors
   and componentwise bi-natural transformations and isomorphisms.
 - `Models/` owns concrete consumers. Core classes do not import these consumers.
 - `Constructions.lean` adapts native universal constructions, exports the shared
   pair-specific exponential interface and reflects factorization to raw representatives.
+- `Tactic/Bridge.lean` converts selected raw relations and rule proofs into their exact
+  quotient equalities, retaining each raw tensor as its explicit `quotientTensor`.
+  `Tactic/Simp.lean` normalizes category laws and actual inverse pairs.
+  `Tactic/AssocRewrite.lean` builds checked interval conversions from native
+  associativity proofs and Mathlib's reassociated rewrite rules.
+  `Tactic/Rewrite.lean` supplies raw-relation rule/goal adaptation.
+  `Tactic.lean` exposes the public bridge,
+  simplification and associative-rewrite commands. The tactics import core interfaces;
+  concrete model selection remains with their callers.
 - `ViCAR.lean` is the public facade. Internal implementation imports concrete leaves.
 
 The relation models consume the native mathematical structures in
@@ -36,6 +48,8 @@ transposes the existing denotation into native matrix morphisms, and
 `ProjectiveInterpretation` targets the scalar-orbit matrix quotient owned by
 `Models/MatrixProjective.lean`. The scalar policy is separate from the syntax and
 from the general Kronecker mathematics.
+`Models/ZX/Rewrite.lean` registers the proved interpretation of concrete `ZX.stack`:
+the scalar-policy data alone does not identify a chosen raw tensor operation.
 
 ## Foundation ownership
 
@@ -59,5 +73,20 @@ are explicit values indexed by raw tensor data; constructors pass the selected v
 explicitly, and related consumers can share a narrow section-local instance. Native
 tensor choices do not compete through global priorities.
 
+The automation bridge recognizes concrete model operations only at a `quotientMap`
+boundary, using three generic interpretation equations for identity, composition
+and an explicitly supplied raw tensor, plus consumer equations registered with
+`vicar_transport`. The ZX adapter currently contributes the concrete stack equation.
+Matching these proved equations may unfold selected data projections; transport
+rejects applications that leave additional proof obligations. Other atomic arrows
+remain opaque. This accommodates concrete semireducible models without applying
+a broader unfolding policy to categorical normalization.
+
+The native composition engine remains within ViCAR because it supplies the
+source-facing interval interface used by the raw semantic bridge. It reuses native
+category laws and Mathlib's reassociation API; this adapter does not introduce
+a separate general mathematical foundation in `ForMathlib`.
+
 The [Contracts](Contracts.md) page owns the semantic guarantees; the
-[Source map](SourceMap.md) owns source versions and adaptation responsibilities.
+[automation contract](contracts/Automation.md) owns tactic syntax and selection semantics;
+the [Source map](SourceMap.md) owns source versions and adaptation responsibilities.
