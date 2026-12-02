@@ -65,6 +65,13 @@ compile these indexed recursors directly, so safe recursive implementations supp
 the compiled path via `implemented_by`; pointwise equality certificates connect
 each pair. The semantic proofs and tactic-generated terms remain kernel checked.
 
+`Tactic/Monoidal.lean` consumes C5 strong layers, supplies an explicit goal-local
+quotient monoidal value, reconstructs native structural expressions, and invokes
+Mathlib coherence. `Models/ZX/Coherence.lean` supplies proved source aliases.
+`Classes/Functor/Curried.lean` retains lawless-index uncurrying and compares its
+lawful descent with native `Functor.uncurry`. The shared metadata and selected
+operation matcher remain independent of concrete ZX syntax.
+
 ## Foundation ownership
 
 | Capability | Shared foundation and retained component responsibility |

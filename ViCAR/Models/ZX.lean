@@ -9,5 +9,6 @@ public import ViCAR.Models.ZX.Interpretation
 public import ViCAR.Models.ZX.ProjectiveInterpretation
 public import ViCAR.Models.ZX.MonoidalInterpretation
 public import ViCAR.Models.ZX.Rewrite
+public import ViCAR.Models.ZX.Coherence
 
 /-! # Exact and projective ZX models with closed symmetric monoidal structure -/

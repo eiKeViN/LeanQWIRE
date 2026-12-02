@@ -38,3 +38,7 @@ infinite routing, coproduct preservation and the failure of sum-tensor distribut
 `Foliation.lean` checks actual layer-producing tactics and typed soundness/shape,
 including parallel padding, strong serialization, identity-only trimming, opaque
 atoms, local scope, explicit tensors, native and arbitrary-width/zero-width ZX.
+
+`MonoidalAutomation.lean` checks the shared C5/C6 pipeline on native, raw, finite
+matrix and actual ZX consumers; structural casts, local tensor choice, continuation
+and negative scalar/permutation cases; and lawless-index uncurrying.

@@ -62,4 +62,16 @@ This suite exercises actual weak/strong/trim commands, output consumed by later
 rewriting, unequal parallel depths, local selection, opaque and structural atoms,
 zero-wire ZX and missing-law rejection. The [foliation contract](contracts/Foliation.md)
 distinguishes syntactic shape guarantees from mathematical interpretation.
-Monoidal consumer automation and editor display have separate pending procedures.
+Monoidal consumer automation can be checked independently:
+
+```sh
+lake build +Tests.ViCAR.MonoidalAutomation
+```
+
+These actual consumers exercise native/raw/finite-matrix and Exact/Projective ZX
+coherence, pentagon/triangle, arbitrary atoms, arithmetic structural transports,
+interchange, normal-form continuation and goal isolation. Guarded negative clients
+reject unavailable laws, distinct atoms, wrong permutations and scalar mismatches.
+The same suite checks uncurrying with genuinely lawless indices. See the
+[monoidal contract](contracts/Monoidal.md) for the recognition/transport boundary.
+Editor display remains a separate pending procedure.

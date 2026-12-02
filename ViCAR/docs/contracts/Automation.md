@@ -131,8 +131,9 @@ The categorical engine uses native category laws and Lean conversion proofs,
 with Mathlib's `Reassoc` support for rules in a longer composition.
 Association of sequential composition changes parentheses
 between arrows; it does not insert object-level tensor associators or unitors.
-Tensor-layer foliation, general monoidal consumer
-normalization and editor display remain separate work packages. Native arithmetic
+The [typed foliation](Foliation.md) and [monoidal consumer](Monoidal.md) interfaces
+supply tensor-layer and structural normalization. Editor display remains a separate
+work package. Native arithmetic
 and matrix tactics may be used directly for concrete examples; this interface
 does not reproduce the source's matrix printers or boolean/modular Ltac utilities.
 

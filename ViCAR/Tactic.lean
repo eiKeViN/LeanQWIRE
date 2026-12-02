@@ -8,11 +8,13 @@ public import ViCAR.Tactic.Bridge
 public import ViCAR.Tactic.Simp
 public import ViCAR.Tactic.Rewrite
 public import ViCAR.Tactic.Foliation
+public import ViCAR.Tactic.Monoidal
 
 /-!
 # Public categorical rewriting tactics
 
 `vicar_to_cat`, `vicar_simp` and `vicar_assoc_rw` use a selected lawful quotient
 without replacing its semantic relation by raw equality. Typed weak/strong
-foliation and identity trimming retain the selected raw relation and tensor.
+foliation, identity trimming and monoidal coherence retain the selected raw
+relation and tensor.
 -/

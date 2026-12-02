@@ -97,8 +97,8 @@ The coherence extension's `trim_foliate` also removes structural arrows, under
 `monarr_norm_equiv`: endpoints are adjusted by canonical structural transports.
 That operation is not an equality between the original raw arrows after simply
 deleting associators and unitors. Identity trimming here retains those arrows;
-the [monoidal automation contract](Automation.md) records the structural
-normalization replacement once its consumer interface is available.
+the [monoidal automation contract](Monoidal.md) records the structural
+normalization replacement.
 
 The source's reversed internal lists and associator naming do not determine
 physical wire order. Lean constructors and their source/target types determine

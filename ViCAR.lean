@@ -12,6 +12,7 @@ public import ViCAR.Classes.Monoidal
 public import ViCAR.Classes.Monoidal.Coherence
 public import ViCAR.Classes.Functor
 public import ViCAR.Classes.Functor.Category
+public import ViCAR.Classes.Functor.Curried
 public import ViCAR.Classes.Functor.Native
 public import ViCAR.Classes.Functor.Quotient
 public import ViCAR.Constructions
