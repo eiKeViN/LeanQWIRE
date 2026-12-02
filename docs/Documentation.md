@@ -36,10 +36,12 @@ directories appear when their content warrants separate reading. A short nested 
 contract can be `docs/Contracts.md`; several substantial topics use a Contracts index and the
 `docs/contracts/` directory. Prefer a useful scope boundary over a line-count threshold.
 
-SourceMap owns the complete pinned reference and source scope. A parent or root overview may
-provide an abbreviated reference as navigation. Consumer guides link to the owner rather than
-repeating its full responsibility ledger. A Lean implementation has one maintenance home;
-other source rows may explicitly identify it as reused infrastructure.
+Full contract tables, commands and configuration facts have one maintenance owner. SourceMap
+owns the complete pinned reference and source scope. Preserve necessary short summaries in
+different reading contexts: a parent or root overview may provide an abbreviated reference as
+navigation. Consumer guides link to the owner rather than repeating its full responsibility
+ledger. A Lean implementation has one maintenance home; other source rows may explicitly
+identify it as reused infrastructure.
 
 ## Supporting locations
 
@@ -114,9 +116,7 @@ Lean builds and independent fixture execution have different coverage and must s
   descriptive links and language-labelled code blocks. Use tables for parallel mappings.
 - Reserve `Coverage.md` for regression responsibility indexes. Use SourceMap and Contracts
   for their respective roles; avoid new generic Core, Interfaces or Implementation pages.
-- Preserve necessary short summaries in different reading contexts. Full contract tables,
-  commands and configuration facts have one maintenance owner. Ordinary proof comments serve
-  implementation internals; exported docstrings serve consumers.
+- Ordinary proof comments serve implementation internals; exported docstrings serve consumers.
 - Describe the maintained implementation directly. Put completed migration narratives and
   dated runs in history; retain active compatibility and representation distinctions where
   consumers need them. Do not add manually maintained last-updated timestamps to current guides.
@@ -131,10 +131,11 @@ text. Split mixed pages by responsibility and consolidate duplicate full descrip
 inbound links, including relevant Lean module-doc references, when a document moves.
 
 Check local paths and heading anchors, README entry reachability, moved contract coverage,
-documented command entry points and `git diff --check`. Match execution checks to change risk;
-follow the root development requirement for the final full build. Do not add a manual second
-component/module registry solely for documentation checks. Structural automation cannot
-establish semantic accuracy or useful content ownership.
+documented command entry points and `git diff --check`. Follow the
+[completion requirements](Validation.md#completion-requirements) for documentation-only and
+implementation changes. Do not add a manual second component/module registry solely for
+documentation checks. Structural automation cannot establish semantic accuracy or useful
+content ownership.
 
 ## References and rationale
 

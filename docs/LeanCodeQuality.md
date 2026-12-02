@@ -2,8 +2,7 @@
 
 This guide applies to LeanQWIRE implementations, reusable foundations and their Lean tests.
 It selects practical standards from our library-quality research and Mathlib's guidance.
-Review a piece of mathematics together with its intended consumers: a successful build,
-shorter proof or larger theorem inventory alone does not establish library quality.
+Review a piece of mathematics together with its intended consumers.
 
 [Foundation placement](FoundationPlacement.md) owns where content belongs;
 [Validation](Validation.md) owns commands and the trust policy;
@@ -27,7 +26,6 @@ to every consumer. Stop adding machinery when it has no clear mathematical or co
    and conclusion as well as the proof. Preserve the intended relation, domains and failure
    behavior. A reusable theorem conditional on laws is useful; a claimed concrete instance
    must discharge those laws. Check for premises that already assume the advertised result.
-   Kernel acceptance, semantic fidelity and executable behavior are separate obligations.
 
 2. **Extend native interfaces.** Search the pinned dependencies and local neighboring APIs
    before defining an object or proving a parallel theorem. Prefer an existing structure,
@@ -100,7 +98,7 @@ to every consumer. Stop adding machinery when it has no clear mathematical or co
   See the pinned [Mathlib linter](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Tactic/Linter/HaveILetI.lean).
 - For changes affecting imports, instances, simplification or tactics, check the relevant
   consumers and likely failure paths. Measure suspected regressions and claimed speedups
-  under stated versions, workloads and cache conditions. Proof length is not a performance metric.
+  under stated versions, workloads and cache conditions.
 
 ## Mathlib conventions to apply locally
 
@@ -117,7 +115,7 @@ Use the linked Mathlib guides and the closest native modules as references:
   toolchain, and verify intended public imports from a separate consumer. Expose bodies when
   intended unfolding or computation requires it; otherwise provide the needed lemmas.
 - Resolve relevant linter warnings and inspect generated declarations/attributes when using
-  generators. A linter pass supports review; it does not certify mathematical meaning or API quality.
+  generators.
 
 These conventions guide touched code. A quality improvement need not mechanically restyle an
 unrelated component or erase a useful source-facing interface.
@@ -146,9 +144,11 @@ Scale the review to the change; keep the record in the existing contract, PR or 
 4. Run the applicable checks in [Validation](Validation.md). Report what was actually checked
    and any remaining gap; distinguish code inspection, compilation and measured performance.
 
+Kernel acceptance, semantic fidelity and executable behavior are separate obligations.
 Judge improvement by preserved mathematical meaning and a more usable, coherent or maintainable
-consumer path. Counts of lemmas, removed lines, checklist items or reviewer approvals are supporting
-observations, not a substitute for that judgment.
+consumer path. Successful builds, linter passes, proof length, counts of lemmas or removed lines,
+checklist items and reviewer approvals are supporting observations, not substitutes for that
+judgment. Proof length is not a performance metric.
 
 For a library-quality experiment, separate development examples from tasks withheld during API
 design. Fix the version and visible materials before an independent trial. Once a task guides a

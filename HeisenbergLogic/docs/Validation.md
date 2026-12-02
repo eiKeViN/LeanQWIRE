@@ -97,23 +97,13 @@ current run. Closed theorem coverage and runtime-scale evidence are distinguishe
 
 ## Whole-project acceptance
 
-For final acceptance run:
-
-```sh
-lake build
-python -B -m scripts.check_audit_coverage
-python -B -m unittest discover -s Tests/Project -p 'test_*.py'
-```
+For final acceptance, follow the
+[whole-project checks and cold-build guidance](../../docs/Validation.md#final-whole-project-checks).
 
 The full default build includes this component, its regression aggregate and the transitive
 axiom audit. The coverage guard independently verifies that all registered source modules are
 loaded and selected by that audit. The workflow and the root validation guide own project-wide
 procedures. The independent Heisenberg checkers use the Python standard library.
-
-For a cold build with limited memory, first build
-`+HeisenbergLogic.Applications.SteaneQEC`, then
-`+HeisenbergLogic.Applications.GraphBenchmarks` with `lake build`. This checks the larger
-kernel certificates in sequence before the full default build; CI follows that ordering.
 
 The [contracts](Contracts.md) state what the theorems establish. A successful Lean build does
 not establish cross-language equivalence to the pinned Coq source.
