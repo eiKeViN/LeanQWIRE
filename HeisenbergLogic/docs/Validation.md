@@ -97,13 +97,8 @@ current run. Closed theorem coverage and runtime-scale evidence are distinguishe
 
 ## Whole-project acceptance
 
-For final acceptance run:
-
-```sh
-lake build
-python -B -m scripts.check_audit_coverage
-python -B -m unittest discover -s Tests/Project -p 'test_*.py'
-```
+For final acceptance, follow the
+[whole-project checks](../../docs/Validation.md#final-whole-project-checks).
 
 The full default build includes this component, its regression aggregate and the transitive
 axiom audit. The coverage guard independently verifies that all registered source modules are
