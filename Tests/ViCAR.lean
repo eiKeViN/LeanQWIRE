@@ -26,6 +26,7 @@ public import Tests.ViCAR.ZX
 public import Tests.ViCAR.ZXSemanticAcceptance
 public import Tests.ViCAR.ZXInterpretation
 public import Tests.ViCAR.Automation
+public import Tests.ViCAR.Foliation
 
 /-!
 # ViCAR semantic acceptance regressions

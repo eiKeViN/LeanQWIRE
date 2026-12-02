@@ -51,6 +51,20 @@ from the general Kronecker mathematics.
 `Models/ZX/Rewrite.lean` registers the proved interpretation of concrete `ZX.stack`:
 the scalar-policy data alone does not identify a chosen raw tensor operation.
 
+`Diagram/*` owns typed raw syntax, composition-free layers, dependent sequences
+and universal weak/strong/identity-trim correctness and shape theorems.
+`Tactic/Diagram/*` owns shared recognition and elaborated metadata;
+`Tactic/Foliation.lean` materializes normalized arrows and invokes those theorems.
+Structural and unknown atoms retain their original expressions and boundaries.
+This representation serves raw syntax and future diagram display, so remains in
+ViCAR rather than duplicating native mathematical categories in staging.
+
+Kernel reduction of the indexed diagram normalizers uses primitive recursors to
+avoid repeated course-of-values table expansion. The pinned compiler does not
+compile these indexed recursors directly, so safe recursive implementations supply
+the compiled path via `implemented_by`; pointwise equality certificates connect
+each pair. The semantic proofs and tactic-generated terms remain kernel checked.
+
 ## Foundation ownership
 
 | Capability | Shared foundation and retained component responsibility |

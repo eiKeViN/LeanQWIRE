@@ -34,3 +34,7 @@ and Boolean correlations showing why ordinary carrier products are not categoric
 products of relations.
 The separate relational biproduct/distributivity suites cover native block multiplication,
 infinite routing, coproduct preservation and the failure of sum-tensor distributivity.
+
+`Foliation.lean` checks actual layer-producing tactics and typed soundness/shape,
+including parallel padding, strong serialization, identity-only trimming, opaque
+atoms, local scope, explicit tensors, native and arbitrary-width/zero-width ZX.

@@ -168,8 +168,9 @@ syntax; their structural laws include arithmetic boundary transports.
 
 The [core automation contract](contracts/Automation.md) covers the relation-to-quotient
 bridge, categorical simplification and selected-interval associative rewriting.
-Foliation, monoidal coherence consumer automation and editor visualization belong to
-later packages. The ZX source adapter distinguishes exact amplitudes from
+The [foliation contract](contracts/Foliation.md) covers typed expressions, weak/strong
+layers, syntactic identity trimming and retained elaborated metadata. Monoidal
+coherence consumer automation and editor visualization belong to later packages. The ZX source adapter distinguishes exact amplitudes from
 equivalence up to a nonzero scalar. The Cat source relation is
 existence of a natural isomorphism, rather than equality of functors.
 

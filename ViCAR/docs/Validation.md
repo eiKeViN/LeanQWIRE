@@ -52,4 +52,14 @@ conditional obligations and rejection of invalid intervals, mismatched relations
 and unavailable laws. These are kernel-checked proof consumers and guarded failures;
 successful model imports alone do not establish tactic behavior.
 
-Foliation, monoidal consumer automation and editor display have separate pending procedures.
+Typed foliation can be checked independently:
+
+```sh
+lake build +Tests.ViCAR.Foliation
+```
+
+This suite exercises actual weak/strong/trim commands, output consumed by later
+rewriting, unequal parallel depths, local selection, opaque and structural atoms,
+zero-wire ZX and missing-law rejection. The [foliation contract](contracts/Foliation.md)
+distinguishes syntactic shape guarantees from mathematical interpretation.
+Monoidal consumer automation and editor display have separate pending procedures.
