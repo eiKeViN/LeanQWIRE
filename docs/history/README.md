@@ -1,7 +1,11 @@
 # Historical records
 
-Dated implementation plans, completed work-package reviews and validation records. Consult these for provenance or
-regression investigation; use the component guides for current contracts and commands.
+Dated implementation plans, completed work-package reviews and validation records.
+Consult these for provenance or regression investigation; use the component guides for
+current contracts and commands.
+
+- For selected-domain tensor semantics, scoped expressions and certified normalization,
+  read [TensorLean T1/T2 acceptance](2026-12-03-TensorLean-T1-T2.md).
 
 - For the TensorLean source scope, effort estimate and T1–T10 acceptance packages,
   read the [TensorLean implementation plan](2026-12-03-TensorLean-Plan.md).
