@@ -74,7 +74,7 @@ The shared elaborated-expression reifier stores source, target, the original
 Lean expression, reflected typed syntax, operation kind and children. Visible
 associators, unitors, braiding, inverse, dagger and casts have presentation tags;
 these tags never authorize an equation. Unknown operations remain typed opaque
-atoms. This interface is available to future display clients without parsing
+atoms. The live display consumes this interface without parsing
 pretty-printed text.
 
 Only the selected record projections are reduced to recognize actual operation

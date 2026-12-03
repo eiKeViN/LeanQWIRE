@@ -138,15 +138,21 @@ private def consumerTransport? (e : Expr) : MetaM (Option Expr) := do
     catch _ => saved.restore
   return none
 
-/-- Present interpreted operations using the native syntax expected by Mathlib. -/
-partial def nativeMorphism (ctx : Context) (e : Expr) : MetaM Expr := do
+/-- Present interpreted operations using the native syntax expected by Mathlib.
+
+Disabling consumer rules preserves unknown-head opacity for presentation clients;
+proof automation retains its registered interpretation rules by default.
+-/
+partial def nativeMorphism (ctx : Context) (e : Expr)
+    (useConsumerRules : Bool := true) : MetaM Expr := do
+  let recurse (arrow : Expr) : MetaM Expr := nativeMorphism ctx arrow useConsumerRules
   let e := (← instantiateMVars e).consumeMData
   if e.isAppOfArity ``id 2 then
-    return ← nativeMorphism ctx e.getAppArgs[1]!
+    return ← recurse e.getAppArgs[1]!
   if e.isAppOfArity ``CategoryTheory.CategoryStruct.comp 7 then
     let args := e.getAppArgs
     return ← mkAppM ``CategoryTheory.CategoryStruct.comp
-      #[← nativeMorphism ctx args[5]!, ← nativeMorphism ctx args[6]!]
+      #[← recurse args[5]!, ← recurse args[6]!]
   if e.isAppOfArity ``CategoryTheory.CategoryStruct.id 3 then
     let X ← nativeQuotientObject ctx e.getAppArgs[2]!
     return ← mkAppM ``CategoryTheory.CategoryStruct.id #[X]
@@ -154,23 +160,24 @@ partial def nativeMorphism (ctx : Context) (e : Expr) : MetaM Expr := do
     let args := e.getAppArgs
     if ← withNewMCtxDepth <| withTransparency .default <| isDefEq args[3]! ctx.monoidal then
       return ← mkAppM ``CategoryTheory.MonoidalCategoryStruct.tensorHom
-        #[← nativeMorphism ctx args[9]!, ← nativeMorphism ctx args[10]!]
+        #[← recurse args[9]!, ← recurse args[10]!]
   if e.isAppOfArity ``CategoryData.quotientMap 6 then
     let args := e.getAppArgs
     if ← withNewMCtxDepth <| withTransparency .default <| isDefEq args[1]! ctx.data then
-      if let some interpreted ← consumerTransport? e then
-        return ← nativeMorphism ctx interpreted
+      if useConsumerRules then
+        if let some interpreted ← consumerTransport? e then
+          return ← recurse interpreted
       let raw := args[5]!
       if let some parts ← ctx.toContext.matchComposition? raw then
         let first ← quotientMap ctx parts[0]! parts[1]! parts[3]!
         let second ← quotientMap ctx parts[1]! parts[2]! parts[4]!
         return ← mkAppM ``CategoryTheory.CategoryStruct.comp
-          #[← nativeMorphism ctx first, ← nativeMorphism ctx second]
+          #[← recurse first, ← recurse second]
       if let some parts ← ctx.toContext.matchTensor? raw then
         let first ← quotientMap ctx parts[0]! parts[1]! parts[4]!
         let second ← quotientMap ctx parts[2]! parts[3]! parts[5]!
         return ← mkAppM ``CategoryTheory.MonoidalCategoryStruct.tensorHom
-          #[← nativeMorphism ctx first, ← nativeMorphism ctx second]
+          #[← recurse first, ← recurse second]
       if let some parts ← ctx.toContext.matchIdentity? raw then
         return ← mkAppM ``CategoryTheory.CategoryStruct.id #[← nativeObject ctx parts[0]!]
       for operation in ctx.structural do

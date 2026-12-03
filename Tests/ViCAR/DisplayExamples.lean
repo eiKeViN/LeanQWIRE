@@ -67,4 +67,12 @@ example : ZX.Exact (ZX.zSpider 0 0 0) (ZX.zSpider 0 0 0) := by
     skip -- display-zx-zero
     exact ZX.Exact.refl _
 
+/-- The display follows a raw Exact goal into its selected native quotient. -/
+example (f : ZX 3 3) : ZX.Exact f.adjoint.adjoint f := by
+  with_vicar_diagrams using monoidal .exact =>
+    skip -- display-zx-before-normalize
+    vicar_monoidal_nf using monoidal .exact
+    skip -- display-zx-after-normalize
+    simp
+
 end Tests.ViCAR.DisplayExamples

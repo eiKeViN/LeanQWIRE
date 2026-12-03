@@ -18,7 +18,7 @@ with staging areas in [ForMathlib](ForMathlib/), [ForPhyslib](ForPhyslib/) and [
 | [VQO](https://github.com/inQWIRE/VQO) | Oracle compilation, arithmetic and the PQASM extension | [Completed](VQO/) · source [`e57d3fc`](https://github.com/inQWIRE/VQO/tree/e57d3fcbe91265285cd6f75f03706f0366fe7bd2) |
 | [Heisenberg-Logic](https://github.com/inQWIRE/Heisenberg-Logic) | Pauli/Hoare reasoning, stabilizer spaces, certified measured-program verification and applications | [Completed](HeisenbergLogic/) · source [`1eee6d7`](https://github.com/inQWIRE/Heisenberg-Logic/tree/1eee6d7faa7b1d3363974850533998b19592b7e3) |
 | [VyZX](https://github.com/inQWIRE/VyZX) | Typed ZX diagrams, scalar-sensitive rules, SQIR import, matrix universality and 2×2 Euler decomposition | [Completed](VyZX/) · source [`10f8c16`](https://github.com/inQWIRE/VyZX/tree/10f8c16741952dbaa2bb7a73e13767945e696b8f) |
-| [ViCAR](https://github.com/inQWIRE/ViCAR) | Categorical interfaces, diagrammatic reasoning and automation | [In-progress](ViCAR/) · source [`6f051b9`](https://github.com/inQWIRE/ViCAR/tree/6f051b9b5436712533e2db1792018f407f7aa1eb) |
+| [ViCAR](https://github.com/inQWIRE/ViCAR) | Categorical interfaces, diagrammatic reasoning, automation and live visualization | [Completed](ViCAR/) · source [`6f051b9`](https://github.com/inQWIRE/ViCAR/tree/6f051b9b5436712533e2db1792018f407f7aa1eb) |
 | [TensorRocq](https://github.com/inQWIRE/TensorRocq) | Diagrammatic reasoning and automation | Not implemented |
 
 Project status tracks the initial implementation stage: `Completed` marks finished initial

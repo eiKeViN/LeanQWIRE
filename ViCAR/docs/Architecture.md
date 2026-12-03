@@ -78,6 +78,13 @@ RPC in the saved goal context and a local `with_vicar_diagrams` proof wrapper.
 `widget/` owns the pure port layout and React Infoview panel, built as an ES module
 against the already pinned ProofWidgets/Infoview interfaces. The checked-in bundle
 lets ordinary Lean builds work without Node; frontend changes rebuild that bundle.
+The display's quotient adapter recognizes the selected raw datum's native quotient,
+reuses its exact tensor and decodes tagged objects through their underlying values.
+The renderer uses those ports without choosing raw representatives of quotient arrows.
+The quotient path shares the native presentation adapter with monoidal automation,
+disabling registered consumer-rule unfolding so unknown named arrows remain opaque.
+`widget/src/png.mjs` snapshots the styled SVG and rasterizes its complete bounds
+through the browser canvas for PNG export.
 
 ## Foundation ownership
 

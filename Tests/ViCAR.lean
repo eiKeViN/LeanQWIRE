@@ -30,6 +30,7 @@ public import Tests.ViCAR.Foliation
 public import Tests.ViCAR.MonoidalAutomation
 public import Tests.ViCAR.Display
 public import Tests.ViCAR.DisplayExamples
+public import Tests.ViCAR.Acceptance
 
 /-!
 # ViCAR semantic acceptance regressions
