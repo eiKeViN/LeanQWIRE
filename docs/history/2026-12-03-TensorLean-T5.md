@@ -111,6 +111,13 @@ reconstruction merely from T4's faster comparison of already indexed graphs.
 ## Validation
 
 The final public implementation, 64 APROP/reconstruction consumers and nine independent
-tagged-quotient consumers compiled. Generated audit wiring and whitespace checks passed.
-Full default build, fresh source coverage and project Python regressions are running; final
-results will be recorded before this checkpoint is marked ready for review.
+tagged-quotient consumers compiled. Full default `lake build` passed with 10,160 jobs. Its
+transitive audit checked 27,474 imported project declarations, allowing only `propext`,
+`Classical.choice` and `Quot.sound`. Generated audit wiring, 186 local documentation links
+and whitespace checks passed.
+
+The fresh coverage reporter loaded and selected all 1,000 discovered project source modules.
+All 22 project Python regressions passed. All 45 public executable phase/result assertions
+also passed; procedures remain in [component validation](../../TensorLean/docs/Validation.md)
+and [whole-project validation](../Validation.md). No proof holes, new axioms, native proof
+checking or raised resource budgets were introduced.
