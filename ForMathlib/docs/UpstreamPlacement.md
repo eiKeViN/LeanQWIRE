@@ -7,6 +7,7 @@ and update the relevant record for each demonstrated gap. Staging paths are not 
 
 | Work area / searched paths | Reuse, gap, destination and consumer |
 | --- | --- |
+| **Finite generated equivalence relations** — Mathlib `Logic/Relation`, `Order/Setoid/Basic`, `Data/Fintype/{Basic,Quotient,Pi}` | Reuse `Relation.EqvGen.setoid`, native `Setoid.liftEquiv`, quotients and finite sums. No executable finite-pair class merge or cached generated-relation decider was found. / `ForMathlib/Order/Setoid/FiniteGenerated{,Decidable}.lean`, namespace `Setoid.FiniteGenerated`; used by TensorLean vertex gluing and independent finite quotient consumers. |
 | **Matrix and channel basics** — Mathlib → LinearAlgebra → Matrix; LinearAlgebra → UnitaryGroup; Data → Fintype | Reuse genuine finite-index matrices, matrix operations, trace, basis entries, finite products and unitary groups. Reuse the existing operations; relational entry-support is handled in the additional search below. / Existing imports; additions stay below their matching Mathlib paths. |
 | **Support and channel foundations** — Mathlib → Data → Matrix → Basic/Basis/Diagonal; LinearAlgebra → Matrix → IsDiag/Block | Matrix units, pointwise arithmetic and diagonal predicates exist. A general binary relation of allowed entries, with weakening/addition/scaling/submatrix and unit/product/adjoint lemmas, was not found in these modules. This has no quantum-specific dependency. / `ForMathlib/Data/Matrix/Support.lean`, namespace `Matrix`; consumed by mixed classical/quantum support soundness. |
 | **Finite-coordinate embeddings** — Mathlib → LinearAlgebra → UnitaryGroup; LinearAlgebra → Matrix → Kronecker; Logic → Equiv → Prod; Logic → Function → Basic | Reuse `kronecker_mem_unitary`, `submatrix_equiv_mem_unitary`, `mul_kronecker_mul`, `Equiv.funSplitAt`, and `Function.update_comm`. No arbitrary-coordinate finite-product local-unitary embedding and disjoint-coordinate commutation API was found. / `ForMathlib/LinearAlgebra/Matrix/LocalUnitary.lean`: `Matrix.unitaryAt`, homomorphism/inverse laws, local update action and commutation, plus basis-permutation unitaries. Consumed by `SQIR/UnitarySem/Basic.lean` and therefore VOQC's concrete commutation proof. |
@@ -26,6 +27,29 @@ and update the relevant record for each demonstrated gap. Staging paths are not 
 | **Shor mathematical consumer bridges (2026-11-22)** — Coprime decomposition/half lcm: Mathlib `Data/Nat/Factorization/{Basic,PrimePow}`, `Data/Nat/Prime`, `Data/ZMod/Basic` | Reuse minFac, ordProj/ordCompl, factorization multiplication/lcm and divisibility comparisons. Missing source-shaped prime-power splits and lower-depth divisibility into lcm/2 go in `ForMathlib/Data/Nat/Factorization/{CoprimeSplit,HalfLCM}.lean`, namespace Nat. |
 | **Shor mathematical consumer bridges (2026-11-22)** — Two-adic order counting: Mathlib `GroupTheory/{FiniteAbelian,PGroup,Sylow,SpecificGroups/Cyclic,OrderOfElement,Coset/Card}`, `RingTheory/ZMod/UnitsCyclic`, `NumberTheory/Padics/PadicVal/Basic` | Reuse cyclic power-kernel cardinality, odd-prime-power unit cyclicity, order divisibility and multiplicity. Missing half-power kernel/valuation-stratum counting goes in `ForMathlib/GroupTheory/SpecificGroups/Cyclic/OrderValuation.lean`; its unit specialization goes in `ForMathlib/RingTheory/ZMod/OrderValuation.lean`. CRT transfer into the source base interval remains [SQIR/Shor/Reduction/Counting](../../SQIR/Shor/Reduction/Counting.lean). |
 
+
+## Finite generated equivalence relations
+
+The pinned native `Relation.EqvGen` defines the least equivalence relation containing a
+relation. `Setoid.liftEquiv` identifies quotient functions with relation-respecting functions;
+the native quotient and `Fintype` interfaces supply classes and finite sums. The missing
+capability is an executable generated equivalence for a finite list of pairs, including
+a practical finite decision path and its bridge to those native interfaces.
+
+[FiniteGenerated.lean](../Order/Setoid/FiniteGenerated.lean) constructs successive class merges,
+proves agreement with native equivalence closure, and specializes `Setoid.liftEquiv` to
+assignments agreeing on the supplied pairs. Its sum theorem abstracts the quotient's finite
+enumeration, so a different correct enumeration does not obstruct downstream rewriting.
+[FiniteGeneratedDecidable.lean](../Order/Setoid/FiniteGeneratedDecidable.lean) proves that
+cached finite-relation tables decide the same relation and shares the table throughout
+quotient enumeration. Neither module imports TensorLean or other components.
+
+This is general setoid mathematics: it applies to arbitrary carrier values and compatible
+functions, independent of labels, graph incidence or scalar semantics. The
+[independent consumers](../../Tests/ForMathlib/FiniteGenerated.lean) check transitive and
+repeated identifications, surviving unrelated classes, empty types, assignment counting,
+sum transport and cached decisions. TensorLean retains the choice of boundary pairs and
+the interpretation of the resulting quotient as a graph.
 
 ## Local linear insertion and single-qubit errors
 

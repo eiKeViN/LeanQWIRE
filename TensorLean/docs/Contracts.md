@@ -1,6 +1,7 @@
 # TensorLean contracts
 
-TensorLean supplies mathematical tensor operations and verified symbolic transformations.
+TensorLean supplies tensor operations, verified symbolic transformations and interpreted
+boundary hypergraphs.
 The public entry point is `import TensorLean`; the source scope is recorded in
 [Source map](SourceMap.md).
 
@@ -94,10 +95,56 @@ the exact supported relation used by tensor composition. `toTensor_renameFree` r
 renaming to precomposition of boundary assignments. `toTensor_simplifySupported` transfers
 the automatic constrained-binder elimination to supported tensor equivalence.
 
+## Boundary hypergraphs
+
+[`Hypergraph G V E n m`](../Graph/Basic.lean) stores a directed labelled edge for each identity
+in `E`, ordered input/output port lists, and boundaries `Fin n → V` and `Fin m → V`.
+Ports may repeat vertices. The whole carrier `V` belongs to the graph, including unreferenced
+vertices. Incidence is well scoped by its types; injectivity, disjointness and monogamy are
+not required. Source vertices are the union of references and extras; this representation
+absorbs redundant extras while preserving every genuinely isolated vertex.
+
+[`toTensor`](../Graph/Semantics.lean) sums selected assignments to all vertices, including
+boundary vertices. Boundary constraints equate those internal values with the ordered external
+values. Each summand multiplies interpreted labels in their edge-port order. Distinct edge
+identities multiply separately even when their labels and incidence coincide. Raw assignment
+weights multiply the occurrence counts of each vertex value; under `Domain.WellFormed` each
+supported assignment occurs once. An isolated vertex contributes the raw domain length.
+In particular, the one-wire identity graph has value `2` at its selected boundary on `[a,a]`.
+
+`Iso` independently bijects vertices and edge identities while preserving labels, ordered
+incidence and boundaries. `Iso.toTensor_eq` proves pointwise tensor equality even for raw
+duplicate-containing or empty domains. This relation retains all isolated vertices and
+parallel edges; tensor equality need not imply an isomorphism.
+[`Related` and `RelIsomorphic`](../Graph/Relations.lean) also support a supplied generator-label
+relation. Semantic preservation requires related generators to agree on supported port lists.
+`mapLabels` implements the source generator homomorphism operation.
+
+[`stack`](../Graph/Operations.lean) uses disjoint sum carriers for vertices and edges and
+concatenates ordered boundaries. It interprets as tensor stacking even for raw domains.
+`identify` generates a vertex equivalence from a finite list of pairs. Quotient assignments
+correspond exactly to assignments agreeing on those pairs and all their transitive consequences.
+The quotient retains every class, including classes with no remaining ports or edges.
+
+`compose` glues the left output vertices to the right input vertices after separating their
+carriers. `contract` identifies corresponding vertices in the final boundary blocks and
+removes those boundary positions. Their interpretation theorems prove pointwise tensor equality
+on a duplicate-free domain and impose no boundary-injectivity condition. A closed wire retains
+its summed vertex.
+Identity, permutation, swap, cup, cap and generator graphs have the corresponding supported
+tensor interpretations under the same domain premise.
+
+[`toExpr`](../Graph/Expr.lean) translates a graph with `Fin` vertex and edge carriers into a
+scoped expression: one binder per vertex, one atom per edge identity and one delta per boundary
+occurrence. Its tensor bridge proves pointwise equality even for raw domains with duplicates,
+retaining isolated and closed components as summation binders. `toExprVia` accepts explicit
+vertex and edge equivalences with `Fin` carriers, extending the same proved bridge to arbitrary
+finite graph carriers, including quotients, without an implicit name-selection operation.
+
 ## Validation and current scope
 
 These contracts describe Lean definitions and universal theorems. The discriminating public
 consumers are indexed in [regression coverage](../../Tests/TensorLean/docs/Coverage.md).
 [Validation](Validation.md) gives focused and whole-project procedures.
-Hypergraph matching, abstract rule theories, diagram rewriting tactics and full source examples
+Checked hypergraph matching, abstract rule theories, diagram rewriting tactics and full source examples
 are subsequent packages; current normalization does not establish those capabilities.
