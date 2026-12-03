@@ -7,3 +7,4 @@ module
 import Tests.TensorLean.Tensor
 import Tests.TensorLean.Expr
 import Tests.TensorLean.Consumers
+import Tests.TensorLean.Graph

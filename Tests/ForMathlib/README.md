@@ -32,6 +32,9 @@ Additional suites also import no ViCAR implementations:
   empty dimensions and trace contractions.
 - [MatrixFiniteSupport.lean](MatrixFiniteSupport.lean): arbitrary rectangular matrices
   are determined by their bilinear response, including empty index types.
+- [FiniteGenerated.lean](FiniteGenerated.lean): finite generated equivalence relations,
+  transitive/repeated constraints, independent quotient classes, assignment factorization,
+  sum transport and cached relation decisions; imports no TensorLean implementation.
 
 For build, axiom-audit and source-coverage checks, read
 [Whole-project validation](../../docs/Validation.md). The

@@ -11,3 +11,4 @@ public import Tests.ForMathlib.RelCat.Distributive
 public import Tests.ForMathlib.Paths
 public import Tests.ForMathlib.Matrix
 public import Tests.ForMathlib.MatrixFiniteSupport
+public import Tests.ForMathlib.FiniteGenerated

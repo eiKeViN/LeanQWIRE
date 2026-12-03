@@ -18,7 +18,30 @@ transformations. Bound indices use `Fin n`; a summation extends the scope. Renam
 substitution lift under a binder. This representation eliminates malformed bound indices
 instead of carrying validity proofs through each symbolic operation.
 
-`TensorLean.lean` exports the mathematical and expression APIs. Concrete diagram adapters
+`Graph/*` owns directed labelled multihypergraphs with independent vertex and edge carriers.
+Ordered incidence lists and boundary functions permit repeated vertices. All vertices in the
+carrier belong to the graph, including isolated ones. Sum types provide disjoint namespaces;
+finite quotients provide actual vertex identification without fresh identifier allocation.
+The `Fin` specialization supplies an indexed representation for the expression bridge;
+explicit carrier equivalences provide the same translation for arbitrary finite graphs.
+
+Graph interpretation sums functions into the supported subtype, weighting each assignment by
+its raw enumeration multiplicities. On duplicate-free domains all weights are one. Native
+finite sums/products supply vertex-renaming and disjoint-union laws. The gluing assignment
+bijection connects quotient state sums to constrained state sums; closed classes remain
+vertices. Sequential composition shares the contraction proof through a reordered disjoint graph.
+The [native finite-generated setoid extensions](../../ForMathlib/Order/Setoid/FiniteGenerated.lean)
+own the general quotient mathematics. Their finite relation decider and quotient enumeration
+share cached class tables, with a proof that membership agrees with the generated relation.
+
+The pinned Mathlib `Combinatorics/Hypergraph/Basic` uses unordered vertex sets as edges and
+does not retain parallel edges. TensorLean needs directed ordered ports and edge identities,
+so this representation belongs in the component. It reuses native lists, finite functions,
+`Setoid`, `Quotient`, the staged finite-generated setoid API and finite sums. Boundary pair
+selection and graph operations remain here; generic quotient construction and assignment
+factorization live in `ForMathlib` and import no component implementation.
+
+`TensorLean.lean` exports the tensor, expression and graph APIs. Concrete diagram adapters
 will remain separately importable when introduced. The current component keeps its selected
 enumeration semantics and expression representation here; its elementary mathematical
 infrastructure is supplied by the pinned Mathlib APIs.

@@ -7,3 +7,4 @@ module
 public import TensorLean.Domain
 public import TensorLean.Tensor
 public import TensorLean.Expr
+public import TensorLean.Graph

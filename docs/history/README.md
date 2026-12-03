@@ -4,6 +4,9 @@ Dated implementation plans, completed work-package reviews and validation record
 Consult these for provenance or regression investigation; use the component guides for
 current contracts and commands.
 
+- For boundary hypergraphs, finite quotient gluing, raw expression interpretation and
+  executable quotient performance, read [TensorLean T3 acceptance](2026-12-03-TensorLean-T3.md).
+
 - For selected-domain tensor semantics, scoped expressions and certified normalization,
   read [TensorLean T1/T2 acceptance](2026-12-03-TensorLean-T1-T2.md).
 
