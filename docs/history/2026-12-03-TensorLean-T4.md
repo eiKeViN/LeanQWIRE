@@ -61,11 +61,18 @@ selected-product semantics, distinct occurrences and budget exhaustion. Five add
 external adversarial examples checked duplicate traversal orders and shape acceptance versus
 exact-label rejection. These are Lean/source-review results, not a checked Rocq-to-Lean translation.
 
+An additional external consumer compared actual `compose (identity 2) (identity 2)` with
+the two-wire identity. Explicit representative images, followed by duplicate removal, supplied
+the four-vertex/two-class quotient order. Kernel `decide` checked search acceptance, and the
+extracted `Iso` gave universal raw tensor equality. This exercises the multivertex quotient
+path needed by prospective typed-diagram clients, without adding a chosen enumeration axiom.
+
 ## Early scale evidence
 
 The retained [public workload script](../../scripts/tensorlean/BenchmarkComparison.lean)
 passed all 38 result/exhaustion assertions; the complete
-[CSV output](data/TensorLeanT4Comparison.csv) is retained with this record. Measurements used the pinned toolchain with
+[CSV output](data/TensorLeanT4Comparison.csv) is retained with this record. Measurements used
+the pinned toolchain with
 existing imports and caches, with other validation work on the host. Vertex and edge
 identifiers were independently reversed on the directed-chain family:
 
@@ -102,7 +109,7 @@ cached components. Its transitive audit checked 27,200 imported project declarat
 only `propext`, `Classical.choice` and `Quot.sound`.
 
 All 22 project Python regressions, generated wiring checks and the 38-row public comparison
-workload passed. The fresh source-module coverage result and changed documentation links
-must also pass before final completion. Procedures remain in
+workload passed. The fresh coverage reporter loaded and selected all 987 discovered project
+source modules. Changed documentation links and whitespace checks also passed. Procedures remain in
 [component validation](../../TensorLean/docs/Validation.md) and
 [whole-project validation](../Validation.md).
