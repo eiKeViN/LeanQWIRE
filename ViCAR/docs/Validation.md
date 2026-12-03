@@ -25,6 +25,16 @@ The default project targets include ViCAR and the regression aggregate. After ch
 roots or regression facades, regenerate the audit wiring and then run the full build,
 audit coverage guard and project Python regressions described in the root guide.
 
+For combined consumers through the public `import ViCAR` entry:
+
+```sh
+lake build +Tests.ViCAR.Acceptance
+```
+
+These clients combine rewriting, foliation, monoidal normalization and display with
+native Types, rectangular/empty matrices and actual ZX semantics. They check raw
+relations and native quotient continuations, including scalar-policy isolation.
+
 Matrix and ZX consumer checks can be selected directly:
 
 ```sh
@@ -87,7 +97,7 @@ npm --prefix ViCAR/widget run build:check
 
 The Lean clients inspect actual elaborated morphisms and their typed endpoints.
 The frontend checks independently exercise connectivity, tensor order, unequal
-braiding blocks, scalar/empty boundaries, bounded layout and superseded requests.
+braiding blocks, scalar/empty boundaries, bounded layout, export sizing and superseded requests.
 `build:check` compares the checked-in widget module with a fresh in-memory build
 without replacing it. After editing frontend sources, run
 `npm --prefix ViCAR/widget run build`, then repeat these checks and rebuild Lean.
@@ -117,11 +127,15 @@ Lean extension and Infoview. Check the native example before and after its rewri
 pause the panel while moving between those positions, then resume it. Shift-click
 `f` in the goal to inspect the selected morphism. Check the Types crossing, actual
 ZX crossing with unequal blocks, symbolic register bundles and zero-wire scalar.
+Move across the raw-to-quotient normalization example and check that its selected
+Exact policy and three-wire boundaries remain visible. Download PNGs from ordinary,
+selected, wide and zero-wire diagrams; the full styled SVG should be represented.
 Both sides must update from their actual goal state, and unsupported selections
 must not be presented as a proved equality.
 
 The automated editor procedure uses a local code-server with the official Lean
-extension, Chromium and Python Playwright. It drives the actual Infoview rather
+extension, Chromium, Python Playwright and Pillow for inspecting PNG downloads.
+It drives the actual Infoview rather
 than a simulated panel. With those tools already installed:
 
 ```sh
@@ -135,6 +149,9 @@ python scripts/vicar/check_editor.py \
 The caller's Elan/PATH selects the project toolchain. The driver uses a temporary
 editor profile and isolated workspace, opens the actual project file by absolute
 path, and defaults to four language-server threads. It changes no source files
-and writes its JSON report, server log and
-optional screenshots beside the report path. [Historical acceptance](../../docs/history/README.md)
+and writes its JSON report, server log, downloaded PNGs and optional screenshots
+beside the report path. Export scales the complete image to at most 16,777,216 pixels total
+and 16,384 pixels on either axis. The driver checks actual PNG bytes, dimensions,
+nonuniform pixels and the theme background, including diagrams wider than the panel.
+[Historical acceptance](../../docs/history/README.md)
 records tested versions, outcomes and evidence limitations.

@@ -3,6 +3,9 @@
 Completed work-package reviews and validation records. Consult these for provenance or
 regression investigation; use the component guides for current contracts and commands.
 
+- For final ViCAR source/consumer closure, lawful quotient display and PNG export,
+  read [ViCAR C8 acceptance](2026-12-03-ViCAR-C8.md).
+
 - For typed live Infoview diagrams, actual editor interaction and rendering checks,
   read [ViCAR C7 acceptance](2026-12-02-ViCAR-C7.md).
 

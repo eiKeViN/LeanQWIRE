@@ -10,7 +10,8 @@ including explicit tensor choices and semantic interpretations.
 Core proof-producing automation supports categorical simplification and rewriting
 selected composition intervals. Typed weak/strong foliation and syntactic identity
 trimming and monoidal consumer automation are implemented. Live Infoview diagrams
-show current equations and selected morphisms; the
+show current equations and selected morphisms, including native quotient continuations,
+and export complete diagrams as PNG. The
 [Source map](docs/SourceMap.md) records the source adaptations.
 
 ViCAR is the first pilot for developing reusable foundations beyond the source ports.

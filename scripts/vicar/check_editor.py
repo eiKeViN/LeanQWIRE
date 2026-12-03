@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exercise ViCAR diagrams in real VS Code, Lean LSP and Infoview.
 
-Requires Playwright, an installed Chromium executable, code-server and an
+Requires Playwright, Pillow, an installed Chromium executable, code-server and an
 extensions directory containing the official ``leanprover.lean4`` extension.
 Build the Lean project before running. No toolchains or extensions are installed
 by this check. The caller's Elan/PATH environment selects the pinned toolchain.
@@ -207,6 +207,55 @@ def scene_summary(scene):
     }
 
 
+def download_png(args, page, panel, side: str, name: str, scene, *, require_offscreen=False):
+    """Use the actual Infoview button and inspect the browser's downloaded image."""
+    from PIL import Image
+
+    card = panel.locator(f'[data-diagram-side="{side}"]')
+    svg = card.locator("svg")
+    background = svg.evaluate("svg => getComputedStyle(svg.parentElement).backgroundColor")
+    hidden_ports = svg.evaluate("""svg => [...svg.querySelectorAll('[data-port] circle')]
+      .map(circle => {
+        const point = svg.createSVGPoint();
+        point.x = circle.cx.baseVal.value; point.y = circle.cy.baseVal.value;
+        const position = point.matrixTransform(circle.getCTM());
+        return { x: position.x, y: position.y };
+      }).filter(point => point.x > svg.parentElement.clientWidth + 5)""")
+    if require_offscreen:
+        require(bool(hidden_ports), "The wide-diagram export fixture did not extend beyond its viewport")
+    with page.expect_download(timeout=args.timeout * 1000) as event:
+        card.get_by_role("button", name=re.compile(r"^Download .+ as PNG$")).click()
+    download = event.value
+    require(download.suggested_filename == f"vicar-{side}.png",
+            "The PNG button downloaded a different diagram's file")
+    path = args.report.with_name(f"{args.report.stem}-{name}.png")
+    download.save_as(str(path))
+    payload = path.read_bytes()
+    require(payload.startswith(b"\x89PNG\r\n\x1a\n"), "The downloaded file is not a PNG")
+    with Image.open(path) as image:
+        require(image.format == "PNG", "The browser download is not a decoded PNG")
+        require(image.size == (int(scene["width"]), int(scene["height"])),
+                "The PNG clipped the full SVG to its visible scroll viewport")
+        rgb = image.convert("RGB")
+        require(any(low != high for low, high in rgb.getextrema()),
+                "The downloaded PNG is blank")
+        for port in hidden_ports:
+            patch = rgb.crop((max(0, int(port["x"]) - 5), max(0, int(port["y"]) - 5),
+                              min(image.width, int(port["x"]) + 6),
+                              min(image.height, int(port["y"]) + 6)))
+            require(any(low != high for low, high in patch.getextrema()),
+                    "The PNG omitted a wire port outside the visible SVG viewport")
+        color = re.fullmatch(r"rgb\((\d+),\s*(\d+),\s*(\d+)\)", background)
+        if color:
+            require(rgb.getpixel((0, 0)) == tuple(map(int, color.groups())),
+                    "The PNG lost the editor's actual background color")
+        details = {"width": image.width, "height": image.height,
+                   "background": background, "nonblank": True,
+                   "offscreen_ports_checked": len(hidden_ports)}
+    return {"file": str(path), "filename": download.suggested_filename,
+            "bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest(), **details}
+
+
 @contextlib.contextmanager
 def editor_session(args, profile: Path, log):
     from playwright.sync_api import sync_playwright
@@ -287,6 +336,8 @@ def run_checks(args, page, positions, report):
     require(all(boundary_count(scene, side) == 1 for scene in before.values()
                 for side in ("source", "target")), "Native arrows lost their typed boundaries")
     record("native-equation", {side: scene_summary(scene) for side, scene in before.items()})
+    record("native-full-png", download_png(args, page, panel, "lhs", "native-export", before["lhs"],
+                                           require_offscreen=True))
 
     panel.get_by_role("button", name="Pause", exact=True).click()
     require(panel.get_attribute("data-live") == "false", "Pause did not disable live updates")
@@ -328,6 +379,7 @@ def run_checks(args, page, positions, report):
         path = args.report.with_name(args.report.stem + "-zx-panel.png")
         panel.screenshot(path=str(path))
         report["checks"][-1]["panel_screenshot"] = str(path)
+    record("zx-braid-png", download_png(args, page, panel, "rhs", "zx-export", zx["rhs"]))
 
     _, panel = at_marker(page, positions, "display-zx-symbolic", args.timeout)
     symbolic = ready_scenes(page, panel, args.timeout)
@@ -345,6 +397,29 @@ def run_checks(args, page, positions, report):
                 for scene in scalar.values() for node in scene["nodes"] for box in node["boxes"]),
             "Scalar box has no visible area")
     record("zx-zero-wire-scalar", {side: scene_summary(scene) for side, scene in scalar.items()})
+    record("zx-zero-wire-png", download_png(args, page, panel, "rhs", "scalar-export", scalar["rhs"]))
+
+    _, panel = at_marker(page, positions, "display-zx-before-normalize", args.timeout)
+    raw = ready_scenes(page, panel, args.timeout)
+    require("Exact ZX" in panel.get_by_label("Goal relation").inner_text(),
+            "The raw scene lost its Exact scalar policy")
+    require(all(boundary_count(scene, side) == 3 for scene in raw.values()
+                for side in ("source", "target")), "The raw normalizer input lost its three ports")
+    record("zx-before-native-normalize", {side: scene_summary(scene) for side, scene in raw.items()})
+
+    frame, panel = at_marker(page, positions, "display-zx-after-normalize", args.timeout)
+    wait_for(page, lambda: "vicarMonoidal" in frame.locator("body").inner_text(timeout=1000),
+             "the actual native quotient goal and its selected monoidal instance", args.timeout)
+    normalized = wait_for(page,
+                          lambda: (value if (value := scenes(panel)) and value != raw else None),
+                          "a fresh native quotient scene after normalization", args.timeout)
+    require("Exact ZX" in panel.get_by_label("Goal relation").inner_text(),
+            "Native quotient display lost its selected Exact scalar policy")
+    require(all(boundary_count(scene, side) == 3 for scene in normalized.values()
+                for side in ("source", "target")),
+            "The selected quotient display lost its actual three-wire ZX boundaries")
+    record("zx-after-native-normalize", {"native_goal_context": True, "scene_refreshed": True,
+           **{side: scene_summary(scene) for side, scene in normalized.items()}})
 
     frame, panel = at_marker(page, positions, "display-native-before", args.timeout)
     ready_scenes(page, panel, args.timeout)
@@ -364,6 +439,8 @@ def run_checks(args, page, positions, report):
     require(panel.locator('[data-diagram-side="lhs"], [data-diagram-side="rhs"]').count() == 0,
             "Selection retained stale equation diagrams")
     record("actual-expression-selection", scene_summary(selected))
+    record("selected-expression-png",
+           download_png(args, page, panel, "selected", "selected-export", selected))
 
 
 def main() -> int:

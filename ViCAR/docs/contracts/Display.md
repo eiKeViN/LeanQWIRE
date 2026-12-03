@@ -18,13 +18,20 @@ Native goals infer their monoidal structure. Raw goals select it explicitly with
 `with_vicar_diagrams using M => ...`; for example, use
 `ViCAR.ZXModel.monoidal .exact` for `VyZX.ZX.Exact` equations. The choice stays
 local to the wrapped proof region. The wrapper runs the enclosed tactics normally.
+With `CategoryLaws D` and `MonoidalLaws M`, the panel also follows the native quotient
+equality left by `vicar_to_cat` or `vicar_monoidal_nf`, retaining the selected tensor,
+semantic policy and underlying object ports. Raw syntax display requires neither law bundle.
 
 The panel shows the current equation's left and right sides. Move the editor cursor
 between tactic positions to inspect their goal states. Shift-click a morphism in
 Infoview to inspect its selected expression. The panel's display toggle pauses and
 resumes requests. [Live examples](../../../Tests/ViCAR/DisplayExamples.lean) include
 a rewrite with two different states, native Types, unequal ZX blocks, symbolic
-registers and zero-wire scalars.
+registers, zero-wire scalars and continuation after monoidal normalization.
+
+Each diagram's **PNG** button saves the complete styled diagram, including content
+beyond the scroll window. Large images are scaled proportionally within the
+[export budget](../Validation.md#live-editor-acceptance); the image is not clipped.
 
 ## Expression and layout contract
 
@@ -47,7 +54,10 @@ a visible box. Unsupported goals and extraction/layout failures produce diagnost
 
 The frontend validates arities and permutations before connecting ports. It discards
 superseded RPC responses when the cursor or selection changes. RPC work uses the
-goal's saved Lean context, including its selected raw tensor.
+goal's saved Lean context, including its selected raw tensor. Quotient recognition
+uses that tensor's explicit interpretation, rather than an ambient competing tensor.
+Opaque quotient morphisms remain boxes; extracting a scene does not choose raw
+representatives or modify the proof state.
 
 ## Responsibility and trust
 

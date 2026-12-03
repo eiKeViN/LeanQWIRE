@@ -2,6 +2,7 @@ import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { mapRpcError, PanelWidgetProps, useRpcSession } from '@leanprover/infoview';
 import { layoutDiagram, wirePath } from './layout.mjs';
 import { createLatestRequest, RequestState } from './request.mjs';
+import { downloadPNG } from './png.mjs';
 import type { Diagram, DiagramResponse, Node, Point, Scene } from './types';
 
 // This opaque RPC reference is created by `with_vicar_diagrams using M`. It must
@@ -21,6 +22,7 @@ const css = `
 .vicar-diagrams .vd-title { font-weight:600; margin-right:auto; }
 .vicar-diagrams button,.vicar-diagrams select { font:inherit; color:inherit; background:var(--vscode-input-background,#fff); border:1px solid var(--vscode-input-border,#a9b5c2); border-radius:3px; padding:3px 7px; }
 .vicar-diagrams button { cursor:pointer; }
+.vicar-diagrams button:disabled { cursor:wait; opacity:.65; }
 .vicar-diagrams button:focus-visible,.vicar-diagrams select:focus-visible { outline:2px solid var(--vscode-focusBorder,#2878c7); outline-offset:2px; }
 .vicar-diagrams label { display:flex; gap:5px; align-items:center; }
 .vicar-diagrams .vd-note { font-size:12px; color:var(--vscode-descriptionForeground,#667788); margin:5px 0; }
@@ -28,6 +30,7 @@ const css = `
 .vicar-diagrams .vd-error { border-color:var(--vscode-errorForeground,#c63f35); }
 .vicar-diagrams .vd-card { border:1px solid var(--vscode-panel-border,#d0d8df); border-radius:4px; margin:8px 0; overflow:hidden; }
 .vicar-diagrams .vd-card-heading { display:flex; gap:8px; justify-content:space-between; padding:5px 9px; background:var(--vscode-editorWidget-background,#f5f7f9); border-bottom:1px solid var(--vscode-panel-border,#d0d8df); font-size:12px; }
+.vicar-diagrams .vd-card-actions { display:flex; align-items:center; gap:8px; }
 .vicar-diagrams .vd-scroll { overflow:auto; max-height:480px; background:var(--vscode-editor-background,#fff); }
 .vicar-diagrams svg { display:block; font-family:var(--vscode-editor-font-family,monospace); font-size:12px; }
 .vicar-diagrams .vd-wire { fill:none; stroke:var(--vscode-textLink-foreground,#2878c7); stroke-width:1.8; }
@@ -119,6 +122,16 @@ function DiagramSvg({ scene, name }: { scene: Scene; name: string }) {
 }
 
 function DiagramCard({ diagram, name, side, detail }: { diagram: Diagram; name: string; side: string; detail: Detail }) {
+  const element = useRef<HTMLElement>(null);
+  const exportGeneration = useRef(0);
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState<string>();
+  const [exportNote, setExportNote] = useState<string>();
+  useEffect(() => {
+    exportGeneration.current += 1;
+    setExporting(false); setExportError(undefined); setExportNote(undefined);
+    return () => { exportGeneration.current += 1; };
+  }, [diagram, detail]);
   const layout = useMemo(() => {
     try { return { scene: layoutDiagram(diagram, limits[detail]) }; }
     catch (error) { return { error: error instanceof Error ? error.message : String(error) }; }
@@ -127,11 +140,36 @@ function DiagramCard({ diagram, name, side, detail }: { diagram: Diagram; name: 
     Cannot lay out {name.toLowerCase()}: {layout.error}
   </div>;
   const scene = layout.scene;
-  return <section className="vd-card" aria-label={name} data-diagram-side={side}>
+  async function savePNG() {
+    const svg = element.current?.querySelector('svg');
+    if (!svg) return;
+    const generation = exportGeneration.current;
+    setExporting(true); setExportError(undefined); setExportNote(undefined);
+    try {
+      const image = await downloadPNG(svg, `vicar-${side}.png`);
+      if (generation === exportGeneration.current && image.scaled) {
+        setExportNote(`PNG scaled to ${image.width} × ${image.height}; all diagram content retained.`);
+      }
+    } catch (error) {
+      if (generation === exportGeneration.current) {
+        setExportError(error instanceof Error ? error.message : String(error));
+      }
+    } finally {
+      if (generation === exportGeneration.current) setExporting(false);
+    }
+  }
+  return <section ref={element} className="vd-card" aria-label={name} data-diagram-side={side}>
     <div className="vd-card-heading"><span>{name}</span>
-      <span>{scene.source.length} in → {scene.target.length} out
-        {scene.collapsedCount > 0 ? ` · ${scene.collapsedCount} collapsed` : ''}</span></div>
+      <span className="vd-card-actions"><span>{scene.source.length} in → {scene.target.length} out
+        {scene.collapsedCount > 0 ? ` · ${scene.collapsedCount} collapsed` : ''}</span>
+        <button type="button" aria-label={`Download ${name.toLowerCase()} as PNG`}
+          disabled={exporting} aria-busy={exporting} onClick={savePNG}>
+          {exporting ? 'Exporting…' : 'PNG'}
+        </button>
+      </span></div>
     <DiagramSvg scene={scene} name={name} />
+    {exportError && <div className="vd-message vd-error" role="alert">{exportError}</div>}
+    {exportNote && <p className="vd-note" role="status">{exportNote}</p>}
   </section>;
 }
 

@@ -13,7 +13,7 @@ source modules are actually loaded and selected by the axiom audit. For commands
 
 | Tools (relative to `scripts/`) | Usage and contracts |
 | --- | --- |
-| `vicar/ExportDisplayFixtures.lean`, `vicar/check_editor.py` | [Typed diagram outputs and real Infoview acceptance](../ViCAR/docs/Validation.md#diagram-extraction-and-frontend); editor automation requires Playwright, Chromium and code-server with the official Lean extension |
+| `vicar/ExportDisplayFixtures.lean`, `vicar/check_editor.py` | [Typed diagram outputs and real Infoview acceptance](../ViCAR/docs/Validation.md#diagram-extraction-and-frontend); editor automation requires Playwright, Pillow, Chromium and code-server with the official Lean extension |
 | `vyzx/Export.lean`, `vyzx/check_semantics.py` | [Actual ZX diagram matrices](../VyZX/docs/Validation.md#independent-actual-output-matrix-checks) |
 | `qwire/ExportFixtures.lean`, `qwire/check_qasm.py` | [QWIRE export](../QWIRE/docs/Validation.md); requires Qiskit/NumPy |
 | `sqir/ExportDecompositionFixtures.lean`, `sqir/check_decompositions.py` | [Native decompositions](../SQIR/docs/Validation.md) |

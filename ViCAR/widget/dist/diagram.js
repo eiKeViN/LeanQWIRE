@@ -273,6 +273,115 @@ function createLatestRequest() {
   };
 }
 
+// src/png.mjs
+var MAX_DIMENSION = 16384;
+var MAX_PIXELS = 16777216;
+function pngDimensions(width, height) {
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+    throw new Error("The diagram has no valid image dimensions.");
+  }
+  const scale = Math.min(
+    1,
+    MAX_DIMENSION / width,
+    MAX_DIMENSION / height,
+    Math.sqrt(MAX_PIXELS / width / height)
+  );
+  return {
+    width: Math.max(1, Math.floor(width * scale)),
+    height: Math.max(1, Math.floor(height * scale)),
+    scaled: scale < 1
+  };
+}
+var PRESENTATION = [
+  "fill",
+  "fill-opacity",
+  "stroke",
+  "stroke-opacity",
+  "stroke-width",
+  "stroke-dasharray",
+  "stroke-linecap",
+  "stroke-linejoin",
+  "opacity",
+  "font-family",
+  "font-size",
+  "font-style",
+  "font-weight",
+  "letter-spacing",
+  "text-anchor",
+  "dominant-baseline",
+  "paint-order",
+  "visibility"
+];
+function snapshot(svg) {
+  const document = svg.ownerDocument;
+  const window = document.defaultView;
+  if (!window) throw new Error("The diagram is no longer attached to its editor.");
+  const width = svg.viewBox.baseVal.width || svg.width.baseVal.value;
+  const height = svg.viewBox.baseVal.height || svg.height.baseVal.value;
+  const dimensions = pngDimensions(width, height);
+  const clone = svg.cloneNode(true);
+  const originals = [svg, ...svg.querySelectorAll("*")];
+  const copies = [clone, ...clone.querySelectorAll("*")];
+  originals.forEach((element, index) => {
+    const style = window.getComputedStyle(element);
+    for (const property of PRESENTATION) {
+      copies[index].style.setProperty(property, style.getPropertyValue(property));
+    }
+  });
+  clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  clone.setAttribute("width", String(width));
+  clone.setAttribute("height", String(height));
+  const background = window.getComputedStyle(svg.parentElement ?? svg).backgroundColor;
+  return {
+    document,
+    window,
+    dimensions,
+    background,
+    source: new window.XMLSerializer().serializeToString(clone)
+  };
+}
+async function downloadPNG(svg, filename) {
+  const { document, window, dimensions, background, source } = snapshot(svg);
+  const sourceURL = window.URL.createObjectURL(
+    new Blob([source], { type: "image/svg+xml;charset=utf-8" })
+  );
+  try {
+    const image = new window.Image();
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = () => reject(new Error("The browser could not load the diagram image."));
+      image.src = sourceURL;
+    });
+    const canvas = document.createElement("canvas");
+    canvas.width = dimensions.width;
+    canvas.height = dimensions.height;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("This browser does not provide PNG export.");
+    context.fillStyle = background;
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    if (!blob) throw new Error("The browser could not encode the diagram as PNG.");
+    const downloadURL = window.URL.createObjectURL(blob);
+    try {
+      const link = document.createElement("a");
+      link.href = downloadURL;
+      link.download = filename;
+      document.body.appendChild(link);
+      try {
+        link.click();
+      } finally {
+        link.remove();
+      }
+    } finally {
+      window.setTimeout(() => window.URL.revokeObjectURL(downloadURL), 1e3);
+    }
+    return dimensions;
+  } finally {
+    window.URL.revokeObjectURL(sourceURL);
+  }
+}
+
 // src/panel.tsx
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 var limits = {
@@ -287,6 +396,7 @@ var css = `
 .vicar-diagrams .vd-title { font-weight:600; margin-right:auto; }
 .vicar-diagrams button,.vicar-diagrams select { font:inherit; color:inherit; background:var(--vscode-input-background,#fff); border:1px solid var(--vscode-input-border,#a9b5c2); border-radius:3px; padding:3px 7px; }
 .vicar-diagrams button { cursor:pointer; }
+.vicar-diagrams button:disabled { cursor:wait; opacity:.65; }
 .vicar-diagrams button:focus-visible,.vicar-diagrams select:focus-visible { outline:2px solid var(--vscode-focusBorder,#2878c7); outline-offset:2px; }
 .vicar-diagrams label { display:flex; gap:5px; align-items:center; }
 .vicar-diagrams .vd-note { font-size:12px; color:var(--vscode-descriptionForeground,#667788); margin:5px 0; }
@@ -294,6 +404,7 @@ var css = `
 .vicar-diagrams .vd-error { border-color:var(--vscode-errorForeground,#c63f35); }
 .vicar-diagrams .vd-card { border:1px solid var(--vscode-panel-border,#d0d8df); border-radius:4px; margin:8px 0; overflow:hidden; }
 .vicar-diagrams .vd-card-heading { display:flex; gap:8px; justify-content:space-between; padding:5px 9px; background:var(--vscode-editorWidget-background,#f5f7f9); border-bottom:1px solid var(--vscode-panel-border,#d0d8df); font-size:12px; }
+.vicar-diagrams .vd-card-actions { display:flex; align-items:center; gap:8px; }
 .vicar-diagrams .vd-scroll { overflow:auto; max-height:480px; background:var(--vscode-editor-background,#fff); }
 .vicar-diagrams svg { display:block; font-family:var(--vscode-editor-font-family,monospace); font-size:12px; }
 .vicar-diagrams .vd-wire { fill:none; stroke:var(--vscode-textLink-foreground,#2878c7); stroke-width:1.8; }
@@ -479,6 +590,20 @@ function DiagramSvg({ scene, name }) {
   ] }) });
 }
 function DiagramCard({ diagram, name, side, detail }) {
+  const element = useRef(null);
+  const exportGeneration = useRef(0);
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState();
+  const [exportNote, setExportNote] = useState();
+  useEffect(() => {
+    exportGeneration.current += 1;
+    setExporting(false);
+    setExportError(void 0);
+    setExportNote(void 0);
+    return () => {
+      exportGeneration.current += 1;
+    };
+  }, [diagram, detail]);
   const layout = useMemo(() => {
     try {
       return { scene: layoutDiagram(diagram, limits[detail]) };
@@ -493,18 +618,53 @@ function DiagramCard({ diagram, name, side, detail }) {
     layout.error
   ] });
   const scene = layout.scene;
-  return /* @__PURE__ */ jsxs("section", { className: "vd-card", "aria-label": name, "data-diagram-side": side, children: [
+  async function savePNG() {
+    const svg = element.current?.querySelector("svg");
+    if (!svg) return;
+    const generation = exportGeneration.current;
+    setExporting(true);
+    setExportError(void 0);
+    setExportNote(void 0);
+    try {
+      const image = await downloadPNG(svg, `vicar-${side}.png`);
+      if (generation === exportGeneration.current && image.scaled) {
+        setExportNote(`PNG scaled to ${image.width} \xD7 ${image.height}; all diagram content retained.`);
+      }
+    } catch (error) {
+      if (generation === exportGeneration.current) {
+        setExportError(error instanceof Error ? error.message : String(error));
+      }
+    } finally {
+      if (generation === exportGeneration.current) setExporting(false);
+    }
+  }
+  return /* @__PURE__ */ jsxs("section", { ref: element, className: "vd-card", "aria-label": name, "data-diagram-side": side, children: [
     /* @__PURE__ */ jsxs("div", { className: "vd-card-heading", children: [
       /* @__PURE__ */ jsx("span", { children: name }),
-      /* @__PURE__ */ jsxs("span", { children: [
-        scene.source.length,
-        " in \u2192 ",
-        scene.target.length,
-        " out",
-        scene.collapsedCount > 0 ? ` \xB7 ${scene.collapsedCount} collapsed` : ""
+      /* @__PURE__ */ jsxs("span", { className: "vd-card-actions", children: [
+        /* @__PURE__ */ jsxs("span", { children: [
+          scene.source.length,
+          " in \u2192 ",
+          scene.target.length,
+          " out",
+          scene.collapsedCount > 0 ? ` \xB7 ${scene.collapsedCount} collapsed` : ""
+        ] }),
+        /* @__PURE__ */ jsx(
+          "button",
+          {
+            type: "button",
+            "aria-label": `Download ${name.toLowerCase()} as PNG`,
+            disabled: exporting,
+            "aria-busy": exporting,
+            onClick: savePNG,
+            children: exporting ? "Exporting\u2026" : "PNG"
+          }
+        )
       ] })
     ] }),
-    /* @__PURE__ */ jsx(DiagramSvg, { scene, name })
+    /* @__PURE__ */ jsx(DiagramSvg, { scene, name }),
+    exportError && /* @__PURE__ */ jsx("div", { className: "vd-message vd-error", role: "alert", children: exportError }),
+    exportNote && /* @__PURE__ */ jsx("p", { className: "vd-note", role: "status", children: exportNote })
   ] });
 }
 function ResponseView({ data, detail }) {
