@@ -95,9 +95,9 @@ The public component and regression builds passed. Full default `lake build` pas
 imported project declarations and allowed only `propext`, `Classical.choice` and `Quot.sound`.
 No proof holes, new axioms, `native_decide` or raised resource limits were introduced.
 
-The fresh module coverage check, generated wiring check, 22 project Python regressions,
-public quotient benchmark, changed documentation links and whitespace checks are required
-alongside the build. Commands are maintained in the
+The fresh coverage reporter loaded and selected all 977 discovered project source modules.
+The generated wiring check, all 22 project Python regressions, public quotient benchmark,
+changed documentation links and whitespace checks also passed. Commands are maintained in the
 [component validation guide](../../TensorLean/docs/Validation.md) and
 [whole-project validation](../Validation.md). Completion evidence refers to this T3 tree,
 not to a cold build or a checked cross-language translation.
