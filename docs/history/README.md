@@ -4,6 +4,9 @@ Dated implementation plans, completed work-package reviews and validation record
 Consult these for provenance or regression investigation; use the component guides for
 current contracts and commands.
 
+- For generated scalar theories, checked tactics and reflective client rewriting, read
+  [TensorLean T7/T8 acceptance](2026-12-03-TensorLean-T7-T8.md).
+
 - For compact graph cuts, occurrence-specific checked rewriting, source predecessor/bypass
   proposals and typed semantic replacement, read [TensorLean T6 acceptance](2026-12-03-TensorLean-T6.md).
 

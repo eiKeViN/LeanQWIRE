@@ -18,6 +18,7 @@ source modules are actually loaded and selected by the axiom audit. For commands
 | `tensorlean/BenchmarkComparison.lean` | [Checked comparison and matching workloads](../TensorLean/docs/Validation.md#checked-comparison-and-matching-workloads); separates supplied-map checks, search effort, conservative failures and distinct occurrences |
 | `tensorlean/BenchmarkReconstruction.lean` | [Checked reconstruction workloads](../TensorLean/docs/Validation.md#checked-reconstruction-workloads); separates graph construction, raw candidates and certified round trips |
 | `tensorlean/BenchmarkRewriting.lean` | [Context matching and checked rewriting workloads](../TensorLean/docs/Validation.md#context-matching-and-checked-rewriting-workloads); separates matching, complete occurrence checking, replacement construction and typed reconstruction |
+| `tensorlean/BenchmarkAutomation.lean` | [Automation phase measurements](../TensorLean/docs/Validation.md#automation-phase-measurements); separately observes native search, supplied-certificate kernel checking, tactic elaboration and outer theorem admission |
 | `vyzx/Export.lean`, `vyzx/check_semantics.py` | [Actual ZX diagram matrices](../VyZX/docs/Validation.md#independent-actual-output-matrix-checks) |
 | `qwire/ExportFixtures.lean`, `qwire/check_qasm.py` | [QWIRE export](../QWIRE/docs/Validation.md); requires Qiskit/NumPy |
 | `sqir/ExportDecompositionFixtures.lean`, `sqir/check_decompositions.py` | [Native decompositions](../SQIR/docs/Validation.md) |
