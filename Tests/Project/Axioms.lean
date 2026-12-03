@@ -9,10 +9,12 @@ module
 import HeisenbergLogic
 import QWIRE
 import SQIR
+import TensorLean
 import Tests.ForMathlib
 import Tests.HeisenbergLogic
 import Tests.QWIRE
 import Tests.SQIR
+import Tests.TensorLean
 import Tests.VOQC
 import Tests.VQO
 import Tests.ViCAR

@@ -19,7 +19,7 @@ with staging areas in [ForMathlib](ForMathlib/), [ForPhyslib](ForPhyslib/) and [
 | [Heisenberg-Logic](https://github.com/inQWIRE/Heisenberg-Logic) | Pauli/Hoare reasoning, stabilizer spaces, certified measured-program verification and applications | [Completed](HeisenbergLogic/) · source [`1eee6d7`](https://github.com/inQWIRE/Heisenberg-Logic/tree/1eee6d7faa7b1d3363974850533998b19592b7e3) |
 | [VyZX](https://github.com/inQWIRE/VyZX) | Typed ZX diagrams, scalar-sensitive rules, SQIR import, matrix universality and 2×2 Euler decomposition | [Completed](VyZX/) · source [`10f8c16`](https://github.com/inQWIRE/VyZX/tree/10f8c16741952dbaa2bb7a73e13767945e696b8f) |
 | [ViCAR](https://github.com/inQWIRE/ViCAR) | Categorical interfaces, diagrammatic reasoning, automation and live visualization | [Completed](ViCAR/) · source [`6f051b9`](https://github.com/inQWIRE/ViCAR/tree/6f051b9b5436712533e2db1792018f407f7aa1eb) |
-| [TensorRocq](https://github.com/inQWIRE/TensorRocq) | Diagrammatic reasoning and automation | Not implemented |
+| [TensorRocq](https://github.com/inQWIRE/TensorRocq) | Tensor semantics and diagrammatic reasoning | [In-progress: TensorLean](TensorLean/) · source [`b572f6f`](https://github.com/inQWIRE/TensorRocq/tree/b572f6f8d1d3551def05527692177806fb48317b) |
 
 Project status tracks the initial implementation stage: `Completed` marks finished initial
 implementation work; `In-progress` marks work underway. Reusable foundations can develop beyond
@@ -46,6 +46,7 @@ import VQO
 import HeisenbergLogic
 import VyZX
 import ViCAR
+import TensorLean
 ```
 
 Start with [teleportation](SQIR/Examples/Teleport.lean) or
