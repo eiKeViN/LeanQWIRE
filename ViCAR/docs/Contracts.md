@@ -172,7 +172,8 @@ The [foliation contract](contracts/Foliation.md) covers typed expressions, weak/
 layers, syntactic identity trimming and retained elaborated metadata.
 The [monoidal contract](contracts/Monoidal.md) covers native coherence and raw
 consumer normalization, including explicit tensor choice and structural transports.
-Editor visualization remains a later package. The ZX source adapter distinguishes exact amplitudes from
+The [display contract](contracts/Display.md) covers live Infoview diagrams, selection,
+wire conventions and presentation limits. The ZX source adapter distinguishes exact amplitudes from
 equivalence up to a nonzero scalar. The Cat source relation is
 existence of a natural isomorphism, rather than equality of functors.
 

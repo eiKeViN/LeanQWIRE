@@ -13,6 +13,7 @@ source modules are actually loaded and selected by the axiom audit. For commands
 
 | Tools (relative to `scripts/`) | Usage and contracts |
 | --- | --- |
+| `vicar/ExportDisplayFixtures.lean`, `vicar/check_editor.py` | [Typed diagram outputs and real Infoview acceptance](../ViCAR/docs/Validation.md#diagram-extraction-and-frontend); editor automation requires Playwright, Chromium and code-server with the official Lean extension |
 | `vyzx/Export.lean`, `vyzx/check_semantics.py` | [Actual ZX diagram matrices](../VyZX/docs/Validation.md#independent-actual-output-matrix-checks) |
 | `qwire/ExportFixtures.lean`, `qwire/check_qasm.py` | [QWIRE export](../QWIRE/docs/Validation.md); requires Qiskit/NumPy |
 | `sqir/ExportDecompositionFixtures.lean`, `sqir/check_decompositions.py` | [Native decompositions](../SQIR/docs/Validation.md) |
@@ -37,6 +38,7 @@ source modules are actually loaded and selected by the axiom audit. For commands
 and QASM validation live in `shor/native.py` and `shor/qasm.py`, shared by its checker and backend.
 Keep shared simulation support outside command entry points.
 
-Other Python tools use the standard library. Independent execution checks supplement Lean proofs;
+Other Python tools use the standard library apart from the optional editor driver above.
+Independent execution checks supplement Lean proofs;
 backend/randomness/parser assumptions and experiment-mode guarantees remain explicit.
 Preserve the numerical budgets and external-execution boundaries stated in the component guides.

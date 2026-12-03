@@ -34,7 +34,7 @@ These are distinct scopes; main does not contain the extension's MonoidalCoheren
 | ViCaR/MonoidalCoherence/MCautomation | Tactic/Diagram/*; Tactic/Foliation.lean; Tactic/Monoidal.lean; Models/ZX/Coherence.lean | [Monoidal consumers](contracts/Monoidal.md) | Shared typed foliation precedes native Mathlib monoidal/nf; exact raw relation reflection and proved concrete ZX structural aliases. Mathematical coherence, actual recognition and source reflexive-list tactic behavior remain distinct. |
 | ViCaR/MonoidalCoherence/MCTheory | Classes/Functor/Curried.lean; native Discrete.discreteCategory/hom_eq and Groupoid; existing IsoData/IsoLaws families | [Auxiliary reuse](contracts/Monoidal.md#source-adaptation-and-native-reuse) | Uncurrying preserves lawless indices and needs only target laws; with lawful indices, full comparison to native Functor.uncurry is proved. No parallel groupoid hierarchy. |
 | ViCaR/MonoidalCoherence/UIP_facts, CatCategory | Native equality/proof irrelevance; Classes/Functor/{Category,Quotient,Native}.lean; Models/Cat.lean | [Source adaptation](contracts/Monoidal.md#source-adaptation-and-native-reuse) | Derived cast/UIP bookkeeping replaced by existing Lean transports; C1/C2 comparison interfaces reused without a new axiom or duplicate Cat model. |
-| VizCaR parsing, layouts, rendering and editor integration | C7, pending | [Scope](Contracts.md#scope-and-source-interpretation) | Elaborated Lean structures and actual goal updates |
+| VizCaR src/extension.ts; src/parsing/*; src/rendering/*; src/webview/*: equation discovery, diagram trees, layout and editor integration | Display/*; widget/*; pinned ProofWidgets panel/RPC infrastructure | [Live display](contracts/Display.md) | Typed Lean metadata replaces parsing pretty-printed Coq terms; live Infoview contexts replace the Coq goal callback. Both equation sides, structural wires and opaque boxes are retained; expression selection and concrete ZX wire expansion are Lean extensions. |
 
 The Mathlib-study extensions develop the foundation beyond this source ledger:
 `Classes/Monoidal/Coherence.lean` reflects pure structural coherence;
@@ -42,7 +42,7 @@ The Mathlib-study extensions develop the foundation beyond this source ledger:
 `Classes/Category/Paths.lean` and `Models/Setoids/PathLimits.lean` connect lawless
 raw diagrams to native free-diagram universal properties. The foliation package adds shared elaborated-expression metadata and proof-producing
 layer transformations. Native monoidal consumer automation reuses those layers and
-existing coherence; editor display remains a separate responsibility.
+existing coherence; editor display consumes metadata through its own presentation protocol.
 
 The source's commented experiments and feature/rig-category are outside this scope.
 The older monoidal-coherence branch's extra braided-coherence experiments and TensorRocq

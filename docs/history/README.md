@@ -3,6 +3,9 @@
 Completed work-package reviews and validation records. Consult these for provenance or
 regression investigation; use the component guides for current contracts and commands.
 
+- For typed live Infoview diagrams, actual editor interaction and rendering checks,
+  read [ViCAR C7 acceptance](2026-12-02-ViCAR-C7.md).
+
 - For selected raw/native monoidal consumer automation and source-coherence reuse,
   read [ViCAR C6 acceptance](2026-12-02-ViCAR-C6.md).
 

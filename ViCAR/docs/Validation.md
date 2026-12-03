@@ -74,4 +74,67 @@ interchange, normal-form continuation and goal isolation. Guarded negative clien
 reject unavailable laws, distinct atoms, wrong permutations and scalar mismatches.
 The same suite checks uncurrying with genuinely lawless indices. See the
 [monoidal contract](contracts/Monoidal.md) for the recognition/transport boundary.
-Editor display remains a separate pending procedure.
+
+## Diagram extraction and frontend
+
+```sh
+lake build +Tests.ViCAR.Display +Tests.ViCAR.DisplayExamples
+npm --prefix ViCAR/widget ci
+npm --prefix ViCAR/widget run typecheck
+npm --prefix ViCAR/widget test
+npm --prefix ViCAR/widget run build:check
+```
+
+The Lean clients inspect actual elaborated morphisms and their typed endpoints.
+The frontend checks independently exercise connectivity, tensor order, unequal
+braiding blocks, scalar/empty boundaries, bounded layout and superseded requests.
+`build:check` compares the checked-in widget module with a fresh in-memory build
+without replacing it. After editing frontend sources, run
+`npm --prefix ViCAR/widget run build`, then repeat these checks and rebuild Lean.
+Ordinary Lean consumers do not need Node because the generated module is committed.
+
+Feed actual Lean extraction results into the independent layout expectations:
+
+```sh
+lake env lean scripts/vicar/ExportDisplayFixtures.lean > /tmp/vicar-display.json
+VICAR_DISPLAY_FIXTURES=/tmp/vicar-display.json npm --prefix ViCAR/widget test
+```
+
+Without that environment variable, `npm test` explicitly skips the cross-language
+fixture check. The exporter and consumer together check opaque rectangular arrows,
+ordered composition/tensor branches, unequal braidings, empty identities, symbolic
+registers, large-register collapse and nullary scalars.
+
+Use Node 24 with the committed npm lockfile. The frontend imports React and Infoview
+from the editor at runtime; its build-time interface version matches the pinned
+ProofWidgets dependency. The [display contract](contracts/Display.md) explains the
+expression/port protocol and rendering limits.
+
+## Live editor acceptance
+
+Open [DisplayExamples.lean](../../Tests/ViCAR/DisplayExamples.lean) with the official
+Lean extension and Infoview. Check the native example before and after its rewrite,
+pause the panel while moving between those positions, then resume it. Shift-click
+`f` in the goal to inspect the selected morphism. Check the Types crossing, actual
+ZX crossing with unequal blocks, symbolic register bundles and zero-wire scalar.
+Both sides must update from their actual goal state, and unsupported selections
+must not be presented as a proved equality.
+
+The automated editor procedure uses a local code-server with the official Lean
+extension, Chromium and Python Playwright. It drives the actual Infoview rather
+than a simulated panel. With those tools already installed:
+
+```sh
+python scripts/vicar/check_editor.py \
+  --code-server /path/to/code-server \
+  --browser /path/to/chromium \
+  --extensions-dir /path/to/extensions \
+  --report /tmp/vicar-editor.json --screenshots
+```
+
+The caller's Elan/PATH selects the project toolchain. The driver uses a temporary
+editor profile and isolated workspace, opens the actual project file by absolute
+path, and defaults to four language-server threads. It changes no source files
+and writes its JSON report, server log and
+optional screenshots beside the report path. [Historical acceptance](../../docs/history/README.md)
+records tested versions, outcomes and evidence limitations.

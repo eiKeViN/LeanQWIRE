@@ -125,6 +125,10 @@ itself. Documentation-only changes, other branch pushes, pull-request events and
 do not trigger it. The workflow owns the exact path filters; extend them when CI starts consuming
 new kinds of build or verification inputs. Changes to code and documentation together still run CI.
 
+The diagram frontend is also a build input: `ViCAR/widget/**` changes trigger the
+workflow. Its Node checks typecheck, exercise layout/request handling and compare
+the checked-in widget bundle with its source before the Lean build.
+
 Local validation remains the responsibility of branch and pull-request authors. Before resuming
 an existing branch, synchronize its workflow with current `main`: GitHub uses the workflow at
 the event's commit/ref, so an older branch can retain the old triggers.

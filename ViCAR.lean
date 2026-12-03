@@ -29,6 +29,7 @@ public import ViCAR.Models.MatrixProjective
 public import ViCAR.Models.ZX
 public import ViCAR.Diagram
 public import ViCAR.Tactic
+public import ViCAR.Display
 
 /-!
 # ViCAR categorical interfaces
