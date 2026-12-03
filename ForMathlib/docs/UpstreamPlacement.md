@@ -7,6 +7,7 @@ and update the relevant record for each demonstrated gap. Staging paths are not 
 
 | Work area / searched paths | Reuse, gap, destination and consumer |
 | --- | --- |
+| **Sum equality over quotient classes** — Lean `Init/Core.lean`, Mathlib `Data/Sum/Basic`, `Data/Fintype/Sum` | The pinned derived sum equality transports positive component equality, blocking kernel reduction for non-definitional quotient equalities. `ForMathlib/Data/Sum/Basic.lean` supplies the named, explicitly selected `Sum.decidableEq` using constructor injectivity without equality transport. TensorLean finite presentations and independent tagged-quotient consumers exercise it. |
 | **Finite partial-bijection search** — Mathlib `Basic/PEquiv`, `Data/Fintype/{Basic,EquivFin,Perm}`, `Logic/Embedding/Basic` | Native `PEquiv` already stores mutually inverse optional maps, its inclusion order and total equivalence adapter. Missing consistent insertion and checked constructive totalization are in `ForMathlib/Basic/PEquiv.lean`, namespace `PEquiv`; consumed by TensorLean comparison/matching and independent partial-map examples. |
 | **Finite generated equivalence relations** — Mathlib `Logic/Relation`, `Order/Setoid/Basic`, `Data/Fintype/{Basic,Quotient,Pi}` | Reuse `Relation.EqvGen.setoid`, native `Setoid.liftEquiv`, quotients and finite sums. No executable finite-pair class merge or cached generated-relation decider was found. / `ForMathlib/Order/Setoid/FiniteGenerated{,Decidable}.lean`, namespace `Setoid.FiniteGenerated`; used by TensorLean vertex gluing and independent finite quotient consumers. |
 | **Matrix and channel basics** — Mathlib → LinearAlgebra → Matrix; LinearAlgebra → UnitaryGroup; Data → Fintype | Reuse genuine finite-index matrices, matrix operations, trace, basis entries, finite products and unitary groups. Reuse the existing operations; relational entry-support is handled in the additional search below. / Existing imports; additions stay below their matching Mathlib paths. |
@@ -28,6 +29,23 @@ and update the relevant record for each demonstrated gap. Staging paths are not 
 | **Shor mathematical consumer bridges (2026-11-22)** — Coprime decomposition/half lcm: Mathlib `Data/Nat/Factorization/{Basic,PrimePow}`, `Data/Nat/Prime`, `Data/ZMod/Basic` | Reuse minFac, ordProj/ordCompl, factorization multiplication/lcm and divisibility comparisons. Missing source-shaped prime-power splits and lower-depth divisibility into lcm/2 go in `ForMathlib/Data/Nat/Factorization/{CoprimeSplit,HalfLCM}.lean`, namespace Nat. |
 | **Shor mathematical consumer bridges (2026-11-22)** — Two-adic order counting: Mathlib `GroupTheory/{FiniteAbelian,PGroup,Sylow,SpecificGroups/Cyclic,OrderOfElement,Coset/Card}`, `RingTheory/ZMod/UnitsCyclic`, `NumberTheory/Padics/PadicVal/Basic` | Reuse cyclic power-kernel cardinality, odd-prime-power unit cyclicity, order divisibility and multiplicity. Missing half-power kernel/valuation-stratum counting goes in `ForMathlib/GroupTheory/SpecificGroups/Cyclic/OrderValuation.lean`; its unit specialization goes in `ForMathlib/RingTheory/ZMod/OrderValuation.lean`. CRT transfer into the source base interval remains [SQIR/Shor/Reduction/Counting](../../SQIR/Shor/Reduction/Counting.lean). |
 
+
+## Kernel-computable sum equality
+
+The pinned Lean core derives `DecidableEq` for `Sum`. In a positive same-constructor case,
+its decision transports along component equality. A generated quotient can identify two
+different representatives, so that equality is proved but not definitional: the transport
+then blocks kernel reduction of the sum decision. Compiled execution erases the proof and
+does not expose the obstruction. Native product equality already uses direct decisions.
+No alternative sum decision avoiding this transport was found in the inspected native paths.
+
+[Data/Sum/Basic.lean](../Data/Sum/Basic.lean) provides a named decision procedure on native
+sums, using `decidable_of_iff` and constructor injectivity. It installs no global competing
+instance. Callers explicitly choose it where kernel computation of component equality matters.
+[Independent consumers](../../Tests/ForMathlib/Sum.lean) decide both tags, mismatched tags,
+nested sums and list deduplication over identified quotient representatives. TensorLean uses
+the same choice in finite-presentation constructors; no component representation is imported
+by this general mathematical utility.
 
 ## Compatible partial equivalences
 

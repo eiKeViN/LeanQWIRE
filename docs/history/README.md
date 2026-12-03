@@ -4,6 +4,9 @@ Dated implementation plans, completed work-package reviews and validation record
 Consult these for provenance or regression investigation; use the component guides for
 current contracts and commands.
 
+- For typed APROPs, supported graph/tensor agreement, source permutations and certified
+  partial reconstruction, read [TensorLean T5 acceptance](2026-12-03-TensorLean-T5.md).
+
 - For checked graph comparison, delayed label obligations, certified incidence matching
   and early search scale evidence, read [TensorLean T4 acceptance](2026-12-03-TensorLean-T4.md).
 

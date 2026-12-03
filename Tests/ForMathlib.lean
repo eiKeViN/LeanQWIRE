@@ -13,3 +13,4 @@ public import Tests.ForMathlib.Matrix
 public import Tests.ForMathlib.MatrixFiniteSupport
 public import Tests.ForMathlib.FiniteGenerated
 public import Tests.ForMathlib.PEquiv
+public import Tests.ForMathlib.Sum

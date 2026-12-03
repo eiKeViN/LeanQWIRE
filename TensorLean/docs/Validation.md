@@ -7,7 +7,7 @@ lake build TensorLean
 lake build +Tests.TensorLean
 ```
 
-The first command checks public implementations. The second checks the tensor/expression/graph
+The first command checks public implementations. The second checks tensor/expression/graph/APROP
 regressions and independent public consumers indexed in
 [Coverage](../../Tests/TensorLean/docs/Coverage.md). Those examples discriminate support from
 the full carrier, raw multiplicity from no-duplicates sums, empty scopes from empty domains,
@@ -57,3 +57,20 @@ an ambiguous bounded negative demonstrate why rejection is conservative.
 These are execution measurements with existing imports, separate from elaboration, kernel
 checking, cold builds, peak memory and any completeness claim. The
 [comparison contract](contracts/Comparison.md) explains the meaning of each accepted result.
+
+## Checked reconstruction workloads
+
+```sh
+lake env lean --run scripts/tensorlean/BenchmarkReconstruction.lean
+```
+
+The public-import script exercises actual term-to-graph construction and graph-to-term
+extraction on serial, parallel, mixed-arity and wire-permutation cases. It times graph
+construction, raw candidate generation and checked reconstruction separately; checked
+reconstruction includes candidate generation and the full final isomorphism check. Expected
+successes and conservative failures are asserted before CSV output, including a raw candidate
+that loses a closed component and must be rejected by the checker.
+
+These are execution measurements with existing imports, distinct from elaboration and kernel
+checking. The [APROP contract](contracts/AProp.md) states the supported reconstruction fragment
+and the universal correctness guarantee for accepted results.
