@@ -4,6 +4,10 @@
 transitive axiom dependencies of their imported project and staging declarations.
 Only `propext`, `Classical.choice` and `Quot.sound` are allowed.
 
+Dependency collection shares Lean's native traversal cache across the selected declarations,
+so shared private proof dependencies are traversed once. Module selection and rejection of
+unexpected axioms use the same rules for the build audit and the fresh coverage reporter.
+
 The registered library roots in `lakefile.toml` determine audit selection. The shared
 source parser and [audit generator](../../scripts/sync_project_audit.py) derive
 `AuditScope.lean` and the generated import region in `Axioms.lean`. Implementation facades

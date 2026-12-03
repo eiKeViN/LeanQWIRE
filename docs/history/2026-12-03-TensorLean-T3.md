@@ -51,6 +51,16 @@ cached executable instance and native sums compose without relying on identical 
 data. The public graph consumer suite exercises the resulting composition and contraction
 theorems, including repeated interfaces.
 
+The final fresh-coverage run also exposed repeated dependency traversal in the existing
+audit: calling native `collectAxioms` separately discarded its traversal cache between
+declarations. The audit now follows Lean's own export loop, sharing one native cache across
+the same selected names. Imported cached entries, private-environment visibility and the
+allowed-axiom check are unchanged. A separate comparison matched the old and shared results
+for all 767 TensorLean declarations. External temporary modules also called the actual
+modified audit: an ordinary theorem was accepted, and a forbidden axiom was rejected with
+the expected `Unexpected axiom` error. The legacy coverage reporter retains its full import
+view, including private test modules.
+
 Some larger quotient-indexed numerical state sums do not reduce directly with kernel
 `decide`, because the native finite-function enumeration retains dependent proof casts.
 Those consumers use the universal interpretation theorem and the existing raw tensor
