@@ -127,5 +127,9 @@ avoid repeating table construction.
 Full default `lake build` passed with 10,174 jobs. Its transitive audit checked 27,798 imported
 project declarations, allowing only `propext`, `Classical.choice` and `Quot.sound`.
 The public component and 40 new consumers compiled; the retained 99-row executable workload
-passed. Generated wiring and whitespace checks passed. Fresh source coverage and the final
-project Python regressions are running; their results will be recorded before review readiness.
+passed. Generated wiring, local documentation paths/anchors and whitespace checks passed.
+The fresh reporter loaded and selected all 1,007 discovered project source modules; all
+22 project Python regressions passed. Procedures remain in
+[component validation](../../TensorLean/docs/Validation.md) and
+[whole-project validation](../Validation.md). No proof holes, new axioms, native proof
+checking or raised resource budgets were introduced.
