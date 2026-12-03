@@ -143,8 +143,13 @@ finite graph carriers, including quotients, without an implicit name-selection o
 
 ## Validation and current scope
 
+[Checked comparison and matching](contracts/Comparison.md) owns the T4 candidate certificates,
+label obligations, bounded executable searches and incidence-embedding contract. Acceptance
+gives checked graph structure and the explicitly discharged label relation. Matching supplies
+data for later context reconstruction; it does not by itself justify a rewrite.
+
 These contracts describe Lean definitions and universal theorems. The discriminating public
 consumers are indexed in [regression coverage](../../Tests/TensorLean/docs/Coverage.md).
 [Validation](Validation.md) gives focused and whole-project procedures.
-Checked hypergraph matching, abstract rule theories, diagram rewriting tactics and full source examples
+Typed diagrams, checked context rewriting, abstract rule theories, tactics and full source examples
 are subsequent packages; current normalization does not establish those capabilities.

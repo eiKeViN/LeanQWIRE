@@ -34,4 +34,26 @@ The script constructs chains of vertex identifications, enumerates their native 
 with recursive or cached finite-relation decisions, asserts one resulting class and prints
 CSV timing in milliseconds. The cached path also exercises larger chains. This measures
 quotient enumeration, separately from elaboration and kernel checking; it does not benchmark
-the graph matching engine planned for T4. Timings depend on the host and concurrent work.
+the graph comparison and matching workloads below. Timings depend on the host and concurrent work.
+
+## Checked comparison and matching workloads
+
+```sh
+lake env lean --run scripts/tensorlean/BenchmarkComparison.lean
+```
+
+The public-import script generates renamed directed chains, parallel and scalar edges,
+isolated vertices, ordered-port and label negatives, changed multiplicities, an actual
+quotient-based closed loop and internal subgraph matches. Each row asserts the expected
+acceptance and exhaustion result before printing CSV. Distinct-occurrence collection also
+checks the selected host edge identities.
+
+Supplied-map checks are timed separately from search. Search reports attempted edge pairings,
+completed-candidate checks and exhaustion. The supplied-map and bounded occurrence APIs do
+not return these counters, so those CSV counter fields are zero. A zero-millisecond timing
+means the operation is below timer resolution. A known isomorphic budget-exhausted case and
+an ambiguous bounded negative demonstrate why rejection is conservative.
+
+These are execution measurements with existing imports, separate from elaboration, kernel
+checking, cold builds, peak memory and any completeness claim. The
+[comparison contract](contracts/Comparison.md) explains the meaning of each accepted result.

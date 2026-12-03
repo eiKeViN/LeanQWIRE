@@ -12,3 +12,4 @@ public import Tests.ForMathlib.Paths
 public import Tests.ForMathlib.Matrix
 public import Tests.ForMathlib.MatrixFiniteSupport
 public import Tests.ForMathlib.FiniteGenerated
+public import Tests.ForMathlib.PEquiv

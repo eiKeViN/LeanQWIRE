@@ -45,3 +45,16 @@ factorization live in `ForMathlib` and import no component implementation.
 will remain separately importable when introduced. The current component keeps its selected
 enumeration semantics and expression representation here; its elementary mathematical
 infrastructure is supplied by the pinned Mathlib APIs.
+
+`Graph/Comparison/*` separates checked incidence certificates and delayed label obligations
+from the source-guided search. It reuses native `PEquiv` and its
+[consistent extension/totalization API](../../ForMathlib/Basic/PEquiv.lean). The search order,
+budget and statistics are explicit component data. Completed candidates pass the independent
+checker before becoming public witnesses. The high-level `Graph/Comparison.lean` facade
+adds exact and relation-valued comparisons and one-sided Boolean soundness.
+
+`Graph/Matching.lean` checks injective incidence embeddings without imposing host external
+boundary alignment. `Graph/Matching/Search.lean` reuses the same edge-search engine for
+first matches and bounded distinct placements. These modules retain the interface data
+needed by the later context-reconstruction package; they do not define its admissibility
+conditions. Current contracts are in [comparison and matching](contracts/Comparison.md).
