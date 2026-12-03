@@ -1,8 +1,9 @@
 # TensorLean contracts
 
 TensorLean supplies tensor operations, verified symbolic transformations, interpreted
-boundary hypergraphs and typed diagrams.
-The public entry point is `import TensorLean`; the source scope is recorded in
+boundary hypergraphs, typed diagrams, generated scalar theories and checked automation.
+The core public entry point is `import TensorLean`; automation uses `import TensorLean.Tactic`.
+The source scope is recorded in
 [Source map](SourceMap.md).
 
 ## Scalars and domains
@@ -18,6 +19,8 @@ The scalar APIs reuse native additive monoids and semirings, with the requiremen
 on each theorem. Symbolic products use a commutative semiring. Scalar equality is Lean equality;
 a native quotient semiring can instantiate the same operations. No separate global scalar
 relation or competing domain instance is installed.
+The [abstract theory contract](contracts/Theory.md) describes native polynomial scalars,
+generated congruences and models with supplied non-exact coefficient relations.
 
 ## Tensor operations
 
@@ -81,8 +84,11 @@ raw domain. `contractBoundLeft`/`contractBoundRight` supply capture-free substit
 newest-bound delta constraint. `simplifySupported` also recognizes a head delta constraining
 the newest bound variable and removes that binder recursively. `eval_simplifySupported`
 proves its correctness for well-formed domains and supported surrounding valuations.
-Discovery/reordering of constraints at arbitrary positions in a flat factor list is a later
-automation responsibility, rather than a guarantee of this local simplifier.
+[`Expr.simplifyConstraints`](../Expr/Constraints.lean) adds constraint discovery at arbitrary
+factor positions and in either delta orientation. It contracts exposed binders from the
+inside outward; an unconstrained inner binder can still obstruct an outer contraction.
+The [automation contract](contracts/Automation.md#expression-constraints) owns this pipeline
+and its tactic interface.
 
 Delta elimination requires a well-formed domain and membership of the substituted value.
 A reflexive delta under a sum still contributes the raw enumeration length; eliminating
@@ -141,7 +147,7 @@ retaining isolated and closed components as summation binders. `toExprVia` accep
 vertex and edge equivalences with `Fin` carriers, extending the same proved bridge to arbitrary
 finite graph carriers, including quotients, without an implicit name-selection operation.
 
-## Validation and current scope
+## Detailed contracts and validation
 
 [Typed diagrams and checked reconstruction](contracts/AProp.md) owns the APROP syntax,
 direct and graph interpretations, source-order permutations and graph-to-term interfaces.
@@ -160,8 +166,17 @@ decomposition certifies the entire host and the requested occurrence. A proved l
 then preserves supported semantics under well-formedness; arbitrary generator-label relations
 can be discharged separately from structural checking.
 
+[Abstract scalar theories](contracts/Theory.md) owns signature rules, the generated
+scalar-entry relation, its quotient model and sound concrete instantiation. This relation
+is distinct from literal syntax, graph isomorphism and equality in an arbitrary concrete model.
+
+[Checked automation and reflective clients](contracts/Automation.md) owns opaque-atom
+reification, structural solving, cleanup, rule direction/side/occurrence control and generic
+client transfer. Native computation proposes data; independent kernel checks and proved
+semantic bridges justify accepted results. Generic client rules use the client's own
+congruence, without assuming that relation implies exact tensor equality.
+
 These contracts describe Lean definitions and universal theorems. The discriminating public
 consumers are indexed in [regression coverage](../../Tests/TensorLean/docs/Coverage.md).
 [Validation](Validation.md) gives focused and whole-project procedures.
-Abstract rule theories, tactics and full source examples
-are subsequent packages; current normalization does not establish those capabilities.
+The full source example families and concrete VyZX adapter remain the T9 scope in the plan.

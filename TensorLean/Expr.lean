@@ -8,6 +8,7 @@ public import TensorLean.Expr.Syntax
 public import TensorLean.Expr.Eval
 public import TensorLean.Expr.Normalize
 public import TensorLean.Expr.Delta
+public import TensorLean.Expr.Constraints
 public import TensorLean.Expr.Tensor
 
 /-!

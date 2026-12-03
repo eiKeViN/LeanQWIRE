@@ -145,10 +145,11 @@ rule and concludes direct supported equality of the original and returned terms.
 `WellFormed` premise discharges the T5 graph/direct bridges as well as graph gluing.
 These semantic theorems themselves require no decidable equality on generator labels.
 
-Structural graph equivalence, label relations, direct tensor equality and the later generated
-free-theory congruence remain distinct. T7 owns abstract rule theories and sound instantiation;
-T8 owns quotation, tactic control and generic adapters. Current checked execution does not
-prove or discover an arbitrary rule merely by finding its graph occurrence.
+Structural graph equivalence, label relations, direct tensor equality and the
+[generated scalar-theory relation](Theory.md) remain distinct. The theory's quotient model
+transports abstract rules through these same checked rewrite certificates.
+[Automation and reflective adapters](Automation.md) add quotation and tactic control while
+retaining the caller's chosen relation. Finding a graph occurrence does not prove its local rule.
 
 The public [rewriting consumers](../../../Tests/TensorLean/Rewriting.lean) exercise these
 interfaces and their failure distinctions. Universal guarantees come from the linked Lean

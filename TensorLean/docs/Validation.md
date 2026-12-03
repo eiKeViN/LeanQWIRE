@@ -4,23 +4,75 @@ Run commands from the repository root with the pinned toolchain and dependencies
 
 ```sh
 lake build TensorLean
-lake build +Tests.TensorLean
+lake build +TensorLean.Tactic +Tests.TensorLean
 ```
 
-The first command checks public implementations. The second checks tensor/expression/graph/APROP
-regressions and independent public consumers indexed in
+The first command checks the semantic core, generated theories and generic adapter exports.
+The second checks the separate automation import and the public consumers indexed in
 [Coverage](../../Tests/TensorLean/docs/Coverage.md). Those examples discriminate support from
 the full carrier, raw multiplicity from no-duplicates sums, empty scopes from empty domains,
-and structural transformations from changes to tensor values.
+structural transformations from changes to tensor values, scalar-theory consequences from
+graph isomorphism, and client relations from exact tensor equality.
 
 Universal semantic preservation is established by the Lean theorems described in
 [Contracts](Contracts.md). Finite regression examples exercise consumers and edge cases;
-they do not replace those theorems. These layers introduce no external executable checker.
+they do not replace those theorems. Native tactic computation proposes finite data; accepted
+proofs use the kernel-checked interfaces described in [automation](contracts/Automation.md).
 
 Changes to library roots or regression facades require the existing generated audit wiring.
 For final whole-project builds, axiom/coverage checks and Python regressions follow
 [Whole-project validation](../../docs/Validation.md). Dated acceptance evidence belongs in
 the repository's history directory.
+
+## Theory and automation consumers
+
+The [coverage index](../../Tests/TensorLean/docs/Coverage.md) identifies the relevant focused
+module for scalar theories, abstract models, structural tactics, rule rewriting, expression
+constraints and generic clients. Build a selected module with `lake build +<Module>` when
+developing that behavior; the aggregate commands above remain the component check.
+
+Theory regressions exercise abstract consequences before choosing concrete entries, then
+instantiate them in exact and quotient-valued models. Independent consumers distinguish a
+valid scalar-theory equation from graph isomorphism. Automation consumers include deliberate
+failure cases, real/complex labels and explicit forged-map payloads; failure to find a graph
+certificate is not evidence of inequivalence.
+
+Graph-based tactic proofs use the duplicate-free premise of the graph/direct interpretation bridge.
+Expression constraint cleanup additionally requires support for the surrounding valuation.
+The generic-client suite exercises the client's actual chosen relation, including rules
+that do not imply exact tensor equality. These premises are part of the corresponding
+universal theorems, rather than numeric tolerances or unverified assumptions of the test runner.
+
+## Automation phase measurements
+
+After building the public automation import, run:
+
+```sh
+lake env lean scripts/tensorlean/BenchmarkAutomation.lean
+```
+
+This module executes its measurement commands during elaboration; it is not a `--run`
+entry point. Parallel opaque-box families exercise structural units and local rule removal;
+changed-label and retained-loop negatives exercise rejection. Expected acceptance or rejection
+is checked before a workload is counted as successful.
+
+| CSV phase | Measured work |
+| --- | --- |
+| `native_search` | Candidate generation, including graph construction and the native path's own checks. |
+| `certificate_kernel` | Actual `Kernel.Environment.addDeclCore` admission of a closed ordinary decision proof for the supplied-map check; constructing that proof is outside this timer. |
+| `tactic_elaboration` | Whole tactic proof elaboration, including repeated native search, proof generation and synchronous auxiliary-certificate checking. |
+| `outer_kernel` | Additional admission of the resulting closed theorem, using auxiliary declarations already checked during elaboration. This is not the tactic's total kernel cost. |
+
+Kernel admissions use a temporary environment and do not install benchmark declarations in
+the project. No phase is inferred by subtracting other rows; the timings are not additive.
+Negative rows establish rejection of a supplied structural check, without a successful
+semantic-proof row or a claim of inequivalence.
+
+The benchmark uses existing imports and caches. Its results do not measure a cold build,
+peak memory, complete equation solving or semantic equality by matrix-entry enumeration.
+Retain the actual rows, host conditions and validated expectations in dated acceptance evidence.
+The [automation contract](contracts/Automation.md) owns the proof-generation trust boundary;
+the source search's occurrence ordering and bounds remain conservative operational choices.
 
 ## Finite gluing performance
 
