@@ -14,3 +14,5 @@ public import TensorLean.Graph.CompositionSemantics
 public import TensorLean.Graph.Primitives
 public import TensorLean.Graph.Expr
 public import TensorLean.Graph.Relations
+public import TensorLean.Graph.Comparison
+public import TensorLean.Graph.Matching.Search

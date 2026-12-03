@@ -4,6 +4,9 @@ Dated implementation plans, completed work-package reviews and validation record
 Consult these for provenance or regression investigation; use the component guides for
 current contracts and commands.
 
+- For checked graph comparison, delayed label obligations, certified incidence matching
+  and early search scale evidence, read [TensorLean T4 acceptance](2026-12-03-TensorLean-T4.md).
+
 - For boundary hypergraphs, finite quotient gluing, raw expression interpretation and
   executable quotient performance, read [TensorLean T3 acceptance](2026-12-03-TensorLean-T3.md).
 

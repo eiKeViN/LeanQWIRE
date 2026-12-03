@@ -7,6 +7,7 @@ and update the relevant record for each demonstrated gap. Staging paths are not 
 
 | Work area / searched paths | Reuse, gap, destination and consumer |
 | --- | --- |
+| **Finite partial-bijection search** — Mathlib `Basic/PEquiv`, `Data/Fintype/{Basic,EquivFin,Perm}`, `Logic/Embedding/Basic` | Native `PEquiv` already stores mutually inverse optional maps, its inclusion order and total equivalence adapter. Missing consistent insertion and checked constructive totalization are in `ForMathlib/Basic/PEquiv.lean`, namespace `PEquiv`; consumed by TensorLean comparison/matching and independent partial-map examples. |
 | **Finite generated equivalence relations** — Mathlib `Logic/Relation`, `Order/Setoid/Basic`, `Data/Fintype/{Basic,Quotient,Pi}` | Reuse `Relation.EqvGen.setoid`, native `Setoid.liftEquiv`, quotients and finite sums. No executable finite-pair class merge or cached generated-relation decider was found. / `ForMathlib/Order/Setoid/FiniteGenerated{,Decidable}.lean`, namespace `Setoid.FiniteGenerated`; used by TensorLean vertex gluing and independent finite quotient consumers. |
 | **Matrix and channel basics** — Mathlib → LinearAlgebra → Matrix; LinearAlgebra → UnitaryGroup; Data → Fintype | Reuse genuine finite-index matrices, matrix operations, trace, basis entries, finite products and unitary groups. Reuse the existing operations; relational entry-support is handled in the additional search below. / Existing imports; additions stay below their matching Mathlib paths. |
 | **Support and channel foundations** — Mathlib → Data → Matrix → Basic/Basis/Diagonal; LinearAlgebra → Matrix → IsDiag/Block | Matrix units, pointwise arithmetic and diagonal predicates exist. A general binary relation of allowed entries, with weakening/addition/scaling/submatrix and unit/product/adjoint lemmas, was not found in these modules. This has no quantum-specific dependency. / `ForMathlib/Data/Matrix/Support.lean`, namespace `Matrix`; consumed by mixed classical/quantum support soundness. |
@@ -27,6 +28,26 @@ and update the relevant record for each demonstrated gap. Staging paths are not 
 | **Shor mathematical consumer bridges (2026-11-22)** — Coprime decomposition/half lcm: Mathlib `Data/Nat/Factorization/{Basic,PrimePow}`, `Data/Nat/Prime`, `Data/ZMod/Basic` | Reuse minFac, ordProj/ordCompl, factorization multiplication/lcm and divisibility comparisons. Missing source-shaped prime-power splits and lower-depth divisibility into lcm/2 go in `ForMathlib/Data/Nat/Factorization/{CoprimeSplit,HalfLCM}.lean`, namespace Nat. |
 | **Shor mathematical consumer bridges (2026-11-22)** — Two-adic order counting: Mathlib `GroupTheory/{FiniteAbelian,PGroup,Sylow,SpecificGroups/Cyclic,OrderOfElement,Coset/Card}`, `RingTheory/ZMod/UnitsCyclic`, `NumberTheory/Padics/PadicVal/Basic` | Reuse cyclic power-kernel cardinality, odd-prime-power unit cyclicity, order divisibility and multiplicity. Missing half-power kernel/valuation-stratum counting goes in `ForMathlib/GroupTheory/SpecificGroups/Cyclic/OrderValuation.lean`; its unit specialization goes in `ForMathlib/RingTheory/ZMod/OrderValuation.lean`. CRT transfer into the source base interval remains [SQIR/Shor/Reduction/Counting](../../SQIR/Shor/Reduction/Counting.lean). |
 
+
+## Compatible partial equivalences
+
+The pinned native `Mathlib/Basic/PEquiv.lean` supplies optional forward/inverse maps with an
+exact inverse law, empty/singleton maps, composition, the inclusion order, injectivity facts
+and `Equiv.toPEquiv`. `Mathlib/Data/PEquiv.lean` is a deprecated facade. The inspected native
+API does not supply consistent pair insertion or constructive checked promotion of a supplied
+partial bijection to a total embedding/equivalence.
+
+[Basic/PEquiv.lean](../Basic/PEquiv.lean) adds these operations on the native structure.
+An existing identical pair is accepted; overwrites and target collisions are rejected.
+Successful finite insertion preserves the original partial map and every requested pair.
+Totalization uses `Option.get` and the stored inverse, without choosing new inverse data.
+An embedding only requires forward totality; an equivalence also requires reverse totality.
+These are general partial-bijection facts, independent of graph labels, incidence or search.
+
+[Independent consumers](../../Tests/ForMathlib/PEquiv.lean) distinguish repeated constraints
+from conflicting ones, forward totality from bijectivity and empty-source from empty-target
+cases. TensorLean retains candidate traversal order, incidence checks and graph search in
+the component. No second `Piso` representation is needed for the source's partial bijections.
 
 ## Finite generated equivalence relations
 
