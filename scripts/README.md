@@ -9,7 +9,9 @@ prerequisites, Python invocation and CI coverage.
 `sync_project_audit.py` derives audit selection and entry imports from those roots and the
 available facades. `check_audit_coverage.py` and `ReportAuditCoverage.lean` check that project
 source modules are actually loaded and selected by the axiom audit. For commands and scope, read
-[Whole-project validation](../docs/Validation.md).
+[Whole-project validation](../docs/Validation.md). `check_component.py` supplies the manual
+component build, regression and fresh scoped-audit entry; it shares the full checker rather
+than importing the full project audit.
 
 | Tools (relative to `scripts/`) | Usage and contracts |
 | --- | --- |
