@@ -17,3 +17,6 @@ public import TensorLean.Graph.Relations
 public import TensorLean.Graph.Comparison
 public import TensorLean.Graph.Matching.Search
 public import TensorLean.Graph.Presentation
+public import TensorLean.Graph.Context
+public import TensorLean.Graph.Rewrite.Decomposition
+public import TensorLean.Graph.Rewriting

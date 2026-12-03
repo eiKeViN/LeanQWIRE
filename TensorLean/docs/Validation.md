@@ -74,3 +74,23 @@ that loses a closed component and must be rejected by the checker.
 These are execution measurements with existing imports, distinct from elaboration and kernel
 checking. The [APROP contract](contracts/AProp.md) states the supported reconstruction fragment
 and the universal correctness guarantee for accepted results.
+
+## Context matching and checked rewriting workloads
+
+```sh
+lake env lean --run scripts/tensorlean/BenchmarkRewriting.lean
+```
+
+The public-import script separately measures incidence matching, supplied-occurrence context
+cutting and complete checking, high-level occurrence selection and replacement graph
+construction. Typed examples also measure context/result reconstruction and the full helper.
+Each row checks independent acceptance, graph cardinality or selected-edge expectations before
+printing CSV. The fixtures include the source crossing pattern, indexed serial families,
+distinct occurrences, bypass wires, a valid nonconvex cut, dangling rejection, shared
+boundaries and retained isolated/closed components.
+
+Automatic reconstruction can fail on compact contexts. A supplied context/result pair is
+also exercised through the same complete checker, preserving the closed component. Runtime
+measurements use existing imports and are separate from elaboration, kernel checking, cold
+builds and peak memory. [Rewriting contracts](contracts/Rewriting.md) state the independent
+certificates and the proved local rule needed for semantic replacement.

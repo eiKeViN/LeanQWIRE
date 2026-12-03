@@ -10,6 +10,7 @@
 | `Tests.TensorLean.Matching` | Internal non-induced embeddings, boundary images, selected-edge semantic preservation, rejected collapses/reused edges, delayed parameter labels, bounded distinct occurrences and search failures. |
 | `Tests.TensorLean.AProp` | Typed constructors, independently chosen generator arities, label relations, direct/graph supported agreement, source cyclic permutations and adjacent-swap order, malformed permutation lists, and raw-domain/support distinctions. |
 | `Tests.TensorLean.Reconstruction` | Actual serial/parallel/mixed graph extraction, arbitrary wire permutations, checked graph/tensor round trips, wrong candidate labels/wiring, closed components, repeated ports, cycles, traversal orders and fuel/budget failures. |
+| `Tests.TensorLean.Rewriting` | Cross-syntax checked rewriting with a proved Boolean involution, distinct occurrences and alignment rejection, predecessor/bypass surrounds, relation-labelled shapes, dangling rejection, valid nonconvex cuts, shared boundaries, isolates/closed classes, empty/scalar cases, sequential application and the domain premise of graph gluing. |
 
 The suites consume exported component APIs. Semantic preservation of arbitrary transformations
 is supplied by the implementation theorems in [Contracts](../../../TensorLean/docs/Contracts.md);

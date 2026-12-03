@@ -195,12 +195,11 @@ equality and traversal deduplication. Deeply nested quotient equality still perf
 table lookups. Small graph size alone therefore does not imply cheap reconstruction; the
 retained workloads measure this separately from search and from proof checking.
 
-The subsequent packages in the [implementation plan](../../../docs/history/2026-12-03-TensorLean-Plan.md)
-retain separate responsibilities:
+T6 [checked rewriting](Rewriting.md) supplies context decomposition, interface and dangling
+conditions, replacement and semantic preservation in a certified context. A checked term or
+subgraph occurrence alone does not provide those conditions. Later packages in the
+[implementation plan](../../../docs/history/2026-12-03-TensorLean-Plan.md) retain separate responsibilities:
 
-- T6 owns context decomposition, interface and dangling conditions, replacement, and semantic
-  preservation of rewriting in an independently reconstructed context. A checked term or
-  subgraph occurrence alone does not provide those conditions.
 - T7 owns abstract rule theories, generated diagram relations and sound concrete instantiation.
   The current structural `AProp.Related` is not that generated relation or a PROP quotient.
 - T8 owns reification/quotation, generic client adapters, equation solving, cleanup and rule
