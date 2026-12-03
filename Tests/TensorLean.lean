@@ -10,3 +10,5 @@ import Tests.TensorLean.Consumers
 import Tests.TensorLean.Graph
 import Tests.TensorLean.Comparison
 import Tests.TensorLean.Matching
+import Tests.TensorLean.AProp
+import Tests.TensorLean.Reconstruction

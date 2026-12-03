@@ -1,7 +1,7 @@
 # TensorLean contracts
 
-TensorLean supplies tensor operations, verified symbolic transformations and interpreted
-boundary hypergraphs.
+TensorLean supplies tensor operations, verified symbolic transformations, interpreted
+boundary hypergraphs and typed diagrams.
 The public entry point is `import TensorLean`; the source scope is recorded in
 [Source map](SourceMap.md).
 
@@ -143,6 +143,12 @@ finite graph carriers, including quotients, without an implicit name-selection o
 
 ## Validation and current scope
 
+[Typed diagrams and checked reconstruction](contracts/AProp.md) owns the APROP syntax,
+direct and graph interpretations, source-order permutations and graph-to-term interfaces.
+The universal interpretation bridge gives supported tensor equivalence on a duplicate-free
+domain. Successful reconstruction carries a complete graph isomorphism; candidate generation
+alone carries no preservation claim.
+
 [Checked comparison and matching](contracts/Comparison.md) owns the T4 candidate certificates,
 label obligations, bounded executable searches and incidence-embedding contract. Acceptance
 gives checked graph structure and the explicitly discharged label relation. Matching supplies
@@ -151,5 +157,5 @@ data for later context reconstruction; it does not by itself justify a rewrite.
 These contracts describe Lean definitions and universal theorems. The discriminating public
 consumers are indexed in [regression coverage](../../Tests/TensorLean/docs/Coverage.md).
 [Validation](Validation.md) gives focused and whole-project procedures.
-Typed diagrams, checked context rewriting, abstract rule theories, tactics and full source examples
+Checked context rewriting, abstract rule theories, tactics and full source examples
 are subsequent packages; current normalization does not establish those capabilities.

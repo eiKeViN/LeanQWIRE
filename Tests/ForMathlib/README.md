@@ -38,6 +38,8 @@ Additional suites also import no ViCAR implementations:
 - [PEquiv.lean](PEquiv.lean): consistent extension of native partial bijections, conflict
   rejection, preservation of old constraints and constructive totalization to embeddings
   or equivalences, including empty carriers.
+- [Sum.lean](Sum.lean): kernel-computable equality and deduplication of tagged, genuinely
+  equal quotient representatives, including both tags and nested sums; imports no TensorLean.
 
 For build, axiom-audit and source-coverage checks, read
 [Whole-project validation](../../docs/Validation.md). The

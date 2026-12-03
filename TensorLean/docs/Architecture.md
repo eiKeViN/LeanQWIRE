@@ -41,7 +41,7 @@ so this representation belongs in the component. It reuses native lists, finite 
 selection and graph operations remain here; generic quotient construction and assignment
 factorization live in `ForMathlib` and import no component implementation.
 
-`TensorLean.lean` exports the tensor, expression and graph APIs. Concrete diagram adapters
+`TensorLean.lean` exports the tensor, expression, graph and APROP APIs. Concrete diagram adapters
 will remain separately importable when introduced. The current component keeps its selected
 enumeration semantics and expression representation here; its elementary mathematical
 infrastructure is supplied by the pinned Mathlib APIs.
@@ -58,3 +58,32 @@ boundary alignment. `Graph/Matching/Search.lean` reuses the same edge-search eng
 first matches and bounded distinct placements. These modules retain the interface data
 needed by the later context-reconstruction package; they do not define its admissibility
 conditions. Current contracts are in [comparison and matching](contracts/Comparison.md).
+
+`Graph/Presentation.lean` packages an actual finite graph with computational carrier instances
+and explicit traversal lists. Primitive graphs use finite indices; stacking uses disjoint
+sums; composition uses the existing finite-generated quotient. Representative-image lists,
+with duplicate removal after gluing, supply executable traversal orders without choosing
+names for arbitrary quotient classes. These lists guide reconstruction and search; the final
+checker still checks the complete carriers.
+
+Presentation constructors explicitly select the staged
+[`Sum.decidableEq`](../../ForMathlib/Data/Sum/Basic.lean) for tagged quotient carriers.
+It preserves kernel computation when component equality identifies different representatives;
+the pinned derived core decision otherwise inserts a blocking equality transport. This is
+a local computational choice on native sums, with no competing global instance.
+
+`AProp/Syntax.lean` owns arity-indexed raw diagrams with freely labelled generators.
+`AProp/Semantics.lean` gives the direct tensor interpretation; `AProp/Graph.lean` gives the
+actual graph interpretation, and `AProp/GraphSemantics.lean` proves supported agreement.
+`AProp/Permutation.lean` certifies source output-order lists using the existing native
+partial-equivalence API. `AProp/Reconstruct.lean` performs greedy frontier extraction;
+`AProp/Checked.lean` independently certifies the result with T4 exact graph comparison.
+The [APROP contract](contracts/AProp.md) owns their guarantees and partial failure behavior.
+
+The pinned Mathlib `CategoryTheory/Monoidal/Free/Basic.lean` supplies coherence morphisms
+between parenthesizations of a generating type, rather than executable arbitrary-arity
+generators, symmetry and compact constructors. Its `CategoryTheory/Monoidal/Rigid/Basic.lean`
+supplies semantic duality interfaces. Neither directly supplies this raw source syntax or
+graph extraction algorithm, so those stay in TensorLean. The native finite-index, partial-map
+and quotient APIs already provide their mathematical infrastructure. No new foundation
+hierarchy is introduced by this layer.

@@ -1,11 +1,12 @@
 # TensorLean
 
-Selected finite-domain tensors, verified symbolic expressions and boundary hypergraphs, developing
-the Lean counterpart of TensorRocq within LeanQWIRE.
+Selected finite-domain tensors, verified symbolic expressions, boundary hypergraphs and typed
+diagrams, developing the Lean counterpart of TensorRocq within LeanQWIRE.
 
 The current work covers T1 tensor foundations, T2 expression transformations, T3 boundary
-hypergraphs and T4 checked graph comparison and matching. Typed diagrams, context rewriting,
-tactics and concrete VyZX integration are subsequent packages in the
+hypergraphs, T4 checked graph comparison/matching and T5 typed APROPs with certified partial
+graph-to-term reconstruction. Context rewriting, theories, tactics and concrete VyZX integration
+are subsequent packages in the
 [implementation plan](../docs/history/2026-12-03-TensorLean-Plan.md).
 
 The public entry is `import TensorLean`. Read [Contracts](docs/Contracts.md) for semantic

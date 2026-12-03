@@ -16,3 +16,4 @@ public import TensorLean.Graph.Expr
 public import TensorLean.Graph.Relations
 public import TensorLean.Graph.Comparison
 public import TensorLean.Graph.Matching.Search
+public import TensorLean.Graph.Presentation
