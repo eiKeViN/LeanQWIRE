@@ -1,16 +1,18 @@
-name: Lean
+name: "Lean: Full validation"
+run-name: "Validate ${{ inputs.component || 'all' }} @ ${{ github.ref_name }}"
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - '**/*.lean'
-      - '**/*.py'
-      - 'lean-toolchain'
-      - 'lakefile.toml'
-      - 'lake-manifest.json'
-      - 'ViCAR/widget/**'
-      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      component:
+        type: string
+        default: all
+
+permissions:
+  contents: read
+
+env:
+  VALIDATION_COMPONENT: ${{ inputs.component || 'all' }}
 
 jobs:
   build:
@@ -20,11 +22,13 @@ jobs:
       - name: Check generated audit wiring
         run: python -B -m scripts.sync_project_audit --check
       - uses: actions/setup-node@v4
+        if: env.VALIDATION_COMPONENT == 'all' || env.VALIDATION_COMPONENT == 'ViCAR'
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: ViCAR/widget/package-lock.json
       - name: Check diagram frontend and checked-in bundle
+        if: env.VALIDATION_COMPONENT == 'all' || env.VALIDATION_COMPONENT == 'ViCAR'
         working-directory: ViCAR/widget
         run: |
           npm ci
@@ -39,23 +43,33 @@ jobs:
       - name: Fetch Mathlib cache
         run: lake exe cache get
       - name: Check source-scale kernel certificates in sequence
+        if: env.VALIDATION_COMPONENT == 'all' || env.VALIDATION_COMPONENT == 'HeisenbergLogic'
         run: |
           lake build +HeisenbergLogic.Applications.SteaneQEC
           lake build +HeisenbergLogic.Applications.GraphBenchmarks
       - name: Build implementation and semantic regressions
+        if: env.VALIDATION_COMPONENT == 'all'
         run: lake build
+      - name: Build and audit component with its regressions
+        if: env.VALIDATION_COMPONENT != 'all'
+        run: python -B -m scripts.check_component "$VALIDATION_COMPONENT"
       - name: Check actual Lean diagram outputs
+        if: env.VALIDATION_COMPONENT == 'all' || env.VALIDATION_COMPONENT == 'ViCAR'
         run: |
           lake env lean scripts/vicar/ExportDisplayFixtures.lean > /tmp/vicar-display.json
           VICAR_DISPLAY_FIXTURES=/tmp/vicar-display.json npm --prefix ViCAR/widget test
       - name: Check audit coverage and coverage regressions
         run: |
           python -B -m unittest discover -s Tests/Project -p 'test_*.py'
-          python -B -m scripts.check_audit_coverage
+      - name: Check full-project source coverage
+        if: env.VALIDATION_COMPONENT == 'all'
+        run: python -B -m scripts.check_audit_coverage
       - name: Check standard-library Python imports
+        if: env.VALIDATION_COMPONENT == 'all'
         run: |
           python -B -c 'import importlib; [importlib.import_module("scripts." + name) for name in ("sqir.check_decompositions", "sqir.check_examples", "sqir.check_remaining_examples", "voqc.check_cancellation", "voqc.check_voqc", "shor.check_shor_math", "shor.check_shor_circuits", "shor.run_shor", "shor.shor_sparse_backend")]'
       - name: Check executable Shor circuit export
+        if: env.VALIDATION_COMPONENT == 'all' || env.VALIDATION_COMPONENT == 'SQIR'
         run: |
           lake env lean --run scripts/shor/ExportShorCircuit.lean 3 2 /tmp/shor-small 2
           python -B -m scripts.shor.check_shor_circuits --self-test --qasm /tmp/shor-small.json
@@ -63,32 +77,56 @@ jobs:
           lake env lean --run scripts/shor/RunShorMeasurements.lean 15 /tmp/shor-receipts.json > /tmp/shor-result.json
           python -c 'import json; from pathlib import Path; assert json.loads(Path("/tmp/shor-result.json").read_text())["factor"] == 3'
       - name: Check actual VQO native circuits
+        if: env.VALIDATION_COMPONENT == 'all' || env.VALIDATION_COMPONENT == 'VQO'
         run: |
           lake env lean --run scripts/vqo/ExportFixtures.lean /tmp/vqo-fixtures.json
           python -B -m scripts.vqo.check_fixtures /tmp/vqo-fixtures.json
       - name: Check actual Fourier arithmetic circuits
+        if: env.VALIDATION_COMPONENT == 'all' || env.VALIDATION_COMPONENT == 'VQO'
         run: |
           lake env lean --run scripts/vqo/ExportRZFixtures.lean /tmp/vqo-rz-fixtures.json
           python -B -m scripts.vqo.check_rz_fixtures /tmp/vqo-rz-fixtures.json
       - name: Check imperative compiler and oracle outputs
+        if: env.VALIDATION_COMPONENT == 'all' || env.VALIDATION_COMPONENT == 'VQO'
         run: |
           lake env lean --run scripts/vqo/ExportOQIMPFixtures.lean /tmp/vqo-oqimp-fixtures.json
           python -B -m scripts.vqo.check_oqimp_fixtures /tmp/vqo-oqimp-fixtures.json
       - name: Check actual PQASM native outputs
+        if: env.VALIDATION_COMPONENT == 'all' || env.VALIDATION_COMPONENT == 'VQO'
         run: |
           lake env lean --run scripts/vqo/ExportPQASMFixtures.lean /tmp/vqo-pqasm-fixtures.json
           python -B -m scripts.vqo.check_pqasm_fixtures /tmp/vqo-pqasm-fixtures.json
       - name: Check computed Heisenberg assertions
+        if: env.VALIDATION_COMPONENT == 'all' || env.VALIDATION_COMPONENT == 'HeisenbergLogic'
         run: |
           lake env lean --run scripts/heisenberg/ExportFixtures.lean /tmp/heisenberg-fixtures.json
           python -B -m scripts.heisenberg.check_fixtures /tmp/heisenberg-fixtures.json --self-test
       - name: Check phase-aware generator normalization
+        if: env.VALIDATION_COMPONENT == 'all' || env.VALIDATION_COMPONENT == 'HeisenbergLogic'
         run: |
           lake env lean --run scripts/heisenberg/ExportNormalizationFixtures.lean /tmp/heisenberg-normalization.json
           python -B -m scripts.heisenberg.check_normalization /tmp/heisenberg-normalization.json --self-test
       - name: Check measurement paths and generator updates
+        if: env.VALIDATION_COMPONENT == 'all' || env.VALIDATION_COMPONENT == 'HeisenbergLogic'
         run: |
           lake env lean --run scripts/heisenberg/ExportMeasurementFixtures.lean /tmp/heisenberg-measurement.json
           python -B -m scripts.heisenberg.check_measurement /tmp/heisenberg-measurement.json --self-test
       - name: Check source-scale Heisenberg outputs
+        if: env.VALIDATION_COMPONENT == 'all' || env.VALIDATION_COMPONENT == 'HeisenbergLogic'
         run: lake env lean --run scripts/heisenberg/RunBenchmarks.lean
+      - name: Record validation scope
+        if: always()
+        run: |
+          python -B - <<'PYTHON'
+          import os
+          from pathlib import Path
+          scope = os.environ['VALIDATION_COMPONENT']
+          text = (f"## Validation: {scope}\n\n"
+                  f"Commit: `{os.environ['GITHUB_SHA']}`\n\n"
+                  "Implementation, owning Lean regressions and transitive project axiom audit are included.\n\n"
+                  "Full mode checks whole-project coverage; component mode checks all owning source modules "
+                  "and audits imported project dependencies. Applicable output checks follow the workflow steps.\n\n"
+                  "This describes the requested scope; consult step results for success or failure.\n")
+          with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a') as output:
+              output.write(text)
+          PYTHON

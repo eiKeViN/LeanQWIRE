@@ -4,6 +4,9 @@ Dated implementation plans, completed work-package reviews and validation record
 Consult these for provenance or regression investigation; use the component guides for
 current contracts and commands.
 
+- For the two manual CI entries and shared full/component audit behavior, read
+  [manual validation](2026-12-03-ManualValidation.md).
+
 - For typed APROPs, supported graph/tensor agreement, source permutations and certified
   partial reconstruction, read [TensorLean T5 acceptance](2026-12-03-TensorLean-T5.md).
 
