@@ -10,3 +10,6 @@ public import TensorLean.Tensor.Reindex
 public import TensorLean.Tensor.Dimensionless
 public import TensorLean.Tensor.Contraction
 public import TensorLean.Tensor.Matrix
+public import TensorLean.Tensor.Monoidal
+public import TensorLean.Tensor.Symmetric
+public import TensorLean.Tensor.Permutation

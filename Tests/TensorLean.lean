@@ -22,3 +22,5 @@ import Tests.TensorLean.RewriteData
 import Tests.TensorLean.Tactics
 import Tests.TensorLean.Automation
 import Tests.TensorLean.TacticConsumer
+import Tests.TensorLean.CoreImport
+import Tests.TensorLean.Examples
