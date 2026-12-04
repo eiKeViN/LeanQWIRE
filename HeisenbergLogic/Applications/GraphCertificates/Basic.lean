@@ -5,18 +5,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import HeisenbergLogic.Applications.Benchmarks
-public import HeisenbergLogic.Automation.Clifford
+public import HeisenbergLogic.Applications.GraphPropagation
 
 /-! # Closed source graph benchmark certificates
 
-Every generator is checked independently using the proved finite-phase Clifford evaluator.
-The certificates retain all input X spectators, including the thirty-wire source register.
+The exact propagation theorem certifies the existing executable Boolean check at every
+register width. The certificates retain all input X spectators, including the thirty-wire
+source register, without repeating circuit reduction for each concrete family.
 -/
 
 @[expose] public section
-
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 100000
 
 namespace HeisenbergLogic.Applications.GraphBenchmarks
 
@@ -27,6 +25,10 @@ def generatorCheck (n k : Nat) (q : Fin n) : Bool :=
   let edges := Benchmarks.completeEdges n k
   decide ((Clifford.forward (graphCircuit edges) (PhasedPauli.atom q .x)).map
     PhasedPauli.code = some (graphGenerator edges q).code)
+
+/-- Exact source-circuit propagation proves the unchanged executable generator check. -/
+theorem generatorCheck_eq_true (n k : Nat) (q : Fin n) : generatorCheck n k q = true := by
+  simp [generatorCheck, graphCircuit_forward]
 
 theorem generatorCheck_sound {n k : Nat} (q : Fin n)
     (h : generatorCheck n k q = true) :

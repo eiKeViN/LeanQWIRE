@@ -8,49 +8,16 @@ public import HeisenbergLogic.Applications.GraphCertificates.K7Ten
 
 /-! # Closed K8 certificate in the 10-wire source register
 
-The certificate leaves form a linear import chain to bound simultaneous heavy kernel work
-in cold builds. Separate row lemmas release reduction caches between input generators.
+The certificate instantiates exact graph propagation for every source generator, including
+all spectator coordinates. Its executable Boolean statement is unchanged.
 -/
 
 @[expose] public section
 
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 100000
-
 namespace HeisenbergLogic.Applications.GraphBenchmarks
 
-private theorem row_0 : generatorCheck 10 8 0 = true := by decide +kernel
-
-private theorem row_1 : generatorCheck 10 8 1 = true := by decide +kernel
-
-private theorem row_2 : generatorCheck 10 8 2 = true := by decide +kernel
-
-private theorem row_3 : generatorCheck 10 8 3 = true := by decide +kernel
-
-private theorem row_4 : generatorCheck 10 8 4 = true := by decide +kernel
-
-private theorem row_5 : generatorCheck 10 8 5 = true := by decide +kernel
-
-private theorem row_6 : generatorCheck 10 8 6 = true := by decide +kernel
-
-private theorem row_7 : generatorCheck 10 8 7 = true := by decide +kernel
-
-private theorem row_8 : generatorCheck 10 8 8 = true := by decide +kernel
-
-private theorem row_9 : generatorCheck 10 8 9 = true := by decide +kernel
-
 /-- Every input X generator, including each spectator, has its exact checked graph image. -/
-theorem k8_ten (q : Fin 10) : generatorCheck 10 8 q = true := by
-  fin_cases q
-  · exact row_0
-  · exact row_1
-  · exact row_2
-  · exact row_3
-  · exact row_4
-  · exact row_5
-  · exact row_6
-  · exact row_7
-  · exact row_8
-  · exact row_9
+theorem k8_ten (q : Fin 10) : generatorCheck 10 8 q = true :=
+  generatorCheck_eq_true 10 8 q
 
 end HeisenbergLogic.Applications.GraphBenchmarks

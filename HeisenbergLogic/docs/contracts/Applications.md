@@ -7,7 +7,11 @@ where existing project circuits use a different decomposition or parallel groupi
 ## Closed application theorems
 
 Graph-state clients include the signed CZ Pauli rules and concrete graph preparations with
-spectator wires. Toffoli clients retain the exact additive images of its six Pauli generators
+spectator wires. `graphCircuit_forward` proves the exact reference-executor
+result for arbitrary width and arbitrary edge lists. Repeated and reversed edges are counted
+modulo two; every spectator remains in the complete returned word. The prefix variant also
+supports continuing from an already processed edge list. These are execution equalities,
+including phase, rather than only conditional semantic transport. Toffoli clients retain the exact additive images of its six Pauli generators
 and connect the supported source decomposition to the existing actual native Toffoli circuit.
 
 Shor9 and Steane7 encoder clients cover logical Z and X inputs, the computed generator rows
@@ -40,8 +44,10 @@ theorem statements specify which guarantee each benchmark provides.
 
 GHZ and both T benchmark families have universal successful-output existence theorems,
 matching the source placeholder goals. The two graph families instead have closed triples to
-their explicit graph-generator postconditions at every source size. Their certificate modules
-use an import chain to bound concurrent kernel checks during a cold build.
+their explicit graph-generator postconditions at every source size. The original Boolean
+`generatorCheck` conclusions now follow from the universal exact execution theorem instead
+of repeating a full evaluator reduction for each concrete register coordinate. The runtime
+benchmark still executes the implementation and checks the actual phase/word data.
 
 For commands and current result interpretation see [validation](../Validation.md). Counts and
 timings come from the current runner output rather than a manually maintained benchmark table.

@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import HeisenbergLogic.Applications.GraphStates
+public import HeisenbergLogic.Applications.GraphPropagation
 public import HeisenbergLogic.Applications.Encoders
 public import HeisenbergLogic.Applications.CodeSpecifications
 public import HeisenbergLogic.Applications.Toffoli
