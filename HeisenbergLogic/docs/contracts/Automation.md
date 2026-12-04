@@ -29,7 +29,8 @@ factor. `imageFactors_eq_reference` and `forward_eq_reference` preserve the comp
 finite-phase computation, including unsupported-gate failure.
 
 `CliffordLocal` implements H, S, X and Z by one-coordinate updates and CNOT by two-coordinate
-updates and its exact finite phase. A final snapshot materializes all labels. Its
+updates and its exact finite phase. Each gate result materializes all labels to avoid
+accumulating unevaluated word-update closures. Its
 `forwardGate_eq`, `forward_eq` and `forwardRows_eq` are unconditional equalities with the
 existing Clifford executor, for every width and phase-aware input. They retain spectators,
 non-Hermitian phases, gate rejection and the empty-family domain check. The measured-program
