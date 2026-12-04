@@ -55,6 +55,10 @@ simplified, but zero-vector witnesses are retained: an impossible individual bra
 is not interchangeable with an empty assertion list. `finalize` validates a common quantum
 postcondition after classical feedback.
 
+`Checkpoints` records complete branch data, including literal classical predicates and
+phase/word rows, with an injective finite code. Its prefix lemma composes exact execution
+results while retaining the original outer merge, complete branch order and zero witnesses.
+
 ## Additive structured predicates
 
 `QPredicate` is the exact executable atom/intersection/disjunction/false fragment. Its

@@ -11,7 +11,8 @@ spectator wires. `graphCircuit_forward` proves the exact reference-executor
 result for arbitrary width and arbitrary edge lists. Repeated and reversed edges are counted
 modulo two; every spectator remains in the complete returned word. The prefix variant also
 supports continuing from an already processed edge list. These are execution equalities,
-including phase, rather than only conditional semantic transport. Toffoli clients retain the exact additive images of its six Pauli generators
+including phase, rather than only conditional semantic transport. Toffoli clients retain the
+exact additive images of its six Pauli generators
 and connect the supported source decomposition to the existing actual native Toffoli circuit.
 
 Shor9 and Steane7 encoder clients cover logical Z and X inputs, the computed generator rows
@@ -29,6 +30,10 @@ Z₀, X₁ or Y₂, and logical X with Z₃, X₄, Y₅ or Y₆. Programs includ
 measurements, ancilla reset and classical X/Z correction. Closed `MTriple` certificates retain
 all unnormalized outcomes, including zero branches. These are the specified source cases;
 they do not assert correction of arbitrary noise or circuit-level fault tolerance.
+The two shared encoder snapshots contain literal complete row data and are kernel checked
+against the actual encoder. Source cases reuse these execution equalities while retaining
+the original postcondition check; their original whole-program Boolean certificate
+statements and `MTriple` conclusions remain the public guarantees.
 
 ## Benchmark interpretation
 

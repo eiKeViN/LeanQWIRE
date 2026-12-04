@@ -18,11 +18,15 @@ namespace HeisenbergLogic.Applications.SteaneQEC
 
 open Measurement Stabilizer Automation
 
+-- Avoid overlapping the exact computation with subsequent declaration elaboration.
+set_option Elab.async false
+
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 
 /-- Kernel-checked whole-program certificate: Logical Z input, with the source Y realization at data wire 2. -/
-theorem z_y2_checked : certificate false (yError 2) = true := by decide +kernel
+theorem z_y2_checked : certificate false (yError 2) = true := by
+  exact (certificate_eq_afterEncoding _ _).trans (by decide +kernel)
 
 /-- Logical Z input, with the source Y realization at data wire 2. Every retained measurement branch satisfies the recovered code assertions. -/
 theorem z_y2 :

@@ -13,7 +13,9 @@ public import Tests.HeisenbergLogic.Separability
 public import Tests.HeisenbergLogic.Field
 public import Tests.HeisenbergLogic.Equality
 public import Tests.HeisenbergLogic.Automation
+public import Tests.HeisenbergLogic.Checkpoints
 public import Tests.HeisenbergLogic.Clifford
+public import Tests.HeisenbergLogic.GraphPropagation
 public import Tests.HeisenbergLogic.Applications
 public import Tests.HeisenbergLogic.SourceToffoli
 public import Tests.HeisenbergLogic.SteaneQEC
