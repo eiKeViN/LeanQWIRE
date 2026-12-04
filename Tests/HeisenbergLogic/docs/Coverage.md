@@ -37,6 +37,15 @@ The [stabilizer-space contract](../../../HeisenbergLogic/docs/contracts/Stabiliz
 [Field](../Field.lean), [Equality](../Equality.lean), [Clifford](../Clifford.lean) and
 [Automation](../Automation.lean) exercise exact inverse/division, order-independent checks,
 direct phase-aware gate transport, three-state register lookup and certified full-program rules.
+[Clifford](../Clifford.lean) also compares the local executor with the independent additive
+reference over 704 phase-sensitive supported gate/row cases. Separate regressions cover
+unsupported gates, empty rows, nonadjacent CNOT endpoints and spectator labels. Universal exact
+equalities connect the local,
+sparse and original factor executors.
+[GraphPropagation](../GraphPropagation.lean) exercises arbitrary-width propagation, processed
+prefixes, empty/reversed/repeated edges, disjoint edges and a 40-wire spectator.
+[Checkpoints](../Checkpoints.lean) exercises literal branch-list checkpoint composition,
+classical conditions and retained zero-branch multiplicity.
 [Applications](../Applications.lean), [SourceToffoli](../SourceToffoli.lean),
 [SteaneQEC](../SteaneQEC.lean), [Separation](../Separation.lean)
 and [Benchmarks](../Benchmarks.lean)

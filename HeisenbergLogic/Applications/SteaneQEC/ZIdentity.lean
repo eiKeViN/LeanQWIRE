@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import HeisenbergLogic.Applications.SteaneQEC.Definitions
+public import HeisenbergLogic.Applications.SteaneQEC.Encoding
 
 /-! # A closed source Steane feedback certificate
 
@@ -18,11 +18,15 @@ namespace HeisenbergLogic.Applications.SteaneQEC
 
 open Measurement Stabilizer Automation
 
+-- Avoid overlapping the exact computation with subsequent declaration elaboration.
+set_option Elab.async false
+
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 
 /-- Kernel-checked whole-program certificate: Logical Z input, with no data error. -/
-theorem z_id_checked : certificate false ([]) = true := by decide +kernel
+theorem z_id_checked : certificate false ([]) = true := by
+  exact (certificate_eq_afterEncoding _ _).trans (by decide +kernel)
 
 /-- Logical Z input, with no data error. Every retained measurement branch satisfies the recovered code assertions. -/
 theorem z_id :

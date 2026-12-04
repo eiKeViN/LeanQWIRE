@@ -4,6 +4,9 @@ Dated implementation plans, completed work-package reviews and validation record
 Consult these for provenance or regression investigation; use the component guides for
 current contracts and commands.
 
+- For exact local Clifford execution, universal graph certificates, measured Steane proof
+  refactoring and project artifact caching, read [Heisenberg performance](2026-12-04-Heisenberg-Performance.md).
+
 - For the two manual CI entries and shared full/component audit behavior, read
   [manual validation](2026-12-03-ManualValidation.md).
 

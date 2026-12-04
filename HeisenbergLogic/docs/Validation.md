@@ -107,3 +107,21 @@ procedures. The independent Heisenberg checkers use the Python standard library.
 
 The [contracts](Contracts.md) state what the theorems establish. A successful Lean build does
 not establish cross-language equivalence to the pinned Coq source.
+
+## Isolated Clifford proof resource measurements
+
+After building `HeisenbergLogic.Automation.CliffordLocal` and graph benchmark imports, run:
+
+```sh
+python -B -m scripts.heisenberg.benchmark_clifford --width 30 --output /tmp/clifford-resources.json
+```
+
+The Linux driver runs separate single-worker Lean processes with identical imports for the
+original factor executor, sparse factor executor and local updater. Each proves the exact
+phase/word image of one active and one spectator generator of the same five-vertex graph,
+using ordinary kernel reduction and an axiom audit. All probes share the former closed graph
+certificate limits (`maxHeartbeats = 4000000`, `maxRecDepth = 100000`); the production generic
+proofs require neither override. Wall time includes process startup and imports; maximum child
+RSS is measured in KiB,
+not summed across concurrent processes. Dependency artifacts are reused. These finite
+measurements neither establish asymptotic complexity nor predict whole-project speedups.

@@ -19,6 +19,9 @@ The coverage reporter reruns the same audit after loading the full test aggregat
 actual loaded and selected modules with source discovery. Generation does not import every
 leaf, so a file omitted from its owning aggregate still fails coverage. Python regressions
 exercise both generation and fresh-coverage failures.
+Project-cache regressions additionally check platform/pin/embedded-input compatibility,
+incremental source restore, full/component key isolation and success-only workflow saves.
+A hit never bypasses the selected build or fresh audit.
 
 For running the audit and its source-module coverage guard, read
 [Whole-project validation](../../docs/Validation.md).

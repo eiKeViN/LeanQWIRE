@@ -1,0 +1,685 @@
+{
+  "schema_version": 1,
+  "base_commit": "b347726f646e42a8d7f4d9ff075d3091cff0d862",
+  "platform": "Linux, pinned Lean 4.36.0, approximately 9.7 GiB visible physical RAM, dependency artifacts reused",
+  "measurement": "Fresh Python wrappers; time.monotonic wall seconds and resource.getrusage(RUSAGE_CHILDREN).ru_maxrss in KiB. Maximum single child/descendant RSS, not concurrent total.",
+  "scope": "Rows have different scopes/cache conditions. Do not sum them or infer controlled speedups across different commands. Steane four-strategy probes use identical imports and settings. Rejected development alternatives are retained as such; their implementations are not part of the final API.",
+  "measurements": [
+    {
+      "command": [
+        "lake",
+        "build",
+        "+HeisenbergLogic.Applications.GraphPropagation"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 36.274,
+      "max_child_rss_kib": 1741788,
+      "child_user_seconds": 20.306258,
+      "child_system_seconds": 12.907802,
+      "stage": "graph_generic"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+HeisenbergLogic.Applications.GraphCertificates.K5Thirty",
+        "+Tests.HeisenbergLogic.GraphPropagation"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 75.937,
+      "max_child_rss_kib": 2065124,
+      "child_user_seconds": 71.50729,
+      "child_system_seconds": 13.72947,
+      "stage": "graph_leaves_and_regressions"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+Tests.HeisenbergLogic.Clifford",
+        "+HeisenbergLogic.Automation.Generators"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 11.262,
+      "max_child_rss_kib": 1794312,
+      "child_user_seconds": 11.374146,
+      "child_system_seconds": 5.649795,
+      "stage": "local_integration"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "/tmp/SteaneProbe_baseline.lean"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 42.529,
+      "max_child_rss_kib": 5386688,
+      "child_user_seconds": 31.643978,
+      "child_system_seconds": 4.399808,
+      "stage": "steane_monolithic_probe"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "/tmp/SteaneProbe_encoding.lean"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 29.179,
+      "max_child_rss_kib": 5327576,
+      "child_user_seconds": 26.145632,
+      "child_system_seconds": 2.613182,
+      "stage": "steane_encoder_probe"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "/tmp/SteaneProbe_quantum_first.lean"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 31.421,
+      "max_child_rss_kib": 5534528,
+      "child_user_seconds": 28.664136,
+      "child_system_seconds": 2.697195,
+      "stage": "steane_quantum_first_probe_rejected"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "/tmp/SteaneProbe_combined.lean"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 39.774,
+      "max_child_rss_kib": 5310388,
+      "child_user_seconds": 36.322831,
+      "child_system_seconds": 3.327323,
+      "stage": "steane_combined_probe_rejected"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+HeisenbergLogic.Applications.SteaneQEC.ZIdentity"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 89.243,
+      "max_child_rss_kib": 7879024,
+      "child_user_seconds": 66.567199,
+      "child_system_seconds": 28.169715,
+      "stage": "steane_full_stages_rejected",
+      "failure": "Lake returned 1; the Lean compiler was killed with exit 137. The staged implementation was removed."
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "/tmp/SteaneLeafOriginal.lean"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 33.273,
+      "max_child_rss_kib": 5522744,
+      "child_user_seconds": 29.088875,
+      "child_system_seconds": 2.540396,
+      "stage": "steane_full_leaf_original"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "/tmp/SteaneLeafOptimized.lean"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 30.437,
+      "max_child_rss_kib": 5341912,
+      "child_user_seconds": 28.405175,
+      "child_system_seconds": 2.003757,
+      "stage": "steane_full_leaf_encoder"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+Tests.HeisenbergLogic.Checkpoints",
+        "+Tests.HeisenbergLogic.SteaneQEC"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 11.905,
+      "max_child_rss_kib": 1901528,
+      "child_user_seconds": 10.865901,
+      "child_system_seconds": 5.005811,
+      "stage": "steane_final_regressions"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+HeisenbergLogic.Applications.SteaneQEC.ZIdentity",
+        "+Tests.HeisenbergLogic.Checkpoints"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 40.292,
+      "max_child_rss_kib": 4987784,
+      "child_user_seconds": 37.848967,
+      "child_system_seconds": 5.9128229999999995,
+      "stage": "steane_production_prefix",
+      "scope": "First source leaf plus final checkpoint/encoder rebuild and regressions; subsequent source leaf commands reuse dependencies."
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+HeisenbergLogic.Applications.SteaneQEC.ZZ0"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 36.153,
+      "max_child_rss_kib": 5328284,
+      "child_user_seconds": 34.107082,
+      "child_system_seconds": 3.616956,
+      "stage": "steane_production_zz0"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+HeisenbergLogic.Applications.SteaneQEC.ZX1"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 35.714,
+      "max_child_rss_kib": 5328124,
+      "child_user_seconds": 33.683855,
+      "child_system_seconds": 3.651227,
+      "stage": "steane_production_zx1"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+HeisenbergLogic.Applications.SteaneQEC.ZY2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 41.258,
+      "max_child_rss_kib": 5787012,
+      "child_user_seconds": 38.863937,
+      "child_system_seconds": 4.420246,
+      "stage": "steane_production_zy2"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+HeisenbergLogic.Applications.SteaneQEC.XZ3"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 36.579,
+      "max_child_rss_kib": 5291256,
+      "child_user_seconds": 33.929729,
+      "child_system_seconds": 3.8753789999999997,
+      "stage": "steane_production_xz3"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+HeisenbergLogic.Applications.SteaneQEC.XX4"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 35.887,
+      "max_child_rss_kib": 5450632,
+      "child_user_seconds": 33.903047,
+      "child_system_seconds": 3.865085,
+      "stage": "steane_production_xx4"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+HeisenbergLogic.Applications.SteaneQEC.XY5"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 38.521,
+      "max_child_rss_kib": 5741860,
+      "child_user_seconds": 36.871443,
+      "child_system_seconds": 3.345136,
+      "stage": "steane_production_xy5"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+HeisenbergLogic.Applications.SteaneQEC.XY6"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 41.482,
+      "max_child_rss_kib": 5962804,
+      "child_user_seconds": 39.240242,
+      "child_system_seconds": 4.076363,
+      "stage": "steane_production_xy6"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+HeisenbergLogic.Applications.SteaneQEC"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 5.491,
+      "max_child_rss_kib": 912768,
+      "child_user_seconds": 5.095907,
+      "child_system_seconds": 2.991713,
+      "stage": "steane_final_prerequisite_cached"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+HeisenbergLogic.Applications.GraphBenchmarks"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 8.137,
+      "max_child_rss_kib": 1752768,
+      "child_user_seconds": 6.876549,
+      "child_system_seconds": 3.16538,
+      "stage": "graph_final_prerequisite_cached"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "scripts.heisenberg.benchmark_clifford",
+        "--width",
+        "30",
+        "--output",
+        "/tmp/perf-clifford-resources.json"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 50.244,
+      "max_child_rss_kib": 3303524,
+      "child_user_seconds": 41.694261,
+      "child_system_seconds": 8.404505,
+      "stage": "clifford_resource_driver"
+    },
+    {
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 170.3,
+      "max_child_rss_kib": 2820760,
+      "child_user_seconds": 220.785458,
+      "child_system_seconds": 26.145835,
+      "stage": "default_full_build"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "scripts.check_audit_coverage"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 17.523,
+      "max_child_rss_kib": 4774836,
+      "child_user_seconds": 10.284528,
+      "child_system_seconds": 2.839496,
+      "stage": "fresh_source_coverage"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "Tests/Project",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.765,
+      "max_child_rss_kib": 20016,
+      "child_user_seconds": 1.410456,
+      "child_system_seconds": 0.356822,
+      "stage": "project_python"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "/tmp/perf-heisenberg-output-checks.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 47.07,
+      "max_child_rss_kib": 4312960,
+      "child_user_seconds": 41.504789,
+      "child_system_seconds": 6.012695,
+      "stage": "independent_actual_outputs"
+    }
+  ],
+  "checked_code_tree": "777b3c9f1908d0a7061f3e147eeefb219db6a622",
+  "clifford_probes": {
+    "measurements": [
+      {
+        "exit_code": 0,
+        "wall_seconds": 13.396496859000763,
+        "max_child_rss_kib": 3303524,
+        "mode": "reference",
+        "width": 30,
+        "vertex": 0
+      },
+      {
+        "exit_code": 0,
+        "wall_seconds": 7.270641674000217,
+        "max_child_rss_kib": 2569648,
+        "mode": "sparse",
+        "width": 30,
+        "vertex": 0
+      },
+      {
+        "exit_code": 0,
+        "wall_seconds": 5.709819239000353,
+        "max_child_rss_kib": 2442260,
+        "mode": "local",
+        "width": 30,
+        "vertex": 0
+      },
+      {
+        "exit_code": 0,
+        "wall_seconds": 11.582413194000765,
+        "max_child_rss_kib": 3281676,
+        "mode": "reference",
+        "width": 30,
+        "vertex": 29
+      },
+      {
+        "exit_code": 0,
+        "wall_seconds": 6.118529932999081,
+        "max_child_rss_kib": 2478176,
+        "mode": "sparse",
+        "width": 30,
+        "vertex": 29
+      },
+      {
+        "exit_code": 0,
+        "wall_seconds": 5.852258733999406,
+        "max_child_rss_kib": 2441588,
+        "mode": "local",
+        "width": 30,
+        "vertex": 29
+      }
+    ],
+    "conditions": "Fresh single-worker Lean processes, same imports, existing dependency artifacts. Fixed mode order: reference, sparse, local. Wall time includes startup/imports and may reflect OS page-cache order effects. RSS is maximum single child, not concurrent total. Every probe has maxHeartbeats=4000000 and maxRecDepth=100000, the former closed graph-certificate limits; production generic proofs need neither override. Every successful proof is kernel checked and axiom audited. Failed probes retain their exit code and diagnostic log."
+  },
+  "code_commit": "eb8fb5f8fb75afcc47ace11a6375d2d6a42da498",
+  "independent_checks": {
+    "scripts.heisenberg.check_fixtures": {
+      "accepted": 143,
+      "complete_operator_entries": 12185,
+      "fault_injections_detected": [
+        "T-output-Y-sign",
+        "assertion-output-scalar-phase",
+        "assertion-wrong-wire-spectator"
+      ],
+      "maximum_entry_error": 6.661338147750939e-16,
+      "rejected": 3,
+      "tolerance": 1e-09
+    },
+    "scripts.heisenberg.check_normalization": {
+      "exact_fixed_space_dimensions": {
+        "bell_contradiction": 0,
+        "bell_redundant": 1,
+        "duplicate_opposite": 0,
+        "duplicate_positive": 1,
+        "empty_rows": 8,
+        "ghz_2_actual_forward": 1,
+        "ghz_3_actual_forward": 1,
+        "ghz_4_actual_forward": 1,
+        "imaginary_duplicates": 0,
+        "mixed_four_wire": 0,
+        "noncommuting_rows": 0,
+        "only_second_wire": 0,
+        "previous_pivot_updated": 1,
+        "tail_equal_word_ties": 0,
+        "vacuum_phases": 0,
+        "xy_class_elimination": 1,
+        "xy_priority_over_earlier_z": 0,
+        "y_pivot_phase": 0
+      },
+      "fault_injections_detected": [
+        "lost_sign",
+        "deleted_contradictory_identity",
+        "unsafe_pivot_self_change",
+        "wrong_pivot_metadata"
+      ],
+      "field": "Q(i)",
+      "fixtures": 18,
+      "max_width": 4
+    },
+    "scripts.heisenberg.check_measurement": {
+      "exact_branch_operator_entries": 380,
+      "fault_injections_detected": [
+        "wrong_projector_sign",
+        "wrong_classical_result",
+        "deleted_zero_branch",
+        "lost_measurement_sign",
+        "missing_register_as_false"
+      ],
+      "field": "Q(i)",
+      "input_fixed_space_dimensions": {
+        "bell_first_false": 1,
+        "bell_first_true": 1,
+        "bell_last_false": 1,
+        "bell_last_true": 1,
+        "empty_family_middle_false": 8,
+        "empty_family_middle_true": 8,
+        "imaginary_phase_false": 0,
+        "imaginary_phase_true": 0,
+        "mixed_nonadjacent_false": 0,
+        "mixed_nonadjacent_true": 0,
+        "negative_z_false": 1,
+        "negative_z_true": 1,
+        "noncommuting_false": 0,
+        "noncommuting_true": 0,
+        "z_spectators_middle_false": 2,
+        "z_spectators_middle_true": 2
+      },
+      "ordered_branches": 26,
+      "program_fixtures": 13,
+      "retained_zero_branches": 9,
+      "update_fixtures": 16
+    }
+  },
+  "source_benchmarks": [
+    {
+      "case": "GHZ5",
+      "milliseconds": 14,
+      "passed": true
+    },
+    {
+      "case": "GHZ10",
+      "milliseconds": 70,
+      "passed": true
+    },
+    {
+      "case": "GHZ15",
+      "milliseconds": 248,
+      "passed": true
+    },
+    {
+      "case": "GHZ20",
+      "milliseconds": 618,
+      "passed": true
+    },
+    {
+      "case": "GHZ25",
+      "milliseconds": 1518,
+      "passed": true
+    },
+    {
+      "case": "GHZ30",
+      "milliseconds": 2767,
+      "passed": true
+    },
+    {
+      "case": "T50",
+      "milliseconds": 18,
+      "passed": true
+    },
+    {
+      "case": "T100",
+      "milliseconds": 27,
+      "passed": true
+    },
+    {
+      "case": "T150",
+      "milliseconds": 40,
+      "passed": true
+    },
+    {
+      "case": "T200",
+      "milliseconds": 52,
+      "passed": true
+    },
+    {
+      "case": "T250",
+      "milliseconds": 66,
+      "passed": true
+    },
+    {
+      "case": "T300",
+      "milliseconds": 82,
+      "passed": true
+    },
+    {
+      "case": "T350",
+      "milliseconds": 103,
+      "passed": true
+    },
+    {
+      "case": "parallelT7_q12",
+      "milliseconds": 194,
+      "passed": true
+    },
+    {
+      "case": "parallelT8_q12",
+      "milliseconds": 352,
+      "passed": true
+    },
+    {
+      "case": "parallelT9_q12",
+      "milliseconds": 761,
+      "passed": true
+    },
+    {
+      "case": "parallelT10_q12",
+      "milliseconds": 1642,
+      "passed": true
+    },
+    {
+      "case": "parallelT11_q12",
+      "milliseconds": 3548,
+      "passed": true
+    },
+    {
+      "case": "parallelT12_q12",
+      "milliseconds": 7013,
+      "passed": true
+    },
+    {
+      "case": "K5_q10",
+      "milliseconds": 189,
+      "passed": true
+    },
+    {
+      "case": "K6_q10",
+      "milliseconds": 276,
+      "passed": true
+    },
+    {
+      "case": "K7_q10",
+      "milliseconds": 443,
+      "passed": true
+    },
+    {
+      "case": "K8_q10",
+      "milliseconds": 501,
+      "passed": true
+    },
+    {
+      "case": "K9_q10",
+      "milliseconds": 689,
+      "passed": true
+    },
+    {
+      "case": "K10_q10",
+      "milliseconds": 798,
+      "passed": true
+    },
+    {
+      "case": "K5_q5",
+      "milliseconds": 40,
+      "passed": true
+    },
+    {
+      "case": "K5_q10",
+      "milliseconds": 175,
+      "passed": true
+    },
+    {
+      "case": "K5_q15",
+      "milliseconds": 446,
+      "passed": true
+    },
+    {
+      "case": "K5_q20",
+      "milliseconds": 981,
+      "passed": true
+    },
+    {
+      "case": "K5_q25",
+      "milliseconds": 1738,
+      "passed": true
+    },
+    {
+      "case": "K5_q30",
+      "milliseconds": 2767,
+      "passed": true
+    }
+  ],
+  "acceptance": {
+    "build_jobs": 10324,
+    "audited_project_declarations": 28321,
+    "covered_source_modules": 1080,
+    "project_python_tests": 46,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "hosted_ci_dispatched": false,
+    "online_cache_transfer_tested": false
+  }
+}

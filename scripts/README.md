@@ -12,6 +12,8 @@ source modules are actually loaded and selected by the axiom audit. For commands
 [Whole-project validation](../docs/Validation.md). `check_component.py` supplies the manual
 component build, regression and fresh scoped-audit entry; it shares the full checker rather
 than importing the full project audit.
+`project_cache.py` computes the manual workflow's compatible project artifact keys; its
+[cache policy](../docs/Validation.md#project-build-cache) preserves all validation steps.
 
 | Tools (relative to `scripts/`) | Usage and contracts |
 | --- | --- |
@@ -30,6 +32,7 @@ than importing the full project audit.
 | `heisenberg/ExportNormalizationFixtures.lean`, `heisenberg/check_normalization.py` | [Actual generator normalization and exact constraint-space checks](../HeisenbergLogic/docs/Validation.md#independent-generator-normalization-checks) |
 | `heisenberg/ExportMeasurementFixtures.lean`, `heisenberg/check_measurement.py` | [Actual measured paths, stores and generator updates](../HeisenbergLogic/docs/Validation.md#independent-measurement-checks) |
 | `heisenberg/RunBenchmarks.lean` | [Exact source-scale GHZ/T/graph workloads](../HeisenbergLogic/docs/Validation.md#source-scale-workloads) |
+| `heisenberg/benchmark_clifford.py` | [Isolated kernel-proof resource measurements](../HeisenbergLogic/docs/Validation.md#isolated-clifford-proof-resource-measurements); Linux, identical imports, separate single-worker processes |
 | `voqc/ExportCancellationFixtures.lean`, `voqc/check_cancellation.py` | [SQIR/VOQC cancellation](../VOQC/docs/Validation.md) |
 | `voqc/ExportVOQCFixtures.lean`, `voqc/check_voqc.py` | [Full optimizers, LCR and mapping](../VOQC/docs/Validation.md) |
 | `vqo/ExportFixtures.lean`, `vqo/check_fixtures.py` | [OQASM and classical oracle arithmetic](../VQO/docs/Validation.md#oqasm-and-classical-arithmetic) |
