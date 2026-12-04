@@ -46,6 +46,13 @@ well-formedness and conclude supported equivalence. In particular, on the raw do
 composing one-wire identity tensors gives `2` at the selected value, so the no-duplicates
 premise cannot simply be removed.
 
+[`compose_stack`](../Tensor/Monoidal.lean) proves interchange over a well-formed selected
+domain by splitting its finite sum. It is literal tensor equality for arbitrary external
+assignments. [`compose_swap`, `swap_compose`, `permutation_compose` and `swap_naturality`](../Tensor/Symmetric.lean)
+eliminate boundary deltas directly and conclude supported equivalence. These laws allow
+symbolic boundary sizes and infinite ambient carriers. Interchange and swap naturality use
+commutative scalars; delta elimination itself only needs a semiring.
+
 [`toMatrix`](../Tensor/Matrix.lean) restricts the tensor to the finite subtype of supported
 boundary assignments. `eqOn_iff_toMatrix_eq` is exact in both directions.
 `toMatrix_compose` requires well-formedness because ordinary matrix multiplication counts
@@ -176,7 +183,18 @@ client transfer. Native computation proposes data; independent kernel checks and
 semantic bridges justify accepted results. Generic client rules use the client's own
 congruence, without assuming that relation implies exact tensor equality.
 
+[Source example presentations](contracts/Examples.md) distinguishes abstract generated-theory
+consequences from concrete quantum statements. The preserved abstract ZX presentation permits
+zero-connector fusion; with two distinct supported values it forces `1 = 0` in every scalar
+model and relates every pair of equally typed diagrams. Its Boolean teleportation consequence
+therefore supplies no concrete quantum-correctness evidence.
+
+[Concrete VyZX integration](contracts/VyZX.md) supplies an actual complex Boolean interpretation,
+exact reflective client and certified primitive compiler. The numeric bridge uses big-endian
+basis indices and output-first matrices; it preserves the source's bent Hadamards and
+arbitrary-arity constant scalar labels. Concrete teleportation is proved independently of the
+defective abstract presentation, retaining all natural outcome labels and specified amplitudes.
+
 These contracts describe Lean definitions and universal theorems. The discriminating public
 consumers are indexed in [regression coverage](../../Tests/TensorLean/docs/Coverage.md).
 [Validation](Validation.md) gives focused and whole-project procedures.
-The full source example families and concrete VyZX adapter remain the T9 scope in the plan.

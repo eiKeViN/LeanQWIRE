@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "code_commit": "9ace9c1b73f0005e651fd357b6b54c8059216bb8",
+  "code_tree": "f237875be3dca1a42ebbed010d05438e95783dfe",
+  "platform": "Linux; approximately 9.7 GiB visible physical RAM; pinned Lean 4.36.0 and dependency artifacts reused",
+  "measurement": "Fresh Python wrapper: time.monotonic wall time and resource.getrusage(RUSAGE_CHILDREN).ru_maxrss in KiB. RSS is the maximum single child/descendant resident set, not the sum of concurrent processes.",
+  "scheduling": "Focused final helper and isolated prerequisite builds used temporary Lake weakLeanArgs -j1 -DElab.async=false. Proof heartbeat/recursion budgets were not increased. Source certificate modules may separately retain documented Elab.async=false scheduling.",
+  "scope": "Rows have different scopes and cache conditions; do not sum them or infer a controlled speedup. Failed earlier attempts are retained as failures.",
+  "measurements": [
+    {
+      "command": [
+        "lake",
+        "build",
+        "+HeisenbergLogic.Applications.SteaneQEC"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 135.075,
+      "max_child_rss_kib": 5445632,
+      "child_user_seconds": 200.069447,
+      "child_system_seconds": 44.22948,
+      "stage": "steane_concurrent_failed"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+HeisenbergLogic.Applications.SteaneQEC"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 266.428,
+      "max_child_rss_kib": 7216996,
+      "child_user_seconds": 245.062743,
+      "child_system_seconds": 14.373617,
+      "stage": "steane_isolated"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+TensorLean.Examples.Hopf.Coherence"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 117.974,
+      "max_child_rss_kib": 7922512,
+      "child_user_seconds": 110.91792,
+      "child_system_seconds": 15.54674,
+      "stage": "hopf_graph_coherence_failed"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+TensorLean.Examples.HopfConvolution"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 33.175,
+      "max_child_rss_kib": 2581984,
+      "child_user_seconds": 31.185044,
+      "child_system_seconds": 2.197791,
+      "stage": "hopf_convolution"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+TensorLean.Examples.Hopf.DoubleCoherence"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 5.282,
+      "max_child_rss_kib": 1012536,
+      "child_user_seconds": 3.43531,
+      "child_system_seconds": 1.525788,
+      "stage": "hopf_double"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+TensorLean.Examples.Hopf.TripleCoherence"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 6.395,
+      "max_child_rss_kib": 1052944,
+      "child_user_seconds": 5.36388,
+      "child_system_seconds": 1.436852,
+      "stage": "hopf_triple"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+TensorLean.Examples.Hopf.Coherence"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 17.135,
+      "max_child_rss_kib": 1876860,
+      "child_user_seconds": 14.304458,
+      "child_system_seconds": 2.362305,
+      "stage": "hopf_coherence"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+TensorLean.Examples.HopfAntipode"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 41.961,
+      "max_child_rss_kib": 3392776,
+      "child_user_seconds": 37.989289,
+      "child_system_seconds": 3.92677,
+      "stage": "hopf_antipode"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+Tests.TensorLean.Examples.Hopf"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 6.656,
+      "max_child_rss_kib": 1259680,
+      "child_user_seconds": 5.224767,
+      "child_system_seconds": 2.015051,
+      "stage": "hopf_final_cached_helpers"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "+HeisenbergLogic.Applications.GraphBenchmarks"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 813.656,
+      "max_child_rss_kib": 7217232,
+      "child_user_seconds": 818.091677,
+      "child_system_seconds": 55.566114,
+      "stage": "graphbench_serial_prerequisite"
+    },
+    {
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 529.992,
+      "max_child_rss_kib": 2841108,
+      "child_user_seconds": 3590.704287,
+      "child_system_seconds": 431.159425,
+      "stage": "default_full_build"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "scripts.check_audit_coverage"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 22.259,
+      "max_child_rss_kib": 4769832,
+      "child_user_seconds": 10.896703,
+      "child_system_seconds": 3.920588,
+      "stage": "fresh_source_coverage"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "Tests/Project",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.75,
+      "max_child_rss_kib": 19636,
+      "child_user_seconds": 1.3389959999999999,
+      "child_system_seconds": 0.41017299999999995,
+      "stage": "project_python"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "scripts/tensorlean/BenchmarkAutomation.lean"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 16.376,
+      "max_child_rss_kib": 1778600,
+      "child_user_seconds": 15.322752,
+      "child_system_seconds": 1.369557,
+      "stage": "automation_phases"
+    }
+  ],
+  "final_gate": "Original Lake configuration and pins restored before the default full build, fresh coverage and Python regressions. Documentation/evidence only after the checked code tree."
+}

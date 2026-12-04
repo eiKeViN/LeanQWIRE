@@ -17,12 +17,19 @@ the transformed goal retains the caller's relation.
 | `tensor_rw rule` | Use a proved local rule at a selected graph occurrence. Bare side selection tries the left side, then the right side if that attempt fails. |
 | `tensor_rw ← rule` | Reverse the proved rule before matching. |
 | `tensor_rw rule at rhs occurrence 1` | Rewrite the right side at zero-based distinct placement 1; `at lhs` selects the left side and omitted occurrence means 0. |
+| `tensor_subst rule at lhs` | Replace a matching APROP syntax subterm by composition/stacking congruence; occurrence indices count syntax nodes in preorder. |
 
 Graph-based steps require a duplicate-free selected domain. The tactic uses an available
 `Domain.WellFormed` proof or ordinary simplification of a concrete enumeration. It does not
 assume completeness in the carrier. The graph backend uses commutative semiring scalars,
 without requiring a finite scalar carrier. Definitionally reflexive goals need no graph bridge.
 Rules must use the goal's domain and interpretation, or the same constructed theory model.
+
+`tensor_subst` uses the existing semantic congruence theorems rather than reconstructing a
+graph context. It supports symbolic arities and raw duplicate-containing selected domains.
+Its syntactic occurrence order differs from the graph placements selected by `tensor_rw`.
+It can complement a separately proved structural reshaping when graph reconstruction is
+unsupported; it does not search arbitrary non-subtree placements.
 
 ## Reification and proof checking
 
@@ -75,6 +82,11 @@ client's own operation congruences to insert the actual right-side client term. 
 assume that a client-level rule implies exact tensor equality. The source sandwich is a
 narrower reconstruction fragment than the compact-context `tensor_rw` path; its whole-original
 graph check is the semantic certificate, without a kernel assertion of numeric occurrence rank.
+
+The separately imported [native VyZX wrapper](VyZX.md#native-quotation-and-automation) supplies
+`tensor_vyzx`, `tensor_vyzx_rw` and `tensor_vyzx_clean`. It constructs actual quotation proofs
+for native diagrams before using these same checked APROP procedures. Specified proportional
+rules must retain their scalar explicitly, for example through `ProportionalBy.to_scale`.
 
 ## Expression constraints
 
