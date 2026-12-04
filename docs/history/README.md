@@ -4,6 +4,9 @@ Dated implementation plans, completed work-package reviews and validation record
 Consult these for provenance or regression investigation; use the component guides for
 current contracts and commands.
 
+- For the two manual CI entries and shared full/component audit behavior, read
+  [manual validation](2026-12-03-ManualValidation.md).
+
 - For compact graph cuts, occurrence-specific checked rewriting, source predecessor/bypass
   proposals and typed semantic replacement, read [TensorLean T6 acceptance](2026-12-03-TensorLean-T6.md).
 
@@ -75,3 +78,4 @@ current contracts and commands.
   read [VyZX V7 review](2026-11-29-VyZX-V7.md).
 - For the complete source ledger, public clients and joint final verification,
   read [VyZX V8 acceptance](2026-11-29-VyZX-V8.md).
+

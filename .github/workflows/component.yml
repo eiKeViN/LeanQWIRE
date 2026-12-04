@@ -1,0 +1,28 @@
+name: "Lean: Component validation"
+run-name: "Validate ${{ inputs.component }} @ ${{ github.ref_name }}"
+on:
+  workflow_dispatch:
+    inputs:
+      component:
+        description: Component (implementation and owning regressions are always included)
+        required: true
+        default: TensorLean
+        type: choice
+        options:
+          - QWIRE
+          - SQIR
+          - VOQC
+          - VQO
+          - HeisenbergLogic
+          - VyZX
+          - ViCAR
+          - TensorLean
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    uses: ./.github/workflows/lean.yml
+    with:
+      component: ${{ inputs.component }}

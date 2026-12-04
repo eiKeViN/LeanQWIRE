@@ -117,27 +117,66 @@ The generator and guard share [source discovery](../scripts/project_sources.py).
 [Project audit](../Tests/Project/README.md) explains generated imports and selection.
 No separate component/module registry is maintained.
 
-## CI coverage
+## Manual CI validation
 
-The [Lean workflow](../.github/workflows/lean.yml) runs on pushes to `main` that change Lean
-sources, Python verification code, the pinned toolchain/dependency configuration or the workflow
-itself. Documentation-only changes, other branch pushes, pull-request events and tag pushes
-do not trigger it. The workflow owns the exact path filters; extend them when CI starts consuming
-new kinds of build or verification inputs. Changes to code and documentation together still run CI.
+GitHub Actions has two manual entry points. Pushes, pull requests and schedules do not start
+these workflows. After the workflow files are merged to the default branch, open **Actions**,
+choose an entry, select the branch and click **Run workflow**.
 
-The diagram frontend is also a build input: `ViCAR/widget/**` changes trigger the
-workflow. Its Node checks typecheck, exercise layout/request handling and compare
-the checked-in widget bundle with its source before the Lean build.
+| Entry | Input | Fixed checks |
+| --- | --- | --- |
+| [Lean: Full validation](../.github/workflows/lean.yml) | Branch only | All default targets and regressions, full project axiom/coverage audit, frontend and the existing actual-output checks. Heavy certificates run in the serial order above. |
+| [Lean: Component validation](../.github/workflows/component.yml) | Branch and one component | Component implementation, owning Lean regressions, owning source coverage, imported-project axiom audit, project Python regressions and applicable output checks below. |
 
-Local validation remains the responsibility of branch and pull-request authors. Before resuming
-an existing branch, synchronize its workflow with current `main`: GitHub uses the workflow at
-the event's commit/ref, so an older branch can retain the old triggers.
+Components are QWIRE, SQIR, VOQC, VQO, HeisenbergLogic, VyZX, ViCAR and TensorLean. There are
+no test or heavy-check toggles: selected component regressions are always included. Selecting
+HeisenbergLogic includes its full heavy certificates; this is not an exclusion profile.
 
-Triggered runs check generated wiring before setup, build all default targets, check audit
-coverage and run generation/coverage regressions. The workflow also owns its Python import
-smoke checks, selected actual-output checks and checked-runner examples. Importing a module
-does not execute its fixtures. Checks not invoked by the workflow remain separate validation
-commands even when their modules appear in the import smoke check.
+The full workflow is also reusable through `workflow_call`; the component entry delegates
+to it, sharing setup and check definitions. Neither entry runs automatically. Old branch
+workflow definitions must be synchronized if they still contain automatic triggers.
+
+```sh
+# Run the full fixed suite on main.
+gh workflow run lean.yml --ref main
+
+# Run TensorLean and its fixed component suite on main.
+gh workflow run component.yml --ref main -f component=TensorLean
+```
+
+The corresponding local component command is:
+
+```sh
+python -B -m scripts.check_component TensorLean
+```
+
+This builds the implementation and its `Tests.<Component>` facade, then runs a fresh audit
+through [AuditCore](../Tests/Project/AuditCore.lean), without importing `Tests` or the full
+project audit entry. It requires every source module under the component and its regression
+prefix to be loaded and selected. Every actually imported project dependency is audited too,
+including legitimate cross-component regression helpers. Unused dependency modules are not
+claimed as covered. An accidental full-project audit import is rejected.
+
+Implementation compilation already checks the theorems in implementation modules. The owning
+regressions add their separate consumer examples. The selected source coverage and the
+full-project coverage are distinct claims, using the same allowed-axiom policy and private
+import view. Full coverage remains unchanged and still detects sources omitted from facades.
+
+The shared workflow additionally runs these existing output checks when applicable:
+
+| Selection | Additional checks |
+| --- | --- |
+| ViCAR | Node typecheck/layout tests, checked-in bundle agreement and actual Lean display fixtures. |
+| SQIR | Small executable Shor circuit export/check and checked measurement receipts. |
+| VQO | Native OQASM, Fourier arithmetic, OQIMP and PQASM fixture export/checks. |
+| HeisenbergLogic | Symbolic, normalization and measurement fixture checks, plus source-scale benchmark outputs. |
+| Full | All of the above and the existing standard-library Python import smoke check. |
+
+The workflow owns exact commands. Other component-independent checks remain separate commands
+in their validation guides. Run summaries identify the requested scope and commit, and the
+component checker reports actual source/dependency coverage. A selected-component success is
+not a full-project validation result. These CI controls do not change the local completion
+requirements above.
 
 ## Results and source correspondence
 

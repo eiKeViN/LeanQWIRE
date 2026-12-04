@@ -1,6 +1,7 @@
 # Whole-project axiom audit
 
-`Axioms.lean` imports the public implementation and regression aggregates, then checks the
+`Axioms.lean` imports the public implementation and regression aggregates, then invokes
+`AuditCore.lean` to check the
 transitive axiom dependencies of their imported project and staging declarations.
 Only `propext`, `Classical.choice` and `Quot.sound` are allowed.
 
@@ -21,3 +22,9 @@ exercise both generation and fresh-coverage failures.
 
 For running the audit and its source-module coverage guard, read
 [Whole-project validation](../../docs/Validation.md).
+
+`AuditCore.lean` contains the same checker without importing component roots. The manual
+component runner imports only the chosen implementation/regression facades and this core;
+it checks owning source coverage and audits every loaded project dependency. Importing the
+full audit entry from that path is rejected. The full reporter retains its existing whole-project
+scope and private import view. See [manual CI validation](../../docs/Validation.md#manual-ci-validation).
