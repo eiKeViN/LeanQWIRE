@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import HeisenbergLogic.Automation.Classical
-public import HeisenbergLogic.Automation.Clifford
+public import HeisenbergLogic.Automation.CliffordLocal
 public import HeisenbergLogic.Measurement.Logic
 public import HeisenbergLogic.Stabilizer.Certificate
 public import HeisenbergLogic.Symbolic.Propagation
@@ -105,15 +105,24 @@ theorem forwardRows_sound {c : SQIR.Circuit n} {rs ss : List (PhasedPauli n)}
 fallback retains circuits, such as two T gates, whose intermediate image is a genuine sum. -/
 def forwardRowsClifford (c : SQIR.Circuit n) (rs : List (PhasedPauli n)) :
     Option (List (PhasedPauli n)) :=
-  match Clifford.forwardRows c rs with
+  match CliffordLocal.forwardRows c rs with
   | some ss => some ss
   | none => forwardRows c rs
+
+/-- The local Clifford fast path preserves the exact previous fallback behavior. -/
+theorem forwardRowsClifford_eq_reference (c : SQIR.Circuit n) (rs : List (PhasedPauli n)) :
+    forwardRowsClifford c rs =
+      (match Clifford.forwardRows c rs with
+       | some ss => some ss
+       | none => forwardRows c rs) := by
+  simp only [forwardRowsClifford, CliffordLocal.forwardRows_eq]
 
 /-- Successful row transport proves the whole conjunction through the actual circuit. -/
 theorem forwardRowsClifford_sound {c : SQIR.Circuit n} {rs ss : List (PhasedPauli n)}
     (h : forwardRowsClifford c rs = some ss) :
     TripleAll c (rs.map PhasedPauli.matrix) (ss.map PhasedPauli.matrix) := by
   unfold forwardRowsClifford at h
+  rw [CliffordLocal.forwardRows_eq] at h
   cases hc : Clifford.forwardRows c rs with
   | none => exact forwardRows_sound (by simpa only [hc] using h)
   | some out =>

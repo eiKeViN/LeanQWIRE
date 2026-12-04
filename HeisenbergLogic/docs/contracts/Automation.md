@@ -22,6 +22,20 @@ kernel retains transparent definitions. The equalities preserve the original col
 literal term order. Duplicate words and zero coefficients still follow the original collection
 semantics; scalar phases are retained.
 
+## Exact local Clifford execution
+
+`Clifford.imageFactors` omits identity factors while retaining the order of every remaining
+factor. `imageFactors_eq_reference` and `forward_eq_reference` preserve the complete original
+finite-phase computation, including unsupported-gate failure.
+
+`CliffordLocal` implements H, S, X and Z by one-coordinate updates and CNOT by two-coordinate
+updates and its exact finite phase. A final snapshot materializes all labels. Its
+`forwardGate_eq`, `forward_eq` and `forwardRows_eq` are unconditional equalities with the
+existing Clifford executor, for every width and phase-aware input. They retain spectators,
+non-Hermitian phases, gate rejection and the empty-family domain check. The measured-program
+fast path uses these local functions and preserves the original additive fallback exactly.
+No matrix entries or approximate amplitudes are evaluated to justify these equalities.
+
 ## Classical and measured-program verification
 
 Classical equivalence enumerates finite-support lookup states absent, false and true, with

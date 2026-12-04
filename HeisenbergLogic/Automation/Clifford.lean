@@ -153,20 +153,62 @@ theorem imageAtom_sound (g : SQIR.Gate n) (q : Fin n) (p : Pauli)
     · simpa [imageAtom, Symbolic.image] using
         placedImage_matrix r q _ _ p (sImage_matrix r)
 
-/-- Ordered generator multiplication uses only finite phase and Pauli arithmetic. -/
+/-- Original ordered product retained as an exact specification for optimized execution. -/
+def imageFactorsReference (g : SQIR.Gate n) (w : PauliString n) : List (Fin n) → PhasedPauli n
+  | [] => .identity
+  | q :: qs => (imageAtom g q (w q)).mul (imageFactorsReference g w qs)
+
+private theorem imageFactorsReference_sound (g : SQIR.Gate n) (w : PauliString n)
+    (qs : List (Fin n)) (hg : supported g = true) :
+    Intertwines [g] ((qs.map (fun q => (Pauli.at q (w q)).val)).prod)
+      (imageFactorsReference g w qs).matrix := by
+  induction qs with
+  | nil => simp [imageFactorsReference]
+  | cons q qs ih =>
+    simpa only [imageFactorsReference, PhasedPauli.matrix_mul, List.map_cons, List.prod_cons] using
+      (imageAtom_sound g q (w q) hg).mul ih
+
+private theorem atom_identity (q : Fin n) :
+    PhasedPauli.atom q .i = PhasedPauli.identity := by
+  unfold PhasedPauli.atom PhasedPauli.identity
+  congr 1
+  funext r
+  simp [PauliString.single, PauliString.identity, Function.update_apply]
+
+private theorem identity_mul (r : PhasedPauli n) : PhasedPauli.identity.mul r = r := by
+  cases r with
+  | mk phase word =>
+    simp [PhasedPauli.identity, PhasedPauli.mul, Nat.mod_eq_of_lt phase.isLt]
+
+/-- Every primitive gate maps an identity atom to the exact identity row. -/
+theorem imageAtom_identity (g : SQIR.Gate n) (q : Fin n) :
+    imageAtom g q .i = PhasedPauli.identity := by
+  cases g <;> simp [imageAtom, placedImage, cnotImage, hImage, xImage, zImage, sImage,
+    atom_identity]
+
+/-- Omit identity factors without changing the order of nonidentity factors. -/
 def imageFactors (g : SQIR.Gate n) (w : PauliString n) : List (Fin n) → PhasedPauli n
   | [] => .identity
-  | q :: qs => (imageAtom g q (w q)).mul (imageFactors g w qs)
+  | q :: qs => if w q = .i then imageFactors g w qs
+      else (imageAtom g q (w q)).mul (imageFactors g w qs)
+
+/-- Sparse execution preserves the complete phase and word, including repeated indices. -/
+theorem imageFactors_eq_reference (g : SQIR.Gate n) (w : PauliString n)
+    (qs : List (Fin n)) : imageFactors g w qs = imageFactorsReference g w qs := by
+  induction qs with
+  | nil => rfl
+  | cons q qs ih =>
+    simp only [imageFactors, imageFactorsReference]
+    split_ifs with h
+    · rw [h, imageAtom_identity, identity_mul, ih]
+    · rw [ih]
 
 private theorem imageFactors_sound (g : SQIR.Gate n) (w : PauliString n)
     (qs : List (Fin n)) (hg : supported g = true) :
     Intertwines [g] ((qs.map (fun q => (Pauli.at q (w q)).val)).prod)
       (imageFactors g w qs).matrix := by
-  induction qs with
-  | nil => simp [imageFactors]
-  | cons q qs ih =>
-    simpa only [imageFactors, PhasedPauli.matrix_mul, List.map_cons, List.prod_cons] using
-      (imageAtom_sound g q (w q) hg).mul ih
+  rw [imageFactors_eq_reference]
+  exact imageFactorsReference_sound g w qs hg
 
 private theorem word_matrix (w : PauliString n) :
     w.matrix = (List.ofFn (fun q => (Pauli.at q (w q)).val)).prod := by
@@ -179,6 +221,16 @@ private theorem word_matrix (w : PauliString n) :
 def forwardGate (g : SQIR.Gate n) (r : PhasedPauli n) : Option (PhasedPauli n) :=
   if supported g then some (Tableau.rowSnapshot
     (shift r.phase (imageFactors g r.word (List.ofFn (fun q => q))))) else none
+
+/-- The original dense-factor step, for exact compatibility and resource comparisons. -/
+def forwardGateReference (g : SQIR.Gate n) (r : PhasedPauli n) : Option (PhasedPauli n) :=
+  if supported g then some (Tableau.rowSnapshot
+    (shift r.phase (imageFactorsReference g r.word (List.ofFn (fun q => q))))) else none
+
+/-- Optimizing the product does not change successful rows or unsupported-gate failure. -/
+theorem forwardGate_eq_reference (g : SQIR.Gate n) (r : PhasedPauli n) :
+    forwardGate g r = forwardGateReference g r := by
+  simp only [forwardGate, forwardGateReference, imageFactors_eq_reference]
 
 /-- Every successful row step certifies exact intertwining through the actual SQIR gate. -/
 theorem forwardGate_sound {g : SQIR.Gate n} {r s : PhasedPauli n}
@@ -196,6 +248,22 @@ theorem forwardGate_sound {g : SQIR.Gate n} {r s : PhasedPauli n}
 def forward : SQIR.Circuit n → PhasedPauli n → Option (PhasedPauli n)
   | [], r => some r
   | g :: gs, r => (forwardGate g r).bind (forward gs)
+
+/-- Original circuit execution through dense factor steps. -/
+def forwardReference : SQIR.Circuit n → PhasedPauli n → Option (PhasedPauli n)
+  | [], r => some r
+  | g :: gs, r => (forwardGateReference g r).bind (forwardReference gs)
+
+/-- Exact compatibility for every circuit and every phase-aware input row. -/
+theorem forward_eq_reference (c : SQIR.Circuit n) (r : PhasedPauli n) :
+    forward c r = forwardReference c r := by
+  induction c generalizing r with
+  | nil => rfl
+  | cons g gs ih =>
+    simp only [forward, forwardReference, forwardGate_eq_reference]
+    cases forwardGateReference g r with
+    | none => rfl
+    | some t => exact ih t
 
 /-- Successful finite-phase circuit execution has a universal operator transport theorem. -/
 theorem forward_sound {c : SQIR.Circuit n} {r s : PhasedPauli n}
