@@ -17,6 +17,8 @@ requires the well-formedness condition.
 transformations. Bound indices use `Fin n`; a summation extends the scope. Renaming and
 substitution lift under a binder. This representation eliminates malformed bound indices
 instead of carrying validity proofs through each symbolic operation.
+`Expr/Constraints.lean` scans normalized factor lists for either orientation of a usable delta,
+then performs proved capture-free contraction from inner binders outward.
 
 `Graph/*` owns directed labelled multihypergraphs with independent vertex and edge carriers.
 Ordered incidence lists and boundary functions permit repeated vertices. All vertices in the
@@ -41,10 +43,11 @@ so this representation belongs in the component. It reuses native lists, finite 
 selection and graph operations remain here; generic quotient construction and assignment
 factorization live in `ForMathlib` and import no component implementation.
 
-`TensorLean.lean` exports the tensor, expression, graph and APROP APIs. Concrete diagram adapters
-will remain separately importable when introduced. The current component keeps its selected
-enumeration semantics and expression representation here; its elementary mathematical
-infrastructure is supplied by the pinned Mathlib APIs.
+`TensorLean.lean` exports the tensor, expression, graph, APROP, theory and generic adapter APIs.
+`TensorLean.Theory` and `TensorLean.Adapter` are separately importable. `TensorLean.Tactic`
+adds proof-generation machinery without making the core import it. None of these entries
+imports a concrete quantum diagram language. Selected enumeration semantics and expression
+representations stay in the component; their mathematical infrastructure uses pinned Mathlib.
 
 `Graph/Comparison/*` separates checked incidence certificates and delayed label obligations
 from the source-guided search. It reuses native `PEquiv` and its
@@ -55,9 +58,9 @@ adds exact and relation-valued comparisons and one-sided Boolean soundness.
 
 `Graph/Matching.lean` checks injective incidence embeddings without imposing host external
 boundary alignment. `Graph/Matching/Search.lean` reuses the same edge-search engine for
-first matches and bounded distinct placements. These modules retain the interface data
-needed by the later context-reconstruction package; they do not define its admissibility
-conditions. Current contracts are in [comparison and matching](contracts/Comparison.md).
+first matches and bounded distinct placements. These modules supply the interface data
+consumed by context reconstruction; its admissibility conditions belong to `Graph/Rewrite/*`.
+Current contracts are in [comparison and matching](contracts/Comparison.md).
 
 `Graph/Presentation.lean` packages an actual finite graph with computational carrier instances
 and explicit traversal lists. Primitive graphs use finite indices; stacking uses disjoint
@@ -105,3 +108,25 @@ ordinary `Iso`. Discovery does not assume a pattern is a syntax subtree.
 semantic theorem consuming the local rule. Source-style surrounding terms share its
 `SandwichContext` congruence and checked reconstruction adapters. Current guarantees and
 partial failure behavior are in [rewriting](contracts/Rewriting.md).
+
+`Theory/Scalar.lean` bridges the source's coefficient/variable-list expressions to native
+`MvPolynomial`, generated `RingCon` quotients and their evaluation maps. `Theory/Signature.lean`
+builds symbolic generator-entry polynomials and the supported scalar-congruence diagram
+relation. `Theory/Interpretation.lean` constructs the quotient model, validates concrete
+models and transports graph and context certificates. Native algebra supplies the general
+free-scalar and quotient structures; signatures and selected-entry equations remain component
+data. The [theory contract](contracts/Theory.md) states the preserved relation.
+
+`Adapter.lean` contains explicit reflective data for an independent client's relation,
+operations and tensor interpretation. Compositional quotation and recursive denotation share
+that adapter; client rules propagate through client operation congruences. No reverse
+implication from the client relation to exact tensor equality is installed.
+
+`Tactic/Reify.lean` maps visible APROP constructors to a finite opaque-atom alphabet and
+provides the supplied-map semantic bridge. `Tactic/SMC.lean` uses it for structural solving
+and cleanup. `Tactic/RewriteData.lean` separates native proposals from occurrence/context/result
+checking; `Tactic/Rewrite.lean` turns the latter's proofs into selected-side rule steps.
+`Tactic/Adapter.lean` transfers quoted client goals and independently checks the original
+source sandwich before client-congruence rewriting. `Tactic/Expr.lean` exposes the proved
+constraint simplifier. Detailed proof-generation and failure contracts are in
+[automation](contracts/Automation.md).

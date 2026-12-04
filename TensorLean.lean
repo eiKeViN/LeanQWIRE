@@ -9,3 +9,5 @@ public import TensorLean.Tensor
 public import TensorLean.Expr
 public import TensorLean.Graph
 public import TensorLean.AProp
+public import TensorLean.Theory
+public import TensorLean.Adapter

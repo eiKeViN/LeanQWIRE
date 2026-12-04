@@ -181,7 +181,7 @@ The certificate structure itself does not require decidable label equality. That
 belongs to the current exact-label executable acceptance interfaces, rather than to raw syntax
 or either interpretation.
 
-## Current limits and later packages
+## Reconstruction limits and related interfaces
 
 The full typed language and its graph/tensor bridges include compact structure. The current
 frontier extractor is narrower: bare nonempty cups and caps fail its terminal bijection, and
@@ -197,14 +197,13 @@ retained workloads measure this separately from search and from proof checking.
 
 T6 [checked rewriting](Rewriting.md) supplies context decomposition, interface and dangling
 conditions, replacement and semantic preservation in a certified context. A checked term or
-subgraph occurrence alone does not provide those conditions. Later packages in the
-[implementation plan](../../../docs/history/2026-12-03-TensorLean-Plan.md) retain separate responsibilities:
+subgraph occurrence alone does not provide those conditions.
 
-- T7 owns abstract rule theories, generated diagram relations and sound concrete instantiation.
-  The current structural `AProp.Related` is not that generated relation or a PROP quotient.
-- T8 owns reification/quotation, generic client adapters, equation solving, cleanup and rule
-  application by direction and occurrence. Current permutation decoding and reconstruction
-  supply checked building blocks, rather than those tactics or a generic rewriting procedure.
+[Abstract scalar theories](Theory.md) supply the generated scalar-entry diagram relation and
+sound concrete instantiation. The structural `AProp.Related` relation remains distinct from
+that generated relation or a PROP quotient. [Automation and reflective clients](Automation.md)
+use the checked graph/term interfaces for quotation, structural solving, cleanup and selected
+rule application. Their accepted proofs do not require the frontier extractor to be complete.
 
 ## Evidence
 
