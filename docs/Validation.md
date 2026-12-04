@@ -178,6 +178,40 @@ component checker reports actual source/dependency coverage. A selected-componen
 not a full-project validation result. These CI controls do not change the local completion
 requirements above.
 
+### Project build cache
+
+The shared workflow restores `.lake/build` before building, separately from the existing
+Mathlib cache. [Cache planning](../scripts/project_cache.py) hashes the runner OS,
+architecture and Linux release, plus the exact toolchain and dependency/build configuration.
+The checked-in `ViCAR/widget/dist/diagram.js` has a separate byte/presence fingerprint in that
+same compatibility boundary: `ViCAR.Display.Panel` embeds it with `include_str`, but the pinned
+Lean/Lake does not record this external input in the module trace. Changing or removing the
+bundle therefore starts a project build without restoring older embedded contents.
+No restore prefix crosses either compatibility boundary.
+
+Lean/build/verification sources, workflow files and ordinary widget source/build/test inputs
+determine the remaining key. Compatible older source revisions can warm an incremental build,
+where Lake still checks its traces and rebuilds affected modules. Other generated output,
+dependencies and prose do not create new artifact keys.
+
+Full and component saves use distinct keys. Full runs restore only earlier full caches;
+component runs may additionally use compatible full artifacts. A component cache never
+supplies a full-run cache key. Every selected build, regression, fresh axiom/coverage audit
+and applicable output check still runs on a cache hit. Cache presence is not a validation
+result or a completion receipt.
+
+The explicit save step runs only after all selected checks succeed and an exact cache was
+not already restored. Existing keys are immutable; source changes create new keys. Restore
+or upload failures leave the validation checks intact and only lose the performance benefit.
+There is no new automatic workflow trigger or user-facing option.
+
+GitHub also applies its normal branch/default-branch access rules and eviction policy, so
+cache availability is not guaranteed. See the
+[GitHub cache reference](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching)
+and [official cache action](https://github.com/actions/cache) for service behavior. Cache-key
+compatibility, source changes, scope isolation and workflow wiring are exercised by
+[project cache regressions](../Tests/Project/test_project_cache.py).
+
 ## Results and source correspondence
 
 Report the commands run, their outcomes and any failed or skipped checks. Distinguish focused

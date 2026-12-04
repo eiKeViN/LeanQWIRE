@@ -40,6 +40,17 @@ jobs:
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compute compatible project build cache key
+        id: project-cache-key
+        run: python -B -m scripts.project_cache "$VALIDATION_COMPONENT" --github-output "$GITHUB_OUTPUT"
+      - name: Restore project build artifacts
+        id: project-cache
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: .lake/build
+          key: ${{ steps.project-cache-key.outputs.key }}
+          restore-keys: ${{ steps.project-cache-key.outputs.restore-keys }}
       - name: Fetch Mathlib cache
         run: lake exe cache get
       - name: Check source-scale kernel certificates in sequence
@@ -114,6 +125,13 @@ jobs:
       - name: Check source-scale Heisenberg outputs
         if: env.VALIDATION_COMPONENT == 'all' || env.VALIDATION_COMPONENT == 'HeisenbergLogic'
         run: lake env lean --run scripts/heisenberg/RunBenchmarks.lean
+      - name: Save successfully validated project build artifacts
+        if: success() && steps.project-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: .lake/build
+          key: ${{ steps.project-cache-key.outputs.key }}
       - name: Record validation scope
         if: always()
         run: |
