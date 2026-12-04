@@ -4,6 +4,8 @@ Source: [inQWIRE/TensorRocq](https://github.com/inQWIRE/TensorRocq), revision
 [`b572f6f8d1d3551def05527692177806fb48317b`](https://github.com/inQWIRE/TensorRocq/tree/b572f6f8d1d3551def05527692177806fb48317b).
 The original MIT notice is retained in [LICENSE-TensorRocq](../LICENSE-TensorRocq).
 This ledger records adapted responsibilities; it does not claim a checked cross-language translation.
+The pinned source contains 52 Coq files: 42 theory files, including pure re-export facades,
+covered by the T1–T8 responsibility map, and the ten example files listed individually below.
 
 | Upstream responsibility | Primary Lean home / explicit reuse | Contract | Adaptation |
 | --- | --- | --- | --- |
@@ -36,4 +38,41 @@ This ledger records adapted responsibilities; it does not claim a checked cross-
 | Tactic responsibilities in `Props/Free/AProp/FreeAProp.v`; `Translation/AbstractReasoning.v` re-export | `TensorLean/Tactic/{SMC,Rewrite,RewriteData}.lean` and constructed theory model | [Diagram tactic interface](contracts/Automation.md#diagram-tactic-interface) | Structural solving, total syntax cleanup and direction/side/occurrence rewriting use the source scalar-theory relation through its proved quotient-model bridge. Native matching and reconstruction are proposals; the kernel checks explicit maps rather than replaying search. |
 | `Props/AProp/APropLike.v`: generic client operations, semantic reflection and quotation/denotation | `TensorLean/Adapter.lean` | [Independent diagram clients](contracts/Automation.md#independent-diagram-clients) | Explicit adapter data supports multiple relations and interpretations without global quotation instances. Exact supported tensor equality reflects to the client relation; no reverse implication is assumed. |
 | `Translation/SemanticRewriting.v`: semantic and generic-client tactic transfer | `TensorLean/Tactic/{Rewrite,Adapter}.lean`, proved APROP and client context APIs | [Independent diagram clients](contracts/Automation.md#independent-diagram-clients) | Direct APROP rules use compact certified contexts. Generic client rules use the client's own congruence after independently checking the complete original source sandwich; a coarse client relation is not strengthened to exact tensor equality. |
-| `Examples/*` and `Examples/ZX/*` | Subsequent T9 responsibilities | [Plan](../../docs/history/2026-12-03-TensorLean-Plan.md) | Full Frobenius/Hopf/Boolean/Clifford+T/abstract-ZX example scope and the concrete VyZX adapter remain T9. Generic structural and source-crossing regressions exercise the shared infrastructure. |
+| `Examples/FrobExample.v`: seven rules and 25 active named goals | `TensorLean/Examples/{Algebra,Frobenius}.lean` | [Algebraic presentations](contracts/Examples.md#algebraic-presentations) | Four independent labels, noncommutative generators and the exact seven-rule presentation are retained. Derived algebraic cup/cap and doubled laws add no rules. |
+| `Examples/HopfExample.v`: twelve rules and 32 active named goals | `TensorLean/Examples/Algebra.lean`, `TensorLean/Examples/Hopf.lean`, `TensorLean/Examples/Hopf/*` | [Algebraic presentations](contracts/Examples.md#algebraic-presentations) | Six independent labels, original twelve rules and noncommutative operations are retained. `sp_is_s` proves stronger semantic left-inverse uniqueness, omitting the source's unused literal-syntax right-inverse premise. Shared tensor-power proofs generalize the source Boolean setup to selected domains. |
+| `Examples/BoolExample.v`: six labels, ten rules and eleven active named goals | `TensorLean/Examples/Boolean.lean` | [Algebraic presentations](contracts/Examples.md#algebraic-presentations) | Both negation equations remain presentation rules even though the source names only eight base-law lemmas. The three active demonstrations are retained; commented-out balanced-tree benchmarks impose no active obligations. |
+| `Examples/CliffordTExample.v`: concrete gates, finite labels, one-rule presentation and crossing rewrite | `TensorLean/Examples/CliffordT.lean` | [Clifford+T](contracts/Examples.md#cliffordt) | Native finite equivalence connects the label sets. Fixed-arity interpretations extend by zero. Concrete Hadamard validity constructs the model; usual S/T/CNOT laws are not added to the source presentation. |
+| `Examples/ZXExample.v`: twelve rational-phase rule families, fusion and abstract teleportation examples | `TensorLean/Examples/ZX/Signature.lean`, `TensorLean/Examples/ZX.lean`, boundary analysis in `TensorLean/Examples/ZXBoundary.lean` | [Abstract ZX boundary](contracts/Examples.md#abstract-zx-boundary) | Unrestricted zero-connector fusion is preserved. Together with one-wire Z identity it collapses every scalar model with two distinct supported values; abstract Boolean teleportation therefore provides no concrete quantum-correctness evidence. |
+| `Examples/ZX/QlibInterface.v`: Boolean vectors, big-endian numeric basis and tensor/matrix inverses | `TensorLean/Adapter/VyZX/Indexing.lean`; reuse `BitVec.equivBoolVectorBE`, `BitVec.equivFin` | [Matrix conventions](contracts/VyZX.md#tensors-matrices-and-basis-indices) | Native `Fin n → Bool` boundaries replace vectors. Bounded output-first matrices use `Fin (2 ^ m)` rows and `Fin (2 ^ n)` columns; source coordinate decoding and both inverse conversions are proved. |
+| `Examples/ZX/Rmodeq.v`: phase equivalence and congruence | Native real/complex algebra and VyZX phase lemmas; `TensorLean/Adapter/VyZX/Semantics.lean` | [Generator meanings](contracts/VyZX.md#concrete-generator-meanings) | A semantic phase key and `phase_eq_iff` realize integer-period equivalence modulo `2π`, without a parallel arithmetic hierarchy or executable real equality. |
+| `Examples/ZX/ZXCore.v`: concrete Boolean Z/X/H tensors and semantic identities | Explicit reuse of native `VyZX/CoreData/*` and `VyZX/CoreRules/*`; `TensorLean/Adapter/VyZX/Semantics.lean` | [Generator meanings](contracts/VyZX.md#concrete-generator-meanings) | Native proven spider/Hadamard matrices are transposed into input-first tensors. Zero-wire spider contributions remain intact; valid positive-connection fusion is distinct from the defective abstract presentation. |
+| `Examples/ZX/VyZXTensor.v`: native diagram/tensor agreement | `TensorLean/Adapter/VyZX/{Indexing,Semantics}.lean` | [Concrete reflection](contracts/VyZX.md#exact-reflection-and-specified-amplitudes) | Native Boolean-function registers avoid a duplicate vector implementation. Composition reverses output-first matrix multiplication order; stack and transpose preserve ordered blocks. |
+| `Examples/VyZXExample.v`: all-arity labels, quotation/denotation, native tactics and sixteen concrete named goals | `TensorLean/Adapter/VyZX.lean`, `TensorLean/Tactic/VyZX.lean`, `TensorLean/Examples/VyZX.lean` | [Concrete VyZX](contracts/VyZX.md) | Exact relation is source `proportional_by_1`; H supports every total-two arity and scalar labels are constant at every arity. The native primitive bundle is constructed and proved. Concrete source goals below retain raw factors and all natural teleportation labels. |
+
+## Concrete VyZX goals
+
+The sixteen named source goals below live in `Examples/VyZXExample.v`; their Lean names are
+in `TensorLean.Examples.VyZX`. `Exact` means complete amplitude equality.
+`By c` means the specified nonzero factor in `ProportionalBy c`, with the source's reciprocal
+notation decoded explicitly. Existing matching native theorems are reused through the
+concrete bridge; the second teleportation proof additionally uses TensorLean checked graph
+solving and local rewriting instead of importing the final native result.
+
+| Source goal / Lean theorem | Relation retained | Native responsibility / adaptation |
+| --- | --- | --- |
+| `hopf_rule_Z_X_vert` | By `1/2` | `hopf_vertical_zx`, arbitrary external arities and phases; its intrinsic graph has two common wires. |
+| `zx_of_const_mult` | Exact | Direct proof for arbitrary complex scalar graphs. |
+| `bi_algebra_rule_X_over_Z` | By `1/√2` | `bi_algebra_x_over_z`, raw crossing graphs. |
+| `hopf_rule_Z_X` | By `1/2` | `hopf_rule_zx`, raw spider contraction. |
+| `bell_state_prep_correct` | Exact | `bellStatePrep_correct`. |
+| `teleportation_correct` | Exact | `teleportation_correct`, every `a b : ℕ`. |
+| `bell_measurement_eq` | Exact | `bellMeasurement_eq`, every `a b : ℕ`. |
+| `teleportation_2_correct` | Exact | Local Bell laws, TensorLean compact yanking and phase-correction rewriting, every `a b : ℕ`. |
+| `cnot_involutive` | By `1/2` | `cnotRaw_involutive`; `_CNOT_R ; _CNOT_` remains raw. |
+| `cnot_is_cnot_r` | Exact | `cnotRaw_eq_cnotRRaw`. |
+| `cnot_inv_is_swapped_cnot` | Exact | `cnotHadamardReverseRaw_is_swapped`. |
+| `notc_is_swapp_cnot` | Exact | `cnotReverseRaw_is_swapped_cnotRaw`. |
+| `cnot_is_swapp_notc` | Exact | `cnotRaw_is_swapped_cnotReverseRaw`. |
+| `notc_r_is_swapp_cnot_r` | Exact | `cnotReverseRRaw_is_swapped_cnotRRaw`. |
+| `notc_is_notc_r` | Exact | `cnotReverseRaw_eq_cnotReverseRRaw`. |
+| `_3_cnot_swap_is_swap` | By `1/(2√2)` | `threeCnotRaw_proportionalBy`; raw three-gadget swap. |

@@ -89,6 +89,18 @@ theorem SemanticEq.trans {d : Domain A} {I : G → List A → List A → R}
     {t s u : AProp G n m} (hts : SemanticEq d I t s) (hsu : SemanticEq d I s u) :
     SemanticEq d I t u := Tensor.EqOn.trans hts hsu
 
+/-- Direct semantic equations compose without a duplicate-free selected domain. -/
+theorem SemanticEq.compose {d : Domain A} {I : G → List A → List A → R}
+    {k : ℕ} {t t' : AProp G n m} {s s' : AProp G m k}
+    (ht : SemanticEq d I t t') (hs : SemanticEq d I s s') :
+    SemanticEq d I (.compose t s) (.compose t' s') := Tensor.compose_congr ht hs
+
+/-- Parallel semantic congruence preserves ordered boundary blocks. -/
+theorem SemanticEq.stack {d : Domain A} {I : G → List A → List A → R}
+    {p q : ℕ} {t t' : AProp G n m} {s s' : AProp G p q}
+    (ht : SemanticEq d I t t') (hs : SemanticEq d I s s') :
+    SemanticEq d I (.stack t s) (.stack t' s') := Tensor.stack_congr ht hs
+
 /-- Structural congruence is sound whenever related generators agree on supported lists.
 No duplicate-free or completeness premise is required for this direct interpretation. -/
 theorem Related.eval_eqOn {r : G → H → Prop} {t : AProp G n m} {s : AProp H n m}

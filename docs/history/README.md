@@ -7,6 +7,9 @@ current contracts and commands.
 - For the two manual CI entries and shared full/component audit behavior, read
   [manual validation](2026-12-03-ManualValidation.md).
 
+- For source examples, the proved abstract ZX presentation defect, concrete VyZX integration
+  and final acceptance status, read [TensorLean T9/T10](2026-12-04-TensorLean-T9-T10.md).
+
 - For generated scalar theories, checked tactics and reflective client rewriting, read
   [TensorLean T7/T8 acceptance](2026-12-03-TensorLean-T7-T8.md).
 

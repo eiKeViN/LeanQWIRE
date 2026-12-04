@@ -49,6 +49,14 @@ adds proof-generation machinery without making the core import it. None of these
 imports a concrete quantum diagram language. Selected enumeration semantics and expression
 representations stay in the component; their mathematical infrastructure uses pinned Mathlib.
 
+`Tensor/Monoidal.lean` proves selected-domain interchange directly by finite summation and
+an equivalence between supported assignments to consecutive blocks and pairs of assignments.
+The shared example algebra uses this theorem for symbolic arities instead of constructing
+a fresh finite graph certificate for each interchange law.
+`Tensor/Symmetric.lean` similarly eliminates swap/permutation boundary deltas directly;
+larger examples can combine the resulting naturality and reindexing laws without quoting
+an entire multi-box diagram as a new graph certificate.
+
 `Graph/Comparison/*` separates checked incidence certificates and delayed label obligations
 from the source-guided search. It reuses native `PEquiv` and its
 [consistent extension/totalization API](../../ForMathlib/Basic/PEquiv.lean). The search order,
@@ -130,3 +138,28 @@ checking; `Tactic/Rewrite.lean` turns the latter's proofs into selected-side rul
 source sandwich before client-congruence rewriting. `Tactic/Expr.lean` exposes the proved
 constraint simplifier. Detailed proof-generation and failure contracts are in
 [automation](contracts/Automation.md).
+
+`Tactic/Congruence.lean` implements `tensor_subst` by explicit APROP syntax traversal and
+the existing semantic composition/stacking congruences. Its syntactic occurrence order is
+separate from graph matching, and it requires no finite graph construction or well-formedness.
+
+`Adapter/VyZX/Indexing.lean` owns the complete Boolean domain, native argument transpose and
+big-endian numeric matrix inverses. `Adapter/VyZX/Semantics.lean` supplies the actual complex
+interpretation, exact reflective adapter and arity-polymorphic labels. `Adapter/VyZX.lean`
+constructs the native primitive bundle and structural quotation of all native constructors.
+It reuses native verified matrix universality only for noncanonical Hadamard/scalar arities;
+ordinary spiders, the one-wire box and nullary scalar retain canonical native graphs.
+
+`Tactic/VyZX.lean` quotes native syntax before calling the existing checked APROP engine.
+Derived scalar/transport expressions have direct semantic quotation lemmas, so their
+noncomputable native graph-synthesis choices need not be executed by proof generation.
+These concrete entries depend on VyZX without reversing the semantic core's dependency.
+
+`Examples/*` supplies separate source presentations and concrete clients. `Examples/Algebra.lean`
+shares derived tensor-power constructions across Frobenius and Hopf presentations.
+`Examples/ZX/Signature.lean` isolates the preserved abstract rules from their worked examples;
+`Examples/ZXBoundary.lean` proves their semantic collapse and incompatibility with concrete
+complex spiders. `Examples/VyZX.lean` uses the independently validated concrete adapter.
+The `TensorLean.Examples` aggregate remains separate from `TensorLean` and `TensorLean.Tactic`.
+Current boundaries are owned by the [example](contracts/Examples.md) and
+[concrete VyZX](contracts/VyZX.md) contracts.

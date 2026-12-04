@@ -91,3 +91,10 @@ The public consumers are [scalar theories](../../../Tests/TensorLean/ScalarTheor
 [signature models](../../../Tests/TensorLean/Theory.lean) and
 [independent theory consumers](../../../Tests/TensorLean/TheoryConsumer.lean).
 Procedures and evidence interpretation remain in [validation](../Validation.md).
+
+Concrete model existence remains a separate mathematical obligation. The
+[source abstract ZX boundary](Examples.md#abstract-zx-boundary) proves that one preserved
+presentation forces `1 = 0` in every commutative semiring model with two distinct supported
+values, and that its own generated scalar theory consequently relates all equally typed
+diagrams on that support. A well-defined quotient construction alone does not establish
+the intended physical interpretation of a presentation.

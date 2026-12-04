@@ -8,6 +8,7 @@ public import TensorLean.Tactic.SMC
 public import TensorLean.Tactic.Rewrite
 public import TensorLean.Tactic.Adapter
 public import TensorLean.Tactic.Expr
+public import TensorLean.Tactic.Congruence
 
 /-!
 # Public TensorLean automation

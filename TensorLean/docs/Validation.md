@@ -43,6 +43,43 @@ The generic-client suite exercises the client's actual chosen relation, includin
 that do not imply exact tensor equality. These premises are part of the corresponding
 universal theorems, rather than numeric tolerances or unverified assumptions of the test runner.
 
+## Source examples and concrete VyZX
+
+Build the separate example aggregate or the selected public client:
+
+```sh
+lake build +TensorLean.Examples +Tests.TensorLean.Examples
+lake build +TensorLean.Adapter.VyZX +TensorLean.Tactic.VyZX
+lake build +Tests.TensorLean.Examples.VyZXBridge +Tests.TensorLean.Examples.Acceptance
+lake build +Tests.TensorLean.CoreImport
+```
+
+The algebraic example modules construct the source presentations and prove their derived
+consequences. The concrete Clifford+T model discharges its one Hadamard rule; the native
+VyZX bundle discharges every primitive certificate. Compiling these consumers checks actual
+theorems and tactic-generated proofs, not a matrix simulator or numeric tolerance test.
+`CoreImport` checks that importing the core and generic automation introduces no concrete
+VyZX or ViCAR dependency.
+
+For source fidelity, inspect the ten example-file rows and the sixteen concrete goal rows
+in [Source map](SourceMap.md). Boundary consumers deliberately distinguish fixed-arity
+Clifford+T extension from all-arity VyZX labels, input-first tensors from output-first
+matrices, big-endian from little-endian indices, and exact equality from specified raw
+factors. Both concrete teleportation theorems retain all natural outcome labels.
+
+The abstract ZX presentation has a proved collapse on support with two distinct values.
+Its abstract teleportation equation must be interpreted using the
+[example contract](contracts/Examples.md#abstract-zx-boundary); build success does not turn
+that collapsed presentation into concrete quantum correctness. The concrete native proofs
+are independently checked against complex amplitude semantics.
+
+On memory-constrained hosts, finish focused source-example builds before running the
+serial heavy-certificate prerequisites from [whole-project validation](../../docs/Validation.md).
+If an overlapping build is terminated by the operating system, retain the failed outcome
+and rerun the affected prerequisite in isolation; do not record the terminated run as a pass.
+Record expensive example timing, cache state and memory evidence, as actually measured, in
+the [T9/T10 record](../../docs/history/2026-12-04-TensorLean-T9-T10.md).
+
 ## Automation phase measurements
 
 After building the public automation import, run:
