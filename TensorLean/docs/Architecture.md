@@ -87,3 +87,21 @@ supplies semantic duality interfaces. Neither directly supplies this raw source 
 graph extraction algorithm, so those stay in TensorLean. The native finite-index, partial-map
 and quotient APIs already provide their mathematical infrastructure. No new foundation
 hierarchy is introduced by this layer.
+
+`Graph/Context.lean` owns compact one-hole graphs, actual quotient plugging and its tensor
+contraction bridge. The context's trailing input/output blocks face the hole in opposite
+directions, supporting feedback as well as directed diagrams. Native quotient and contraction
+APIs provide the mathematics; no categorical DPO hierarchy is introduced.
+
+`Graph/Rewrite/Restrict.lean` constructs checked native subtype restrictions. `Cut.lean`
+extracts the unmatched complement and checks dangling incidence at matched interior vertices.
+`Decomposition.lean` separately retains source predecessor regions, interface cutsets and
+bypass-based left/right proposals. `Graph/Rewriting.lean` certifies the whole reassembled graph
+and the selected occurrence using canonical partial maps and the existing independent checker.
+Shape certificates retain generator relations as obligations; exact-label promotion gives an
+ordinary `Iso`. Discovery does not assume a pattern is a syntax subtree.
+
+`AProp/Rewriting.lean` reconstructs checked contexts and replacement graphs, with a universal
+semantic theorem consuming the local rule. Source-style surrounding terms share its
+`SandwichContext` congruence and checked reconstruction adapters. Current guarantees and
+partial failure behavior are in [rewriting](contracts/Rewriting.md).

@@ -84,9 +84,10 @@ excluding prior placements; at most `maxMatches` searches run, each with its own
 budget. Greedy unused-vertex completion is retained, so this is not an enumeration-completeness
 theorem for every possible vertex placement.
 
-A successful match supplies incidence data for T6. Context decomposition, dangling/interface
-conditions and sound replacement still require the separately checked context reconstruction
-assigned to that package. TensorRocq's `graph_monos` is a heuristic candidate list without a
+A successful match supplies incidence data for
+[checked context rewriting](Rewriting.md). Context decomposition, dangling/interface conditions
+and sound replacement require that separate whole-context and occurrence certificate.
+TensorRocq's `graph_monos` is a heuristic candidate list without a
 correctness theorem; its rewriting consumer also rechecks the complete reconstructed context.
 The source's conservative isolated-count gate is replaced here by the stated checked
 incidence-embedding contract.

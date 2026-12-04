@@ -152,10 +152,16 @@ alone carries no preservation claim.
 [Checked comparison and matching](contracts/Comparison.md) owns the T4 candidate certificates,
 label obligations, bounded executable searches and incidence-embedding contract. Acceptance
 gives checked graph structure and the explicitly discharged label relation. Matching supplies
-data for later context reconstruction; it does not by itself justify a rewrite.
+data for context reconstruction; it does not by itself justify a rewrite.
+
+[Graph contexts and checked rewriting](contracts/Rewriting.md) owns T6 cuts, dangling conditions,
+compact plugging, source predecessor/bypass proposals and typed rewrite helpers. Successful
+decomposition certifies the entire host and the requested occurrence. A proved local rule
+then preserves supported semantics under well-formedness; arbitrary generator-label relations
+can be discharged separately from structural checking.
 
 These contracts describe Lean definitions and universal theorems. The discriminating public
 consumers are indexed in [regression coverage](../../Tests/TensorLean/docs/Coverage.md).
 [Validation](Validation.md) gives focused and whole-project procedures.
-Checked context rewriting, abstract rule theories, tactics and full source examples
+Abstract rule theories, tactics and full source examples
 are subsequent packages; current normalization does not establish those capabilities.

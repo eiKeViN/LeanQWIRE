@@ -12,3 +12,4 @@ import Tests.TensorLean.Comparison
 import Tests.TensorLean.Matching
 import Tests.TensorLean.AProp
 import Tests.TensorLean.Reconstruction
+import Tests.TensorLean.Rewriting

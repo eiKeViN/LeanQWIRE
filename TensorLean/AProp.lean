@@ -11,3 +11,4 @@ public import TensorLean.AProp.GraphSemantics
 public import TensorLean.AProp.Permutation
 public import TensorLean.AProp.Reconstruct
 public import TensorLean.AProp.Checked
+public import TensorLean.AProp.Rewriting
