@@ -23,11 +23,31 @@ with staging areas in [ForMathlib](ForMathlib/), [ForPhyslib](ForPhyslib/) and [
 
 Project status tracks the initial implementation stage: `Completed` marks finished initial
 implementation work; `In-progress` marks work underway. Reusable foundations can develop beyond
-the source ports under [Foundation placement](docs/FoundationPlacement.md). Broader optimization
-of component implementations remains a later-stage goal.
+the source ports under [Foundation placement](docs/FoundationPlacement.md).
 
 Language and ancilla references:
 [QWIRE Practice](https://arxiv.org/abs/1803.00699) and [ReQWIRE](https://arxiv.org/abs/1901.10118).
+
+## Code quality phase
+
+The next phase is being prepared on [`quality/main`](https://github.com/eiKeViN/LeanQWIRE/tree/quality/main),
+the integration branch for code quality improvements. Its initial baseline is
+[`43c6283`](https://github.com/eiKeViN/LeanQWIRE/commit/43c628318429d55f6f668b484dfaff9b529e81a6).
+Guides and agent harness designs are still being developed; optimization experiments will
+begin as they become ready.
+
+The primary goal is to make downstream development easier through coherent API families,
+reusable proof structure and fuller use of automation. Areas of work include tactic selection,
+typeclass design and instance registration, implicit and explicit parameters, and attributes
+and other Lean facilities. Elaboration and compilation efficiency will be measured alongside
+downstream usability. Code and documentation conventions will also be evaluated for their
+effect on collaboration and the consistent understanding of semantic contracts.
+
+Accepted improvements will accumulate on `quality/main`. Experiments with different harness
+architectures or optimization strategies can branch from a specified commit into
+`quality-exp/<experiment>`. Each experiment should record its code starting point and the
+guide and harness versions used, so comparisons have an explicit basis. Existing
+[development guidance](AGENTS.md) and [validation requirements](docs/Validation.md) apply.
 
 ## Getting started
 
